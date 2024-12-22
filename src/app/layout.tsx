@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import ReduxProvider from "@/providers/ReduxProvider";
-import WagmiProviders from "@/providers/WagmiProviders";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { ebGaramond } from "@/constants/fonts";
 import "../styles/index.scss";
@@ -37,9 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${ebGaramond.className}`}>
-        <WagmiProviders>
-          <ReduxProvider>{children}</ReduxProvider>
-        </WagmiProviders>
+        <ReduxProvider>{children}</ReduxProvider>
       </body>
     </html>
   );

@@ -10,21 +10,14 @@ import {
   REGISTER,
   persistStore,
 } from "redux-persist";
-
-// Placeholder reducer (replace with real reducers as needed)
-const placeholderReducer = (state = {}, action: any) => {
-  switch (action.type) {
-    default:
-      return state;
-  }
-};
+import HeaderSlice from "./HeaderSlice";
 
 const persistConfig = {
   key: "root",
   storage,
   whitelist: [""],
 };
-const rootReducer = combineReducers({ plcaholder: placeholderReducer });
+const rootReducer = combineReducers({ header: HeaderSlice });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({

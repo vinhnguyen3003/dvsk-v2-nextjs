@@ -1,0 +1,14 @@
+@layer base {
+  @font-face {
+    font-family: "calligraphy";
+    font-style: normal;
+    font-weight: 400;
+    src: url(../../public/assets/fonts/utm/UTM_Thu_Phap_Thien_An.ttf);
+  }
+  @font-face {
+    font-family: "utmSpring";
+    font-style: normal;
+    font-weight: 400;
+    src: url(../../public/assets/fonts/utm/UTM_Spring.ttf);
+  }
+}

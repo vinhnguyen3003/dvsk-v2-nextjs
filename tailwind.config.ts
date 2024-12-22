@@ -9,11 +9,56 @@ export default {
   ],
   theme: {
     fontFamily: {
-      sans: ["var(--font-utmSpring)", "sans-serif"],
-      thuPhap: ["var(--font-thuPhap)", "serif"],
-      garamond: ["EB Garamond", "serif"],
+      utmSpring: ["utmSpring", "sans-serif"],
+      calligraphy: ["calligraphy", "sans-serif"],
+      garamond: ["EB Garamond", "sans-serif"],
     },
-    extend: {},
+    extend: {
+      colors: {
+        blackBase: "#2B3334",
+        whiteBase: "#F4F4ED",
+        grayBase: "#A2AFB1",
+        yellowBase: "#FDCB5A",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        slideX: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-100%)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "200% 0" },
+          "100%": { backgroundPosition: "-200% 0" },
+        },
+        slowZoom: {
+          "0%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.1)" },
+          "100%": { transform: "scale(1)" },
+        },
+        float: {
+          "0%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(10px)" },
+          "100%": { transform: "translateY(0px)" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        slideX: "slideX 150s linear infinite",
+        shimmer: "shimmer 2.5s linear infinite",
+        "slow-zoom": "slowZoom 30s linear infinite",
+      },
+    },
+    container: {
+      center: true,
+    },
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;

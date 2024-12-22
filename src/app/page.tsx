@@ -1,3 +1,5 @@
+import MainContentLayout from "@/components/layouts/MainContentLayout";
+
 export default function Home() {
-  return <div></div>;
+  return <MainContentLayout>Hello</MainContentLayout>;
 }
