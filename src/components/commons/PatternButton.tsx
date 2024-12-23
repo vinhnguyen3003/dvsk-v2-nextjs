@@ -7,9 +7,11 @@ import { cn } from "@/utils";
 const PatternButton = ({
   children,
   className,
+  size = "sm",
 }: {
   children: React.ReactNode;
   className?: string;
+  size?: "sm" | "lg";
 }) => {
   return (
     <Button
@@ -21,11 +23,11 @@ const PatternButton = ({
     >
       {children}
       <Image
-        src={`${GET_STATIC_IMAGE_URL}/assets/images/home/quarter-tag.png`}
-        alt="pattern"
-        width={50}
-        height={20}
-        className="absolute inset-0 w-full h-full z-[-1]"
+        src={`${GET_STATIC_IMAGE_URL}/assets/images/${size === "sm" ? "small-dowload-btn-bg.svg" : "big-dowload-btn-bg.svg"}`}
+        alt="btn-bg"
+        width={260}
+        height={45}
+        className="absolute inset-0 w-full h-full z-[-1] object-center object-contain"
       />
     </Button>
   );
