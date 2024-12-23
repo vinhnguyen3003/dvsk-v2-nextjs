@@ -11,7 +11,7 @@ const MainFooter = () => {
       style={{
         backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/footer-bg.png)`,
       }}
-      className="bg-cover bg-center w-screen flex items-center mt-auto"
+      className="bg-cover bg-center w-full flex items-center mt-auto"
     >
       <div className="container grid grid-cols-2 py-10 px-6 lg:px-0 gap-6 md:grid-cols-4">
         <div className="flex justify-start w-full">

@@ -12,7 +12,7 @@ const MainHeader = () => {
       style={{
         backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/header-bg.png)`,
       }}
-      className="bg-cover bg-center h-20 w-screen relative"
+      className="bg-cover bg-center h-20 w-full relative"
     >
       <div>
         <Image
