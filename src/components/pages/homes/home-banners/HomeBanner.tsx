@@ -1,5 +1,6 @@
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import HomeBannerInfo from "./HomeBannerInfo";
+import HomeBannerNotice from "./HomeBannerNotice";
 
 const HomeBanner = () => {
   return (
@@ -14,6 +15,7 @@ const HomeBanner = () => {
       </div>
 
       <HomeBannerInfo />
+      <HomeBannerNotice />
     </div>
   );
 };
