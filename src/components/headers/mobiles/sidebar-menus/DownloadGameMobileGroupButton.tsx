@@ -5,7 +5,7 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const DownloadGameMobileGroupButton = () => {
   return (
-    <div className="w-[260px] mx-auto mt-14">
+    <div className="mx-auto mt-14 w-[260px]">
       <div className="flex items-center gap-4">
         <PatternButton className="h-fit flex-1 gap-2">
           <Image
@@ -32,7 +32,7 @@ const DownloadGameMobileGroupButton = () => {
           </div>
         </PatternButton>
       </div>
-      <PatternButton className="h-fit mt-4 w-full" size="lg">
+      <PatternButton className="mt-4 h-fit w-full" size="lg">
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/icons/apk.svg`}
           alt="icon"

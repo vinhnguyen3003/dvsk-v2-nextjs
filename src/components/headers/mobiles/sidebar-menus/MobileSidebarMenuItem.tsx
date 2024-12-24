@@ -20,14 +20,14 @@ const MobileSidebarMenuItem = ({
   return (
     <li
       className={cn(
-        "whitespace-nowrap py-2 text-whiteBase inline-flex gap-2 items-center text-xl font-medium cursor-pointer",
+        "inline-flex cursor-pointer items-center gap-2 whitespace-nowrap py-2 text-xl font-medium text-whiteBase",
         isActive
-          ? "bg-gradient-to-r from-[#F4F4ED] to-[#E5BA54] text-3xl text-transparent bg-clip-text font-bold"
-          : "hover:text-[#D39400] transition-all",
+          ? "bg-gradient-to-r from-[#F4F4ED] to-[#E5BA54] bg-clip-text text-3xl font-bold text-transparent"
+          : "transition-all hover:text-[#D39400]",
       )}
     >
       {isActive && (
-        <MousePointer2 className="text-[#DED38B] w-6 h-6 rotate-[130deg]" />
+        <MousePointer2 className="h-6 w-6 rotate-[130deg] text-[#DED38B]" />
       )}
       {data.label}
     </li>

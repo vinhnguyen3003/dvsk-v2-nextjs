@@ -13,12 +13,12 @@ const MobileSidebarMenuHeader = () => {
   };
 
   return (
-    <div className="flex relative py-2 px-4 justify-between items-center">
-      <div className="w-[68px] h-[68px]">
+    <div className="relative flex items-center justify-between px-4 py-2">
+      <div className="h-[68px] w-[68px]">
         <MainLogo />
       </div>
       <X
-        className="w-8 h-8 text-[#DED38B] cursor-pointer"
+        className="h-8 w-8 cursor-pointer text-[#DED38B]"
         onClick={handleCloseMenu}
       />
 
@@ -27,7 +27,7 @@ const MobileSidebarMenuHeader = () => {
         alt="corner"
         width={32}
         height={20}
-        className="absolute top-0 left-0"
+        className="absolute left-0 top-0"
       />
       <Image
         src={`${GET_STATIC_IMAGE_URL}/assets/images/header-corner.svg`}

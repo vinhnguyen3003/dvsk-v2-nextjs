@@ -10,8 +10,8 @@ import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 const TitleTag = ({ children }: { children: React.ReactNode }) => {
   const [mounted] = useCheckHydrationMismatch();
 
-  const isTablet = useMediaQuery({
-    query: `(min-width: ${MEDIA_QUERY.TABLET}px)`,
+  const isSmallDesktop = useMediaQuery({
+    query: `(min-width: ${MEDIA_QUERY.DESKTOP_LAPTOP}px)`,
   });
 
   if (!mounted) return;
@@ -19,19 +19,21 @@ const TitleTag = ({ children }: { children: React.ReactNode }) => {
   return (
     <div
       className={cn(
-        "inline-flex items-center relative justify-center bg-gradient-to-b from-[#FBE190] to-[#FFFBEF] text-transparent bg-clip-text font-bold",
-        isTablet
-          ? "w-[850px] h-[72px] text-4xl"
-          : "text-base w-[360px] h-[36px]",
+        "relative z-10 inline-flex items-center justify-center",
+        isSmallDesktop
+          ? "h-[72px] w-[850px] text-3xl"
+          : "h-[36px] w-[360px] text-base",
       )}
     >
-      {children}
+      <div className="bg-gradient-to-b from-[#FBE190] to-[#FFFBEF] bg-clip-text font-bold text-transparent">
+        {children}
+      </div>
       <Image
-        src={`${GET_STATIC_IMAGE_URL}/assets/images/${isTablet ? "big-title-tag.svg" : "small-title-tag.png"}`}
+        src={`${GET_STATIC_IMAGE_URL}/assets/images/${isSmallDesktop ? "big-title-tag.svg" : "small-title-tag.png"}`}
         alt="btn"
         width={800}
         height={72}
-        className="absolute inset-0 z-[-1] w-full h-full object-center object-cover"
+        className="absolute inset-0 z-[-1] h-full w-full object-cover object-center"
       />
     </div>
   );

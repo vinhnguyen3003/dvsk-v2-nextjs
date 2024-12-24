@@ -11,11 +11,11 @@ const MainFooter = () => {
       style={{
         backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/footer-bg.png)`,
       }}
-      className="bg-cover bg-center w-screen flex items-center mt-auto"
+      className="mt-auto flex w-full items-center bg-cover bg-center"
     >
-      <div className="container grid grid-cols-2 py-10 px-6 lg:px-0 gap-6 md:grid-cols-4">
-        <div className="flex justify-start w-full">
-          <div className="lg:w-[180] lg:h-[180px] md:w-[140] md:h-[140px] w-[110] h-[110px]">
+      <div className="container grid grid-cols-2 gap-6 px-6 py-10 md:grid-cols-4 lg:px-0">
+        <div className="flex w-full justify-start">
+          <div className="h-[110px] w-[110] md:h-[140px] md:w-[140] lg:h-[180px] lg:w-[180]">
             <MainLogo />
           </div>
         </div>
@@ -23,11 +23,11 @@ const MainFooter = () => {
           <div
             key={box.name}
             className={cn(
-              "flex flex-col md:gap-4 gap-2 md:items-center",
+              "flex flex-col gap-2 md:items-center md:gap-4",
               index % 2 === 0 ? "items-end" : "items-start",
             )}
           >
-            <h2 className="text-xl md:text-2xl font-semibold bg-gradient-to-r from-[#E5BA54] to-[#F6DFA9] inline-block text-transparent bg-clip-text">
+            <h2 className="inline-block bg-gradient-to-r from-[#E5BA54] to-[#F6DFA9] bg-clip-text text-xl font-semibold text-transparent md:text-2xl">
               {box.label}
             </h2>
             <div
@@ -40,7 +40,7 @@ const MainFooter = () => {
                 <Link
                   href={item.link}
                   className={cn(
-                    "text-white md:text-center text-base md:text-lg hover:text-[#D39400] transition-all",
+                    "text-base text-white transition-all hover:text-[#D39400] md:text-center md:text-lg",
                     index % 2 === 0 ? "text-right" : "text-left",
                   )}
                   key={item.name}

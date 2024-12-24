@@ -16,7 +16,7 @@ const PatternButton = ({
   return (
     <Button
       className={cn(
-        "relative text-[#7F5900] hover:opacity-90 transition-all px-2 py-1 object-cover rounded-sm overflow-hidden",
+        "relative overflow-hidden rounded-sm object-cover px-2 py-1 text-[#7F5900] transition-all hover:opacity-90",
         className,
       )}
       size="default"
@@ -27,7 +27,7 @@ const PatternButton = ({
         alt="btn-bg"
         width={260}
         height={45}
-        className="absolute inset-0 w-full h-full z-[-1] object-center object-contain"
+        className="absolute inset-0 z-[-1] h-full w-full object-contain object-center"
       />
     </Button>
   );
