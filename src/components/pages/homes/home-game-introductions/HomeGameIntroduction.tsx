@@ -19,21 +19,21 @@ const HomeGameIntroduction = () => {
   return (
     <div className="relative flex h-full flex-col items-center justify-center py-20 md:py-40">
       <Image
-        alt=""
+        alt="banner-introduct"
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/banner-introduct-cloud.png`}
         width={1608}
         height={654}
         className="absolute inset-0 h-full w-full"
       />
       <Image
-        alt=""
+        alt="banner-introduct"
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/banner-introduct-cloud-blur.png`}
         width={1608}
         height={654}
         className="absolute inset-0 h-full w-full"
       />
 
-      <div className="relative w-full md:container">
+      <div className="relative w-full md:px-6">
         <div className="mb-8 w-full text-center md:mb-16">
           <TitleTag>
             <p>Giới thiệu trò chơi</p>
@@ -42,7 +42,7 @@ const HomeGameIntroduction = () => {
 
         <div className="relative flex items-center justify-center">
           <Image
-            alt=""
+            alt="introduction-scroll"
             src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${isTablet ? "introduction-scroll-desktop.svg" : "introduction-scroll-mobile.svg"}`}
             width={1608}
             height={654}

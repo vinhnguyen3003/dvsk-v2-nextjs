@@ -13,7 +13,7 @@ const HomePartners = () => {
   ];
 
   return (
-    <div className="relative flex h-full flex-col items-center justify-center py-20 md:py-40">
+    <div className="relative flex flex-col items-center justify-center py-20 md:h-[1080px] md:py-40">
       <Image
         alt="sponsors-image"
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/sponsors-bg.png`}
@@ -29,7 +29,7 @@ const HomePartners = () => {
         className="absolute top-0 h-full w-full"
       />
 
-      <div className="container relative">
+      <div className="relative h-full w-full px-4 md:px-6">
         <div className="mb-6 w-full text-center md:mb-20">
           <TitleTag>
             <p>Đối Tác Và Tài Trợ</p>
@@ -44,7 +44,7 @@ const HomePartners = () => {
               >
                 <div className="h-[100px] w-full rounded-2xl md:h-[224px]">
                   <Image
-                    alt={item.image}
+                    alt={item.name}
                     src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${item.image}`}
                     width={300}
                     height={224}

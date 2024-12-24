@@ -30,10 +30,10 @@ const HomeRoutesContent = () => {
   ];
 
   return (
-    <div className="grid w-full grid-cols-2 items-center justify-center gap-6 md:gap-12 lg:grid-cols-4">
+    <div className="grid w-full grid-cols-2 items-center justify-center gap-4 md:gap-12 lg:grid-cols-4">
       {listQuarter.map((item, index) => {
         return (
-          <div key={index} className="relative h-full">
+          <div key={index} className="relative h-full pb-4">
             <div className="flex h-full flex-col items-start gap-6 rounded-2xl bg-[#6B0E01] px-4 py-12 text-sm font-medium text-whiteBase md:gap-10 md:px-6 md:py-16 md:text-2xl">
               <p>{item.phase1}</p>
               <p>{item.phase2}</p>
@@ -43,7 +43,7 @@ const HomeRoutesContent = () => {
             <div className="absolute left-1/2 top-0 translate-x-[-50%] translate-y-[-50%]">
               <div className="relative">
                 <Image
-                  alt=""
+                  alt="quarter-tag"
                   src={`${GET_STATIC_IMAGE_URL}/assets/images/home/quarter-tag.png`}
                   width={500}
                   height={500}

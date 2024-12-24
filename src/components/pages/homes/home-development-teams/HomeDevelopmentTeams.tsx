@@ -19,7 +19,7 @@ const HomeDevelopmentTeams = () => {
   return (
     <div className="relative flex h-full flex-col items-center justify-center py-20 md:py-40">
       <Image
-        alt=""
+        alt="development-team"
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/development-team-bg.png`}
         width={1608}
         height={654}
@@ -27,14 +27,14 @@ const HomeDevelopmentTeams = () => {
       />
 
       <Image
-        alt=""
+        alt="development-team"
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/development-team-bg-blur.png`}
         width={1608}
         height={654}
         className="absolute right-0 h-full w-full"
       />
 
-      <div className="container relative">
+      <div className="relative h-full w-full px-4 md:px-6">
         <div className="mb-6 w-full text-center md:mb-20">
           <TitleTag>
             <p>Đội Ngũ Phát Triển</p>
@@ -50,7 +50,7 @@ const HomeDevelopmentTeams = () => {
               >
                 <div className="mb-3 h-[121px] w-full rounded-2xl md:mb-8 md:h-[200px] md:w-full">
                   <Image
-                    alt=""
+                    alt={item.name}
                     src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${item.image}`}
                     width={300}
                     height={224}
