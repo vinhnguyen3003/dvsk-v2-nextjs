@@ -12,15 +12,15 @@ const MainHeader = () => {
       style={{
         backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/header-bg.png)`,
       }}
-      className="bg-cover bg-center h-20 w-screen relative"
+      className="relative h-16 w-full bg-cover bg-center md:h-20"
     >
-      <div>
+      <div className="absolute inset-0 z-0 h-full w-full overflow-hidden">
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/header-corner.svg`}
           alt="logo"
           width={32}
           height={20}
-          className="absolute top-0 left-0"
+          className="absolute left-0 top-0"
         />
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/header-corner.svg`}
@@ -44,8 +44,8 @@ const MainHeader = () => {
           className="absolute bottom-0 right-0 rotate-180"
         />
       </div>
-      <div className="container h-full px-6 lg:px-0 flex items-center justify-between">
-        <div className="md:h-full h-14">
+      <div className="container relative z-10 flex h-full items-center justify-between px-6 lg:px-0">
+        <div className="h-14 md:h-full">
           <MainLogo />
         </div>
         <DesktopHeaderNavbar />

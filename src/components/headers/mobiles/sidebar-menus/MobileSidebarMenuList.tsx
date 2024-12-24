@@ -4,7 +4,7 @@ import MobileSidebarMenuItem from "./MobileSidebarMenuItem";
 
 const MobileSidebarMenuList = () => {
   return (
-    <ul className="gap-3 inline-flex items-start flex-col px-4 mt-10">
+    <ul className="mt-10 inline-flex flex-col items-start gap-3 px-4">
       {NAV_MENU.map((menu) => (
         <MobileSidebarMenuItem key={menu.name} data={menu} />
       ))}
