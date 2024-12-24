@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
 import Image from "next/image";
-import { useMediaQuery } from "react-responsive";
+import React from "react";
+
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
-import { cn } from "@/utils";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
+import { cn } from "@/utils";
+import { useMediaQuery } from "react-responsive";
 
 const TitleTag = ({ children }: { children: React.ReactNode }) => {
   const [mounted] = useCheckHydrationMismatch();

@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${ebGaramond.className} overflow-y-scroll bg-black`}>
+      <body className={`${ebGaramond.className} bg-black`}>
         <ReduxProvider>
           <div className="mx-auto min-[1920px]:max-w-[1920px]">{children}</div>
         </ReduxProvider>

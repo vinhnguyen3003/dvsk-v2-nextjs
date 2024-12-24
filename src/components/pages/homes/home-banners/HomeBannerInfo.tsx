@@ -1,87 +1,134 @@
+"use client";
+
 import { Apple } from "lucide-react";
 import Image from "next/image";
-import React from "react";
+import { useMediaQuery } from "react-responsive";
 
-import PatternButton from "@/components/commons/PatternButton";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
+import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 
 const HomeBannerInfo = () => {
+  const [mounted] = useCheckHydrationMismatch();
+
+  const isTablet = useMediaQuery({
+    query: `(min-width: ${MEDIA_QUERY.TABLET}px)`,
+  });
+
+  if (!mounted) return;
+
   return (
-    <div className="absolute bottom-32 left-1/2 w-[240px] translate-x-[-50%] md:w-[525px]">
-      <p className="mb-14 inline-block w-full bg-gradient-to-r from-white to-[#EAC33A] bg-clip-text text-center text-base italic text-transparent md:mb-3 md:text-2xl">
+    <div className="absolute bottom-32 left-1/2 flex translate-x-[-50%] flex-col items-center justify-center">
+      <p className="mb-8 inline-block w-full max-w-[240px] bg-gradient-to-r from-white to-[#EAC33A] bg-clip-text text-center text-base italic text-transparent md:mb-6 md:max-w-[531px] md:text-2xl">
         Nền tảng NFT khơi dậy niềm tự hào lịch sử hào hùng dân tộc
       </p>
 
-      <div className="relative">
+      <div className="relative flex items-center justify-center md:w-full">
         <Image
           alt=""
           src={`${GET_STATIC_IMAGE_URL}/assets/images/home/flag-connect-wallet.svg`}
-          width={190}
-          height={80}
-          className="h-[80px] w-[224px] md:h-[192px] md:w-[530px]"
+          width={531}
+          height={192}
+          className="h-[80px] w-[224px] md:h-full md:w-full"
         />
-        <div className="absolute left-0 top-0 grid max-h-[144px] w-full grid-cols-2 gap-2 p-6 py-3 md:grid-cols-4 md:py-6">
-          <div
-            style={{
-              backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/home/box-sign-up.png)`,
-            }}
-            className="relative h-[56px] cursor-pointer bg-cover bg-no-repeat md:h-[144px]"
-          >
-            <p className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] bg-gradient-to-b from-[#FFF2D3] to-[#D39400] bg-clip-text text-center text-base font-bold text-transparent md:text-2xl">
+        <div className="absolute grid h-full w-full grid-cols-2 p-2 md:grid-cols-4 md:gap-2 md:p-6">
+          <div className="relative flex cursor-pointer items-center justify-center">
+            <Image
+              alt=""
+              src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${isTablet ? "box-sign-up.png" : "box-sign-up-mobile.png"}`}
+              width={80}
+              height={56}
+              className="h-[56px] w-20 md:h-full md:w-full"
+            />
+            <p className="absolute bg-gradient-to-b from-[#FFF2D3] to-[#D39400] bg-clip-text text-center text-xs font-bold text-transparent md:text-2xl">
               Đổi hộp quà
             </p>
           </div>
 
-          <div className="hidden flex-col justify-between gap-1 md:flex">
-            <PatternButton className="h-[68px] w-[114px]">
-              <div className="flex items-center gap-3">
+          <div className="hidden h-full cursor-pointer flex-col justify-between gap-1 md:flex">
+            <div className="relative flex items-center justify-center">
+              <Image
+                alt=""
+                src={`${GET_STATIC_IMAGE_URL}/assets/images/home/bg-banner-social.png`}
+                width={114}
+                height={68}
+                className="h-full w-full"
+              />
+
+              <div className="absolute flex items-center gap-3">
                 <Apple />
-                <div className="flex flex-col items-center justify-center">
+                <div className="text-[#7F5900]">
                   <p>Tải game</p>
-                  <p>Appstore</p>
+                  <p className="font-bold">Appstore</p>
                 </div>
               </div>
-            </PatternButton>
-            <PatternButton className="h-[68px] w-[114px]">
-              <div className="flex items-center gap-3">
+            </div>
+
+            <div className="relative flex items-center justify-center">
+              <Image
+                alt=""
+                src={`${GET_STATIC_IMAGE_URL}/assets/images/home/bg-banner-social.png`}
+                width={114}
+                height={68}
+                className="h-full w-full"
+              />
+
+              <div className="absolute flex items-center gap-3">
                 <Apple />
-                <div className="flex flex-col items-center justify-center">
+                <div className="text-[#7F5900]">
                   <p>Tải game</p>
-                  <p>Google Play</p>
+                  <p className="font-bold">Appstore</p>
                 </div>
               </div>
-            </PatternButton>
+            </div>
           </div>
 
-          <div className="hidden flex-col justify-between gap-1 md:flex">
-            <PatternButton className="h-[68px] w-[114px]">
-              <div className="flex items-center gap-3">
-                <Apple />
-                <div className="flex flex-col items-center justify-center">
-                  <p>Tải game</p>
-                  <p>Window</p>
-                </div>
-              </div>
-            </PatternButton>
+          <div className="hidden h-full cursor-pointer flex-col justify-between gap-1 md:flex">
+            <div className="relative flex items-center justify-center">
+              <Image
+                alt=""
+                src={`${GET_STATIC_IMAGE_URL}/assets/images/home/bg-banner-social.png`}
+                width={114}
+                height={68}
+                className="h-full w-full"
+              />
 
-            <PatternButton className="h-[68px] w-[114px]">
-              <div className="flex items-center gap-3">
+              <div className="absolute flex items-center gap-3">
                 <Apple />
-                <div className="flex flex-col items-center justify-center">
+                <div className="text-[#7F5900]">
                   <p>Tải game</p>
-                  <p>Appstore</p>
+                  <p className="font-bold">Appstore</p>
                 </div>
               </div>
-            </PatternButton>
+            </div>
+
+            <div className="relative flex items-center justify-center">
+              <Image
+                alt=""
+                src={`${GET_STATIC_IMAGE_URL}/assets/images/home/bg-banner-social.png`}
+                width={114}
+                height={68}
+                className="h-full w-full"
+              />
+
+              <div className="absolute flex items-center gap-3">
+                <Apple />
+                <div className="text-[#7F5900]">
+                  <p>Tải game</p>
+                  <p className="font-bold">Appstore</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div
-            style={{
-              backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/home/box-link-wallet.png)`,
-            }}
-            className="relative cursor-pointer bg-cover bg-no-repeat"
-          >
-            <p className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] bg-gradient-to-b from-[#F0F8F3] to-[#C3E2CE] bg-clip-text text-center text-sm font-bold text-transparent md:text-xl">
+          <div className="relative flex cursor-pointer items-center justify-center">
+            <Image
+              alt=""
+              src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${isTablet ? "box-link-wallet.png" : "box-link-wallet-mobile.png"}`}
+              width={80}
+              height={56}
+              className="h-[56px] w-20 md:h-full md:w-full"
+            />
+            <p className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] bg-gradient-to-b from-[#F0F8F3] to-[#C3E2CE] bg-clip-text text-center text-xs font-bold text-transparent md:text-xl">
               Liên kết ví
             </p>
           </div>
