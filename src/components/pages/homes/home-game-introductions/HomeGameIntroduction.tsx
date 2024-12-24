@@ -4,20 +4,20 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const HomeGameIntroduction = () => {
   return (
-    <div className="items-center h-[1000px] justify-center flex relative">
+    <div className="relative flex h-[1000px] items-center justify-center">
       <Image
         alt=""
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/banner-introduct-cloud-blur.png`}
         width={1608}
         height={654}
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover"
       />
       <Image
         alt=""
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/banner-introduct-cloud.png`}
         width={1608}
         height={654}
-        className="absolute inset-0 w-full h-full object-cover opacity-50"
+        className="absolute inset-0 h-full w-full object-cover opacity-50"
       />
 
       <div className="relative">
@@ -28,7 +28,7 @@ const HomeGameIntroduction = () => {
           height={654}
         />
 
-        <div className="absolute top-0 left-0 flex items-center gap-12 p-28">
+        <div className="absolute left-0 top-0 flex items-center gap-12 p-28">
           <div className="flex-1">
             <video
               autoPlay
@@ -43,7 +43,7 @@ const HomeGameIntroduction = () => {
 
           <div className="flex-1">
             <div className="mb-10">
-              <span className="text-5xl text-[#EDCC7F] font-semibold mr-1">
+              <span className="mr-1 text-5xl font-semibold text-[#EDCC7F]">
                 Đại Việt Sử Ký
               </span>
               <span className="text-2xl font-semibold text-whiteBase">

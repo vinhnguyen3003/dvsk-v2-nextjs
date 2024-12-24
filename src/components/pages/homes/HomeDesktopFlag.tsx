@@ -10,7 +10,7 @@ const HomeDesktopFlag = () => {
   ];
 
   return (
-    <div className="fixed lg:block hidden right-0 min-[1920px]:right-[calc((100vw-1920px)/2)] top-1/2 translate-y-[-50%] text-white">
+    <div className="fixed right-0 top-1/2 hidden translate-y-[-50%] text-white lg:block min-[1920px]:right-[calc((100vw-1920px)/2)]">
       <div className="flex flex-col items-center justify-center">
         <Image
           alt=""
@@ -27,7 +27,7 @@ const HomeDesktopFlag = () => {
             height={433}
           />
 
-          <div className="absolute max-w-[124px] w-full top-[12px] left-1/2 translate-x-[-50%]">
+          <div className="absolute left-1/2 top-[12px] w-full max-w-[124px] translate-x-[-50%]">
             <div className="relative mb-2">
               <Image
                 alt=""
@@ -35,7 +35,7 @@ const HomeDesktopFlag = () => {
                 width={124}
                 height={84}
               />
-              <p className="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] whitespace-nowrap text-xl text-center bg-gradient-to-b from-[#0D49AA]  to-[#030F22] font-bold bg-clip-text text-transparent">
+              <p className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] whitespace-nowrap bg-gradient-to-b from-[#0D49AA] to-[#030F22] bg-clip-text text-center text-xl font-bold text-transparent">
                 Mua hộp quà
               </p>
             </div>
@@ -49,7 +49,7 @@ const HomeDesktopFlag = () => {
                     width={124}
                     height={60}
                   />
-                  <div className="absolute text-sm font-medium top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] whitespace-nowrap text-center bg-gradient-to-b from-[#0D49AA]  to-[#030F22]  bg-clip-text text-transparent">
+                  <div className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] whitespace-nowrap bg-gradient-to-b from-[#0D49AA] to-[#030F22] bg-clip-text text-center text-sm font-medium text-transparent">
                     <p className="text-whiteBase">{item.title}</p>
                     <p className="text-[#E5BA54]">{item.content}</p>
                   </div>

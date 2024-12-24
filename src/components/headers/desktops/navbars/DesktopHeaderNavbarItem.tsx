@@ -21,10 +21,10 @@ const DesktopHeaderNavbarItem = ({
       <Link
         href={data.link}
         className={cn(
-          "whitespace-nowrap py-2 text-grayBase text-base lg:text-xl font-medium ",
+          "whitespace-nowrap py-2 text-base font-medium text-grayBase lg:text-xl",
           pathname?.includes(data.link)
-            ? "bg-gradient-to-r from-[#E5BA54] to-[#F6DFA9] inline-block text-transparent bg-clip-text font-bold"
-            : "hover:text-[#D39400] transition-all",
+            ? "inline-block bg-gradient-to-r from-[#E5BA54] to-[#F6DFA9] bg-clip-text font-bold text-transparent"
+            : "transition-all hover:text-[#D39400]",
         )}
       >
         {data.label}

@@ -29,16 +29,16 @@ const MobileSidebarMenu = () => {
   return (
     <Drawer direction="right" open={isOpen} onOpenChange={handleChangeDrawer}>
       <DrawerTrigger asChild>
-        <Menu className="w-7 h-7 text-[#DED38B] cursor-pointer" />
+        <Menu className="h-7 w-7 cursor-pointer text-[#DED38B]" />
       </DrawerTrigger>
-      <DrawerContent className="h-full flex flex-col w-full rounded-none bg-gradient-to-b from-[#751000] to-[#000000]">
+      <DrawerContent className="flex h-full w-full flex-col rounded-none bg-gradient-to-b from-[#751000] to-[#000000]">
         <MobileSidebarMenuHeader />
         <div className="flex-1 overflow-y-auto overflow-x-hidden pb-10">
           <MobileSidebarMenuList />
           <DownloadGameMobileGroupButton />
-          <div className="my-10 w-[85%] mx-auto h-[2px] bg-gradient-to-r from-white/10 via-[#DED38B] to-white/10" />
-          <div className="w-full flex justify-center">
-            <Button variant="primary" size="auto" className="w-[180px] ">
+          <div className="mx-auto my-10 h-[2px] w-[85%] bg-gradient-to-r from-white/10 via-[#DED38B] to-white/10" />
+          <div className="flex w-full justify-center">
+            <Button variant="primary" size="auto" className="w-[180px]">
               Liên kết ví
             </Button>
           </div>
@@ -48,14 +48,14 @@ const MobileSidebarMenu = () => {
           alt="logo"
           width={50}
           height={20}
-          className="absolute z-[-1] top-[10%] left-[-10px] h-5"
+          className="absolute left-[-10px] top-[10%] z-[-1] h-5"
         />
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/big-menu-highlighter.svg`}
           alt="logo"
           width={150}
           height={32}
-          className="absolute z-[-1] right-[-30px] top-[15%] h-8"
+          className="absolute right-[-30px] top-[15%] z-[-1] h-8"
         />
       </DrawerContent>
     </Drawer>
