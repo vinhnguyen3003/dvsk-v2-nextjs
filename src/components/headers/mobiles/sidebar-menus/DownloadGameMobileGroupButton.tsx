@@ -32,7 +32,7 @@ const DownloadGameMobileGroupButton = () => {
           </div>
         </PatternButton>
       </div>
-      <PatternButton className="h-fit mt-4 w-full">
+      <PatternButton className="h-fit mt-4 w-full" size="lg">
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/icons/apk.svg`}
           alt="icon"
