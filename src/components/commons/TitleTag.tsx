@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import React from "react";
+import { useMediaQuery } from "react-responsive";
 
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 import { cn } from "@/utils";
-import { useMediaQuery } from "react-responsive";
 
 const TitleTag = ({ children }: { children: React.ReactNode }) => {
   const [mounted] = useCheckHydrationMismatch();

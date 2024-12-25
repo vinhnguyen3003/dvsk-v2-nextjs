@@ -3,17 +3,42 @@ import React from "react";
 
 import TitleTag from "@/components/commons/TitleTag";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import HomeDevelopmentTeamsItem from "./HomeDevelopmentTeamsItem";
 
 const HomeDevelopmentTeams = () => {
   const listDevelopmentTeam = [
-    { image: "skill-1.png", name: "Nguyễn Văn A", role: "CEO" },
-    { image: "skill-2.png", name: "Nguyễn Văn B", role: "CTO" },
-    { image: "skill-3.png", name: "Nguyễn Văn C", role: "FE Development" },
-    { image: "skill-4.png", name: "Nguyễn Văn D", role: "BE Development" },
-    { image: "skill-4.png", name: "Nguyễn Văn E", role: "Tester" },
-    { image: "skill-3.png", name: "Nguyễn Văn F", role: "Designer" },
-    { image: "skill-2.png", name: "Nguyễn Văn G", role: "FE Development" },
-    { image: "skill-1.png", name: "Nguyễn Văn H", role: "BE Development" },
+    { image: "development-team-sample.png", name: "Nguyễn Văn A", role: "CEO" },
+    { image: "development-team-sample.png", name: "Nguyễn Văn B", role: "CTO" },
+    {
+      image: "development-team-sample.png",
+      name: "Nguyễn Văn C",
+      role: "FE Development",
+    },
+    {
+      image: "development-team-sample.png",
+      name: "Nguyễn Văn D",
+      role: "BE Development",
+    },
+    {
+      image: "development-team-sample.png",
+      name: "Nguyễn Văn E",
+      role: "Tester",
+    },
+    {
+      image: "development-team-sample.png",
+      name: "Nguyễn Văn F",
+      role: "Designer",
+    },
+    {
+      image: "development-team-sample.png",
+      name: "Nguyễn Văn G",
+      role: "FE Development",
+    },
+    {
+      image: "development-team-sample.png",
+      name: "Nguyễn Văn H",
+      role: "BE Development",
+    },
   ];
 
   return (
@@ -43,24 +68,7 @@ const HomeDevelopmentTeams = () => {
 
         <div className="grid w-full grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4">
           {listDevelopmentTeam.map((item, index) => {
-            return (
-              <div
-                key={index}
-                className="rounded-2xl bg-whiteBase p-2 text-base font-medium text-black md:p-6 md:text-2xl"
-              >
-                <div className="mb-3 h-[121px] w-full rounded-2xl md:mb-8 md:h-[200px] md:w-full">
-                  <Image
-                    alt={item.name}
-                    src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${item.image}`}
-                    width={300}
-                    height={224}
-                    className="h-full w-full rounded-2xl object-cover"
-                  />
-                </div>
-                <p className="mb-2 md:mb-4">{item.name}</p>
-                <p>{item.role}</p>
-              </div>
-            );
+            return <HomeDevelopmentTeamsItem item={item} key={index} />;
           })}
         </div>
       </div>
