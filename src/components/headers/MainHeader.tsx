@@ -12,7 +12,7 @@ const MainHeader = () => {
       style={{
         backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/header-bg.png)`,
       }}
-      className="relative h-16 w-full bg-cover bg-center md:h-20"
+      className="relative z-50 h-16 w-full bg-cover bg-center md:h-20"
     >
       <div className="absolute inset-0 z-0 h-full w-full overflow-hidden">
         <Image

@@ -29,7 +29,7 @@ const TitleTag = ({ children }: { children: React.ReactNode }) => {
         {children}
       </div>
       <Image
-        src={`${GET_STATIC_IMAGE_URL}/assets/images/${isSmallDesktop ? "big-title-tag.svg" : "small-title-tag.png"}`}
+        src={`${GET_STATIC_IMAGE_URL}/assets/images/${isSmallDesktop ? "big-title-tag.png" : "small-title-tag.png"}`}
         alt="btn"
         width={800}
         height={72}

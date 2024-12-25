@@ -27,7 +27,7 @@ const MobileSidebarMenuItem = ({
       )}
     >
       {isActive && (
-        <MousePointer2 className="h-6 w-6 rotate-[130deg] text-[#DED38B]" />
+        <MousePointer2 className="h-6 w-6 rotate-[130deg] fill-[#DED38B] text-[#DED38B]" />
       )}
       {data.label}
     </li>

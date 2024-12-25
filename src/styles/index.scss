@@ -6,11 +6,11 @@
 @tailwind utilities;
 
 ::-webkit-scrollbar {
-  @apply h-1 w-2;
+  @apply h-1 w-2 rounded;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-[#f1f1f1];
+  @apply rounded bg-[#f1f1f1];
 }
 
 ::-webkit-scrollbar-thumb {

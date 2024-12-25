@@ -11,13 +11,17 @@ import {
   persistStore,
 } from "redux-persist";
 import HeaderSlice from "./HeaderSlice";
+import CharacterSlice from "./CharacterSlice";
 
 const persistConfig = {
   key: "root",
   storage,
   whitelist: [""],
 };
-const rootReducer = combineReducers({ header: HeaderSlice });
+const rootReducer = combineReducers({
+  header: HeaderSlice,
+  character: CharacterSlice,
+});
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
