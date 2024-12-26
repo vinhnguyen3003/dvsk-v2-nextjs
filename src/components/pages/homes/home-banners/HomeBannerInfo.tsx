@@ -1,6 +1,5 @@
 "use client";
 
-import { Apple } from "lucide-react";
 import Image from "next/image";
 import { useMediaQuery } from "react-responsive";
 

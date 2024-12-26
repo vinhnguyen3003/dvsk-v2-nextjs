@@ -1,6 +1,5 @@
-import HomeDesktopFlag from "@/components/pages/homes/HomeDesktopFlag";
-import MainContentLayout from "@/components/layouts/MainContentLayout";
 import React from "react";
+import MainContentLayout from "@/components/layouts/MainContentLayout";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return <MainContentLayout>{children}</MainContentLayout>;
