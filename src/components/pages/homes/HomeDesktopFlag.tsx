@@ -44,7 +44,7 @@ const HomeDesktopFlag = () => {
               height={433}
             />
 
-            <div className="absolute left-1/2 top-[12px] w-full max-w-[124px] translate-x-[-50%]">
+            <div className="absolute left-1/2 top-[12px] w-full max-w-[124px] -translate-x-1/2">
               <div className="relative mb-2 flex items-center justify-center">
                 <Image
                   alt="buy-gift"

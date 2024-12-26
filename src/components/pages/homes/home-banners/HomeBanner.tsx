@@ -15,8 +15,8 @@ const HomeBanner = () => {
         height={1080}
         className="absolute h-full w-full object-cover"
       />
-      <div className="absolute left-[47%] top-[25%] z-10 translate-x-[-50%] whitespace-nowrap font-calligraphy text-5xl text-whiteBase drop-shadow-[0_0_30px_#FFB300] md:text-7xl lg:text-9xl">
-        <span>Đại Việt</span> <span>Sử Ký</span>
+      <div className="absolute left-[47%] top-[25%] z-10 -translate-x-1/2 whitespace-nowrap font-calligraphy text-5xl text-whiteBase drop-shadow-[0_0_30px_#FFB300] md:text-7xl lg:text-9xl">
+        Đại Việt Sử Ký
       </div>
 
       <HomeBannerInfo />

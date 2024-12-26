@@ -18,7 +18,7 @@ const HomeBannerInfo = () => {
   if (!mounted) return;
 
   return (
-    <div className="absolute bottom-32 left-1/2 z-10 flex translate-x-[-50%] flex-col items-center justify-center">
+    <div className="absolute bottom-32 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center justify-center">
       <p className="mb-8 inline-block w-full bg-gradient-to-r from-white to-[#EAC33A] bg-clip-text text-center text-xl italic text-transparent md:mb-6 md:max-w-[531px] md:text-2xl">
         Nền tảng NFT khơi dậy niềm tự hào lịch sử hào hùng dân tộc
       </p>
@@ -63,7 +63,7 @@ const HomeBannerInfo = () => {
               height={56}
               className="h-[56px] w-20 md:h-full md:w-full"
             />
-            <p className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] bg-gradient-to-b from-[#F0F8F3] to-[#C3E2CE] bg-clip-text text-center text-xs font-bold text-transparent md:text-2xl">
+            <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-[#F0F8F3] to-[#C3E2CE] bg-clip-text text-center text-xs font-bold text-transparent md:text-2xl">
               Liên kết ví
             </p>
           </div>

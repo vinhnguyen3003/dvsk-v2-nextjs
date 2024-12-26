@@ -58,7 +58,7 @@ const HomeRoutesContent = () => {
               <p>{item.phase3}</p>
             </div>
 
-            <div className="absolute left-1/2 top-0 translate-x-[-50%] translate-y-[-50%]">
+            <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
               <div className="relative">
                 <Image
                   alt="quarter-tag"
@@ -67,7 +67,7 @@ const HomeRoutesContent = () => {
                   height={500}
                   className="h-[37px] w-[90px] md:h-[48px] md:w-[131px]"
                 />
-                <p className="absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] whitespace-nowrap text-base font-bold italic text-[#7F5900] md:text-2xl">
+                <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-base font-bold italic text-[#7F5900] md:text-2xl">
                   Quý {index + 1}
                 </p>
               </div>
