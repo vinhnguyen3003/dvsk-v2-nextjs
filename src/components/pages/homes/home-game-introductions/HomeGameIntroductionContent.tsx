@@ -2,7 +2,7 @@ const HomeGameIntroductionContent = () => {
   return (
     <div className="h-auto flex-1">
       <div className="mb-4 sm:mb-8 md:mb-4 xl:mb-10">
-        <p className="text-sm font-semibold text-whiteBase sm:text-2xl md:text-xs lg:text-base xl:text-lg 2xl:text-3xl">
+        <p className="text-sm font-semibold text-whiteBase min-[550px]:text-2xl sm:text-2xl md:text-xs lg:text-base xl:text-lg 2xl:text-3xl">
           <span className="mr-1 text-xl font-semibold text-[#EDCC7F] sm:text-5xl md:text-lg lg:text-3xl xl:text-4xl 2xl:text-5xl">
             Đại Việt Sử Ký
           </span>
@@ -14,7 +14,7 @@ const HomeGameIntroductionContent = () => {
         </p>
       </div>
 
-      <p className="text-sm font-semibold text-whiteBase sm:text-2xl md:text-xs lg:text-base xl:text-lg 2xl:text-3xl">
+      <p className="text-sm font-semibold text-whiteBase min-[550px]:text-2xl sm:text-2xl md:text-xs lg:text-base xl:text-lg 2xl:text-3xl">
         Với sứ mệnh mang lịch sử đến gần với giới trẻ Việt Nam, đội ngũ
         Vietsmile đã phát hành game lịch sử mang tên Đại Việt sử ký vào tháng 2
         năm 2024. Trong game, người chơi hóa thân thành các tướng anh hùng Đại

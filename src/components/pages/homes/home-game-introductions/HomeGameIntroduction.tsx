@@ -51,8 +51,8 @@ const HomeGameIntroduction = () => {
             className="md:h-full md:w-full"
           />
 
-          <div className="absolute flex flex-col items-center justify-center gap-5 md:flex-row md:gap-8 xl:gap-12">
-            <div className="flex flex-col items-center gap-6 px-16 md:flex-row md:gap-8 md:px-12 xl:px-24">
+          <div className="absolute my-auto flex h-full items-center justify-center gap-5 md:flex-row md:gap-8 xl:gap-12">
+            <div className="mx-auto flex h-4/5 w-4/5 flex-col items-center gap-6 md:w-[90%] md:flex-row md:gap-8">
               <HomeGameIntroductionVideo />
               <HomeGameIntroductionContent />
             </div>

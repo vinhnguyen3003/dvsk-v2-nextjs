@@ -2,7 +2,7 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const HomeGameIntroductionVideo = () => {
   return (
-    <div className="h-auto flex-1">
+    <div className="h-auto md:flex-1">
       <video
         autoPlay
         playsInline
