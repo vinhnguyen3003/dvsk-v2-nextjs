@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { MousePointer2 } from "lucide-react";
 import { cn } from "@/utils";
+import { useBoundActions } from "@/hooks/useBoundActions";
 
 const MobileSidebarMenuItem = ({
   data,
@@ -14,8 +15,21 @@ const MobileSidebarMenuItem = ({
     link: string;
   };
 }) => {
+  const { setHeaderProps } = useBoundActions();
+  const router = useRouter();
   const pathname = usePathname();
-  const isActive = pathname?.includes(data.link);
+
+  const isActive = pathname === data.link;
+
+  const handleCloseDrawer = () => {
+    setHeaderProps({ isOpenSidebarMenu: false });
+  };
+
+  const handleRedirect = () => {
+    if (isActive) return;
+    handleCloseDrawer();
+    router.push(data.link);
+  };
 
   return (
     <li
@@ -25,6 +39,7 @@ const MobileSidebarMenuItem = ({
           ? "bg-gradient-to-r from-[#F4F4ED] to-[#E5BA54] bg-clip-text text-3xl font-bold text-transparent"
           : "transition-all hover:text-[#D39400]",
       )}
+      onClick={handleRedirect}
     >
       {isActive && (
         <MousePointer2 className="h-6 w-6 rotate-[130deg] fill-[#DED38B] text-[#DED38B]" />
