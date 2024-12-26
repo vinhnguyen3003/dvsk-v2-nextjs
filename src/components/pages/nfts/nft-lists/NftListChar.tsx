@@ -1,45 +1,36 @@
+"use client";
+
 import Image from "next/image";
 
+import { Button } from "@/components/ui/Button";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import { Star } from "lucide-react";
+import NftCharCarousel from "./NftCharCarousel";
 
 const NftListChar = () => {
   return (
-    <div className="relative h-full w-full">
+    <div className="relative flex h-full w-full flex-col items-center justify-center gap-8">
       <Image
         src={`${GET_STATIC_IMAGE_URL}/assets/images/nfts/banner-nft.png`}
         alt="character"
         width={1920}
         height={1080}
-        className="absolute"
+        className="absolute h-full w-full"
       />
 
-      <div className="relative flex items-end justify-center overflow-hidden">
-        <Image
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/nfts/bg-nft-3-star.png`}
-          alt="bg-nft"
-          width={450}
-          height={550}
-        />
+      <NftCharCarousel />
 
-        <Image
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/nfts/character-3-star-sample.png`}
-          alt="character"
-          width={400}
-          height={640}
-          className="absolute bottom-[-213px] right-[400px]"
-        />
+      <div className="container bottom-0 z-10 flex flex-col items-center justify-center gap-5 px-8 pb-20 md:px-16 xl:px-32">
+        <p className="text-2xl font-bold">Số lượng: 2 nhân vật</p>
+        <p className="text-center text-2xl">
+          <span className="font-bold">CHI TIẾT NHÂN VẬT : </span>
+          Lưu Quang là một trong những người lãnh đạo thành lập nên Tây Quang
+          Thành. Thông thạo sông nước, quen thuộc núi rừng, được một vị kỳ nhân
+          nhận làm học trò và tu luyện nơi non xanh nước biếc...
+        </p>
 
-        <div className="absolute bottom-[60px] left-1/2 flex translate-x-[-50%] flex-col items-center">
-          <p className="font-utmSpring text-6xl font-medium text-white">
-            Ngô Lực
-          </p>
-          <div className="my-3 flex gap-2">
-            <Star className="h-6 w-6 fill-[#E5BA54] text-[#E5BA54] md:h-9 md:w-9" />
-            <Star className="h-6 w-6 fill-[#E5BA54] text-[#E5BA54] md:h-9 md:w-9" />
-            <Star className="h-6 w-6 fill-[#E5BA54] text-[#E5BA54] md:h-9 md:w-9" />
-          </div>
-        </div>
+        <Button variant="primary" className="h-[46px] px-12">
+          Xem Thêm
+        </Button>
       </div>
     </div>
   );
