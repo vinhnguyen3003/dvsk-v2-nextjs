@@ -5,11 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { debounce } from "@/utils";
 
 const SearchTool = () => {
-  const debouncedSearch = debounce((value: string) => {}, 1000);
-
-  const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
-    debouncedSearch(e.target.value);
-  };
+  const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {};
 
   return (
     <Input
