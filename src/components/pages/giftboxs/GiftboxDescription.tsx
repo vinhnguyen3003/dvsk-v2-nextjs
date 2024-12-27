@@ -7,7 +7,7 @@ const GiftboxDescription = () => {
     {
       id: 1,
       image: "selected-gift.svg",
-      name: "Hộp quà đang được chọn",
+      name: "Hộp quà đang chọn",
     },
     {
       id: 2,
@@ -35,7 +35,7 @@ const GiftboxDescription = () => {
             alt="gift"
             width={30}
             height={30}
-            className="h-8 w-8 md:h-8 md:w-8"
+            className="h-6 w-6 md:h-8 md:w-8"
           />
           <span className="text-sm font-bold md:text-xl">{gift.name}</span>
         </div>
