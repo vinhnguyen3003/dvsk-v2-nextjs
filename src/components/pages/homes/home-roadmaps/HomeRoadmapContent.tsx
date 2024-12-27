@@ -1,8 +1,8 @@
 "use client";
 
-import HomeRoutesContentItem from "./HomeRoutesContentItem";
+import HomeRoadmapContentItem from "./HomeRoadmapContentItem";
 
-const HomeRoutesContent = () => {
+const HomeRoadmapContent = () => {
   const listQuarter = [
     {
       phase1:
@@ -33,11 +33,11 @@ const HomeRoutesContent = () => {
     <div className="grid w-full grid-cols-2 items-center justify-center gap-4 md:gap-12 lg:grid-cols-4">
       {listQuarter.map((item, index) => {
         return (
-          <HomeRoutesContentItem key={index} item={item} indexItem={index} />
+          <HomeRoadmapContentItem key={index} item={item} indexItem={index} />
         );
       })}
     </div>
   );
 };
 
-export default HomeRoutesContent;
+export default HomeRoadmapContent;

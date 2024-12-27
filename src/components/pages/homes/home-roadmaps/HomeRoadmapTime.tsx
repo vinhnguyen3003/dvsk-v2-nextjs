@@ -1,4 +1,4 @@
-const HomeRoutesTime = () => {
+const HomeRoadmapTime = () => {
   return (
     <div className="mb-8 flex w-full items-center justify-center md:mb-16">
       <div className="flex flex-1 flex-col items-center gap-4">
@@ -52,4 +52,4 @@ const HomeRoutesTime = () => {
   );
 };
 
-export default HomeRoutesTime;
+export default HomeRoadmapTime;
