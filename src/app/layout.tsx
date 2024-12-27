@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-import ReduxProvider from "@/providers/ReduxProvider";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { ebGaramond } from "@/constants/fonts";
+import ReduxProvider from "@/providers/ReduxProvider";
 import "../styles/index.scss";
 
 export const metadata: Metadata = {
@@ -35,8 +35,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${ebGaramond.className}`}>
-        <ReduxProvider>{children}</ReduxProvider>
+      <body className={`${ebGaramond.className} bg-black`}>
+        <ReduxProvider>
+          <div className="mx-auto min-[1920px]:max-w-[1920px]">{children}</div>
+        </ReduxProvider>
       </body>
     </html>
   );
