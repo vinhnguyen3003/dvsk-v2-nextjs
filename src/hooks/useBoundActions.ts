@@ -5,6 +5,10 @@ import {
   clearCharacterProps,
   setCharacterProps,
 } from "@/reduxs/CharacterSlice";
+import {
+  clearWalletConnectProps,
+  setWalletConnectProps,
+} from "@/reduxs/ConnectWalletSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -18,6 +22,10 @@ export const useBoundActions = () => {
       //Character
       setCharacterProps,
       clearCharacterProps,
+
+      // Wallet Conenct
+      setWalletConnectProps,
+      clearWalletConnectProps,
     },
     dispatch,
   );

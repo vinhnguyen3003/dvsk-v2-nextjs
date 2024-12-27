@@ -4,7 +4,9 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { ebGaramond } from "@/constants/fonts";
 import ReduxProvider from "@/providers/ReduxProvider";
 import "../styles/index.scss";
-import { Toaster } from "@/components/ui/Toaster";
+import { Toaster } from "@/components/ui/toaster";
+import ChooseWalletModal from "@/components/commons/ConnectWallets/ChooseWalletModal";
+import WagmiProviders from "@/providers/WagmiProviders";
 
 export const metadata: Metadata = {
   title: "Đại việt sử ký",
@@ -36,11 +38,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${ebGaramond.className} bg-black`}>
-        <ReduxProvider>
-          <Toaster />
+      <body className={`${ebGaramond.className}`}>
+        <WagmiProviders>
+          <ReduxProvider>
           <div className="mx-auto min-[1920px]:max-w-[1920px]">{children}</div>
-        </ReduxProvider>
+            <ChooseWalletModal />
+            <Toaster />
+          </ReduxProvider>
+        </WagmiProviders>
       </body>
     </html>
   );
