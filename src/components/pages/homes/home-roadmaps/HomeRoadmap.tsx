@@ -1,12 +1,11 @@
 import Image from "next/image";
-import React from "react";
 
 import TitleTag from "@/components/commons/TitleTag";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import HomeRoutesTime from "./HomeRoutesTime";
-import HomeRoutesContent from "./HomeRoutesContent";
+import HomeRoadmapContent from "./HomeRoadmapContent";
+import HomeRoadmapTime from "./HomeRoadmapTime";
 
-const HomeRoutes = () => {
+const HomeRoadmap = () => {
   return (
     <div className="relative flex h-full items-center justify-center bg-whiteBase py-20 md:py-40">
       <Image
@@ -31,11 +30,11 @@ const HomeRoutes = () => {
           </TitleTag>
         </div>
 
-        <HomeRoutesTime />
-        <HomeRoutesContent />
+        <HomeRoadmapTime />
+        <HomeRoadmapContent />
       </div>
     </div>
   );
 };
 
-export default HomeRoutes;
+export default HomeRoadmap;

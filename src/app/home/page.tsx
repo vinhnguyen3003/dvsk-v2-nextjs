@@ -4,7 +4,7 @@ import HomeCharacters from "@/components/pages/homes/home-characters/HomeCharact
 import HomeDevelopmentTeams from "@/components/pages/homes/home-development-teams/HomeDevelopmentTeams";
 import HomeGameIntroduction from "@/components/pages/homes/home-game-introductions/HomeGameIntroduction";
 import HomePartners from "@/components/pages/homes/home-partners/HomePartners";
-import HomeRoutes from "@/components/pages/homes/home-routes/HomeRoutes";
+import HomeRoadmap from "@/components/pages/homes/home-roadmaps/HomeRoadmap";
 
 const HomePage = () => {
   return (
@@ -13,7 +13,7 @@ const HomePage = () => {
         <HomeBanner />
         <HomeGameIntroduction />
         <HomeCharacters />
-        <HomeRoutes />
+        <HomeRoadmap />
         <HomeDevelopmentTeams />
         <HomePartners />
         <HomeDesktopFlag />

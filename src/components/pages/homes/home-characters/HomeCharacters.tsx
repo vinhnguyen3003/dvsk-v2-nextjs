@@ -12,7 +12,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/Carousel";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import HomeCharacterContent from "./home-character-content/HomeCharacterContent";
+import HomeCharacterContent from "./home-character-contents/HomeCharacterContent";
 
 const HomeCharacters = () => {
   const nextButtonRef = useRef<HTMLButtonElement>(null);

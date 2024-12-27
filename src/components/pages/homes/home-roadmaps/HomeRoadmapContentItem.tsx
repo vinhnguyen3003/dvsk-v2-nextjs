@@ -10,7 +10,7 @@ interface IProps {
   phase3: string;
 }
 
-const HomeRoutesContentItem = ({
+const HomeRoadmapContentItem = ({
   item,
   indexItem,
 }: {
@@ -56,4 +56,4 @@ const HomeRoutesContentItem = ({
   );
 };
 
-export default HomeRoutesContentItem;
+export default HomeRoadmapContentItem;
