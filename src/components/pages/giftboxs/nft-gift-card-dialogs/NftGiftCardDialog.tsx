@@ -1,0 +1,54 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import { Dialog, DialogContent } from "@/components/ui/Dialog";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import NftGiftCardBackground from "./NftGiftCardBackground";
+import NftTagName from "./NftTagName";
+import NftSkill from "./NftSkill";
+import NftCharacter from "./NftCharacter";
+import AddNftBtn from "./AddNftBtn";
+
+const NftGiftCardDialog = () => {
+  const handleOpenChange = () => {};
+
+  return (
+    <Dialog open={false} onOpenChange={handleOpenChange}>
+      <DialogContent
+        showCloseButton={false}
+        className="max-h-[90vh] max-w-[360px] overflow-hidden rounded-lg p-0 xl:w-[85vw] xl:max-w-[1520px]"
+      >
+        <NftGiftCardBackground />
+        <div className="absolute bottom-0 left-0 z-[6] h-1/2 w-full bg-gradient-to-b from-transparent to-[#6B0E01]" />
+        <div className="absolute inset-0 z-10 flex flex-col justify-between xl:justify-start">
+          <NftTagName />
+          <NftSkill />
+          <div className="mb-[18%] mt-6 flex max-w-[640px] flex-col items-center gap-2 px-4 pl-[2%] xl:mb-0">
+            <span className="bg-gradient-to-r from-[#FFF4A8] to-[#EBFF6C] bg-clip-text text-base font-bold italic text-transparent xl:text-3xl">
+              Sở Hữu Huyền Thoại - Chinh Phục Đỉnh Cao
+            </span>
+            <span className="text-center text-sm font-semibold text-[#F4F4ED] xl:text-2xl">
+              Bạn đã sẵn sàng vượt qua mọi thử thách và khẳng định vị thế? Sở
+              hữu ngay nhân vật mạnh nhất để chinh phục đỉnh cao, đừng chần chừ
+              – sức mạnh huyền thoại đang chờ bạn!
+            </span>
+          </div>
+        </div>
+        <NftCharacter />
+        <AddNftBtn />
+        <div className="absolute right-[2%] top-[2%] z-10 cursor-pointer hover:opacity-80">
+          <Image
+            src={`${GET_STATIC_IMAGE_URL}/assets/icons/close.svg`}
+            alt="close-icon"
+            width={24}
+            height={24}
+            className="h-6 w-6 object-fill object-center md:h-8 md:w-8"
+          />
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default NftGiftCardDialog;
