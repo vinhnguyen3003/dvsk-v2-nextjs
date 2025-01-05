@@ -2,7 +2,6 @@
 
 import React, { ChangeEvent } from "react";
 import { Input } from "@/components/ui/Input";
-import { debounce } from "@/utils";
 
 const SearchTool = () => {
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {};

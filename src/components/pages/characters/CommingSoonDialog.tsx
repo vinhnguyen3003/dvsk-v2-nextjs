@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Dialog, DialogContent, DialogHeader } from "../../ui/Dialog";
+import { Dialog, DialogContent, DialogTitle } from "../../ui/Dialog";
 import MainLogo from "../../brands/MainLogo";
 import { Button } from "../../ui/Button";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
@@ -23,6 +23,7 @@ const CommingSoonDialog = () => {
 
   return (
     <Dialog open={isOpenCommingSoon} onOpenChange={handleOpenChange}>
+      <DialogTitle />
       <DialogContent showCloseButton={false} className="w-fit p-0">
         <div className="relative flex h-[340px] w-[320px] flex-col items-center justify-between overflow-hidden rounded-lg p-6 sm:h-[400px] sm:w-[400px]">
           <div className="h-[100px] w-[100px] sm:h-[140px] sm:w-[140px]">

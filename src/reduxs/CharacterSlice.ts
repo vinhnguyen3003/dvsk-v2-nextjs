@@ -1,8 +1,14 @@
-import { ICharacterState, ICharacterStateForData } from "@/types/character";
+import {
+  ICharacterState,
+  ICharacterStateForData,
+  StarFilterType,
+} from "@/types/character";
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
 const initialState: ICharacterState = {
   isOpenCommingSoon: false,
+  searchKeyword: "",
+  starFilterValue: StarFilterType.All,
 };
 
 const slice = createSlice({
