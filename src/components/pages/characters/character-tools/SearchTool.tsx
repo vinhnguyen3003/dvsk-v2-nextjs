@@ -3,17 +3,15 @@
 import React, { ChangeEvent, useEffect } from "react";
 import { Input } from "@/components/ui/Input";
 import { debounce } from "@/utils";
-import { useAppDispatch } from "@/hooks/store";
-import { setCharacterProps } from "@/reduxs/CharacterSlice";
+import { useBoundActions } from "@/hooks/useBoundActions";
 
 const SearchTool = () => {
-  const dispatch = useAppDispatch();
+  const { setCharacterProps } = useBoundActions();
+
   const debouncedSearch = debounce((value) => {
-    dispatch(
-      setCharacterProps({
-        searchKeyword: value as string,
-      }),
-    );
+    setCharacterProps({
+      searchKeyword: value as string,
+    });
   }, 500);
 
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
@@ -22,11 +20,9 @@ const SearchTool = () => {
 
   useEffect(() => {
     return () => {
-      dispatch(
-        setCharacterProps({
-          searchKeyword: "",
-        }),
-      );
+      setCharacterProps({
+        searchKeyword: "",
+      });
     };
   }, []);
 

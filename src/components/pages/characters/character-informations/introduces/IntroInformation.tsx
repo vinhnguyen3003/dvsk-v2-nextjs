@@ -2,21 +2,17 @@
 
 import React from "react";
 import Image from "next/image";
-import { useParams } from "next/navigation";
 import LevelInformation from "./LevelInformation";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import FactionInformation from "./FactionInformation";
 import SkillInformation from "./SkillInformation";
 import BackToBtn from "./BackToBtn";
-import { CHARACTER_LIST } from "@/constants/character";
+import { useAppSelector } from "@/hooks/store";
 
 const IntroInformation = () => {
-  const params = useParams();
-  const characterData = CHARACTER_LIST.find(
-    (character) => character.id === params?.id,
+  const characterData = useAppSelector(
+    (state) => state.character.characterInformation,
   );
-
-  if (!characterData) return;
 
   return (
     <div className="relative">
