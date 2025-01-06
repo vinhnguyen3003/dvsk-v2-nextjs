@@ -2,12 +2,14 @@ export interface ICharacterState {
   isOpenCommingSoon: boolean;
   searchKeyword: string;
   starFilterValue: StarFilterType;
+  characterInformation: ICharacterItem;
 }
 
 export interface ICharacterStateForData {
   isOpenCommingSoon?: boolean;
   searchKeyword?: string;
   starFilterValue?: StarFilterType;
+  characterInformation?: ICharacterItem;
 }
 
 export interface ICharacterItem {

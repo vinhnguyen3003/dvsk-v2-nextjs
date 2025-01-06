@@ -3,32 +3,28 @@
 import React, { useEffect } from "react";
 import { Button } from "@/components/ui/Button";
 import { StarFilterList } from "@/constants/character";
-import { useAppDispatch, useAppSelector } from "@/hooks/store";
+import { useAppSelector } from "@/hooks/store";
 import { cn } from "@/utils";
-import { setCharacterProps } from "@/reduxs/CharacterSlice";
+import { useBoundActions } from "@/hooks/useBoundActions";
 import { StarFilterType } from "@/types/character";
 
 const StarFilterTool = () => {
-  const dispatch = useAppDispatch();
+  const { setCharacterProps } = useBoundActions();
   const starFilterValue = useAppSelector(
     (state) => state.character.starFilterValue,
   );
 
   const handleChangeStarFilter = (value: StarFilterType) => {
-    dispatch(
-      setCharacterProps({
-        starFilterValue: value,
-      }),
-    );
+    setCharacterProps({
+      starFilterValue: value,
+    });
   };
 
   useEffect(() => {
     return () => {
-      dispatch(
-        setCharacterProps({
-          starFilterValue: StarFilterType.All,
-        }),
-      );
+      setCharacterProps({
+        starFilterValue: StarFilterType.All,
+      });
     };
   }, []);
 
