@@ -1,8 +1,29 @@
-import { ICharacterState, ICharacterStateForData } from "@/types/character";
+import {
+  ICharacterState,
+  ICharacterStateForData,
+  StarFilterType,
+} from "@/types/character";
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
+const initCharacterInfo = {
+  id: "",
+  name: "",
+  level: 0,
+  biography: "",
+  model: "",
+  skills: [],
+  legion: [],
+  castle: {
+    name: "",
+    image: "",
+    description: "",
+  },
+};
 const initialState: ICharacterState = {
   isOpenCommingSoon: false,
+  searchKeyword: "",
+  starFilterValue: StarFilterType.All,
+  characterInformation: initCharacterInfo,
 };
 
 const slice = createSlice({
