@@ -16,25 +16,24 @@ const ExchangeRateDisplay = () => {
       state.marketPlace.wvpcPriceRate || DEFAULT_USDT_TO_WVPC_EXCHANGE_RATE,
   );
 
-  const swapRateValue = useMemo(() => {
+  const swapRateDisplay = useMemo(() => {
+    let swapRateValue = "0";
     if (selectedCurrency === MarketPlaceCurrency.Wvpc) {
-      return formatCommaAndDotForBalance(wvpcPriceRate);
+      swapRateValue = formatCommaAndDotForBalance(wvpcPriceRate);
+    } else if (selectedCurrency === MarketPlaceCurrency.Usdt) {
+      swapRateValue = formatCommaAndDotForBalance(1 / wvpcPriceRate);
     }
-    if (selectedCurrency === MarketPlaceCurrency.Usdt) {
-      return formatCommaAndDotForBalance(1 / wvpcPriceRate);
-    }
-    return "0";
-  }, [selectedCurrency, wvpcPriceRate]);
 
-  return (
-    <div className="text-base font-semibold md:text-2xl">
-      1 {genCurrencyDisplay(selectedCurrency)}= {swapRateValue} 
-      {genCurrencyDisplay(
+    return `1 ${genCurrencyDisplay(selectedCurrency)}= ${swapRateValue} 
+      ${genCurrencyDisplay(
         selectedCurrency === MarketPlaceCurrency.Usdt
           ? MarketPlaceCurrency.Wvpc
           : MarketPlaceCurrency.Usdt,
-      )}
-    </div>
+      )}`;
+  }, [selectedCurrency, wvpcPriceRate]);
+
+  return (
+    <div className="text-base font-semibold md:text-2xl">{swapRateDisplay}</div>
   );
 };
 

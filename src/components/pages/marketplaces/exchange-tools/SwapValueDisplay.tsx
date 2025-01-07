@@ -32,14 +32,18 @@ const SwapValueDisplay = () => {
     return "0";
   }, [selectedCurrency, currencyInputValue, wvpcPriceRate]);
 
+  const currencyDisplay = useMemo(() => {
+    return genCurrencyDisplay(
+      selectedCurrency === MarketPlaceCurrency.Usdt
+        ? MarketPlaceCurrency.Wvpc
+        : MarketPlaceCurrency.Usdt,
+    );
+  }, [selectedCurrency]);
+
   return (
     <div className="w-full rounded-md bg-[#E7EBEB] p-4 md:flex-1">
       <span className="select-none text-xl font-bold text-[#A63B2C]">
-        {genCurrencyDisplay(
-          selectedCurrency === MarketPlaceCurrency.Usdt
-            ? MarketPlaceCurrency.Wvpc
-            : MarketPlaceCurrency.Usdt,
-        )}
+        {currencyDisplay}
       </span>
       <Input
         placeholder="0.0000"

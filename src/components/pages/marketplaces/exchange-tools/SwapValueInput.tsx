@@ -11,8 +11,8 @@ const SwapValueInput = () => {
   const currencyInputValue = useAppSelector(
     (state) => state.marketPlace.currencyInputValue,
   );
-  const selectedCurrency = useAppSelector(
-    (state) => state.marketPlace.selectedCurrency,
+  const selectedCurrencyDisplay = useAppSelector((state) =>
+    genCurrencyDisplay(state.marketPlace.selectedCurrency),
   );
 
   const handleChangeInput = (e: ChangeEvent<HTMLInputElement>) => {
@@ -40,7 +40,7 @@ const SwapValueInput = () => {
   return (
     <div className="w-full rounded-md bg-[#E7EBEB] p-4 md:flex-1">
       <span className="text-xl font-bold text-[#A63B2C]">
-        {genCurrencyDisplay(selectedCurrency)}
+        {selectedCurrencyDisplay}
       </span>
       <Input
         placeholder="0.0000"

@@ -16,6 +16,7 @@ const GiftExchangeRateDisplay = () => {
   const selectedCurrency = useAppSelector(
     (state) => state.marketPlace.selectedCurrency,
   );
+
   const wvpcPriceRate = useAppSelector(
     (state) =>
       state.marketPlace.wvpcPriceRate || DEFAULT_USDT_TO_WVPC_EXCHANGE_RATE,
@@ -34,6 +35,10 @@ const GiftExchangeRateDisplay = () => {
     return "0";
   }, [wvpcPriceRate, selectedCurrency]);
 
+  const currencyDisplay = useMemo(() => {
+    return genCurrencyDisplay(selectedCurrency);
+  }, [selectedCurrency]);
+
   return (
     <div className="flex items-center gap-1 text-lg font-bold text-[#6B0E01] md:text-2xl">
       <span>1</span>
@@ -46,7 +51,7 @@ const GiftExchangeRateDisplay = () => {
       />
       <span>=</span>
       <span>
-        {formattedValue} {genCurrencyDisplay(selectedCurrency)}
+        {formattedValue} {currencyDisplay}
       </span>
     </div>
   );
