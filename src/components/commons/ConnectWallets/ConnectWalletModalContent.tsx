@@ -83,7 +83,7 @@ const ConnectWalletModalContent = () => {
         }
       } else {
         toast({
-          title: "Failed to connect wallet, please try again",
+          description: "Failed to connect wallet, please try again",
           status: "error",
         });
       }
