@@ -13,7 +13,8 @@ type ToasterToast = ToastProps & {
   title?: React.ReactNode;
   description?: React.ReactNode;
   action?: ToastActionElement;
-  status?: "success" | "error" | "warning";
+  status?: "success" | "error" | "info" | "message";
+  isHideCloseToast?: boolean;
 };
 
 const actionTypes = {
@@ -138,7 +139,7 @@ function dispatch(action: Action) {
   });
 }
 
-type Toast = Omit<ToasterToast, "id">;
+export type Toast = Omit<ToasterToast, "id">;
 
 function toast({ ...props }: Toast) {
   const id = genId();

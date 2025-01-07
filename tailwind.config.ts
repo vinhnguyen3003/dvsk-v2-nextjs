@@ -19,6 +19,9 @@ export default {
         whiteBase: "#F4F4ED",
         grayBase: "#A2AFB1",
         yellowBase: "#FDCB5A",
+        greenBase: "#1DC167",
+        redBase: "#FF5B42",
+        blueBase: "#4ccaf4",
       },
       keyframes: {
         "accordion-down": {
