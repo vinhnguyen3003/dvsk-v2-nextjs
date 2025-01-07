@@ -13,6 +13,7 @@ import {
 import HeaderSlice from "./HeaderSlice";
 import CharacterSlice from "./CharacterSlice";
 import WalletConnectSlice from "./WalletConnectSlice";
+import MarketPlaceSlice from "./MarketPlaceSlice";
 
 const persistConfig = {
   key: "root",
@@ -23,6 +24,7 @@ const rootReducer = combineReducers({
   header: HeaderSlice,
   character: CharacterSlice,
   walletConnect: WalletConnectSlice,
+  marketPlace: MarketPlaceSlice,
 });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
