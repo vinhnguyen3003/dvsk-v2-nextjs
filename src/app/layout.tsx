@@ -7,6 +7,7 @@ import "../styles/index.scss";
 import { Toaster } from "@/components/ui/toaster";
 import ChooseWalletModal from "@/components/commons/ConnectWallets/ChooseWalletModal";
 import WagmiProviders from "@/providers/WagmiProviders";
+import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsModal";
 
 export const metadata: Metadata = {
   title: "Đại việt sử ký",
@@ -41,9 +42,12 @@ export default function RootLayout({
       <body className={`${ebGaramond.className}`}>
         <WagmiProviders>
           <ReduxProvider>
-          <div className="mx-auto min-[1920px]:max-w-[1920px]">{children}</div>
+            <div className="mx-auto min-[1920px]:max-w-[1920px]">
+              {children}
+            </div>
             <ChooseWalletModal />
             <Toaster />
+            <WalletToolsModal />
           </ReduxProvider>
         </WagmiProviders>
       </body>

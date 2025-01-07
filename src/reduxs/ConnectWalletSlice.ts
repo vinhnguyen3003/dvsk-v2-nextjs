@@ -8,6 +8,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 const initialState: IWalletConnectState = {
   isOpenModalConnectWallet: false,
   walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
+  isOpenModalWalletTools: false,
 };
 
 const slice = createSlice({

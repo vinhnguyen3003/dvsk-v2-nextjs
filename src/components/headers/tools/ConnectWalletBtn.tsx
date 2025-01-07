@@ -14,14 +14,19 @@ const ConnectWalletBtn = () => {
     setWalletConnectProps({ isOpenModalConnectWallet: true });
   };
 
+  const handleOpenModalWalletTools = () => {
+    setWalletConnectProps({ isOpenModalWalletTools: true });
+  };
+
   return address ? (
-    <div className="mb-8 mt-4 flex w-full flex-col items-center justify-center gap-4">
+    <div className="flex w-full flex-col items-center justify-center gap-4">
       <Button
+        onClick={handleOpenModalWalletTools}
         variant="primary"
         className="flex w-full items-center gap-2 font-semibold"
       >
         <Wallet size={20} />
-        {address && formatTrxId(address, 11)}
+        {address && formatTrxId(address, 6)}
         <span>
           <i className="icon-copy-icon" />
         </span>

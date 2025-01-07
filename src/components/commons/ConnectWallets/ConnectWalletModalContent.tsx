@@ -36,16 +36,11 @@ const ConnectWalletModalContent = () => {
       if (result.accounts[0]) {
         setWalletConnectProps({
           isOpenModalConnectWallet: false,
+          isOpenModalWalletTools: false,
         });
-        // toast({
-        //   title: "Wallet connected successfully!",
-        //   status: "success",
-        //   duration: 2000,
-        // });
       }
       setWalletConnectProps({
         walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
-        // isConnectWallet: true,
       });
       /* eslint-disable */
     } catch (error: any) {
