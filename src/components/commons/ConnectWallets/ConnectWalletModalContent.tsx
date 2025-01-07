@@ -4,10 +4,14 @@ import { injected, walletConnect } from "wagmi/connectors";
 
 import { Button } from "@/components/ui/Button";
 import { isProduction } from "@/constants/commons";
-import { USER_REJECTED_THE_REQUEST } from "@/constants/errMsg";
+import {
+  PROVIDER_NOT_FOUND,
+  USER_REJECTED_THE_REQUEST,
+} from "@/constants/errMsg";
 import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { toast } from "@/hooks/useToast";
 import { cn } from "@/utils";
 import { config } from "@/wagmi/config";
 
@@ -36,7 +40,11 @@ const ConnectWalletModalContent = () => {
       if (result.accounts[0]) {
         setWalletConnectProps({
           isOpenModalConnectWallet: false,
-          isOpenModalWalletTools: false,
+        });
+        toast({
+          description: "Wallet connected successfully!",
+          status: "success",
+          duration: 2000,
         });
       }
       setWalletConnectProps({
@@ -50,31 +58,34 @@ const ConnectWalletModalContent = () => {
       if (!isProduction) console.log(error);
 
       if (error.message.includes(USER_REJECTED_THE_REQUEST)) {
-        // toast({
-        //   description: "You reject the request.",
-        //   status: "error",
-        //   duration: 3000,
-        // });
-      } else if (error.code === 4200) {
-        // toast({
-        //   description:
-        //     "We can't connect to your wallet. Please make sure you have installed MetaMask or other supported wallets and try again.",
-        //   status: "error",
-        //   duration: 3000,
-        // });
+        toast({
+          description: "You reject the request.",
+          status: "error",
+          duration: 3000,
+        });
+      } else if (
+        error.message.includes(PROVIDER_NOT_FOUND) ||
+        error.code === 4200
+      ) {
+        toast({
+          description:
+            "We can't connect to your wallet. Please make sure you have installed MetaMask or other supported wallets and try again.",
+          status: "error",
+          duration: 3000,
+        });
       } else if (error instanceof Error) {
         if (error.message.includes("not installed")) {
-          // toast({
-          //   description:
-          //     "Sorry! You haven't installed a wallet yet. Please install one to continue.",
-          //   status: "error",
-          // });
+          toast({
+            description:
+              "Sorry! You haven't installed a wallet yet. Please install one to continue.",
+            status: "error",
+          });
         }
       } else {
-        // toast({
-        //   title: "Failed to connect wallet, please try again",
-        //   status: "error",
-        // });
+        toast({
+          title: "Failed to connect wallet, please try again",
+          status: "error",
+        });
       }
     }
   };

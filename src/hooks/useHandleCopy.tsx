@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/useToast";
 import { isProduction } from "@/constants/commons";
 
 export const useHandleCopy = (): [(text: string) => void, boolean] => {
@@ -15,7 +15,7 @@ export const useHandleCopy = (): [(text: string) => void, boolean] => {
           setIsCopied(true);
           toast({
             duration: 2000,
-            title: "Copied to clipboard",
+            description: "Copied to clipboard",
             status: "success",
           });
         })

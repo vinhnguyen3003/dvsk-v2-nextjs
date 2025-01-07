@@ -9,23 +9,25 @@ import { GET_STATIC_IMAGE_URL, isProduction } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { formatTrxId } from "@/utils/format";
+import { toast } from "@/hooks/useToast";
+import { useHandleCopy } from "@/hooks/useHandleCopy";
 
 const WalletToolsModal = () => {
   const { setWalletConnectProps } = useBoundActions();
   const { address } = useAccount();
   const { disconnect } = useDisconnect();
+  const [handleCopy] = useHandleCopy();
   const isOpenModalWalletTools = useAppSelector(
     (state) => state.walletConnect.isOpenModalWalletTools,
   );
   const handleDisconnect = async () => {
     try {
       disconnect();
-      // setHeaderProps({ isConnectWallet: false });
-      // toast({
-      //   title: "Wallet disconnected successfully!",
-      //   status: "success",
-      //   duration: 2000,
-      // });
+      toast({
+        description: "Wallet disconnected successfully!",
+        status: "error",
+        duration: 2000,
+      });
     } catch (error) {
       if (!isProduction) console.log(error);
     }
@@ -33,6 +35,11 @@ const WalletToolsModal = () => {
 
   const handleToggleWalletToolsModal = () => {
     setWalletConnectProps({ isOpenModalWalletTools: !isOpenModalWalletTools });
+  };
+
+  const handleClickCopy = () => {
+    if (!address) return;
+    handleCopy(address);
   };
 
   return (
@@ -56,6 +63,7 @@ const WalletToolsModal = () => {
 
             <div className="flex w-full flex-col items-center justify-center gap-4">
               <Button
+                onClick={handleClickCopy}
                 variant="primary"
                 className="flex w-full items-center gap-2 font-semibold"
               >

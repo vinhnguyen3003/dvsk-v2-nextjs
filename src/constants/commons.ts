@@ -6,6 +6,7 @@ export const MEDIA_QUERY = {
   TABLET: 768,
   DESKTOP_LAPTOP: 1028,
   BIG_SCREEN: 1280,
+  LARGE_SCREEN: 1920,
 };
 
 export const VIE_CHAR_MAP = {
