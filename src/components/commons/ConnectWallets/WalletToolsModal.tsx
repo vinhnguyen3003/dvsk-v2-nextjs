@@ -24,7 +24,7 @@ const WalletToolsModal = () => {
     try {
       disconnect();
       toast({
-        description: "Wallet disconnected successfully!",
+        description: "Ngắt kết nối ví thành công!",
         status: "success",
         duration: 2000,
       });

@@ -15,13 +15,12 @@ export const useHandleCopy = (): [(text: string) => void, boolean] => {
           setIsCopied(true);
           toast({
             duration: 2000,
-            description: "Copied to clipboard",
+            description: "Đã sao chép!",
             status: "success",
           });
         })
         .catch((error) => {
-          if (!isProduction)
-            console.error("Error copying to clipboard:", error);
+          if (!isProduction) console.error("Lỗi khi sao chép.", error);
           fallbackCopyToClipboard(text);
         })
         .finally(() => {
@@ -47,20 +46,19 @@ export const useHandleCopy = (): [(text: string) => void, boolean] => {
         setIsCopied(true);
         toast({
           duration: 2000,
-          title: "Copied to clipboard",
+          title: "Đã sao chép!",
           status: "success",
         });
       } else {
         throw new Error("Copy command was unsuccessful");
       }
     } catch (err) {
-      if (!isProduction)
-        console.error("Fallback copy to clipboard failed:", err);
+      if (!isProduction) console.error("Sao chép dự phòng thất bại:", err);
       toast({
         title: "Error",
         variant: "destructive",
         duration: 2000,
-        description: "Failed to copy to clipboard",
+        description: "Không thể sao chép.",
       });
     } finally {
       document.body.removeChild(textArea);

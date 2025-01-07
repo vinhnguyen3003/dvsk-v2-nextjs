@@ -42,7 +42,7 @@ const ConnectWalletModalContent = () => {
           isOpenModalConnectWallet: false,
         });
         toast({
-          description: "Wallet connected successfully!",
+          description: "Kết nối ví thành công!",
           status: "success",
           duration: 2000,
         });
@@ -59,7 +59,7 @@ const ConnectWalletModalContent = () => {
 
       if (error.message.includes(USER_REJECTED_THE_REQUEST)) {
         toast({
-          description: "You reject the request.",
+          description: "Bạn đã từ chối yêu cầu.",
           status: "error",
           duration: 3000,
         });
@@ -69,7 +69,7 @@ const ConnectWalletModalContent = () => {
       ) {
         toast({
           description:
-            "We can't connect to your wallet. Please make sure you have installed MetaMask or other supported wallets and try again.",
+            "Chúng tôi không thể kết nối với ví của bạn. Vui lòng đảm bảo bạn đã cài đặt MetaMask hoặc các ví được hỗ trợ khác và thử lại.",
           status: "error",
           duration: 3000,
         });
@@ -77,13 +77,13 @@ const ConnectWalletModalContent = () => {
         if (error.message.includes("not installed")) {
           toast({
             description:
-              "Sorry! You haven't installed a wallet yet. Please install one to continue.",
+              "Xin lỗi! Bạn chưa cài đặt ví. Vui lòng cài đặt ví để tiếp tục.",
             status: "error",
           });
         }
       } else {
         toast({
-          description: "Failed to connect wallet, please try again",
+          description: "Kết nối ví thất bại, vui lòng thử lại.",
           status: "error",
         });
       }
