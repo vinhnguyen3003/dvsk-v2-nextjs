@@ -14,7 +14,7 @@ import { cn } from "@/utils";
 import { GET_STATIC_IMAGE_URL, TOAST_STATUS } from "@/constants/commons";
 import { useToast } from "@/hooks/useToast";
 
-const TOAST_DURATION = 4000;
+const TOAST_DURATION = 3000;
 
 export function Toaster() {
   const { toasts } = useToast();
