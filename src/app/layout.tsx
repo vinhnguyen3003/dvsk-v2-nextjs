@@ -4,6 +4,9 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { ebGaramond } from "@/constants/fonts";
 import ReduxProvider from "@/providers/ReduxProvider";
 import "../styles/index.scss";
+import ChooseWalletModal from "@/components/commons/ConnectWallets/ChooseWalletModal";
+import WagmiProviders from "@/providers/WagmiProviders";
+import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsModal";
 import { Toaster } from "@/components/ui/Toaster";
 
 export const metadata: Metadata = {
@@ -37,10 +40,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${ebGaramond.className} bg-black`}>
-        <ReduxProvider>
-          <Toaster />
-          <div className="mx-auto min-[1920px]:max-w-[1920px]">{children}</div>
-        </ReduxProvider>
+        <WagmiProviders>
+          <ReduxProvider>
+            <div className="mx-auto min-[1920px]:max-w-[1920px]">
+              {children}
+            </div>
+            <ChooseWalletModal />
+            <Toaster />
+            <WalletToolsModal />
+          </ReduxProvider>
+        </WagmiProviders>
       </body>
     </html>
   );

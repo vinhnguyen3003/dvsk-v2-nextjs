@@ -12,6 +12,7 @@ import {
 } from "redux-persist";
 import HeaderSlice from "./HeaderSlice";
 import CharacterSlice from "./CharacterSlice";
+import ConnectWalletSlice from "./ConnectWalletSlice";
 
 const persistConfig = {
   key: "root",
@@ -21,6 +22,7 @@ const persistConfig = {
 const rootReducer = combineReducers({
   header: HeaderSlice,
   character: CharacterSlice,
+  walletConnect: ConnectWalletSlice,
 });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 

@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import { useMediaQuery } from "react-responsive";
+import { useRouter } from "next/navigation";
 
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 import HomeBannerDownloadGame from "./HomeBannerDownloadGame";
 
 const HomeBannerInfo = () => {
+  const { push } = useRouter();
   const [mounted] = useCheckHydrationMismatch();
 
   const isTablet = useMediaQuery({
@@ -15,6 +17,10 @@ const HomeBannerInfo = () => {
   });
 
   if (!mounted) return;
+
+  const handleRedirectToGiftBox = () => {
+    push("/giftbox");
+  };
 
   return (
     <div className="absolute bottom-32 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center justify-center">
@@ -31,7 +37,10 @@ const HomeBannerInfo = () => {
           className="h-[80px] w-[224px] md:h-full md:w-full"
         />
         <div className="absolute grid h-full w-full grid-cols-2 p-2 md:grid-cols-4 md:gap-2 md:p-6">
-          <div className="relative flex cursor-pointer items-center justify-center drop-shadow-[0_0_5px_#FFFFFF66]">
+          <div
+            onClick={handleRedirectToGiftBox}
+            className="relative flex cursor-pointer items-center justify-center drop-shadow-[0_0_5px_#FFFFFF66]"
+          >
             <Image
               alt="box-sign-up"
               src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${isTablet ? "box-sign-up.png" : "box-sign-up-mobile.png"}`}

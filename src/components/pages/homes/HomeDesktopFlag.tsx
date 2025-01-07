@@ -1,13 +1,17 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import { useMediaQuery } from "react-responsive";
 
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import HomeDesktopFlagStepItem from "./HomeDesktopFlagStepItem";
 import { cn } from "@/utils";
 
 const HomeDesktopFlag = () => {
   const [toggleFlag, setToggleFlag] = useState(false);
+  const isLargeDesktop = useMediaQuery({
+    query: `(min-width: ${MEDIA_QUERY.LARGE_SCREEN}px)`,
+  });
 
   const listData = [
     { content: "Nhân Vật", title: "Tìm hiểu" },
@@ -76,7 +80,9 @@ const HomeDesktopFlag = () => {
           />
         </div>
       </div>
-      <div className="absolute right-[-250px] top-[-10px] z-[9999] h-full w-[250px] bg-black"></div>
+      {isLargeDesktop && (
+        <div className="absolute right-[-250px] top-[-10px] z-[9999] h-full w-[250px] bg-black"></div>
+      )}
     </>
   );
 };
