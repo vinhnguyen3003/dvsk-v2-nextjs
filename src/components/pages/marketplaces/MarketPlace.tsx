@@ -9,7 +9,7 @@ import ExchangeHistory from "./exchange-histories/ExchangeHistory";
 
 const MarketPlace = () => {
   return (
-    <div className="relative z-10 px-4 py-10 md:px-6 md:py-24">
+    <div className="relative px-4 py-10 md:px-6 md:py-24">
       <div className="flex justify-center">
         <TitleTag>
           <span className="uppercase">Thương trường</span>
