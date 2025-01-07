@@ -1,17 +1,60 @@
 "use client";
 
-import React, { ChangeEvent } from "react";
+import React, { ChangeEvent, useState } from "react";
+import { useReCaptcha } from "next-recaptcha-v3";
+import { Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useAppSelector } from "@/hooks/store";
+import { cn } from "@/utils";
+import { isProduction } from "@/constants/commons";
+import { toast } from "@/hooks/useToast";
+import { applyReferralCode } from "@/apis/marketPlace.api";
+import { ERROR_MESSAGE } from "@/constants/message";
 
 const RefCodeInput = () => {
+  const account = "0x5976f44a317cA866420B2d6B715C7390DD41D1a9";
+  const [isApplyLoading, setIsApplyLoading] = useState(false);
+  const { executeRecaptcha, loaded } = useReCaptcha();
   const { setMarketPlaceProps } = useBoundActions();
   const refCodeInp = useAppSelector((state) => state.marketPlace.refCodeInp);
   const handleChangeInput = (e: ChangeEvent<HTMLInputElement>) => {
     setMarketPlaceProps({
       refCodeInp: e.target.value,
     });
+  };
+
+  const handleApplyRefCode = async () => {
+    if (!refCodeInp || !account || !loaded) return;
+
+    setIsApplyLoading(true);
+    try {
+      const token = await executeRecaptcha("form_submit");
+
+      const data = await applyReferralCode({
+        userId: account,
+        token,
+        referrerCode: refCodeInp,
+      });
+
+      if (data.success) {
+        toast({
+          status: "success",
+          description: "Nhập mã giới thiệu thành công",
+        });
+        setMarketPlaceProps({
+          refCodeInp: "",
+        });
+      } else {
+        toast({
+          status: "error",
+          description: `${ERROR_MESSAGE[data.code]}`,
+        });
+      }
+    } catch (error) {
+      if (!isProduction) console.log(error);
+    }
+    setIsApplyLoading(false);
   };
 
   return (
@@ -23,8 +66,15 @@ const RefCodeInput = () => {
           value={refCodeInp}
           onChange={handleChangeInput}
         />
-        <div className="flex h-full w-1/3 min-w-fit cursor-pointer items-center justify-center bg-[#BF0D0D] px-2 text-base text-whiteBase hover:opacity-80">
+        <div
+          className={cn(
+            "flex h-full w-1/3 min-w-fit cursor-pointer select-none items-center justify-center bg-[#BF0D0D] px-2 text-base text-whiteBase hover:opacity-80",
+            (!refCodeInp || isApplyLoading) && "pointer-events-none opacity-50",
+          )}
+          onClick={handleApplyRefCode}
+        >
           Xác nhận
+          {isApplyLoading && <Loader2 className="ml-2 h-4 w-4 animate-spin" />}
         </div>
       </div>
     </div>

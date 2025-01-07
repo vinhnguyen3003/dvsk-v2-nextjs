@@ -10,6 +10,8 @@ const initialState: IMarketPlaceState = {
   currencyInputValue: "",
   wvpcPriceRate: 0,
   refCodeInp: "",
+  myReferralInfo: undefined,
+  myReferralReward: 0,
 };
 
 const slice = createSlice({

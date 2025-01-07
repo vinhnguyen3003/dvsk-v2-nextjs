@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-
+import { ReCaptchaProvider } from "next-recaptcha-v3";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { ebGaramond } from "@/constants/fonts";
 import ReduxProvider from "@/providers/ReduxProvider";
@@ -40,16 +40,21 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${ebGaramond.className} bg-black`}>
-        <WagmiProviders>
-          <ReduxProvider>
-            <div className="mx-auto min-[1920px]:max-w-[1920px]">
-              {children}
-            </div>
-            <ChooseWalletModal />
-            <Toaster />
-            <WalletToolsModal />
-          </ReduxProvider>
-        </WagmiProviders>
+        <ReCaptchaProvider
+          reCaptchaKey={process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY}
+          useEnterprise={process.env.NEXT_PUBLIC_CAPTCHA_ENTERPRISE === "true"}
+        >
+          <WagmiProviders>
+            <ReduxProvider>
+              <div className="mx-auto min-[1920px]:max-w-[1920px]">
+                {children}
+              </div>
+              <ChooseWalletModal />
+              <Toaster />
+              <WalletToolsModal />
+            </ReduxProvider>
+          </WagmiProviders>
+        </ReCaptchaProvider>
       </body>
     </html>
   );

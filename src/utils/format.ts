@@ -43,3 +43,12 @@ export const formatCommaAndDotForBalance = (
 
   return numberWithComma(Number(decimalNumberFormatted));
 };
+
+export const formatHash = (hash: string, jump = 10) => {
+  if (!hash) return "";
+
+  return `${hash.slice(0, jump)}...${hash.slice(
+    hash.length - jump,
+    hash.length,
+  )}`;
+};

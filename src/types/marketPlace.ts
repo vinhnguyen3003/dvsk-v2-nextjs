@@ -3,6 +3,8 @@ export interface IMarketPlaceState {
   currencyInputValue: string;
   wvpcPriceRate: number;
   refCodeInp: string;
+  myReferralInfo?: IMyReferralInfoItem;
+  myReferralReward: number;
 }
 
 export interface IMarketPlaceForData {
@@ -10,6 +12,14 @@ export interface IMarketPlaceForData {
   currencyInputValue?: string;
   wvpcPriceRate?: number;
   refCodeInp?: string;
+  myReferralInfo?: IMyReferralInfoItem;
+  myReferralReward?: number;
+}
+
+export interface IMyReferralInfoItem {
+  code: string;
+  referrerCode: string;
+  userId: string;
 }
 
 export enum MarketPlaceCurrency {

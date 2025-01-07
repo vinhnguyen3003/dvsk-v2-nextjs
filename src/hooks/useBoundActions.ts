@@ -13,6 +13,7 @@ import {
   clearMarketPlaceProps,
   setMarketPlaceProps,
 } from "@/reduxs/MarketPlaceSlice";
+import { clearGiftboxProps, setGiftboxProps } from "@/reduxs/GiftboxSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -34,6 +35,10 @@ export const useBoundActions = () => {
       //Market Place
       setMarketPlaceProps,
       clearMarketPlaceProps,
+
+      //Giftbox
+      setGiftboxProps,
+      clearGiftboxProps,
     },
     dispatch,
   );
