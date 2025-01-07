@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { useParams } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import IntroInformation from "./introduces/IntroInformation";
 import BiographyInformation from "./biographies/BiographyInformation";
 import { CHARACTER_LIST } from "@/constants/character";
@@ -20,11 +20,12 @@ const CharacterInformation = () => {
     const characterData = CHARACTER_LIST.find(
       (character) => character.id === params?.id,
     );
-    if (characterData) {
-      setCharacterProps({
-        characterInformation: characterData,
-      });
+    if (!characterData) {
+      return notFound();
     }
+    setCharacterProps({
+      characterInformation: characterData,
+    });
   }, [params]);
 
   return (

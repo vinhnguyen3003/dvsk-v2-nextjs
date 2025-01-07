@@ -77,3 +77,10 @@ export const VIE_CHAR_MAP = {
   ỹ: "y",
   ỵ: "y",
 };
+
+export const TOAST_STATUS = {
+  SUCCESS: "success",
+  ERROR: "error",
+  INFO: "info",
+  MESSAGE: "message",
+};
