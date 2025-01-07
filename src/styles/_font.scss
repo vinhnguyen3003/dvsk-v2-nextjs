@@ -12,3 +12,19 @@
     src: url(../../public/assets/fonts/utm/UTM_Spring.ttf);
   }
 }
+
+@import "../../public/assets/fonts/fontello/css/fontello.css";
+
+@font-face {
+  font-family: "fontello";
+  src:
+    url("../../public/assets/fonts/fontello/font/fontello.eot")
+      format("embedded-opentype"),
+    url("../../public/assets/fonts/fontello/font/fontello.svg") format("svg"),
+    url("../../public/assets/fonts/fontello/font/fontello.ttf")
+      format("truetype"),
+    url("../../public/assets/fonts/fontello/font/fontello.woff") format("woff"),
+    url("../../public/assets/fonts/fontello/font/fontello.woff2");
+  font-weight: normal;
+  font-style: normal;
+}

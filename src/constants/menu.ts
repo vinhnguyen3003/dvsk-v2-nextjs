@@ -2,7 +2,7 @@ export const NAV_MENU = [
   {
     name: "home",
     label: "Trang chủ",
-    link: "/",
+    link: "/home",
   },
   {
     name: "story",
