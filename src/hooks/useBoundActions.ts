@@ -8,7 +8,7 @@ import {
 import {
   clearWalletConnectProps,
   setWalletConnectProps,
-} from "@/reduxs/ConnectWalletSlice";
+} from "@/reduxs/WalletConnectSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();

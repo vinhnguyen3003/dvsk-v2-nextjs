@@ -10,7 +10,7 @@ const ConnectWalletBtn = () => {
   const { setWalletConnectProps } = useBoundActions();
   const { address } = useAccount();
 
-  const onOpenConnectWalletModal = () => {
+  const handleOpenConnectWalletModal = () => {
     setWalletConnectProps({ isOpenModalConnectWallet: true });
   };
 
@@ -33,7 +33,7 @@ const ConnectWalletBtn = () => {
       </Button>
     </div>
   ) : (
-    <Button onClick={onOpenConnectWalletModal} variant="shadow" size="auto">
+    <Button onClick={handleOpenConnectWalletModal} variant="shadow" size="auto">
       Liên kết ví
     </Button>
   );
