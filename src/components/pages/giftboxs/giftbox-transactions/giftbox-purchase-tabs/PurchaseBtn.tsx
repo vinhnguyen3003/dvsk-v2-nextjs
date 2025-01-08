@@ -117,7 +117,7 @@ const PurchaseBtn = () => {
           userAddress: address as string,
           boxNumber: selectedGiftbox,
           signature,
-          amount: String(0),
+          amount: String(calculateGiftboxPrice()),
           currency: parseCurrencyToEToken(selectedCurrency),
           token,
           txHash: transferUsdtResult.transactionHash,
