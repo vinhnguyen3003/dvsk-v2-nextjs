@@ -3,10 +3,26 @@ import Image from "next/image";
 
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import NftCharCloud from "./nft-char-images/NftCharCloud";
+import { cn } from "@/utils";
 
-const NftCharItem = ({ level, name }: { level: number; name: string }) => {
+const NftCharItem = ({
+  level,
+  name,
+  isCenter,
+}: {
+  level: number;
+  name: string;
+  isCenter: boolean;
+}) => {
   return (
-    <div className="relative flex h-[400px] w-full flex-1 items-end justify-center overflow-hidden md:h-[500px]">
+    <div
+      className={cn(
+        "relative flex h-full w-full max-w-[400px] flex-1 items-end justify-center overflow-hidden transition-all duration-300 ease-in-out",
+        isCenter
+          ? "h-full scale-0 lg:scale-x-[1.05] lg:scale-y-[.9]"
+          : "h-[400px] md:h-[500px]",
+      )}
+    >
       <Image
         src={`${GET_STATIC_IMAGE_URL}/assets/images/nfts/bg-nft-${level}-star.png`}
         alt={`bg-${level}-star`}
@@ -22,7 +38,7 @@ const NftCharItem = ({ level, name }: { level: number; name: string }) => {
         alt="character"
         width={400}
         height={640}
-        className="absolute top-1/4 z-20 h-full w-full object-contain"
+        className="absolute top-1/4 z-20 h-[500px] w-[400px] object-contain"
       />
 
       <div className="absolute bottom-0 left-0 z-30 h-3/5 w-full bg-gradient-to-b from-[#3065BA00] to-[#082C66]" />

@@ -1,3 +1,5 @@
+"use client";
+
 import TitleTag from "@/components/commons/TitleTag";
 import NftListChar from "./nft-lists/NftListChar";
 import SearchTool from "./nft-tools/SearchTool";
@@ -14,7 +16,6 @@ const NftMainContent = () => {
         <SearchTool />
         <StarFilterTool />
       </div>
-
       <NftListChar />
     </>
   );

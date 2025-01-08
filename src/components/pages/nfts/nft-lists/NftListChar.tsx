@@ -1,12 +1,37 @@
-"use client";
-
 import Image from "next/image";
+import { useAccount } from "wagmi";
 
-import { Button } from "@/components/ui/Button";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import NftCharCarousel from "./NftCharCarousel";
+import NftCharInfo from "./NftCharInfo";
+import { Button } from "@/components/ui/Button";
+import { useBoundActions } from "@/hooks/useBoundActions";
 
 const NftListChar = () => {
+  const { setWalletConnectProps } = useBoundActions();
+  const { address } = useAccount();
+
+  const handleWalletConnect = () => {
+    setWalletConnectProps({ isOpenModalConnectWallet: true });
+  };
+
+  if (!address) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-8 pb-20">
+        <p className="text-base font-semibold md:text-3xl">
+          Vui lòng liên kết ví để xem số lượng NFT bạn đang sở hữu!
+        </p>
+        <Button
+          onClick={handleWalletConnect}
+          variant="primary"
+          className="h-[46px] px-12"
+        >
+          Liên kết ví
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="relative flex h-full w-full flex-col items-center justify-center gap-8">
       <Image
@@ -18,20 +43,7 @@ const NftListChar = () => {
       />
 
       <NftCharCarousel />
-
-      <div className="container bottom-0 z-10 flex flex-col items-center justify-center gap-5 px-8 pb-20 md:px-16 xl:px-32">
-        <p className="text-2xl font-bold">Số lượng: 2 nhân vật</p>
-        <p className="text-center text-2xl">
-          <span className="font-bold">CHI TIẾT NHÂN VẬT : </span>
-          Lưu Quang là một trong những người lãnh đạo thành lập nên Tây Quang
-          Thành. Thông thạo sông nước, quen thuộc núi rừng, được một vị kỳ nhân
-          nhận làm học trò và tu luyện nơi non xanh nước biếc...
-        </p>
-
-        <Button variant="primary" className="h-[46px] px-12">
-          Xem Thêm
-        </Button>
-      </div>
+      <NftCharInfo />
     </div>
   );
 };

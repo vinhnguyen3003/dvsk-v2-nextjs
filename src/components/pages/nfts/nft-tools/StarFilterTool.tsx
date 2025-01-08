@@ -1,37 +1,42 @@
-import React from "react";
 import { Button } from "@/components/ui/Button";
+import { StarFilterList } from "@/constants/character";
+import { useAppSelector } from "@/hooks/store";
+import { useBoundActions } from "@/hooks/useBoundActions";
+import { StarFilterType } from "@/types/character";
+import { cn } from "@/utils";
 
 const StarFilterTool = () => {
+  const { setNftProps } = useBoundActions();
+
+  const starFilterValue = useAppSelector((state) => state.nft.starFilterValue);
+
+  const handleChangeStarFilter = (value: StarFilterType) => {
+    setNftProps({
+      starFilterValue: value,
+    });
+  };
+
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
       <span className="hidden whitespace-nowrap text-lg italic text-[#6B0E01] sm:block lg:text-2xl">
         Sức mạnh
       </span>
       <div className="flex w-full flex-wrap gap-3 sm:w-fit sm:flex-nowrap">
-        <Button variant="primary" size="auto" className="flex-1 sm:flex-none">
-          Tất cả
-        </Button>
-        <Button
-          variant="outline"
-          size="auto"
-          className="flex-1 border-[#6B7F82] bg-[#F4F4ED] text-[#6B7F82] sm:flex-none"
-        >
-          5 sao
-        </Button>
-        <Button
-          variant="outline"
-          size="auto"
-          className="flex-1 border-[#6B7F82] bg-[#F4F4ED] text-[#6B7F82] sm:flex-none"
-        >
-          4 sao
-        </Button>
-        <Button
-          variant="outline"
-          size="auto"
-          className="flex-1 border-[#6B7F82] bg-[#F4F4ED] text-[#6B7F82] sm:flex-none"
-        >
-          3 sao
-        </Button>
+        {StarFilterList.map((item) => (
+          <Button
+            key={item.value}
+            variant={starFilterValue === item.value ? "primary" : "outline"}
+            size="auto"
+            className={cn(
+              "flex-1 sm:flex-none",
+              starFilterValue !== item.value &&
+                "border-[#6B7F82] bg-[#F4F4ED] text-[#6B7F82]",
+            )}
+            onClick={() => handleChangeStarFilter(item.value)}
+          >
+            {item.name}
+          </Button>
+        ))}
       </div>
     </div>
   );
