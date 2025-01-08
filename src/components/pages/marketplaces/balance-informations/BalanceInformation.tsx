@@ -1,12 +1,16 @@
 "use client";
 
 import React from "react";
+import { useAccount } from "wagmi";
 import CurrencyToggle from "./CurrencyToggle";
 import ConnectWalletBtn from "../features/ConnectWalletBtn";
 import { useAppSelector } from "@/hooks/store";
 import { genCurrencyDisplay } from "@/utils/marketPlace";
+import BalanceDisplay from "./BalanceDisplay";
 
 const BalanceInformation = () => {
+  const { address } = useAccount();
+
   const selectedCurrency = useAppSelector(
     (state) => state.marketPlace.selectedCurrency,
   );
@@ -19,7 +23,7 @@ const BalanceInformation = () => {
         </span>
         <CurrencyToggle />
       </div>
-      <ConnectWalletBtn />
+      {address ? <BalanceDisplay /> : <ConnectWalletBtn />}
     </div>
   );
 };

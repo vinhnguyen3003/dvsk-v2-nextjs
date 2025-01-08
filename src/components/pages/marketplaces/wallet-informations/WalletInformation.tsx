@@ -1,9 +1,15 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
+import { useAccount } from "wagmi";
 import WalletAddressDisplay from "./WalletAddressDisplay";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import ConnectWalletBtn from "../features/ConnectWalletBtn";
 
 const WalletInformation = () => {
+  const { address } = useAccount();
+
   return (
     <div className="flex flex-1 flex-col justify-between gap-6 rounded-lg border border-solid border-[#A2AFB1] bg-[#F4F4ED] p-4 md:gap-8">
       <div className="flex items-center justify-between">
@@ -18,7 +24,7 @@ const WalletInformation = () => {
           className="h-6 w-6 md:h-7 md:w-7"
         />
       </div>
-      <WalletAddressDisplay />
+      {address ? <WalletAddressDisplay /> : <ConnectWalletBtn />}
     </div>
   );
 };
