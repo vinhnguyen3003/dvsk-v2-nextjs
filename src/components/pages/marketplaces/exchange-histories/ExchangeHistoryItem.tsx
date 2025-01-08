@@ -3,12 +3,12 @@ import Link from "next/link";
 import { ChevronsRight } from "lucide-react";
 import dayjs from "dayjs";
 import { Button } from "@/components/ui/Button";
-import { IGiftboxHistoryItem } from "@/types/giftbox";
+import { IGiftboxItem } from "@/types/giftbox";
 import { GET_STATIC_SCAN_URL } from "@/constants/commons";
 import AddNFTButton from "./AddNFTButton";
 import { DD_MM_YYY_HH_MM } from "@/constants/datetime";
 
-const ExchangeHistoryItem = ({ data }: { data: IGiftboxHistoryItem }) => {
+const ExchangeHistoryItem = ({ data }: { data: IGiftboxItem }) => {
   const formatedCreatedAt =
     data?.updatedAt && dayjs(data.updatedAt).format(DD_MM_YYY_HH_MM);
 

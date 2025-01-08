@@ -3,14 +3,12 @@ import { useAccount } from "wagmi";
 import { useReCaptcha } from "next-recaptcha-v3";
 import ExchangeHistoryItem from "./ExchangeHistoryItem";
 import { getGiftboxHistory } from "@/apis/giftbox.api";
-import { IGiftboxHistoryItem } from "@/types/giftbox";
+import { IGiftboxItem } from "@/types/giftbox";
 
 const ExchangeHistoryList = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
   const { address } = useAccount();
-  const [historyList, setHistoryList] = useState<Array<IGiftboxHistoryItem>>(
-    [],
-  );
+  const [historyList, setHistoryList] = useState<Array<IGiftboxItem>>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState<number>(1);
 
@@ -19,7 +17,7 @@ const ExchangeHistoryList = () => {
       const token = await executeRecaptcha("form_submit");
 
       const response = await getGiftboxHistory({
-        userAddress: "0xD4c854F7b1ce433748003284368Fb3Ba6C609E39" as string,
+        userAddress: address as string,
         token,
         offset: (page - 1) * 10,
       });

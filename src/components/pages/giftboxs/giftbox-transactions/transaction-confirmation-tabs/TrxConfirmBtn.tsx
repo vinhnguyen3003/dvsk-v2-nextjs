@@ -3,7 +3,11 @@ import { Button } from "@/components/ui/Button";
 
 const TrxConfirmBtn = () => {
   return (
-    <Button variant="primary" size="auto" className="w-full">
+    <Button
+      variant="primary"
+      size="auto"
+      className="mx-auto w-fit min-w-[180px]"
+    >
       Xác nhận
     </Button>
   );

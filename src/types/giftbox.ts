@@ -1,9 +1,21 @@
+import { MarketPlaceCurrency } from "./marketPlace";
+
 export interface IGiftboxState {
   giftboxData?: IGiftboxData;
+  selectedCurrency: MarketPlaceCurrency;
+  myWalletBalance: number;
+  selectedGiftbox?: number;
+  giftboxList: Array<number>;
+  lockedGiftbox?: IGiftboxItem;
 }
 
 export interface IGiftboxForData {
   giftboxData?: IGiftboxData;
+  selectedCurrency?: MarketPlaceCurrency;
+  myWalletBalance?: number;
+  selectedGiftbox?: number;
+  giftboxList?: Array<number>;
+  lockedGiftbox?: IGiftboxItem;
 }
 
 export interface IGiftboxData {
@@ -15,9 +27,10 @@ export interface IGiftboxData {
   isUserLocked: boolean;
   userGiftbox: {
     completed: Array<number>;
+    locked: IGiftboxItem;
   };
 }
-export interface IGiftboxHistoryItem {
+export interface IGiftboxItem {
   createdAt: string;
   updatedAt: string;
   id: number;
@@ -27,18 +40,18 @@ export interface IGiftboxHistoryItem {
   transferHash?: string;
   userAddress: string;
   signature?: string;
-  giftboxData: IGiftboxDataHistoryItem;
+  giftboxData: IGiftboxDataItem;
   lockedAt: string;
 }
-export interface IGiftboxDataHistoryItem {
+export interface IGiftboxDataItem {
   rarity: string;
   tokenId: number;
-  metadata: IGiftboxHistoryMetadataItem;
+  metadata: IGiftboxMetadataItem;
   tokenAddress: string;
   quantity?: number;
 }
 
-interface IGiftboxHistoryMetadataItem {
+interface IGiftboxMetadataItem {
   name: string;
   description: string;
   image: string;
@@ -48,4 +61,9 @@ enum GiftboxHistoryStatus {
   Available = "available",
   Locked = "locked",
   Complete = "completed",
+}
+
+export enum GiftboxTransactionType {
+  Purchase = "purchase",
+  Confirmation = "confirmation",
 }
