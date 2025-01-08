@@ -5,7 +5,7 @@ import {
 } from "@/types/character";
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
-const initCharacterInfo = {
+export const initCharacterInfo = {
   id: "",
   name: "",
   level: 0,
@@ -19,6 +19,7 @@ const initCharacterInfo = {
     description: "",
   },
 };
+
 const initialState: ICharacterState = {
   isOpenCommingSoon: false,
   searchKeyword: "",

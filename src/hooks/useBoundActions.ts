@@ -14,6 +14,7 @@ import {
   setMarketPlaceProps,
 } from "@/reduxs/MarketPlaceSlice";
 import { clearGiftboxProps, setGiftboxProps } from "@/reduxs/GiftboxSlice";
+import { clearNftProps, setNftProps } from "@/reduxs/NftSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -39,6 +40,9 @@ export const useBoundActions = () => {
       //Giftbox
       setGiftboxProps,
       clearGiftboxProps,
+      // NFT
+      setNftProps,
+      clearNftProps,
     },
     dispatch,
   );

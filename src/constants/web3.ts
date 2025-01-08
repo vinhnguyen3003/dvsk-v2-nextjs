@@ -17,3 +17,6 @@ export enum E_CONNECTOR_DISPLAY_NAMES {
   UNKNOWN = "unknown",
   INJECTED = "Injected",
 }
+export const FUNCTION_NAME = {
+  BALANCE_OF: "balanceOf",
+};

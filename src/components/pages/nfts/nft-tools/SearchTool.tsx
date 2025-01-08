@@ -1,15 +1,28 @@
-"use client";
-
-import React, { ChangeEvent } from "react";
+import React, { ChangeEvent, useEffect } from "react";
 import { Input } from "@/components/ui/Input";
 import { debounce } from "@/utils";
+import { useBoundActions } from "@/hooks/useBoundActions";
 
 const SearchTool = () => {
-  const debouncedSearch = debounce((value: string) => {}, 1000);
+  const { setNftProps } = useBoundActions();
+
+  const debouncedSearch = debounce((value) => {
+    setNftProps({
+      searchKeyword: value as string,
+    });
+  }, 500);
 
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     debouncedSearch(e.target.value);
   };
+
+  useEffect(() => {
+    return () => {
+      setNftProps({
+        searchKeyword: "",
+      });
+    };
+  }, []);
 
   return (
     <Input
