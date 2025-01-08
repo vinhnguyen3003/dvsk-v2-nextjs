@@ -41,6 +41,18 @@
         "width": 1000
       },
       "search": ["wallet-connect"]
+    },
+    {
+      "uid": "76f64147a81df7eb35715922f731a91f",
+      "css": "star",
+      "code": 59395,
+      "src": "custom_icons",
+      "selected": true,
+      "svg": {
+        "path": "M235.4 1000L324.8 630.3 25 381.6 421 348.7 575 0 729 348.7 1125 381.6 825.3 630.3 914.6 1000 575 803.9 235.4 1000Z",
+        "width": 1150
+      },
+      "search": ["star"]
     }
   ]
 }
