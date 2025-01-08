@@ -16,12 +16,12 @@ const PlotLineDetailBanner = () => {
   return (
     <div className="relative flex h-[50vh] w-full flex-col items-center justify-between border-[1px_solid_#566668] lg:h-screen">
       <div className="relative z-10 mt-auto h-[128px] w-[128px] lg:h-[350px] lg:w-[350px]">
-        <Image src={logoDetail} alt="PlotLine-item" fill objectFit="contain" />
+        <Image src={logoDetail} alt="plotline-item" fill objectFit="contain" />
       </div>
       <div className="absolute z-0 h-full w-full">
         <Image
           src={backgroundDetail}
-          alt="PlotLine-item-background"
+          alt="plotline-item-background"
           layout="fill"
           objectFit="cover"
           quality={100}
