@@ -15,7 +15,7 @@ export const getGiftboxStatus = async (userAddress: string, token: string) => {
 export const getGiftboxHistory = async ({
   limit = 10,
   offset = 0,
-  sort = "-createdAt",
+  sort = "-updatedAt",
   userAddress,
   token,
   includeDeleted = true,
