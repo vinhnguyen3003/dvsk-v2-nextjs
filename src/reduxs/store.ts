@@ -15,6 +15,7 @@ import CharacterSlice from "./CharacterSlice";
 import WalletConnectSlice from "./WalletConnectSlice";
 import MarketPlaceSlice from "./MarketPlaceSlice";
 import GiftboxSlice from "./GiftboxSlice";
+import NftSlice from "./NftSlice";
 
 const persistConfig = {
   key: "root",
@@ -27,6 +28,7 @@ const rootReducer = combineReducers({
   walletConnect: WalletConnectSlice,
   marketPlace: MarketPlaceSlice,
   giftbox: GiftboxSlice,
+  nft: NftSlice,
 });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
