@@ -1,6 +1,7 @@
 import { VIE_CHAR_MAP } from "@/constants/commons";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { onlyNumberAndDot } from "./regex";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -48,4 +49,9 @@ export const generateUUID = () => {
   ).join("");
   const uniquePart = Math.random().toString(36).substring(2, 8);
   return `id-${timestamp}-${randomValues}-${uniquePart}`;
+};
+
+export const isNumberAndDot = (value: string): boolean => {
+  if (!value) return false;
+  return onlyNumberAndDot.test(value);
 };

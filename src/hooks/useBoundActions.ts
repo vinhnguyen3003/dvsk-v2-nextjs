@@ -9,6 +9,11 @@ import {
   clearWalletConnectProps,
   setWalletConnectProps,
 } from "@/reduxs/WalletConnectSlice";
+import {
+  clearMarketPlaceProps,
+  setMarketPlaceProps,
+} from "@/reduxs/MarketPlaceSlice";
+import { clearGiftboxProps, setGiftboxProps } from "@/reduxs/GiftboxSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -26,6 +31,14 @@ export const useBoundActions = () => {
       // Wallet Conenct
       setWalletConnectProps,
       clearWalletConnectProps,
+
+      //Market Place
+      setMarketPlaceProps,
+      clearMarketPlaceProps,
+
+      //Giftbox
+      setGiftboxProps,
+      clearGiftboxProps,
     },
     dispatch,
   );

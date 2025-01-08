@@ -1,15 +1,17 @@
 import React from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 
 const GiftClaimBtn = () => {
   return (
-    <Button
-      variant="outline"
-      size="auto"
-      className="mx-auto w-full md:w-fit md:min-w-[180px]"
+    <Link
+      href="/giftbox"
+      className="mx-auto inline-block w-full md:w-fit md:min-w-[180px]"
     >
-      Đổi quà
-    </Button>
+      <Button variant="outline" size="auto" className="w-full">
+        Đổi quà
+      </Button>
+    </Link>
   );
 };
 
