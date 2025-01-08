@@ -1,22 +1,183 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { useAccount } from "wagmi";
+import { useReCaptcha } from "next-recaptcha-v3";
 import { Button } from "@/components/ui/Button";
 import { useAppSelector } from "@/hooks/store";
+import { signMessage } from "@wagmi/core";
+import { config } from "@/wagmi/config";
+import { genBuyGifboxSign, genLockGiftboxSign } from "@/utils/signature";
+import { buyGiftbox, lockGiftbox } from "@/apis/giftbox.api";
+import { setGiftboxProps } from "@/reduxs/GiftboxSlice";
+import { isProduction } from "@/constants/commons";
+import { toast } from "@/hooks/useToast";
+import { parseCurrencyToEToken } from "@/utils/marketPlace";
+import { MarketPlaceCurrency } from "@/types/marketPlace";
+import { DEFAULT_USDT_GIFT_RATE } from "@/constants/marketPlace";
 
 const PurchaseBtn = () => {
+  const { address } = useAccount();
+  const { executeRecaptcha } = useReCaptcha();
+  const [isLoading, setIsLoading] = useState(false);
+
   const selectedGiftbox = useAppSelector(
     (state) => state.giftbox.selectedGiftbox,
   );
+  const selectedCurrency = useAppSelector(
+    (state) => state.giftbox.selectedCurrency,
+  );
+  const myWalletBalance = useAppSelector(
+    (state) => state.giftbox.myWalletBalance,
+  );
+  const lockedGiftbox = useAppSelector((state) => state.giftbox.lockedGiftbox);
+  const wvpcPriceRate = useAppSelector((state) => state.giftbox.wvpcPriceRate);
+
+  const calculateGiftboxPrice = () => {
+    if (!wvpcPriceRate) {
+      return Infinity;
+    }
+    if (selectedCurrency === MarketPlaceCurrency.Usdt) {
+      return DEFAULT_USDT_GIFT_RATE;
+    }
+    return DEFAULT_USDT_GIFT_RATE / wvpcPriceRate;
+  };
+
+  const handleLockGiftbox = async () => {
+    if (!selectedGiftbox) return;
+
+    setIsLoading(true);
+    try {
+      const giftboxPrice = calculateGiftboxPrice();
+      if (myWalletBalance < giftboxPrice) {
+        toast({
+          description: "Số dư không đủ",
+          status: "error",
+        });
+        setIsLoading(false);
+      }
+
+      const signature = await signMessage(config, {
+        account: address,
+        message: genLockGiftboxSign({
+          boxNumber: selectedGiftbox,
+          userAddress: address as string,
+        }),
+      });
+      const token = await executeRecaptcha("form_submit");
+      const data = await lockGiftbox({
+        userAddress: address as string,
+        boxNumber: selectedGiftbox,
+        signature,
+        token,
+      });
+      if (data.success) {
+        toast({
+          description: "Khóa hộp quà thành công",
+          status: "success",
+        });
+        setGiftboxProps({
+          selectedGiftbox: undefined,
+        });
+        await handleBuyGiftbox();
+      }
+    } catch (error) {
+      if (!isProduction) console.log(error);
+      toast({
+        description: "Khóa hộp quà thất bại",
+        status: "error",
+      });
+    }
+    setIsLoading(false);
+  };
+
+  const handleTransfer = async () => {
+    if (!selectedGiftbox) return;
+
+    try {
+      toast({
+        description: "Đang tiến hành thanh toán, vui lòng chờ",
+        isHideCloseToast: true,
+        status: "info",
+      });
+      const transferUsdtResult = { transactionHash: "" };
+
+      if (transferUsdtResult) {
+        const signature = await signMessage(config, {
+          account: address,
+          message: genBuyGifboxSign({
+            boxNumber: selectedGiftbox,
+            userAddress: address as string,
+            txHash: transferUsdtResult.transactionHash,
+          }),
+        });
+        const token = await executeRecaptcha("form_submit");
+
+        const data = await buyGiftbox({
+          userAddress: address as string,
+          boxNumber: selectedGiftbox,
+          signature,
+          amount: String(0),
+          currency: parseCurrencyToEToken(selectedCurrency),
+          token,
+          txHash: transferUsdtResult.transactionHash,
+        });
+
+        if (data.success && data.data.giftboxData) {
+          toast({
+            description: "Mua hộp quà thành công",
+            status: "success",
+          });
+        }
+      }
+    } catch (error) {
+      if (!isProduction) console.log(error);
+    }
+  };
+
+  const handleBuyGiftbox = async () => {
+    setIsLoading(true);
+    try {
+      const giftboxPrice = calculateGiftboxPrice();
+      if (myWalletBalance < giftboxPrice) {
+        toast({
+          description: "Số dư không đủ",
+          status: "error",
+        });
+        setIsLoading(false);
+      }
+
+      await handleTransfer();
+    } catch (error) {
+      if (!isProduction) console.log(error);
+      toast({
+        description: "Mua hộp quà thất bại",
+        status: "error",
+      });
+    }
+    setIsLoading(false);
+  };
+
+  const handleClickButton = () => {
+    if (lockedGiftbox) {
+      handleBuyGiftbox();
+      return;
+    }
+    if (selectedGiftbox) {
+      handleLockGiftbox();
+    }
+  };
 
   return (
     <Button
-      disabled={!selectedGiftbox}
+      loading={isLoading}
+      disabled={!selectedGiftbox || isLoading}
       variant="primary"
       size="auto"
       className="mx-auto w-fit min-w-[180px]"
+      onClick={handleClickButton}
     >
-      Mua
+      {lockedGiftbox ? "Thanh toán" : "Mua"}
     </Button>
   );
 };

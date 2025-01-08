@@ -8,6 +8,9 @@ const initialState: IGiftboxState = {
   selectedCurrency: MarketPlaceCurrency.Usdt,
   selectedGiftbox: undefined,
   giftboxList: [],
+  wvpcPriceRate: 0,
+  giftboxHashInput: "",
+  giftboxNoInput: "",
 };
 
 const slice = createSlice({

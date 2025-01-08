@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronsRight } from "lucide-react";
+import { useAccount } from "wagmi";
 import { signMessage } from "@wagmi/core";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { Button } from "@/components/ui/Button";
@@ -13,7 +14,7 @@ import { genClaimRefRewardSign } from "@/utils/signature";
 import { toast } from "@/hooks/useToast";
 
 const ReferralClaimBtns = () => {
-  const account = "0x5976f44a317cA866420B2d6B715C7390DD41D1a9";
+  const { address } = useAccount();
   const [isClaimLoading, setIsClaimLoading] = useState(false);
   const { executeRecaptcha, loaded } = useReCaptcha();
   const myReferralReward = useAppSelector(
@@ -21,20 +22,20 @@ const ReferralClaimBtns = () => {
   );
 
   const handleClaim = async () => {
-    if (!myReferralReward || !account || !loaded) return;
+    if (!myReferralReward || !address || !loaded) return;
 
     setIsClaimLoading(true);
     try {
       const signature = await signMessage(config, {
-        account,
-        message: genClaimRefRewardSign(account),
+        account: address,
+        message: genClaimRefRewardSign(address),
       });
       const token = await executeRecaptcha("form_submit");
 
       const data = await claimMyReferralReward({
         signature,
         token,
-        userAddress: account,
+        userAddress: address,
       });
 
       if (data.success) {

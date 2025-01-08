@@ -40,3 +40,65 @@ export const getGiftboxHistory = async ({
 
   return data;
 };
+
+export const lockGiftbox = async ({
+  userAddress,
+  sleepTime,
+  boxNumber,
+  signature,
+  token,
+}: {
+  userAddress: string;
+  sleepTime?: number;
+  boxNumber: number;
+  signature: string;
+  token: string;
+}) => {
+  const { data } = await restConnector().post(
+    "/giftboxes/lock",
+    {
+      userAddress,
+      sleepTime,
+      boxNumber,
+      signature,
+      token,
+    },
+    genCaptchaHeader(token),
+  );
+  return data;
+};
+
+export const buyGiftbox = async ({
+  userAddress,
+  sleepTime,
+  boxNumber,
+  signature,
+  amount,
+  currency,
+  token,
+  txHash,
+}: {
+  userAddress: string;
+  sleepTime?: number;
+  boxNumber: number;
+  signature: string;
+  amount: string;
+  currency: string;
+  token: string;
+  txHash: string;
+}) => {
+  const { data } = await restConnector().post(
+    "/giftboxes/buy",
+    {
+      userAddress,
+      sleepTime,
+      boxNumber,
+      signature,
+      amount,
+      currency,
+      txHash,
+    },
+    genCaptchaHeader(token),
+  );
+  return data;
+};

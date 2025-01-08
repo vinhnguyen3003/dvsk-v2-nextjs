@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { formatUnits } from "viem";
 import { useAccount } from "wagmi";
+import axios from "axios";
 import { getBalance } from "@wagmi/core";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { isProduction } from "@/constants/commons";
@@ -16,6 +17,7 @@ import {
 } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
+import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
 
 const HandleDataLayout = () => {
   const { setGiftboxProps } = useBoundActions();
@@ -24,6 +26,20 @@ const HandleDataLayout = () => {
   const selectedCurrency = useAppSelector(
     (state) => state.giftbox.selectedCurrency,
   );
+
+  const handleGetWvpcPriceRate = async () => {
+    try {
+      const data = await axios.get(URL_GET_WVPC_PRICE_RATE);
+
+      if (data.status) {
+        setGiftboxProps({
+          wvpcPriceRate: data.data.summary.usd_price_latest,
+        });
+      }
+    } catch (error) {
+      if (!isProduction) console.log(error);
+    }
+  };
 
   const handleGetGiftboxStatus = async () => {
     try {
@@ -71,6 +87,10 @@ const HandleDataLayout = () => {
 
     handleGetGiftboxStatus();
   }, [address, loaded]);
+
+  useEffect(() => {
+    handleGetWvpcPriceRate();
+  }, []);
 
   return null;
 };

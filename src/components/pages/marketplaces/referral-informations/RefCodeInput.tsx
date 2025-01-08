@@ -3,6 +3,7 @@
 import React, { ChangeEvent, useState } from "react";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { Loader2 } from "lucide-react";
+import { useAccount } from "wagmi";
 import { Input } from "@/components/ui/Input";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useAppSelector } from "@/hooks/store";
@@ -13,7 +14,7 @@ import { applyReferralCode } from "@/apis/marketPlace.api";
 import { ERROR_MESSAGE } from "@/constants/message";
 
 const RefCodeInput = () => {
-  const account = "0x5976f44a317cA866420B2d6B715C7390DD41D1a9";
+  const { address } = useAccount();
   const [isApplyLoading, setIsApplyLoading] = useState(false);
   const { executeRecaptcha, loaded } = useReCaptcha();
   const { setMarketPlaceProps } = useBoundActions();
@@ -25,14 +26,14 @@ const RefCodeInput = () => {
   };
 
   const handleApplyRefCode = async () => {
-    if (!refCodeInp || !account || !loaded) return;
+    if (!refCodeInp || !address || !loaded) return;
 
     setIsApplyLoading(true);
     try {
       const token = await executeRecaptcha("form_submit");
 
       const data = await applyReferralCode({
-        userId: account,
+        userId: address,
         token,
         referrerCode: refCodeInp,
       });

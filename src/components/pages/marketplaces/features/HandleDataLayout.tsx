@@ -38,7 +38,7 @@ const HandleDataLayout = () => {
         });
       }
     } catch (error) {
-      console.log(error);
+      if (!isProduction) console.log(error);
     }
   };
 

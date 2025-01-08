@@ -7,6 +7,9 @@ export interface IGiftboxState {
   selectedGiftbox?: number;
   giftboxList: Array<number>;
   lockedGiftbox?: IGiftboxItem;
+  wvpcPriceRate: number;
+  giftboxNoInput: string;
+  giftboxHashInput: string;
 }
 
 export interface IGiftboxForData {
@@ -16,6 +19,9 @@ export interface IGiftboxForData {
   selectedGiftbox?: number;
   giftboxList?: Array<number>;
   lockedGiftbox?: IGiftboxItem;
+  wvpcPriceRate?: number;
+  giftboxNoInput?: string;
+  giftboxHashInput?: string;
 }
 
 export interface IGiftboxData {
