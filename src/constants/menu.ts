@@ -5,9 +5,9 @@ export const NAV_MENU = [
     link: "/home",
   },
   {
-    name: "story",
+    name: "plotline",
     label: "Cốt truyện",
-    link: "/story",
+    link: "/plotline",
   },
   {
     name: "marketPlace",
