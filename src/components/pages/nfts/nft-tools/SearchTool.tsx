@@ -1,8 +1,7 @@
-import { ChangeEvent, useEffect } from "react";
-
+import React, { ChangeEvent, useEffect } from "react";
 import { Input } from "@/components/ui/Input";
-import { useBoundActions } from "@/hooks/useBoundActions";
 import { debounce } from "@/utils";
+import { useBoundActions } from "@/hooks/useBoundActions";
 
 const SearchTool = () => {
   const { setNftProps } = useBoundActions();

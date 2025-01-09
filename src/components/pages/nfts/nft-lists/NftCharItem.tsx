@@ -38,7 +38,7 @@ const NftCharItem = ({
         alt="character"
         width={400}
         height={640}
-        className="absolute top-1/4 z-20 h-[500px] w-[400px] object-contain"
+        className="absolute top-1/4 z-20 w-full object-contain"
       />
 
       <div className="absolute bottom-0 left-0 z-30 h-3/5 w-full bg-gradient-to-b from-[#3065BA00] to-[#082C66]" />
