@@ -52,3 +52,13 @@ export const formatHash = (hash: string, jump = 10) => {
     hash.length,
   )}`;
 };
+
+export const formatContentWithEllipsis = (content: string, limit = 100) => {
+  if (!content) return "";
+  const dots = "...";
+  if (content.length > limit) {
+    content = content.substring(0, limit) + dots;
+  }
+
+  return content;
+};

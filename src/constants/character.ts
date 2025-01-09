@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import { StarFilterType } from "@/types/character";
 
 export const StarFilterList = [
@@ -18,6 +19,7 @@ export const StarFilterList = [
     value: StarFilterType.Three,
   },
 ];
+
 export const CHARACTER_LIST = [
   {
     id: "1",
@@ -78,6 +80,7 @@ export const CHARACTER_LIST = [
         'Tây Quang Thành nằm ở vùng biên giới phía tây của vương quốc, được bao quanh bởi những dãy núi hiểm trở và các con sông lớn tạo thành phòng tuyến tự nhiên. Tây Quang Thành được xây dựng như một pháo đài trọng yếu để bảo vệ vùng biên cương khỏi các cuộc xâm lược từ phương Tây. Trải qua hàng thế kỷ, nơi đây không chỉ là một trung tâm quân sự mà còn trở thành biểu tượng của sự hòa hợp và phát triển giữa các dân tộc nhờ vị trí giao thương chiến lược. Thành phố này cũng nổi tiếng với các lễ hội ánh sáng, nơi hàng ngàn đèn lồng được thắp sáng, tượng trưng cho lòng trung nghĩa và sức sống của thành. Tây Quang Thành đã từng đứng vững qua nhiều cuộc tấn công lớn, nổi bật nhất là trận "Tây Quang Phản Kích." Đây là thời khắc mà thành phố chứng minh được sự bất khuất và lòng đoàn kết của người dân, khiến danh tiếng "thành bất khả xâm phạm" lan xa khắp nơi. Tây Quang Thành không chỉ là một pháo đài kiên cố mà còn là biểu tượng của lòng trung thành, ánh sáng hy vọng, và sự hòa hợp văn hóa giữa các dân tộc vùng biên cương.',
       image: "flag-sample.png",
     },
+    quantity: 0,
   },
   {
     id: "2",
@@ -137,6 +140,7 @@ export const CHARACTER_LIST = [
         'Tây Quang Thành nằm ở vùng biên giới phía tây của vương quốc, được bao quanh bởi những dãy núi hiểm trở và các con sông lớn tạo thành phòng tuyến tự nhiên. Tây Quang Thành được xây dựng như một pháo đài trọng yếu để bảo vệ vùng biên cương khỏi các cuộc xâm lược từ phương Tây. Trải qua hàng thế kỷ, nơi đây không chỉ là một trung tâm quân sự mà còn trở thành biểu tượng của sự hòa hợp và phát triển giữa các dân tộc nhờ vị trí giao thương chiến lược. Thành phố này cũng nổi tiếng với các lễ hội ánh sáng, nơi hàng ngàn đèn lồng được thắp sáng, tượng trưng cho lòng trung nghĩa và sức sống của thành. Tây Quang Thành đã từng đứng vững qua nhiều cuộc tấn công lớn, nổi bật nhất là trận "Tây Quang Phản Kích." Đây là thời khắc mà thành phố chứng minh được sự bất khuất và lòng đoàn kết của người dân, khiến danh tiếng "thành bất khả xâm phạm" lan xa khắp nơi. Tây Quang Thành không chỉ là một pháo đài kiên cố mà còn là biểu tượng của lòng trung thành, ánh sáng hy vọng, và sự hòa hợp văn hóa giữa các dân tộc vùng biên cương.',
       image: "skill-sample.png",
     },
+    quantity: 0,
   },
   {
     id: "3",
@@ -196,5 +200,126 @@ export const CHARACTER_LIST = [
         'Hỏa Phượng Thành nằm ở trung tâm một vùng đồng bằng lửa, được bao quanh bởi các mạch núi lửa ngầm hoạt động âm ỉ. Nơi đây nổi tiếng với khí hậu khô cằn, mặt đất đỏ rực và những dải dung nham chảy qua các khe núi, tạo thành cảnh sắc huyền ảo nhưng cũng đầy nguy hiểm. Thành phố được xây dựng với những tòa tháp lửa cao chót vót, mang phong cách kiến trúc rực rỡ, sử dụng đá bazan và pha lê lửa đặc trưng. Tên gọi "Hỏa Phượng Thành" bắt nguồn từ truyền thuyết về Phượng Hoàng Lửa – sinh vật thần thoại biểu tượng cho sự tái sinh và bất khuất. Theo truyền thuyết, Phượng Hoàng đã từng hy sinh để bảo vệ vùng đất khỏi một thảm họa thiên nhiên, và từ đó linh hồn của nó hòa quyện vào ngọn lửa bất diệt, trở thành sức mạnh bảo vệ thành phố. Hỏa Phượng Thành là trung tâm khai thác khoáng sản quý hiếm, đặc biệt là hồng ngọc lửa và pha lê dung nham, những vật liệu chỉ tìm thấy trong lòng đất nóng bỏng của vùng này. Nền kinh tế của thành phố dựa vào việc trao đổi các tài nguyên độc đáo và sản xuất vũ khí từ thép lửa. Văn hóa Hỏa Phượng Thành gắn liền với sự mạnh mẽ, ý chí vươn lên từ nghịch cảnh. Lễ hội Phượng Hoàng Tái Sinh là sự kiện quan trọng nhất trong năm, khi người dân thắp sáng hàng ngàn ngọn lửa và trình diễn điệu múa Phượng Hoàng để tôn vinh sự sống và hy vọng.',
       image: "flag-sample.png",
     },
+    quantity: 0,
+  },
+  {
+    id: "4",
+    name: "Lý Nam",
+    level: 5,
+    biography:
+      "Sinh ra và lớn lên ở vùng đất Thần Long Thành địa linh nhân kiệt, Lý Nam là một thiếu niên tài hoa vang xa, được người dân nơi đây ca tụng là Trí Tuệ Thần Long. Ba tuổi biết đọc, năm tuổi biết viết, mười tuổi đã trở thành trí giả nức tiếng gần xa. Ông là một nhà ngoại giao tài ba, thông thạo sử dụng các thứ tiếng, tương truyền ông đã sử dụng một bộ ký tự duy nhất có thể ghi lại lời sấm truyền của Thần Long trên ngọc rồng. Hơn nữa ông còn là người am hiểu văn hóa của các thành lân cận. Trí tuệ ngút trời, tấm lòng thương dân nhân hậu, Lý Nam trở thành vị thành chủ trẻ tuổi nhất, dẫn dắt thành trì của mình phát triển mạnh mẽ mọi phương diện: Kinh tế, khoa học kỹ thuật, quân sự, ghi danh vào lịch sử với hàng loạt phát minh hữu ích cho nhân loại và sức mạnh khủng khiếp của đội quân máy móc do ông tạo ra.",
+    model: "LyNam.png",
+    skills: [
+      {
+        name: "Ngọn lửa sinh mệnh",
+        description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Thiêu đối sinh mệnh",
+        description:
+          "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Khiên dung nham",
+        description:
+          "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Khéo tay hay làm",
+        description:
+          "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Kẻ báo thù",
+        description:
+          "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
+        image: "skill-sample.png",
+      },
+    ],
+    legion: [
+      {
+        name: "Kỵ binh",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Cung binh",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Hỏa pháo",
+        image: "skill-sample.png",
+      },
+    ],
+    castle: {
+      name: "Thần Long Thành",
+      description:
+        'Thần Long Thành nằm ở trung tâm một vùng đồng bằng lửa, được bao quanh bởi các mạch núi lửa ngầm hoạt động âm ỉ. Nơi đây nổi tiếng với khí hậu khô cằn, mặt đất đỏ rực và những dải dung nham chảy qua các khe núi, tạo thành cảnh sắc huyền ảo nhưng cũng đầy nguy hiểm. Thành phố được xây dựng với những tòa tháp lửa cao chót vót, mang phong cách kiến trúc rực rỡ, sử dụng đá bazan và pha lê lửa đặc trưng. Tên gọi "Hỏa Phượng Thành" bắt nguồn từ truyền thuyết về Phượng Hoàng Lửa – sinh vật thần thoại biểu tượng cho sự tái sinh và bất khuất. Theo truyền thuyết, Phượng Hoàng đã từng hy sinh để bảo vệ vùng đất khỏi một thảm họa thiên nhiên, và từ đó linh hồn của nó hòa quyện vào ngọn lửa bất diệt, trở thành sức mạnh bảo vệ thành phố. Hỏa Phượng Thành là trung tâm khai thác khoáng sản quý hiếm, đặc biệt là hồng ngọc lửa và pha lê dung nham, những vật liệu chỉ tìm thấy trong lòng đất nóng bỏng của vùng này. Nền kinh tế của thành phố dựa vào việc trao đổi các tài nguyên độc đáo và sản xuất vũ khí từ thép lửa. Văn hóa Hỏa Phượng Thành gắn liền với sự mạnh mẽ, ý chí vươn lên từ nghịch cảnh. Lễ hội Phượng Hoàng Tái Sinh là sự kiện quan trọng nhất trong năm, khi người dân thắp sáng hàng ngàn ngọn lửa và trình diễn điệu múa Phượng Hoàng để tôn vinh sự sống và hy vọng.',
+      image: "flag-sample.png",
+    },
+    quantity: 0,
+  },
+  {
+    id: "5",
+    name: "Trần Nghĩa Lộ",
+    level: 5,
+    biography:
+      "Trần Nghĩa Lộ cao to vạm vỡ, sức mạnh bạt sơn cửu đỉnh, giọng nói ồm ồm như sấm rền, cánh tay to như gốc cây thô. Thời thơ ấu bất hạnh, mồ côi từ nhỏ, Trần Nghĩa Lộ phải một mình làm việc quần quật từ sáng đến tối. Sau khi bị phát hiện là có thần lực, chàng được đón nhận nhiều hơn, cuộc sống cũng khấm khá hơn. Tuổi trẻ nông nổi, do mâu thuẫn với trai trẻ trong làng, Trần Nghĩa Lộ bị thổ phỉ mê hoặc, trở thành cướp đường. Sức mạnh của chàng khiến băng cướp này trở nên nổi danh, còn chiếm một ngọn núi trong khu vực, tự xưng Sơn Thần Bang. Sau này thần bình từ Thần Long Thành chủ phái đến tiêu diệt thổ phỉ, thấy Trần Nghĩa Lộ sức mạnh kinh người, còn giữ được bản tâm lương thiện, liền đưa chàng về chủ thành, giao cho lão binh nuôi dạy. Trần Nghĩa Lộ nhập ngũ muộn khi đã quá hai tư tuổi, nhưng nhờ tính tình hào sảng, thần lực trời sinh, ông nhanh chóng trưởng thành, hòa nhập, trở thành một vị tướng quân vĩ đại bảo hộ cho con dân Thần Long Thành.",
+    model: "TranNghiaLo.png",
+    skills: [
+      {
+        name: "Ngọn lửa sinh mệnh",
+        description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Thiêu đối sinh mệnh",
+        description:
+          "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Khiên dung nham",
+        description:
+          "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Khéo tay hay làm",
+        description:
+          "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Kẻ báo thù",
+        description:
+          "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
+        image: "skill-sample.png",
+      },
+    ],
+    legion: [
+      {
+        name: "Kỵ binh",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Cung binh",
+        image: "skill-sample.png",
+      },
+      {
+        name: "Hỏa pháo",
+        image: "skill-sample.png",
+      },
+    ],
+    castle: {
+      name: "Tây Quang Thành",
+      description:
+        'Tây Quang Thành nằm ở vùng biên giới phía tây của vương quốc, được bao quanh bởi những dãy núi hiểm trở và các con sông lớn tạo thành phòng tuyến tự nhiên. Tây Quang Thành được xây dựng như một pháo đài trọng yếu để bảo vệ vùng biên cương khỏi các cuộc xâm lược từ phương Tây. Trải qua hàng thế kỷ, nơi đây không chỉ là một trung tâm quân sự mà còn trở thành biểu tượng của sự hòa hợp và phát triển giữa các dân tộc nhờ vị trí giao thương chiến lược. Thành phố này cũng nổi tiếng với các lễ hội ánh sáng, nơi hàng ngàn đèn lồng được thắp sáng, tượng trưng cho lòng trung nghĩa và sức sống của thành. Tây Quang Thành đã từng đứng vững qua nhiều cuộc tấn công lớn, nổi bật nhất là trận "Tây Quang Phản Kích." Đây là thời khắc mà thành phố chứng minh được sự bất khuất và lòng đoàn kết của người dân, khiến danh tiếng "thành bất khả xâm phạm" lan xa khắp nơi. Tây Quang Thành không chỉ là một pháo đài kiên cố mà còn là biểu tượng của lòng trung thành, ánh sáng hy vọng, và sự hòa hợp văn hóa giữa các dân tộc vùng biên cương.',
+      image: "flag-sample.png",
+    },
+    quantity: 0,
   },
 ];

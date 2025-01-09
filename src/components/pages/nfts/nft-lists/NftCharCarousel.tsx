@@ -1,40 +1,155 @@
+import { readContract } from "@wagmi/core";
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useAccount } from "wagmi";
 
 import {
   Carousel,
+  CarouselApi,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/Carousel";
+import { CHARACTER_LIST } from "@/constants/character";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { FUNCTION_NAME } from "@/constants/web3";
+import { useAppSelector } from "@/hooks/store";
+import { useBoundActions } from "@/hooks/useBoundActions";
+import { StarFilterType } from "@/types/character";
+import { INftItem } from "@/types/nft";
+import { cn, convertVIEtaENG } from "@/utils";
+import nftAbi from "@/wagmi/abis/nftAbi.json";
+import { config } from "@/wagmi/config";
 import NftCharItem from "./NftCharItem";
 
+export const ADDRESS_TOKEN = process.env
+  .NEXT_PUBLIC_NFT_ADDRESS as `0x${string}`;
+
 const NftCharCarousel = () => {
+  const { setNftProps } = useBoundActions();
+  const [originNftList, setOriginNftList] = useState<INftItem[]>([]);
+  const listNftOwn = useAppSelector((state) => state.nft.listNftOwn);
+  const currentIndex = useAppSelector((state) => state.nft.currentIndexChar);
+  const starFilterValue = useAppSelector((state) => state.nft.starFilterValue);
+  const searchKeyword = useAppSelector((state) => state.nft.searchKeyword);
+  const { address } = useAccount();
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const prevButtonRef = useRef<HTMLButtonElement>(null);
+
+  const [api, setApi] = useState<CarouselApi>();
+
+  useEffect(() => {
+    if (!api) {
+      return;
+    }
+
+    api.on("select", () => {
+      let indexChar = api.selectedScrollSnap();
+      if (indexChar >= listNftOwn.length - 1) {
+        indexChar = 0;
+      } else {
+        indexChar = indexChar + 1;
+      }
+      setNftProps({ currentIndexChar: indexChar });
+    });
+  }, [api, listNftOwn]);
+
   const handleTriggerNextButton = () => {
     if (nextButtonRef.current) {
       nextButtonRef.current.click();
     }
+    setNftProps({
+      currentIndexChar:
+        currentIndex === listNftOwn.length - 1 ? 0 : currentIndex + 1,
+    });
   };
+
   const handleTriggerPrevButton = () => {
     if (prevButtonRef.current) {
       prevButtonRef.current.click();
     }
+    setNftProps({
+      currentIndexChar:
+        currentIndex === 0 ? listNftOwn.length - 1 : currentIndex - 1,
+    });
   };
 
-  const listNft = [
-    { nftChar: <NftCharItem level={3} name="ngô thành" /> },
-    { nftChar: <NftCharItem level={4} name="lưu quang" /> },
-    { nftChar: <NftCharItem level={5} name="ngô lực" /> },
-    { nftChar: <NftCharItem level={4} name="lưu quang" /> },
-    { nftChar: <NftCharItem level={3} name="ngô thành" /> },
-    { nftChar: <NftCharItem level={5} name="ngô lực" /> },
-    { nftChar: <NftCharItem level={3} name="ngô thành" /> },
-    { nftChar: <NftCharItem level={3} name="ngô thành" /> },
-  ];
+  const fetchUserNFT = async () => {
+    const listBalanceOfUserNft = await Promise.all(
+      CHARACTER_LIST.map((item) => {
+        return readContract(config, {
+          abi: nftAbi,
+          address: ADDRESS_TOKEN,
+          functionName: FUNCTION_NAME.BALANCE_OF,
+          args: [address, item.id],
+        });
+      }),
+    );
+
+    const updateCharacterList = listBalanceOfUserNft.map((quantity, index) => {
+      return { ...CHARACTER_LIST[index], quantity: Number(quantity) };
+    });
+
+    const getCharacterListOwn = updateCharacterList.filter(
+      (item) => item.quantity !== 0,
+    );
+
+    let indexChar = 0;
+    if (getCharacterListOwn.length <= 2) {
+      indexChar = 0;
+    } else {
+      indexChar = 1;
+    }
+
+    setNftProps({
+      listNftOwn: getCharacterListOwn,
+      currentIndexChar: indexChar,
+    });
+    setOriginNftList(getCharacterListOwn);
+  };
+
+  useEffect(() => {
+    if (address) {
+      fetchUserNFT();
+    }
+  }, [address]);
+
+  useEffect(() => {
+    const parseSearchKeyword = convertVIEtaENG(
+      searchKeyword.toLocaleLowerCase(),
+    );
+    const newNftList = originNftList?.filter((nft) => {
+      const convertedNftName = convertVIEtaENG(nft.name.toLowerCase());
+      const nftNameCondition = convertedNftName.includes(parseSearchKeyword);
+      const starFilterValueCondition =
+        starFilterValue === StarFilterType.All
+          ? true
+          : nft.level === Number(starFilterValue);
+
+      return nftNameCondition && starFilterValueCondition;
+    });
+
+    let indexChar = 0;
+    if (newNftList && newNftList.length <= 2) {
+      indexChar = 0;
+    } else {
+      indexChar = 1;
+    }
+    setNftProps({
+      currentIndexChar: indexChar,
+      listNftOwn: newNftList,
+    });
+  }, [searchKeyword, starFilterValue]);
+
+  const renderBasisCarouse = useMemo(() => {
+    if (listNftOwn.length === 2) {
+      return "lg:basis-1/2";
+    } else if (listNftOwn.length >= 3) {
+      return "lg:basis-1/3";
+    }
+    return "";
+  }, [listNftOwn]);
 
   return (
     <div className="relative w-full">
@@ -43,13 +158,25 @@ const NftCharCarousel = () => {
           align: "start",
           loop: true,
         }}
-        className="container px-8 md:px-16 xl:px-32"
+        setApi={setApi}
+        className="container px-8 xl:px-32"
       >
-        <CarouselContent>
-          {listNft.map((item, index) => {
+        <CarouselContent className="items-center">
+          {listNftOwn?.map((item, index) => {
+            const isCenter = currentIndex === index;
             return (
-              <CarouselItem key={index} className="lg:basis-1/3">
-                {item.nftChar}
+              <CarouselItem
+                key={index}
+                className={cn(
+                  renderBasisCarouse,
+                  "flex h-[500px] items-center justify-center lg:h-[700px] xl:pl-8",
+                )}
+              >
+                <NftCharItem
+                  isCenter={isCenter}
+                  level={item.level}
+                  name={item.name}
+                />
               </CarouselItem>
             );
           })}
@@ -57,30 +184,35 @@ const NftCharCarousel = () => {
         <CarouselPrevious className="hidden" ref={prevButtonRef} />
         <CarouselNext className="hidden" ref={nextButtonRef} />
       </Carousel>
-      <div
-        onClick={handleTriggerPrevButton}
-        className="absolute left-0 top-1/2 z-50 -translate-y-1/2 cursor-pointer"
-      >
-        <Image
-          alt="action-carousel"
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/home/home-carousel-left-arrow.png`}
-          width={74}
-          height={147}
-          className="h-[76px] w-[38px] md:h-[147px] md:w-[74px]"
-        />
-      </div>
-      <div
-        onClick={handleTriggerNextButton}
-        className="absolute right-0 top-1/2 z-50 -translate-y-1/2 cursor-pointer"
-      >
-        <Image
-          alt="action-carousel"
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/home/home-carousel-right-arrow.png`}
-          width={74}
-          height={147}
-          className="h-[76px] w-[38px] md:h-[147px] md:w-[74px]"
-        />
-      </div>
+
+      {listNftOwn.length !== 0 && (
+        <>
+          <div
+            onClick={handleTriggerPrevButton}
+            className="absolute left-0 top-1/2 z-50 -translate-y-1/2 cursor-pointer"
+          >
+            <Image
+              alt="action-carousel"
+              src={`${GET_STATIC_IMAGE_URL}/assets/images/home/home-carousel-left-arrow.png`}
+              width={74}
+              height={147}
+              className="h-[76px] w-[38px] md:h-[147px] md:w-[74px]"
+            />
+          </div>
+          <div
+            onClick={handleTriggerNextButton}
+            className="absolute right-0 top-1/2 z-50 -translate-y-1/2 cursor-pointer"
+          >
+            <Image
+              alt="action-carousel"
+              src={`${GET_STATIC_IMAGE_URL}/assets/images/home/home-carousel-right-arrow.png`}
+              width={74}
+              height={147}
+              className="h-[76px] w-[38px] md:h-[147px] md:w-[74px]"
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 };
