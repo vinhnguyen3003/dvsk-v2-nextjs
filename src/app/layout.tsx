@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  icons: `${GET_STATIC_IMAGE_URL}/assets/images/logo.png`,
 };
 
 export default function RootLayout({

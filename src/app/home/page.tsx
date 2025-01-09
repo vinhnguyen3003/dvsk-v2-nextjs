@@ -1,4 +1,3 @@
-import HomeDesktopFlag from "@/components/pages/homes/HomeDesktopFlag";
 import HomeBanner from "@/components/pages/homes/home-banners/HomeBanner";
 import HomeCharacters from "@/components/pages/homes/home-characters/HomeCharacters";
 import HomeDevelopmentTeams from "@/components/pages/homes/home-development-teams/HomeDevelopmentTeams";
@@ -16,7 +15,6 @@ const HomePage = () => {
         <HomeRoadmap />
         <HomeDevelopmentTeams />
         <HomePartners />
-        <HomeDesktopFlag />
       </div>
     </div>
   );

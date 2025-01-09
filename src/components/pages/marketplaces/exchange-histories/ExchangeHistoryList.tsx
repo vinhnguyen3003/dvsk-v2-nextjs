@@ -9,8 +9,8 @@ const ExchangeHistoryList = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
   const { address } = useAccount();
   const [historyList, setHistoryList] = useState<Array<IGiftboxItem>>([]);
-  const [total, setTotal] = useState(0);
-  const [page, setPage] = useState<number>(1);
+  const [_, setTotal] = useState(0);
+  const [page] = useState<number>(1);
 
   const handleGetGiftboxHistory = async () => {
     try {

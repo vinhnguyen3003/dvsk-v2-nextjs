@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/Carousel";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import HomeCharacterContent from "./home-character-contents/HomeCharacterContent";
+import { CHARACTER_LIST } from "@/constants/character";
 
 const HomeCharacters = () => {
   const nextButtonRef = useRef<HTMLButtonElement>(null);
@@ -65,21 +66,13 @@ const HomeCharacters = () => {
           }}
         >
           <CarouselContent>
-            <CarouselItem>
-              <HomeCharacterContent />
-            </CarouselItem>
-            <CarouselItem>
-              <HomeCharacterContent />
-            </CarouselItem>
-            <CarouselItem>
-              <HomeCharacterContent />
-            </CarouselItem>
-            <CarouselItem>
-              <HomeCharacterContent />
-            </CarouselItem>
-            <CarouselItem>
-              <HomeCharacterContent />
-            </CarouselItem>
+            {CHARACTER_LIST.map((character) => {
+              return (
+                <CarouselItem key={character.id}>
+                  <HomeCharacterContent character={character} />
+                </CarouselItem>
+              );
+            })}
           </CarouselContent>
           <CarouselPrevious className="hidden" ref={prevButtonRef} />
           <CarouselNext className="hidden" ref={nextButtonRef} />
