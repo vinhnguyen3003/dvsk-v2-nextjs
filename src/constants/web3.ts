@@ -43,3 +43,8 @@ export const CONTRACT_ADDRESS = {
     [E_NETWORK_ID.BSC_TESTNET]: process.env.NEXT_PUBLIC_NFT_ADDRESS,
   },
 };
+
+export const FUNCTION_NAME = {
+  TRANSFER: "transfer",
+};
+export const MINIMUM_TX_CONFIRMATION = 6;

@@ -14,7 +14,7 @@ const AmountGiftboxStatistic = () => {
       <span className="text-xl md:text-2xl">Đã mua</span>
       {address ? (
         <span className="font-bold">
-          {giftboxData?.userGiftbox.completed.length || 0}/5
+          {giftboxData?.userGiftbox?.completed.length || 0}/5
         </span>
       ) : (
         <ConnectWalletBtn />
