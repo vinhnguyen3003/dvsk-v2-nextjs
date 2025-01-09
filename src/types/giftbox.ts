@@ -10,6 +10,9 @@ export interface IGiftboxState {
   wvpcPriceRate: number;
   giftboxNoInput: string;
   giftboxHashInput: string;
+  triggerReloadGiftboxData: string;
+  isShowNftDialog: boolean;
+  nftDialogData?: INftDialogDataItem;
 }
 
 export interface IGiftboxForData {
@@ -22,6 +25,9 @@ export interface IGiftboxForData {
   wvpcPriceRate?: number;
   giftboxNoInput?: string;
   giftboxHashInput?: string;
+  triggerReloadGiftboxData?: string;
+  isShowNftDialog?: boolean;
+  nftDialogData?: INftDialogDataItem;
 }
 
 export interface IGiftboxData {
@@ -55,6 +61,20 @@ export interface IGiftboxDataItem {
   metadata: IGiftboxMetadataItem;
   tokenAddress: string;
   quantity?: number;
+}
+
+export interface INftDialogDataItem {
+  giftboxData: {
+    metadata: {
+      description: string;
+      image: string;
+      name: string;
+    };
+    rarity: string;
+    tokenAddress: string;
+    tokenId: number;
+  };
+  refCode: string;
 }
 
 interface IGiftboxMetadataItem {

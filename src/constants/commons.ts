@@ -86,3 +86,5 @@ export const TOAST_STATUS = {
   INFO: "info",
   MESSAGE: "message",
 };
+
+export const GIFTBOX_CLOCKED_COUNTDOWN_TIME = 5 * 60 * 1000;

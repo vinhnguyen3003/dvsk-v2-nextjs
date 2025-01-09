@@ -25,14 +25,16 @@ const PurchaseInfo = () => {
         alt="gift"
         width={100}
         height={100}
-        className="mx-auto mt-2 h-16 w-16 md:h-24 md:w-24"
+        className="mx-auto mt-2 h-14 w-14 md:h-24 md:w-24"
       />
       {giftboxDisplay ? (
-        <span className="text-2xl text-[#000500]">
+        <span className="text-lg text-[#000500] md:text-2xl">
           Hộp quà số: {giftboxDisplay}
         </span>
       ) : (
-        <span className="text-2xl text-[#000500]">Vui lòng chọn hộp quà</span>
+        <span className="text-lg text-[#000500] md:text-2xl">
+          Vui lòng chọn hộp quà
+        </span>
       )}
     </>
   );

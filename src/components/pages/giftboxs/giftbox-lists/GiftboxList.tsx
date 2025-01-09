@@ -7,6 +7,7 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { cn } from "@/utils";
+import { toast } from "@/hooks/useToast";
 
 const GiftboxList = () => {
   const { setWalletConnectProps, setGiftboxProps } = useBoundActions();
@@ -40,7 +41,8 @@ const GiftboxList = () => {
   const checkDisableGiftbox = (value: number) => {
     return (
       !address ||
-      giftboxData?.giftboxStatuses.locked.includes(value) ||
+      (giftboxData?.giftboxStatuses.locked.includes(value) &&
+        lockedGiftbox?.id !== value) ||
       giftboxData?.giftboxStatuses.completed.includes(value)
     );
   };
@@ -51,11 +53,16 @@ const GiftboxList = () => {
       return;
     }
 
-    if (
-      lockedGiftbox ||
-      !giftboxData?.giftboxStatuses.available.includes(value)
-    )
+    if (!giftboxData?.giftboxStatuses.available.includes(value)) return;
+
+    if (lockedGiftbox) {
+      toast({
+        description: "Vui lòng xử lí hộp quà đang khóa",
+        status: "info",
+      });
       return;
+    }
+
     setGiftboxProps({
       selectedGiftbox: value,
     });
@@ -69,9 +76,14 @@ const GiftboxList = () => {
       );
       setGiftboxProps({ giftboxList: newGiftboxList });
     }
-    if (giftboxData?.userGiftbox.locked) {
+    if (giftboxData?.userGiftbox?.locked) {
       setGiftboxProps({
         lockedGiftbox: giftboxData.userGiftbox.locked,
+        selectedGiftbox: giftboxData.userGiftbox.locked?.id,
+      });
+    } else {
+      setGiftboxProps({
+        lockedGiftbox: undefined,
       });
     }
   }, [giftboxData]);
