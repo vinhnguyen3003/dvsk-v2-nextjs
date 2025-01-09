@@ -55,6 +55,7 @@ const PurchaseBtn = () => {
           status: "error",
         });
         setIsLoading(false);
+        return;
       }
 
       const signature = await signMessage(config, {
@@ -145,6 +146,7 @@ const PurchaseBtn = () => {
           status: "error",
         });
         setIsLoading(false);
+        return;
       }
 
       await handleTransfer();
