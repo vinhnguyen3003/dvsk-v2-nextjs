@@ -1,8 +1,16 @@
 import { IGiftboxForData, IGiftboxState } from "@/types/giftbox";
+import { MarketPlaceCurrency } from "@/types/marketPlace";
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
 const initialState: IGiftboxState = {
   giftboxData: undefined,
+  myWalletBalance: 0,
+  selectedCurrency: MarketPlaceCurrency.Usdt,
+  selectedGiftbox: undefined,
+  giftboxList: [],
+  wvpcPriceRate: 0,
+  giftboxHashInput: "",
+  giftboxNoInput: "",
 };
 
 const slice = createSlice({

@@ -12,6 +12,7 @@ const initialState: IMarketPlaceState = {
   refCodeInp: "",
   myReferralInfo: undefined,
   myReferralReward: 0,
+  myWalletBalance: 0,
 };
 
 const slice = createSlice({
