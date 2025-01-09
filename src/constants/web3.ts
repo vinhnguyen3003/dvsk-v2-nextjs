@@ -16,9 +16,6 @@ export enum E_CONNECTOR_DISPLAY_NAMES {
   UNKNOWN = "unknown",
   INJECTED = "Injected",
 }
-export const FUNCTION_NAME = {
-  BALANCE_OF: "balanceOf",
-};
 
 export const DEFAULT_DECIMAL = 18;
 
@@ -45,4 +42,8 @@ export const CONTRACT_ADDRESS = {
     [E_NETWORK_ID.BSC_MAINNET]: process.env.NEXT_PUBLIC_NFT_ADDRESS,
     [E_NETWORK_ID.BSC_TESTNET]: process.env.NEXT_PUBLIC_NFT_ADDRESS,
   },
+};
+
+export const FUNCTION_NAME = {
+  BALANCE_OF: "balanceOf",
 };
