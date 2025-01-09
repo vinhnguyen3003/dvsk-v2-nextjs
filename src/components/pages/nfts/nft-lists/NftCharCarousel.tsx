@@ -5,6 +5,7 @@ import { useAccount } from "wagmi";
 
 import {
   Carousel,
+  CarouselApi,
   CarouselContent,
   CarouselItem,
   CarouselNext,
@@ -15,12 +16,12 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { FUNCTION_NAME } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { StarFilterType } from "@/types/character";
+import { INftItem } from "@/types/nft";
 import { cn, convertVIEtaENG } from "@/utils";
 import nftAbi from "@/wagmi/abis/nftAbi.json";
 import { config } from "@/wagmi/config";
 import NftCharItem from "./NftCharItem";
-import { StarFilterType } from "@/types/character";
-import { INftItem } from "@/types/nft";
 
 export const ADDRESS_TOKEN = process.env
   .NEXT_PUBLIC_NFT_ADDRESS as `0x${string}`;
@@ -35,6 +36,24 @@ const NftCharCarousel = () => {
   const { address } = useAccount();
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const prevButtonRef = useRef<HTMLButtonElement>(null);
+
+  const [api, setApi] = useState<CarouselApi>();
+
+  useEffect(() => {
+    if (!api) {
+      return;
+    }
+
+    api.on("select", () => {
+      let indexChar = api.selectedScrollSnap();
+      if (indexChar >= listNftOwn.length - 1) {
+        indexChar = 0;
+      } else {
+        indexChar = indexChar + 1;
+      }
+      setNftProps({ currentIndexChar: indexChar });
+    });
+  }, [api, listNftOwn]);
 
   const handleTriggerNextButton = () => {
     if (nextButtonRef.current) {
@@ -139,7 +158,8 @@ const NftCharCarousel = () => {
           align: "start",
           loop: true,
         }}
-        className="container px-8 md:px-16 xl:px-32"
+        setApi={setApi}
+        className="container px-8 xl:px-32"
       >
         <CarouselContent className="items-center">
           {listNftOwn?.map((item, index) => {
@@ -149,7 +169,7 @@ const NftCharCarousel = () => {
                 key={index}
                 className={cn(
                   renderBasisCarouse,
-                  "flex h-[400px] items-center justify-center lg:h-[700px] lg:pl-8",
+                  "flex h-[500px] items-center justify-center lg:h-[700px] xl:pl-8",
                 )}
               >
                 <NftCharItem
