@@ -7,7 +7,7 @@ const FactionInformation = ({ data }: { data: ICastleItem }) => {
   return (
     <div className="mt-12 flex flex-col items-center lg:mt-24 lg:flex-row lg:items-start lg:gap-8">
       <Image
-        src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/flag-sample.png`}
+        src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${data.image}`}
         alt="flag"
         width={440}
         height={360}
