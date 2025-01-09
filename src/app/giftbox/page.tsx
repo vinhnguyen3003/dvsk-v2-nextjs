@@ -1,3 +1,4 @@
+import HandleDataLayout from "@/components/pages/giftboxs/features/HandleDataLayout";
 import Giftbox from "@/components/pages/giftboxs/Giftbox";
 import GiftBoxBackground from "@/components/pages/giftboxs/GiftBoxBackground";
 import NftGiftCardDialog from "@/components/pages/giftboxs/nft-gift-card-dialogs/NftGiftCardDialog";
@@ -11,6 +12,7 @@ export default function GiftboxPage() {
         <Giftbox />
       </div>
       <NftGiftCardDialog />
+      <HandleDataLayout />
     </>
   );
 }

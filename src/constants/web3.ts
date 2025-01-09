@@ -1,10 +1,9 @@
+import { EToken } from "@/types/web3";
 import { isProduction } from "./commons";
 
 export enum E_NETWORK_ID {
   BSC_TESTNET = 97,
   BSC_MAINNET = 56,
-  ETH_TESTNET = 11155111,
-  ETH_MAINNET = 1,
 }
 
 export const CHAIN_ID = isProduction
@@ -19,4 +18,31 @@ export enum E_CONNECTOR_DISPLAY_NAMES {
 }
 export const FUNCTION_NAME = {
   BALANCE_OF: "balanceOf",
+};
+
+export const DEFAULT_DECIMAL = 18;
+
+export const CONTRACT_ADDRESS = {
+  [EToken.USC]: {
+    [E_NETWORK_ID.BSC_MAINNET]: "0x151F5d74823Bd2DBD7e574706474a291Db8CAF95",
+    [E_NETWORK_ID.BSC_TESTNET]: "0xd34BccbB0AE0866d16EAc857a6e5dF9dBD9f97ce",
+  },
+  [EToken.USDT]: {
+    [E_NETWORK_ID.BSC_MAINNET]: "0x55d398326f99059ff775485246999027b3197955",
+    [E_NETWORK_ID.BSC_TESTNET]: "0x70Ac99C98d0123111a4A4A32d44A9a03667Caed1",
+  },
+  [EToken.WVPC]: {
+    [E_NETWORK_ID.BSC_MAINNET]: "0x7497427Eaa9c99D6084eDa6E722ADf5eec8491f8",
+    [E_NETWORK_ID.BSC_TESTNET]: "0xd34BccbB0AE0866d16EAc857a6e5dF9dBD9f97ce",
+  },
+  DVSK: {
+    0: "",
+    [E_NETWORK_ID.BSC_MAINNET]: process.env.NEXT_PUBLIC_DVSK_ADDRESS,
+    [E_NETWORK_ID.BSC_TESTNET]: process.env.NEXT_PUBLIC_DVSK_ADDRESS,
+  },
+  NFT: {
+    0: "",
+    [E_NETWORK_ID.BSC_MAINNET]: process.env.NEXT_PUBLIC_NFT_ADDRESS,
+    [E_NETWORK_ID.BSC_TESTNET]: process.env.NEXT_PUBLIC_NFT_ADDRESS,
+  },
 };

@@ -1,13 +1,49 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useAccount } from "wagmi";
+import { useReCaptcha } from "next-recaptcha-v3";
 import ExchangeHistoryItem from "./ExchangeHistoryItem";
+import { getGiftboxHistory } from "@/apis/giftbox.api";
+import { IGiftboxItem } from "@/types/giftbox";
 
 const ExchangeHistoryList = () => {
+  const { executeRecaptcha, loaded } = useReCaptcha();
+  const { address } = useAccount();
+  const [historyList, setHistoryList] = useState<Array<IGiftboxItem>>([]);
+  const [_, setTotal] = useState(0);
+  const [page] = useState<number>(1);
+
+  const handleGetGiftboxHistory = async () => {
+    try {
+      const token = await executeRecaptcha("form_submit");
+
+      const response = await getGiftboxHistory({
+        userAddress: address as string,
+        token,
+        offset: (page - 1) * 10,
+      });
+      if (response.success) {
+        setHistoryList(response.data.items);
+        setTotal(response.data.totalCount);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    if (!loaded || !address) return;
+
+    handleGetGiftboxHistory();
+  }, [address, loaded, page]);
+
   return (
-    <div className="mt-2 flex flex-col gap-12 md:mt-6 md:gap-5">
-      {new Array(5).fill(null).map((_, index) => (
-        <ExchangeHistoryItem key={index} />
-      ))}
-    </div>
+    <>
+      <div className="mt-2 flex flex-col gap-12 md:mt-6 md:gap-5">
+        {historyList.map((history) => (
+          <ExchangeHistoryItem key={history.id} data={history} />
+        ))}
+      </div>
+    </>
   );
 };
 

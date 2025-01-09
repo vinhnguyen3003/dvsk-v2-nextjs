@@ -5,6 +5,7 @@ export interface IMarketPlaceState {
   refCodeInp: string;
   myReferralInfo?: IMyReferralInfoItem;
   myReferralReward: number;
+  myWalletBalance: number;
 }
 
 export interface IMarketPlaceForData {
@@ -14,6 +15,7 @@ export interface IMarketPlaceForData {
   refCodeInp?: string;
   myReferralInfo?: IMyReferralInfoItem;
   myReferralReward?: number;
+  myWalletBalance?: number;
 }
 
 export interface IMyReferralInfoItem {
