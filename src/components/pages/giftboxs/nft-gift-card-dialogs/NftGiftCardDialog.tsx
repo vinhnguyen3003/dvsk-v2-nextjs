@@ -2,19 +2,32 @@
 
 import React from "react";
 import Image from "next/image";
-import { Dialog, DialogContent } from "@/components/ui/Dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/Dialog";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import NftGiftCardBackground from "./NftGiftCardBackground";
 import NftTagName from "./NftTagName";
 import NftSkill from "./NftSkill";
 import NftCharacter from "./NftCharacter";
 import AddNftBtn from "./AddNftBtn";
+import { useBoundActions } from "@/hooks/useBoundActions";
+import { useAppSelector } from "@/hooks/store";
 
 const NftGiftCardDialog = () => {
-  const handleOpenChange = () => {};
+  const { setGiftboxProps } = useBoundActions();
+
+  const isShowNftDialog = useAppSelector(
+    (state) => state.giftbox.isShowNftDialog,
+  );
+
+  const handleOpenChange = (open: boolean) => {
+    setGiftboxProps({
+      isShowNftDialog: open,
+    });
+  };
 
   return (
-    <Dialog open={false} onOpenChange={handleOpenChange}>
+    <Dialog open={isShowNftDialog} onOpenChange={handleOpenChange}>
+      <DialogTitle />
       <DialogContent
         showCloseButton={false}
         className="max-h-[90vh] max-w-[360px] overflow-hidden rounded-lg p-0 xl:w-[85vw] xl:max-w-[1520px]"
@@ -37,7 +50,10 @@ const NftGiftCardDialog = () => {
         </div>
         <NftCharacter />
         <AddNftBtn />
-        <div className="absolute right-[2%] top-[2%] z-10 cursor-pointer hover:opacity-80">
+        <div
+          className="absolute right-[2%] top-[2%] z-10 cursor-pointer hover:opacity-80"
+          onClick={() => handleOpenChange(false)}
+        >
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/icons/close.svg`}
             alt="close-icon"

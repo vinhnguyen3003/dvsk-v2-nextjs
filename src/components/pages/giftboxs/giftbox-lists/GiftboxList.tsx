@@ -7,6 +7,7 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { cn } from "@/utils";
+import { toast } from "@/hooks/useToast";
 
 const GiftboxList = () => {
   const { setWalletConnectProps, setGiftboxProps } = useBoundActions();
@@ -40,7 +41,8 @@ const GiftboxList = () => {
   const checkDisableGiftbox = (value: number) => {
     return (
       !address ||
-      giftboxData?.giftboxStatuses.locked.includes(value) ||
+      (giftboxData?.giftboxStatuses.locked.includes(value) &&
+        lockedGiftbox?.id !== value) ||
       giftboxData?.giftboxStatuses.completed.includes(value)
     );
   };
@@ -51,11 +53,16 @@ const GiftboxList = () => {
       return;
     }
 
-    if (
-      lockedGiftbox ||
-      !giftboxData?.giftboxStatuses.available.includes(value)
-    )
+    if (!giftboxData?.giftboxStatuses.available.includes(value)) return;
+
+    if (lockedGiftbox) {
+      toast({
+        description: "Vui lòng xử lí hộp quà đang khóa",
+        status: "info",
+      });
       return;
+    }
+
     setGiftboxProps({
       selectedGiftbox: value,
     });
@@ -69,9 +76,14 @@ const GiftboxList = () => {
       );
       setGiftboxProps({ giftboxList: newGiftboxList });
     }
-    if (giftboxData?.userGiftbox.locked) {
+    if (giftboxData?.userGiftbox?.locked) {
       setGiftboxProps({
         lockedGiftbox: giftboxData.userGiftbox.locked,
+        selectedGiftbox: giftboxData.userGiftbox.locked?.id,
+      });
+    } else {
+      setGiftboxProps({
+        lockedGiftbox: undefined,
       });
     }
   }, [giftboxData]);
@@ -81,7 +93,7 @@ const GiftboxList = () => {
       <span className="z-[4] bg-gradient-to-r from-[#D4B658] to-[#CB9A00] bg-clip-text text-center text-xl font-bold leading-snug text-transparent md:text-3xl md:leading-normal">
         Lựa chọn hộp quà mong muốn
       </span>
-      <div className="z-[4] grid h-full w-full grid-cols-5 gap-y-8 md:grid-cols-10">
+      <div className="z-[4] grid h-full w-full select-none grid-cols-5 gap-y-8 md:grid-cols-10">
         {giftboxList.map((value) => (
           <div
             key={value}

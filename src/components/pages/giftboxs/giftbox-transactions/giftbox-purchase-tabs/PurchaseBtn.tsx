@@ -3,21 +3,35 @@
 import React, { useState } from "react";
 import { useAccount } from "wagmi";
 import { useReCaptcha } from "next-recaptcha-v3";
+import { parseUnits } from "viem";
 import { Button } from "@/components/ui/Button";
 import { useAppSelector } from "@/hooks/store";
-import { signMessage } from "@wagmi/core";
+import {
+  signMessage,
+  waitForTransactionReceipt,
+  writeContract,
+} from "@wagmi/core";
 import { config } from "@/wagmi/config";
 import { genBuyGifboxSign, genLockGiftboxSign } from "@/utils/signature";
 import { buyGiftbox, lockGiftbox } from "@/apis/giftbox.api";
-import { setGiftboxProps } from "@/reduxs/GiftboxSlice";
 import { isProduction } from "@/constants/commons";
 import { toast } from "@/hooks/useToast";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
 import { MarketPlaceCurrency } from "@/types/marketPlace";
 import { DEFAULT_USDT_GIFT_RATE } from "@/constants/marketPlace";
+import abiUsdtToken from "@/wagmi/abis/token.json";
+import {
+  CONTRACT_ADDRESS,
+  E_NETWORK_ID,
+  FUNCTION_NAME,
+  MINIMUM_TX_CONFIRMATION,
+} from "@/constants/web3";
+import { generateUUID } from "@/utils";
+import { useBoundActions } from "@/hooks/useBoundActions";
 
 const PurchaseBtn = () => {
-  const { address } = useAccount();
+  const { setGiftboxProps } = useBoundActions();
+  const { address, chainId } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -32,6 +46,7 @@ const PurchaseBtn = () => {
   );
   const lockedGiftbox = useAppSelector((state) => state.giftbox.lockedGiftbox);
   const wvpcPriceRate = useAppSelector((state) => state.giftbox.wvpcPriceRate);
+  const giftboxData = useAppSelector((state) => state.giftbox.giftboxData);
 
   const calculateGiftboxPrice = () => {
     if (!wvpcPriceRate) {
@@ -78,7 +93,7 @@ const PurchaseBtn = () => {
           status: "success",
         });
         setGiftboxProps({
-          selectedGiftbox: undefined,
+          triggerReloadGiftboxData: generateUUID(),
         });
         await handleBuyGiftbox();
       }
@@ -101,15 +116,33 @@ const PurchaseBtn = () => {
         isHideCloseToast: true,
         status: "info",
       });
-      const transferUsdtResult = { transactionHash: "" };
+      const parseToken = parseCurrencyToEToken(selectedCurrency);
 
-      if (transferUsdtResult) {
+      const hash = await writeContract(config, {
+        abi: abiUsdtToken,
+        address: CONTRACT_ADDRESS[parseToken][
+          chainId as E_NETWORK_ID
+        ] as `0x${string}`,
+        functionName: FUNCTION_NAME.TRANSFER,
+        chainId: chainId as E_NETWORK_ID,
+        args: [
+          CONTRACT_ADDRESS.DVSK[chainId as E_NETWORK_ID],
+          parseUnits(String(calculateGiftboxPrice()), 18),
+        ],
+      });
+
+      const transactionReceipt = await waitForTransactionReceipt(config, {
+        hash,
+        confirmations: MINIMUM_TX_CONFIRMATION,
+      });
+
+      if (transactionReceipt) {
         const signature = await signMessage(config, {
           account: address,
           message: genBuyGifboxSign({
             boxNumber: selectedGiftbox,
             userAddress: address as string,
-            txHash: transferUsdtResult.transactionHash,
+            txHash: transactionReceipt.transactionHash,
           }),
         });
         const token = await executeRecaptcha("form_submit");
@@ -121,13 +154,19 @@ const PurchaseBtn = () => {
           amount: String(calculateGiftboxPrice()),
           currency: parseCurrencyToEToken(selectedCurrency),
           token,
-          txHash: transferUsdtResult.transactionHash,
+          txHash: transactionReceipt.transactionHash,
         });
 
-        if (data.success && data.data.giftboxData) {
+        if (data.success && data.data) {
           toast({
             description: "Mua hộp quà thành công",
             status: "success",
+          });
+          setGiftboxProps({
+            triggerReloadGiftboxData: generateUUID(),
+            isShowNftDialog: true,
+            nftDialogData: data.data,
+            selectedGiftbox: undefined,
           });
         }
       }
@@ -170,10 +209,13 @@ const PurchaseBtn = () => {
     }
   };
 
+  const isDisableButton =
+    !selectedGiftbox || isLoading || giftboxData?.isUserLocked;
+
   return (
     <Button
       loading={isLoading}
-      disabled={!selectedGiftbox || isLoading}
+      disabled={isDisableButton}
       variant="primary"
       size="auto"
       className="mx-auto w-fit min-w-[180px]"

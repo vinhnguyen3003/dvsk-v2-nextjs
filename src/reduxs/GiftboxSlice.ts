@@ -11,6 +11,9 @@ const initialState: IGiftboxState = {
   wvpcPriceRate: 0,
   giftboxHashInput: "",
   giftboxNoInput: "",
+  triggerReloadGiftboxData: "",
+  isShowNftDialog: false,
+  nftDialogData: undefined,
 };
 
 const slice = createSlice({

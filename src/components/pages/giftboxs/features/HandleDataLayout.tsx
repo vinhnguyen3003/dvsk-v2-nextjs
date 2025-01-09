@@ -26,6 +26,9 @@ const HandleDataLayout = () => {
   const selectedCurrency = useAppSelector(
     (state) => state.giftbox.selectedCurrency,
   );
+  const triggerReloadGiftboxData = useAppSelector(
+    (state) => state.giftbox.triggerReloadGiftboxData,
+  );
 
   const handleGetWvpcPriceRate = async () => {
     try {
@@ -86,7 +89,7 @@ const HandleDataLayout = () => {
     if (!address || !loaded) return;
 
     handleGetGiftboxStatus();
-  }, [address, loaded]);
+  }, [address, loaded, triggerReloadGiftboxData]);
 
   useEffect(() => {
     handleGetWvpcPriceRate();

@@ -1,9 +1,14 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import { Star } from "lucide-react";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
 
 const NftTagName = () => {
+  const nftDialogData = useAppSelector((state) => state.giftbox.nftDialogData);
+
   return (
     <div className="relative mt-[14%] flex w-fit items-center xl:mt-[2%] xl:-translate-x-1">
       <Image
@@ -15,7 +20,7 @@ const NftTagName = () => {
       />
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 pr-6 xl:pr-12">
         <span className="shadow-text font-utmSpring text-[32px] leading-none text-[#FFF2D3] xl:text-[64px]">
-          Lưu Quang
+          {nftDialogData?.giftboxData.metadata.name}
         </span>
         <div className="flex w-full items-center justify-between">
           <Image
