@@ -1,7 +1,8 @@
 "use client";
 
-import { PLOT_LINE_LIST } from "@/constants/plotline";
 import { useParams } from "next/navigation";
+
+import { PLOT_LINE_LIST } from "@/constants/plotline";
 
 const PlotLineDetailContentSession = () => {
   const params = useParams();
