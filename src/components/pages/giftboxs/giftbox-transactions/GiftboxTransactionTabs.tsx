@@ -32,14 +32,18 @@ const GiftboxTransactionTabs = () => {
           <TabsTrigger
             value={tab.name}
             key={tab.name}
-            className="flex-1 rounded-none border-b-2 border-solid text-lg font-bold text-[#879799] data-[state=active]:border-[#C35242] data-[state=active]:text-[#C35242] data-[state=active]:shadow-none"
+            className="flex-1 rounded-none border-b-2 border-solid border-[#6B7F82] px-1 text-lg font-bold text-[#879799] data-[state=active]:border-[#C35242] data-[state=active]:text-[#C35242] data-[state=active]:shadow-none md:px-3"
           >
             {tab.triggerLabel}
           </TabsTrigger>
         ))}
       </TabsList>
       {tabData.map((tab) => (
-        <TabsContent value={tab.name} key={tab.name} className="h-56 px-4">
+        <TabsContent
+          value={tab.name}
+          key={tab.name}
+          className="h-[220px] px-4 py-2 md:h-[230px]"
+        >
           {tab.childContent}
         </TabsContent>
       ))}

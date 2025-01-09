@@ -11,7 +11,7 @@ const GiftStatistic = () => {
       <div className="flex items-center gap-2 text-[#000500]">
         <span className="text-sm md:text-xl">Số hộp quà hiện đang sở hữu</span>
         <span className="text-xl md:text-4xl">
-          {giftBoxData?.userGiftbox.completed.length || 0}/5
+          {giftBoxData?.userGiftbox?.completed.length || 0}/5
         </span>
       </div>
       <span className="text-sm text-[#BF0D0D] md:text-xl">

@@ -93,7 +93,7 @@ const GiftboxList = () => {
       <span className="z-[4] bg-gradient-to-r from-[#D4B658] to-[#CB9A00] bg-clip-text text-center text-xl font-bold leading-snug text-transparent md:text-3xl md:leading-normal">
         Lựa chọn hộp quà mong muốn
       </span>
-      <div className="z-[4] grid h-full w-full grid-cols-5 gap-y-8 md:grid-cols-10">
+      <div className="z-[4] grid h-full w-full select-none grid-cols-5 gap-y-8 md:grid-cols-10">
         {giftboxList.map((value) => (
           <div
             key={value}

@@ -36,12 +36,14 @@ PaginationItem.displayName = "PaginationItem";
 
 type PaginationLinkProps = {
   isActive?: boolean;
+  isDisabled?: boolean;
 } & Pick<ButtonProps, "size"> &
   React.ComponentProps<"a">;
 
 const PaginationLink = ({
   className,
   isActive,
+  isDisabled,
   size = "icon",
   ...props
 }: PaginationLinkProps) => (
@@ -52,6 +54,9 @@ const PaginationLink = ({
         variant: isActive ? "outline" : "ghost",
         size,
       }),
+      "bg-[#F6DFA9] text-[#000500] hover:opacity-80",
+      isDisabled ? "cursor-not-allowed" : "cursor-pointer",
+      isActive && "bg-gradient-to-b from-[#6B0E01] to-[#D11B02] text-whiteBase",
       className,
     )}
     {...props}
