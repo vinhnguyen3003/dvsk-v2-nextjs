@@ -31,6 +31,7 @@ const TrxConfirmBtn = () => {
     (state) => state.giftbox.selectedCurrency,
   );
   const wvpcPriceRate = useAppSelector((state) => state.giftbox.wvpcPriceRate);
+  const giftboxData = useAppSelector((state) => state.giftbox.giftboxData);
 
   const calculateGiftboxPrice = () => {
     if (!wvpcPriceRate) {
@@ -97,12 +98,18 @@ const TrxConfirmBtn = () => {
     setIsLoading(false);
   };
 
+  const isDisabledButton =
+    !giftboxHashInput ||
+    !giftboxNoInput ||
+    isLoading ||
+    giftboxData?.isUserLocked;
+
   return (
     <Button
       variant="primary"
       size="auto"
       className="mx-auto w-fit min-w-[180px]"
-      disabled={!giftboxHashInput || !giftboxNoInput || isLoading}
+      disabled={isDisabledButton}
       loading={isLoading}
       onClick={handleConfirm}
     >

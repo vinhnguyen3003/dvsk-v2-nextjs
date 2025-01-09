@@ -46,6 +46,7 @@ const PurchaseBtn = () => {
   );
   const lockedGiftbox = useAppSelector((state) => state.giftbox.lockedGiftbox);
   const wvpcPriceRate = useAppSelector((state) => state.giftbox.wvpcPriceRate);
+  const giftboxData = useAppSelector((state) => state.giftbox.giftboxData);
 
   const calculateGiftboxPrice = () => {
     if (!wvpcPriceRate) {
@@ -208,10 +209,13 @@ const PurchaseBtn = () => {
     }
   };
 
+  const isDisableButton =
+    !selectedGiftbox || isLoading || giftboxData?.isUserLocked;
+
   return (
     <Button
       loading={isLoading}
-      disabled={!selectedGiftbox || isLoading}
+      disabled={isDisableButton}
       variant="primary"
       size="auto"
       className="mx-auto w-fit min-w-[180px]"

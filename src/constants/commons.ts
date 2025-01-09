@@ -88,3 +88,5 @@ export const TOAST_STATUS = {
 };
 
 export const GIFTBOX_CLOCKED_COUNTDOWN_TIME = 5 * 60 * 1000;
+export const DEFAULT_PAGE_SIZE = 10;
+export const DEFAULT_DISPLAY_PAGINATION = 10;
