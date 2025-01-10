@@ -18,8 +18,8 @@ const HomeBannerInfo = () => {
 
   if (!mounted) return;
 
-  const handleRedirectToGiftBox = () => {
-    push("/giftbox");
+  const handleRedirectPage = (url: string) => {
+    push(url);
   };
 
   return (
@@ -38,7 +38,7 @@ const HomeBannerInfo = () => {
         />
         <div className="absolute grid h-full w-full grid-cols-2 p-2 md:grid-cols-4 md:gap-2 md:p-6">
           <div
-            onClick={handleRedirectToGiftBox}
+            onClick={() => handleRedirectPage("/giftbox")}
             className="relative flex cursor-pointer items-center justify-center drop-shadow-[0_0_5px_#FFFFFF66]"
           >
             <Image
@@ -63,7 +63,10 @@ const HomeBannerInfo = () => {
             <HomeBannerDownloadGame app="APK" imageUrl="apk" />
           </div>
 
-          <div className="relative flex cursor-pointer items-center justify-center drop-shadow-[0_0_5px_#FFFFFF66]">
+          <div
+            onClick={() => handleRedirectPage("/plotline")}
+            className="relative flex cursor-pointer items-center justify-center drop-shadow-[0_0_5px_#FFFFFF66]"
+          >
             <Image
               alt="box-link-wallet"
               src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${isTablet ? "box-link-wallet.png" : "box-link-wallet-mobile.png"}`}
@@ -72,7 +75,7 @@ const HomeBannerInfo = () => {
               className="h-[56px] w-20 md:h-full md:w-full"
             />
             <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-[#F0F8F3] to-[#C3E2CE] bg-clip-text text-center text-xs font-bold text-transparent md:text-2xl">
-              Liên kết ví
+              Cốt truyện
             </p>
           </div>
         </div>

@@ -12,7 +12,7 @@ const WalletInformation = () => {
 
   return (
     <div className="flex flex-1 flex-col justify-between gap-6 rounded-lg border border-solid border-[#A2AFB1] bg-[#F4F4ED] p-4 md:gap-8">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center gap-6">
         <span className="text-xl font-bold text-[#000500] md:text-2xl">
           Liên kết ví để nhận quà
         </span>
@@ -21,7 +21,7 @@ const WalletInformation = () => {
           alt="gift"
           width={30}
           height={30}
-          className="h-6 w-6 md:h-7 md:w-7"
+          className="h-6 w-6"
         />
       </div>
       {address ? <WalletAddressDisplay /> : <ConnectWalletBtn />}
