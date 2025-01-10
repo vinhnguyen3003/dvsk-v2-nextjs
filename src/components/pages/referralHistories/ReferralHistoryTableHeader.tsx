@@ -40,7 +40,7 @@ const ReferralHistoryTableHeader = () => {
         {listHeader.map((item) => (
           <TableHead
             key={item.id}
-            className="text-grayBlue400 h-16 text-nowrap text-center dark:text-whiteBase"
+            className="h-16 text-nowrap text-center font-bold text-[#0D49AA]"
           >
             {item.content}
           </TableHead>
