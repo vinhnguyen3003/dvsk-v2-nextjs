@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 
 import React, { useState } from "react";
 import { ChevronsRight } from "lucide-react";
@@ -14,6 +15,7 @@ import { genClaimRefRewardSign } from "@/utils/signature";
 import { toast } from "@/hooks/useToast";
 
 const ReferralClaimBtns = () => {
+  const { push } = useRouter();
   const { address } = useAccount();
   const [isClaimLoading, setIsClaimLoading] = useState(false);
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -55,6 +57,10 @@ const ReferralClaimBtns = () => {
     setIsClaimLoading(false);
   };
 
+  const handleRedirectToRefHistory = () => {
+    push("/referral-history");
+  };
+
   return (
     <div className="flex w-full flex-col gap-2 md:flex-row md:gap-4">
       <Button
@@ -67,7 +73,12 @@ const ReferralClaimBtns = () => {
       >
         Nhận thưởng
       </Button>
-      <Button variant="outline" size="auto" className="w-full md:flex-1">
+      <Button
+        onClick={handleRedirectToRefHistory}
+        variant="outline"
+        size="auto"
+        className="w-full md:flex-1"
+      >
         Xem lịch sử
         <ChevronsRight width={24} height={24} />
       </Button>
