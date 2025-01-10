@@ -15,6 +15,10 @@ import {
 } from "@/reduxs/MarketPlaceSlice";
 import { clearGiftboxProps, setGiftboxProps } from "@/reduxs/GiftboxSlice";
 import { clearNftProps, setNftProps } from "@/reduxs/NftSlice";
+import {
+  clearReferralHistoryProps,
+  setReferralHistoryProps,
+} from "@/reduxs/ReferralHistorySlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -43,6 +47,10 @@ export const useBoundActions = () => {
       // NFT
       setNftProps,
       clearNftProps,
+
+      // Referral History
+      setReferralHistoryProps,
+      clearReferralHistoryProps,
     },
     dispatch,
   );
