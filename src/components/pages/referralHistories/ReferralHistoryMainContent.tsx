@@ -1,4 +1,6 @@
 "use client";
+import { useAccount } from "wagmi";
+import { useRouter } from "next/navigation";
 
 import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "./features/BackToBtn";
@@ -8,6 +10,13 @@ import CopyWalletAddress from "./features/CopyWalletAddress";
 import ReferralHistoryTable from "./ReferralHistoryTable";
 
 const ReferralHistoryMainContent = () => {
+  const { push } = useRouter();
+  const { address } = useAccount();
+
+  if (!address) {
+    push("/market-place");
+  }
+
   return (
     <div className="relative z-10 px-4 py-[100px] md:px-6">
       <ReferralHistoryBackground />
