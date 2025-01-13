@@ -2,6 +2,7 @@ import { readContract } from "@wagmi/core";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAccount } from "wagmi";
+import { useMediaQuery } from "react-responsive";
 
 import {
   Carousel,
@@ -12,7 +13,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/Carousel";
 import { CHARACTER_LIST } from "@/constants/character";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import { FUNCTION_NAME } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
@@ -36,24 +37,10 @@ const NftCharCarousel = () => {
   const { address } = useAccount();
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const prevButtonRef = useRef<HTMLButtonElement>(null);
-
   const [api, setApi] = useState<CarouselApi>();
-
-  useEffect(() => {
-    if (!api) {
-      return;
-    }
-
-    api.on("select", () => {
-      let indexChar = api.selectedScrollSnap();
-      if (indexChar >= listNftOwn.length - 1) {
-        indexChar = 0;
-      } else {
-        indexChar = indexChar + 1;
-      }
-      setNftProps({ currentIndexChar: indexChar });
-    });
-  }, [api, listNftOwn]);
+  const isSmallDesktop = useMediaQuery({
+    query: `(max-width: ${MEDIA_QUERY.DESKTOP_LAPTOP}px)`,
+  });
 
   const handleTriggerNextButton = () => {
     if (nextButtonRef.current) {
@@ -96,7 +83,7 @@ const NftCharCarousel = () => {
     );
 
     let indexChar = 0;
-    if (getCharacterListOwn.length <= 2) {
+    if (getCharacterListOwn.length <= 2 || isSmallDesktop) {
       indexChar = 0;
     } else {
       indexChar = 1;
@@ -109,12 +96,52 @@ const NftCharCarousel = () => {
     setOriginNftList(getCharacterListOwn);
   };
 
+  const handleClickNft = (index: number) => {
+    // if list item < 3 , active the function
+    if (listNftOwn.length <= 3) {
+      setNftProps({
+        currentIndexChar: index,
+      });
+    }
+  };
+
+  const renderBasisCarouse = useMemo(() => {
+    const defaultMaxCarouselItem = 3;
+
+    if (listNftOwn.length === 2) {
+      return "lg:basis-1/2";
+    } else if (listNftOwn.length >= defaultMaxCarouselItem) {
+      return "lg:basis-1/3";
+    }
+    return "";
+  }, [listNftOwn]);
+
+  // HANDLE SELECT CAROUSEL ACTION
+  useEffect(() => {
+    if (!api) {
+      return;
+    }
+
+    api.on("select", () => {
+      let indexChar = api.selectedScrollSnap();
+
+      if (indexChar >= listNftOwn.length - 1) {
+        indexChar = 0;
+      } else {
+        indexChar = indexChar + 1;
+      }
+      setNftProps({ currentIndexChar: indexChar });
+    });
+  }, [api, listNftOwn]);
+
+  // FETCH BALANCE
   useEffect(() => {
     if (address) {
       fetchUserNFT();
     }
   }, [address]);
 
+  // FILTER
   useEffect(() => {
     const parseSearchKeyword = convertVIEtaENG(
       searchKeyword.toLocaleLowerCase(),
@@ -142,14 +169,26 @@ const NftCharCarousel = () => {
     });
   }, [searchKeyword, starFilterValue]);
 
-  const renderBasisCarouse = useMemo(() => {
-    if (listNftOwn.length === 2) {
-      return "lg:basis-1/2";
-    } else if (listNftOwn.length >= 3) {
-      return "lg:basis-1/3";
+  // CALL WHEN CHANGE DEVICE MOBILE AND DESKTOP
+  useEffect(() => {
+    if (!api) {
+      return;
     }
-    return "";
-  }, [listNftOwn]);
+    const defaultIndexMobileToDesktop = 4;
+    if (isSmallDesktop) {
+      api.reInit({
+        align: "start",
+        loop: true,
+        startIndex: currentIndex,
+      });
+    } else {
+      api.reInit({
+        align: "start",
+        loop: true,
+        startIndex: currentIndex + defaultIndexMobileToDesktop,
+      });
+    }
+  }, [isSmallDesktop, api]);
 
   return (
     <div className="relative w-full">
@@ -166,6 +205,7 @@ const NftCharCarousel = () => {
             const isCenter = currentIndex === index;
             return (
               <CarouselItem
+                onClick={() => handleClickNft(index)}
                 key={index}
                 className={cn(
                   renderBasisCarouse,
