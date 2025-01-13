@@ -14,6 +14,11 @@ import { DEFAULT_USDT_GIFT_RATE } from "@/constants/marketPlace";
 import { MarketPlaceCurrency } from "@/types/marketPlace";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { generateUUID } from "@/utils";
+import {
+  ERROR_CODE,
+  ERROR_MESSAGE,
+  WEB3_ERROR_PATTERN,
+} from "@/constants/message";
 
 const TrxConfirmBtn = () => {
   const { setGiftboxProps } = useBoundActions();
@@ -91,8 +96,27 @@ const TrxConfirmBtn = () => {
           giftboxHashInput: "",
           giftboxNoInput: "",
         });
+      } else {
+        toast({
+          status: "error",
+          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+        });
       }
-    } catch (error) {
+      /* eslint-disable */
+    } catch (error: any) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          description: "Xác minh giao dịch thất bại",
+          status: "error",
+        });
+      }
       if (!isProduction) console.log(error);
     }
     setIsLoading(false);

@@ -28,6 +28,11 @@ import {
 } from "@/constants/web3";
 import { generateUUID } from "@/utils";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import {
+  ERROR_CODE,
+  ERROR_MESSAGE,
+  WEB3_ERROR_PATTERN,
+} from "@/constants/message";
 
 const PurchaseBtn = () => {
   const { setGiftboxProps } = useBoundActions();
@@ -96,13 +101,29 @@ const PurchaseBtn = () => {
           triggerReloadGiftboxData: generateUUID(),
         });
         await handleBuyGiftbox();
+      } else {
+        toast({
+          status: "error",
+          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+        });
       }
-    } catch (error) {
+      /* eslint-disable */
+    } catch (error: any) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          description: "Khóa hộp quà thất bại",
+          status: "error",
+        });
+      }
+
       if (!isProduction) console.log(error);
-      toast({
-        description: "Khóa hộp quà thất bại",
-        status: "error",
-      });
     }
     setIsLoading(false);
   };
@@ -168,9 +189,29 @@ const PurchaseBtn = () => {
             nftDialogData: data.data,
             selectedGiftbox: undefined,
           });
+        } else {
+          toast({
+            status: "error",
+            description: `${ERROR_MESSAGE[data.code || ERROR_CODE.TRY_AGAIN]}`,
+          });
         }
       }
-    } catch (error) {
+      /* eslint-disable */
+    } catch (error: any) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          description: "Mua hộp quà thất bại",
+          status: "error",
+        });
+      }
+
       if (!isProduction) console.log(error);
     }
   };

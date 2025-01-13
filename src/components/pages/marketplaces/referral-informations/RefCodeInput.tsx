@@ -11,7 +11,7 @@ import { cn } from "@/utils";
 import { isProduction } from "@/constants/commons";
 import { toast } from "@/hooks/useToast";
 import { applyReferralCode } from "@/apis/marketPlace.api";
-import { ERROR_MESSAGE } from "@/constants/message";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 
 const RefCodeInput = () => {
   const { address } = useAccount();
@@ -49,11 +49,15 @@ const RefCodeInput = () => {
       } else {
         toast({
           status: "error",
-          description: `${ERROR_MESSAGE[data.code]}`,
+          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
         });
       }
     } catch (error) {
       if (!isProduction) console.log(error);
+      toast({
+        status: "error",
+        description: "Nhập mã giới thiệu thất bại",
+      });
     }
     setIsApplyLoading(false);
   };
