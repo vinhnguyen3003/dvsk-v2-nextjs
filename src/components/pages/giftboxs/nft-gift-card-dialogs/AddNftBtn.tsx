@@ -8,6 +8,7 @@ import { toast } from "@/hooks/useToast";
 import { useAppSelector } from "@/hooks/store";
 import { CONTRACT_ADDRESS, E_NETWORK_ID } from "@/constants/web3";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { WEB3_ERROR_PATTERN } from "@/constants/message";
 
 const AddNftBtn = () => {
   const { setGiftboxProps } = useBoundActions();
@@ -46,11 +47,21 @@ const AddNftBtn = () => {
       setGiftboxProps({
         isShowNftDialog: false,
       });
-    } catch (error) {
-      toast({
-        description: "Thêm NFT thất bại",
-        status: "error",
-      });
+      /* eslint-disable */
+    } catch (error: any) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          description: "Thêm NFT thất bại",
+          status: "error",
+        });
+      }
       if (!isProduction)
         console.error("Error adding token to MetaMask:", error);
     }

@@ -13,6 +13,7 @@ import { claimMyReferralReward } from "@/apis/marketPlace.api";
 import { config } from "@/wagmi/config";
 import { genClaimRefRewardSign } from "@/utils/signature";
 import { toast } from "@/hooks/useToast";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 
 const ReferralClaimBtns = () => {
   const { push } = useRouter();
@@ -48,11 +49,15 @@ const ReferralClaimBtns = () => {
       } else {
         toast({
           status: "error",
-          description: "Nhận thưởng thất bại",
+          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
         });
       }
     } catch (error) {
       if (!isProduction) console.log(error);
+      toast({
+        status: "error",
+        description: "Nhận thưởng thất bại",
+      });
     }
     setIsClaimLoading(false);
   };
