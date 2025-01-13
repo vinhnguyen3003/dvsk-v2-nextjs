@@ -17,10 +17,10 @@ const NftCharItem = ({
   return (
     <div
       className={cn(
-        "relative flex h-full w-full max-w-[400px] flex-1 items-end justify-center overflow-hidden transition-all duration-300 ease-in-out",
+        "relative flex h-[400px] w-full max-w-[400px] flex-1 items-end justify-center overflow-hidden transition-all duration-300 ease-in-out lg:h-full",
         isCenter
-          ? "h-full scale-0 lg:scale-x-[1.05] lg:scale-y-[.75] xl:scale-y-[.9]"
-          : "h-[400px] lg:h-[450px] xl:h-[500px]",
+          ? "scale-1 lg:scale-x-[1.05] lg:scale-y-[.75] xl:scale-y-[.9]"
+          : "lg:h-[450px] xl:h-[500px]",
       )}
     >
       <Image
