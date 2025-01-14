@@ -10,7 +10,7 @@ const nextConfig = {
         pathname: "/**",
       },
     ],
-    loader: "default",
+    loaderFile: "./src/utils/loaderImage.ts",
   },
 };
 export default nextConfig;
