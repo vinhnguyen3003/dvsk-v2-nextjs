@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { CONTRACT_ADDRESS, E_NETWORK_ID } from "@/constants/web3";
 import { isProduction } from "@/constants/commons";
 import { toast } from "@/hooks/useToast";
+import { WEB3_ERROR_PATTERN } from "@/constants/message";
 
 const AddNFTButton = ({ tokenId }: { tokenId: number | undefined }) => {
   const { chainId } = useAccount();
@@ -36,11 +37,21 @@ const AddNFTButton = ({ tokenId }: { tokenId: number | undefined }) => {
         description: "Thêm NFT thành công",
         status: "success",
       });
-    } catch (error) {
-      toast({
-        description: "Thêm NFT thất bại",
-        status: "error",
-      });
+      /* eslint-disable */
+    } catch (error: any) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          description: "Thêm NFT thất bại",
+          status: "error",
+        });
+      }
       if (!isProduction)
         console.error("Error adding token to MetaMask:", error);
     }

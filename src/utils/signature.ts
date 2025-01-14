@@ -11,10 +11,9 @@ export const genBuyGifboxSign = ({
   userAddress: string;
   txHash: string;
 }) => {
-  return `
-  I want to buy box ${boxNumber} for my address at ${userAddress.toLowerCase()}. My txHash is ${txHash}
-  `;
+  return `I want to buy box ${boxNumber} for my address at ${userAddress.toLowerCase()}. My txHash is ${txHash}`;
 };
+
 export const genLockGiftboxSign = ({
   boxNumber,
   userAddress,

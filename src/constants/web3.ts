@@ -46,4 +46,7 @@ export const CONTRACT_ADDRESS = {
 
 export const FUNCTION_NAME = {
   BALANCE_OF: "balanceOf",
+  TRANSFER: "transfer",
 };
+
+export const MINIMUM_TX_CONFIRMATION = 6;

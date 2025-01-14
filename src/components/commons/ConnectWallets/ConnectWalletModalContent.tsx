@@ -4,10 +4,7 @@ import { injected, walletConnect } from "wagmi/connectors";
 
 import { Button } from "@/components/ui/Button";
 import { isProduction } from "@/constants/commons";
-import {
-  PROVIDER_NOT_FOUND,
-  USER_REJECTED_THE_REQUEST,
-} from "@/constants/errMsg";
+import { WEB3_ERROR_PATTERN } from "@/constants/message";
 import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
@@ -57,14 +54,15 @@ const ConnectWalletModalContent = () => {
       });
       if (!isProduction) console.log(error);
 
-      if (error.message.includes(USER_REJECTED_THE_REQUEST)) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
         toast({
           description: "Bạn đã từ chối yêu cầu.",
           status: "error",
-          duration: 3000,
         });
       } else if (
-        error.message.includes(PROVIDER_NOT_FOUND) ||
+        error.message.includes(WEB3_ERROR_PATTERN.PROVIDER_NOT_FOUND) ||
         error.code === 4200
       ) {
         toast({
@@ -74,7 +72,7 @@ const ConnectWalletModalContent = () => {
           duration: 3000,
         });
       } else if (error instanceof Error) {
-        if (error.message.includes("not installed")) {
+        if (error.message.includes(WEB3_ERROR_PATTERN.NOT_INSTALL)) {
           toast({
             description:
               "Xin lỗi! Bạn chưa cài đặt ví. Vui lòng cài đặt ví để tiếp tục.",
