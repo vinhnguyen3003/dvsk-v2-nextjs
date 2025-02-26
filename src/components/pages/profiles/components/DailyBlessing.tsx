@@ -1,3 +1,4 @@
+import SmallTitleTextBox from "@/components/commons/SmallTitleTextBox";
 import { Button } from "@/components/ui/Button";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import Image from "next/image";
@@ -6,13 +7,13 @@ import React from "react";
 
 const DailyBlessing = () => {
   return (
-    <div className="relative mt-7 h-[800px] w-full overflow-hidden md:mt-12 lg:h-[530px]">
-      <div className="absolute -z-10 h-full w-full">
+    <section className="relative mt-7 h-[800px] w-full overflow-hidden rounded-lg md:mt-12 lg:h-[530px]">
+      <div className="absolute -z-10 h-full w-full shadow-[0px_0px_40px_0px_#6B7F8233]">
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/daily-blessing-bg.png`}
           alt="DailyBlessing"
           fill
-          className="object-cover blur-[2px] lg:object-fill"
+          className="object-cover blur-sm lg:object-fill lg:blur-[2px]"
         />
       </div>
       <div className="absolute -z-0 h-full w-full bg-gradient-to-b from-transparent to-[#000500] lg:bg-gradient-to-r lg:from-[#000500] lg:to-transparent" />
@@ -29,20 +30,14 @@ const DailyBlessing = () => {
       <div className="z-10 flex h-full items-center justify-center lg:w-1/2">
         <div className="flex flex-col items-center justify-center lg:gap-10">
           <div className="absolute top-12 flex items-center justify-center lg:top-20">
-            <div className="absolute h-9 w-[224px] md:h-14 md:w-[350px] lg:h-[72px] lg:w-[500px] xl:w-[550px]">
-              <Image
-                src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/daily-blessing-text-box.png`}
-                alt="text-box"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <h3 className="profile-text-color z-10 text-sm font-bold uppercase md:text-xl lg:text-[32px]">
-              Chúc phúc hàng ngày
-            </h3>
+            <SmallTitleTextBox>
+              <h3 className="profile-text-color z-10 text-sm font-bold uppercase sm:text-lg md:text-xl lg:text-[32px]">
+                Chúc phúc hàng ngày
+              </h3>
+            </SmallTitleTextBox>
           </div>
 
-          <div className="z-0 w-[75%] min-[400px]:w-1/2 md:w-[30%] lg:hidden">
+          <div className="z-0 mt-[72px] w-[75%] min-[400px]:w-1/2 sm:w-[40%] md:w-[35%] lg:hidden">
             <Image
               src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/daily-blessing-character.png`}
               alt="daily-blessing-character"
@@ -57,9 +52,12 @@ const DailyBlessing = () => {
               Hôm nay bạn chưa nhận được phần thưởng của mình sao?
               <br /> Hãy điểm danh ngay để nhận quà liền tay nào!
             </p>
-            <Button className="h-[53px] w-[140px] overflow-hidden bg-gradient-to-b from-[#BF0D0D] to-[#6B0E01] text-base font-semibold text-white md:text-lg lg:h-[63px] lg:w-[178px] lg:text-2xl">
+            <Button
+              variant="primary"
+              className="relative h-[53px] w-[140px] overflow-hidden text-base font-semibold text-white md:text-lg lg:h-[63px] lg:w-[178px] lg:text-2xl"
+            >
               Điểm danh
-              <div className="absolute h-[53px] w-[140px]">
+              <div className="absolute h-full w-full">
                 <Image
                   src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/info-bg-section.png`}
                   alt="btn"
@@ -77,7 +75,7 @@ const DailyBlessing = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
