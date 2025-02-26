@@ -1,4 +1,5 @@
 import { bindActionCreators } from "redux";
+
 import { useAppDispatch } from "@/hooks/store";
 import { clearHeaderProps, setHeaderProps } from "@/reduxs/HeaderSlice";
 import {
@@ -20,6 +21,13 @@ import {
   setReferralHistoryProps,
 } from "@/reduxs/ReferralHistorySlice";
 import {
+  clearProfileProps,
+  resetSwapToRuby,
+  setProfileProps,
+  updateSearchKeyword,
+  updateSwapToRuby,
+} from "@/reduxs/ProfileSlice";
+import {
   clearLandingPageProps,
   setLandingPageProps,
 } from "@/reduxs/LandingPageSlice";
@@ -32,29 +40,30 @@ export const useBoundActions = () => {
       // Header
       setHeaderProps,
       clearHeaderProps,
-
       //Character
       setCharacterProps,
       clearCharacterProps,
-
       // Wallet Conenct
       setWalletConnectProps,
       clearWalletConnectProps,
-
       //Market Place
       setMarketPlaceProps,
       clearMarketPlaceProps,
-
       //Giftbox
       setGiftboxProps,
       clearGiftboxProps,
       // NFT
       setNftProps,
       clearNftProps,
-
       // Referral History
       setReferralHistoryProps,
       clearReferralHistoryProps,
+      // Profile
+      setProfileProps,
+      clearProfileProps,
+      updateSearchKeyword,
+      updateSwapToRuby,
+      resetSwapToRuby,
 
       //Landing Page
       setLandingPageProps,

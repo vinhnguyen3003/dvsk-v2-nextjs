@@ -1,11 +1,17 @@
+import CommissionRubyPanel from "./components/commission-ruby/CommissionRubyPanel";
 import DailyBlessing from "./components/DailyBlessing";
+import NftOwnershipDisplay from "./components/nfts/NftOwnershipDisplay";
 import ProfileInfo from "./components/ProfileInfo";
+import RubyConversionPanel from "./components/ruby-conversion-panel/RubyConversionPanel";
 
 const ProfileMainContentWrapper = () => {
   return (
-    <div className="container z-0 w-full px-4 md:px-0">
+    <div className="container z-0 w-full">
       <ProfileInfo />
       <DailyBlessing />
+      <NftOwnershipDisplay />
+      <RubyConversionPanel />
+      <CommissionRubyPanel />
     </div>
   );
 };

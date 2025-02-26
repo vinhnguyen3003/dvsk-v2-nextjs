@@ -14,7 +14,7 @@ const ProfileInfo = ({
   level = "24",
 }: ProfileInfoProps) => {
   return (
-    <div className="relative flex w-full items-center justify-around overflow-hidden rounded-lg bg-[#400801] p-6 md:px-12 md:py-8">
+    <section className="relative flex w-full items-center justify-around overflow-hidden rounded-lg bg-[#400801] p-6 md:px-12 md:py-8">
       <div className="absolute h-[100px] w-full lg:h-[200px]">
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/info-bg-section.png`}
@@ -49,7 +49,7 @@ const ProfileInfo = ({
           {level}
         </h3>
       </div>
-    </div>
+    </section>
   );
 };
 
