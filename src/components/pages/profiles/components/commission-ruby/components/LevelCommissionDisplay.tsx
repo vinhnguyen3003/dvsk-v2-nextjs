@@ -52,7 +52,7 @@ const LevelCommissionDisplay = () => {
     <div className="relative flex h-full w-full flex-col items-center justify-center gap-4 lg:flex-row">
       <div
         className={cn(
-          "relative flex h-24 w-full items-center justify-center overflow-hidden rounded-2xl border border-solid border-[#A2AFB1] bg-gradient-radial-to-middle lg:h-[106px]",
+          "bg-gradient-radial-to-middle relative flex h-24 w-full items-center justify-center overflow-hidden rounded-2xl border border-solid border-[#A2AFB1] lg:h-[106px]",
           bgStyleByLevel,
         )}
       >
@@ -117,7 +117,7 @@ const LevelCommissionItem = ({
   return (
     <div
       className={cn(
-        "relative flex h-24 w-full flex-col gap-4 rounded-2xl border border-solid border-[#A2AFB1] bg-gradient-radial-to-middle px-6 py-4 lg:h-[106px]",
+        "bg-gradient-radial-to-middle relative flex h-24 w-full flex-col gap-4 rounded-2xl border border-solid border-[#A2AFB1] px-6 py-4 lg:h-[106px]",
         className,
       )}
     >

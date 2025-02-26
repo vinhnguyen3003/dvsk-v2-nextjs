@@ -30,7 +30,7 @@ const ReferralOverview = () => {
   return (
     <div
       className={cn(
-        "relative flex w-full flex-col items-center justify-center gap-6 rounded-2xl bg-gradient-radial-to-middle px-4 py-6",
+        "bg-gradient-radial-to-middle relative flex w-full flex-col items-center justify-center gap-6 rounded-2xl px-4 py-6",
         bgStyleByLevel,
       )}
     >
