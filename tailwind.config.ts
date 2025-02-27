@@ -14,6 +14,18 @@ export default {
       garamond: ["EB Garamond", "sans-serif"],
     },
     extend: {
+      backgroundImage: () => ({
+        "gradient-radial-to-tr":
+          "radial-gradient(115% 90% at 0% 100%, var(--tw-gradient-stops))",
+        "gradient-radial-to-tl":
+          "radial-gradient(115% 90% at 100% 100%, var(--tw-gradient-stops))",
+        "gradient-radial-to-br":
+          "radial-gradient(90% 115% at 0% 0%, var(--tw-gradient-stops))",
+        "gradient-radial-to-bl":
+          "radial-gradient(90% 115% at 100% 0%, var(--tw-gradient-stops))",
+        "gradient-radial-to-middle":
+          "radial-gradient(104.22% 102.82% at 50% 0%, var(--tw-gradient-stops))",
+      }),
       colors: {
         blackBase: "#2B3334",
         whiteBase: "#F4F4ED",
