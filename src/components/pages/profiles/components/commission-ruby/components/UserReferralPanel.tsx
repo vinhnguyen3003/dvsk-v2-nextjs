@@ -6,7 +6,7 @@ import { Copy } from "lucide-react";
 
 const UserReferralPanel = () => {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 rounded-2xl bg-white p-6">
+    <div className="flex w-full flex-[2_1_0] flex-col items-center justify-center gap-4 rounded-2xl bg-white p-6 lg:flex-row">
       <div className="w-full space-y-2">
         <h3 className="font-garamond text-base font-medium">
           Mã giới thiệu của bạn
@@ -23,7 +23,7 @@ const UserReferralPanel = () => {
         <h3 className="font-garamond text-base font-medium">
           Nhập mã giới thiệu
         </h3>
-        <div className="relative flex h-full w-full items-center justify-center rounded-[4px] border border-r-0 border-solid border-[#BF0D0D]">
+        <div className="relative flex h-fit w-full items-center justify-center rounded-[4px] border border-r-0 border-solid border-[#BF0D0D]">
           <Input
             placeholder="Nhập mã giới thiệu"
             className="w-full rounded-[4px] border-none focus-visible:ring-0"

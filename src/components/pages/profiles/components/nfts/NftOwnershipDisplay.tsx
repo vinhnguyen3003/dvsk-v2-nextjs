@@ -22,7 +22,7 @@ const NftOwnershipDisplay = () => {
 
   if (!address) {
     return (
-      <div className="flex flex-col items-center justify-center gap-8 pb-20">
+      <div className="flex flex-col items-center justify-center gap-8 pb-20 pt-8">
         <p className="text-base font-semibold md:text-3xl">
           Vui lòng liên kết ví để xem số lượng NFT bạn đang sở hữu!
         </p>

@@ -14,6 +14,12 @@ export interface IProfileState {
     vpc: number;
     ruby: number;
   };
+  currentLevel: number;
+  referralData: {
+    totalMember: number;
+    mainBranchRevenueTotal: number;
+    externalBranchRevenueTotal: number;
+  };
 }
 
 export interface IProfileStateForData {
@@ -24,6 +30,12 @@ export interface IProfileStateForData {
   swapToRuby?: {
     vpc: number;
     ruby: number;
+  };
+  currentLevel?: number;
+  referralData?: {
+    totalMember: number;
+    mainBranchRevenueTotal: number;
+    externalBranchRevenueTotal: number;
   };
 }
 
