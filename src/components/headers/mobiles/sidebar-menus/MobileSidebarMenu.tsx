@@ -3,9 +3,9 @@
 import React from "react";
 import { Menu } from "lucide-react";
 import Image from "next/image";
-import { useMediaQuery } from "react-responsive";
+
 import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/Drawer";
-import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import MobileSidebarMenuList from "./MobileSidebarMenuList";
 import MobileSidebarMenuHeader from "./MobileSidebarMenuHeader";
 import DownloadGameMobileGroupButton from "./DownloadGameMobileGroupButton";
@@ -16,20 +16,15 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 const MobileSidebarMenu = () => {
   const { setHeaderProps } = useBoundActions();
   const isOpen = useAppSelector((state) => state.header.isOpenSidebarMenu);
-  const isTablet = useMediaQuery({
-    query: `(min-width: ${MEDIA_QUERY.TABLET}px)`,
-  });
 
   const handleChangeDrawer = (status: boolean) => {
     setHeaderProps({ isOpenSidebarMenu: status });
   };
 
-  if (isTablet) return;
-
   return (
     <Drawer direction="right" open={isOpen} onOpenChange={handleChangeDrawer}>
       <DrawerTrigger asChild>
-        <Menu className="h-7 w-7 cursor-pointer text-[#DED38B]" />
+        <Menu className="h-7 w-7 cursor-pointer text-[#DED38B] md:hidden" />
       </DrawerTrigger>
       <DrawerContent className="flex h-full w-full flex-col rounded-none bg-gradient-to-b from-[#751000] to-[#000000]">
         <MobileSidebarMenuHeader />
