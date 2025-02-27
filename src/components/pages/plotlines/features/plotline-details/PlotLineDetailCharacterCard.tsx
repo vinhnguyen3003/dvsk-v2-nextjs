@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import NftCharCloud from "@/components/pages/nfts/nft-lists/nft-char-images/NftCharCloud";
 import { cn } from "@/utils";
 
 const PlotLineDetailCharacterCard = ({
