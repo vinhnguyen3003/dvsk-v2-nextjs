@@ -1,6 +1,7 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
 import { StarFilterType } from "@/types/character";
 import { IProfileState, IProfileStateForData } from "@/types/profile";
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState: IProfileState = {
   listNftOwn: [],
@@ -10,6 +11,12 @@ const initialState: IProfileState = {
   swapToRuby: {
     vpc: 0,
     ruby: 0,
+  },
+  currentLevel: 1,
+  referralData: {
+    totalMember: 0,
+    mainBranchRevenueTotal: 0,
+    externalBranchRevenueTotal: 0,
   },
 };
 
