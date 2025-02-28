@@ -1,10 +1,10 @@
-import MainContentLayout from "@/components/layouts/MainContentLayout";
-import ComingSoon from "@/components/pages/commons/ComingSoon";
+import LandingPageLayout from "@/components/layouts/LandingPageLayout";
+import LandingPage from "@/components/pages/landing-pages/LandingPage";
 
 export default function Home() {
   return (
-    <MainContentLayout>
-      <ComingSoon />
-    </MainContentLayout>
+    <LandingPageLayout>
+      <LandingPage />
+    </LandingPageLayout>
   );
 }
