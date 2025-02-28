@@ -1,5 +1,5 @@
 import React from "react";
-import LandingPageBanner from "./landing-page-banner/LandingPageBanner";
+import LandingPageBanner from "./landing-page-banners/LandingPageBanner";
 
 const LandingPage = () => {
   return (
