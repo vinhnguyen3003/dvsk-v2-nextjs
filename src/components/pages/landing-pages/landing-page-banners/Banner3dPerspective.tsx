@@ -9,7 +9,7 @@ const Banner3dPerspective = () => {
       alt="3d-character"
       width={1920}
       height={1080}
-      className="relative z-[2] h-auto w-[full]"
+      className="relative z-[2] h-auto w-full"
     />
   );
 };
