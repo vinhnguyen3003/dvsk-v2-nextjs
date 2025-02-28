@@ -26,7 +26,7 @@ const LandingPageSidebarMenu = () => {
     setHeaderProps({ isOpenSidebarMenu: status });
   };
 
-  if (isTablet) return;
+  if (isTablet) return null;
 
   return (
     <Drawer direction="right" open={isOpen} onOpenChange={handleChangeDrawer}>
