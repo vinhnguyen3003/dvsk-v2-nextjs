@@ -22,7 +22,7 @@ const DropdownHistoryOfBlessing = ({ onSelect }: DropdownProps) => {
   const handleApply = () => {
     if (startDate && endDate) {
       onSelect(format(startDate, "dd/MM/yyyy"), format(endDate, "dd/MM/yyyy"));
-      setIsOpen(false); // Close the dropdown after applying
+      setIsOpen(false);
     } else {
       alert("Vui lòng chọn đủ ngày bắt đầu và kết thúc");
     }
