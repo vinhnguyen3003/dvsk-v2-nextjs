@@ -1,6 +1,4 @@
-//HistoryOfBlessing.tsx
 "use client";
-import { useState } from "react";
 import DropdownHistoryOfBlessing from "./DropdownHistoryOfBlessing";
 import TableHistoryOfBlessing from "./TableHistoryOfBlessing";
 
@@ -12,24 +10,12 @@ const allData = [
 ];
 
 const HistoryOfBlessing = () => {
-  const [filteredData, setFilteredData] = useState(allData);
-
-  const handleFilter = (startDate: string, endDate: string) => {
-    const filtered = allData.filter((item) => {
-      const itemDate = new Date(item.time.split("/").reverse().join("-"));
-      const start = new Date(startDate.split("/").reverse().join("-"));
-      const end = new Date(endDate.split("/").reverse().join("-"));
-      return itemDate >= start && itemDate <= end;
-    });
-    setFilteredData(filtered);
-  };
-
   return (
     <div className="p-4">
       <div className="mb-4 flex justify-end">
-        <DropdownHistoryOfBlessing onSelect={handleFilter} />
+        <DropdownHistoryOfBlessing />
       </div>
-      <TableHistoryOfBlessing data={filteredData} />
+      <TableHistoryOfBlessing data={allData} />
     </div>
   );
 };
