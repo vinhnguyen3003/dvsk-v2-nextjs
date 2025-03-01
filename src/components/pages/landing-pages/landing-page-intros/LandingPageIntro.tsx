@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import CharacterIntro from "./CharacterIntro";
+import IntroVideo from "./IntroVideo";
 
 const LandingPageIntro = () => {
   const contentList = [
@@ -53,6 +54,7 @@ const LandingPageIntro = () => {
         />
       </div>
       <CharacterIntro />
+      <IntroVideo />
     </div>
   );
 };

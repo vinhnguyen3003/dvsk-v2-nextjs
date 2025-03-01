@@ -19,7 +19,7 @@ const CharacterIntro = () => {
   }, []);
 
   return (
-    <div className="relative px-4 pb-24 md:px-6 md:pb-44">
+    <div className="relative px-4 pb-24 md:px-6 md:pb-40">
       <div className="container relative z-[2] flex flex-col items-center justify-center">
         <div className="relative -mt-16 mb-16 h-[340px] w-[340px] md:-mt-6 md:h-[700px] md:w-[700px]">
           {new Array(4).fill("").map((_, i) => (
