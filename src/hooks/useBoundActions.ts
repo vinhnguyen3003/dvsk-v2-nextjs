@@ -19,6 +19,10 @@ import {
   clearReferralHistoryProps,
   setReferralHistoryProps,
 } from "@/reduxs/ReferralHistorySlice";
+import {
+  clearLandingPageProps,
+  setLandingPageProps,
+} from "@/reduxs/LandingPageSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -51,6 +55,10 @@ export const useBoundActions = () => {
       // Referral History
       setReferralHistoryProps,
       clearReferralHistoryProps,
+
+      //Landing Page
+      setLandingPageProps,
+      clearLandingPageProps,
     },
     dispatch,
   );
