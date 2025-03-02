@@ -3,6 +3,9 @@
 import { useState } from "react";
 import DropdownInvitationHistory from "./DropdownInvitationHistory";
 import TableInvitationHistory from "./TableInvitationHistory";
+import TitleTag from "@/components/commons/TitleTag";
+import BackToBtn from "./features/BackToBtn";
+import InvitationHistoryBackground from "./InvitationHistoryBackground";
 
 const InvitationHistory = () => {
   const [allData] = useState([
@@ -33,8 +36,16 @@ const InvitationHistory = () => {
   ]);
 
   return (
-    <div className="space-y-4 p-4">
-      <DropdownInvitationHistory />
+    <div className="relative z-10 px-4 py-[100px] md:px-6">
+      <InvitationHistoryBackground />
+      <BackToBtn />
+      <div className="mb-16 flex items-center justify-center">
+        <TitleTag>LỊCH SỬ MỜI</TitleTag>
+      </div>
+      <div className="mb-4 flex justify-start">
+        <DropdownInvitationHistory />
+      </div>
+
       <TableInvitationHistory data={allData} />
     </div>
   );

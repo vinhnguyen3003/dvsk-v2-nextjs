@@ -2,14 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import ReactPaginate from "react-paginate";
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "@/components/ui/Table";
+import { Table } from "@/components/ui/Table";
+import TableInvitationHistoryHeader from "./TableInvitationHistoryHeader";
+import TableInvitationHistoryBody from "./TableInvitationHistoryBody";
 
 interface TableProps {
   data: { id: number; username: string; inviteeId: string; time: string }[];
@@ -36,33 +31,9 @@ const TableInvitationHistory = ({ data, itemsPerPage = 10 }: TableProps) => {
 
   return (
     <div>
-      <Table className="mt-4 w-full border-collapse text-base">
-        <TableHeader className="bg-blue-100">
-          <TableRow>
-            <TableHead className="p-4 text-left text-lg font-bold text-blue-600">
-              ID
-            </TableHead>
-            <TableHead className="p-4 text-left text-lg font-bold text-blue-600">
-              Username
-            </TableHead>
-            <TableHead className="p-4 text-left text-lg font-bold text-blue-600">
-              ID Cấp dưới
-            </TableHead>
-            <TableHead className="p-4 text-left text-lg font-bold text-blue-600">
-              Thời gian
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {currentItems.map((item) => (
-            <TableRow key={item.id} className="border-b hover:bg-blue-50">
-              <TableCell className="p-4 text-lg">{item.id}</TableCell>
-              <TableCell className="p-4 text-lg">{item.username}</TableCell>
-              <TableCell className="p-4 text-lg">{item.inviteeId}</TableCell>
-              <TableCell className="p-4 text-lg">{item.time}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
+      <Table className="mt-4 w-full border-collapse text-center text-base">
+        <TableInvitationHistoryHeader />
+        <TableInvitationHistoryBody currentItems={currentItems} />
       </Table>
 
       <ReactPaginate
