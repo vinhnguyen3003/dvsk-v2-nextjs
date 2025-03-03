@@ -56,7 +56,7 @@ const CardStack = () => {
   }, [cards]);
 
   return (
-    <div className="relative h-[390px] w-[300px] lg:h-[550px] lg:w-[450px]">
+    <div className="relative h-[390px] w-[300px] flex-shrink-0 lg:h-[550px] lg:w-[450px]">
       <AnimatePresence>
         {cards.map((card, index) => (
           <motion.div
