@@ -1,4 +1,3 @@
-//TableBranchManagementHeader.tsx
 "use client";
 import { TableHeader, TableRow, TableHead } from "@/components/ui/Table";
 
