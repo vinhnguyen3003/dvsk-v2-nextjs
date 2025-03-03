@@ -12,3 +12,13 @@ export enum RecruitmentInfoViewType {
   Right = "right",
   None = "none",
 }
+
+export interface IRoadmapItem {
+  year: string;
+  data: Array<{
+    title: string;
+    content: string;
+    image: string;
+    thumbnailImage: string;
+  }>;
+}

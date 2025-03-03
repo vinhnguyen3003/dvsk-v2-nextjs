@@ -4,6 +4,7 @@ import LandingPageIntro from "./landing-page-intros/LandingPageIntro";
 import LandingPageRecruitment from "./landing-page-recruitment/LandingPageRecruitment";
 import LandingPageInfoCard from "./landing-page-info-cards/LandingPageInfoCard";
 import LandingPageRoadmap from "./landing-page-roadmaps/LandingPageRoadmap";
+import LandingPageJoinNow from "./landing-page-join-nows/LandingPageJoinNow";
 
 const LandingPage = () => {
   return (
@@ -13,6 +14,7 @@ const LandingPage = () => {
       <LandingPageRecruitment />
       <LandingPageInfoCard />
       <LandingPageRoadmap />
+      <LandingPageJoinNow />
     </div>
   );
 };

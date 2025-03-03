@@ -78,7 +78,7 @@ const CardStack = () => {
             whileDrag={{ scale: 1.05, zIndex: 4 }}
             exit={{ opacity: 0, x: 400, y: 400, transition: { duration: 1 } }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="absolute z-[2] h-full w-full cursor-grab rounded-xl bg-contain bg-center bg-no-repeat shadow-xl"
+            className="absolute z-[2] h-full w-full cursor-grab rounded-xl bg-contain bg-center bg-no-repeat"
             style={{
               backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/landing-page/info-card-${card.id}.png)`,
             }}
