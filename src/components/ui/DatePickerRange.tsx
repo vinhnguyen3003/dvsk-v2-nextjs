@@ -30,7 +30,7 @@ export function DatePickerWithRange({
             id="date"
             variant={"outline"}
             className={cn(
-              "w-full justify-start text-left font-normal",
+              "w-full justify-start bg-white text-left font-normal",
               !date && "text-muted-foreground",
             )}
           >
@@ -49,7 +49,7 @@ export function DatePickerWithRange({
             )}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto p-0" align="start">
+        <PopoverContent className="w-auto bg-white p-0" align="start">
           <Calendar
             initialFocus
             mode="range"
