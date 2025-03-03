@@ -7,6 +7,7 @@ import {
 
 const initialState: ILandingPageState = {
   recruitmentInfoViewType: RecruitmentInfoViewType.None,
+  currentInfoCard: 1,
 };
 
 const slice = createSlice({
