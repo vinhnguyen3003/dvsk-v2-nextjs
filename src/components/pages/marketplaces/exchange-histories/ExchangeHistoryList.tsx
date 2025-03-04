@@ -49,7 +49,7 @@ const ExchangeHistoryList = () => {
   return (
     <>
       <div className="relative mt-2 flex min-h-64 flex-col gap-12 md:mt-6 md:gap-5">
-        {historyList.length ? (
+        {historyList?.length ? (
           historyList.map((history) => (
             <ExchangeHistoryItem key={history.id} data={history} />
           ))
