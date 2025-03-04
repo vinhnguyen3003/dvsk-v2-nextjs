@@ -1,0 +1,95 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+import { StarFilterType } from "@/types/character";
+import { IProfileState, IProfileStateForData } from "@/types/profile";
+
+const initialState: IProfileState = {
+  listNftOwn: [],
+  currentIndexChar: 0,
+  starFilterValue: StarFilterType.All,
+  searchKeyword: "",
+  swapToRuby: {
+    vpc: 0,
+    ruby: 0,
+  },
+  currentLevel: 1,
+  referralData: {
+    totalMember: 0,
+    mainBranchRevenueTotal: 0,
+    externalBranchRevenueTotal: 0,
+  },
+  isOpenComingSoonModal: false,
+  userData: {
+    username: "",
+    idGame: "",
+    level: "",
+    walletAddress: "",
+    rubyAmount: 0,
+    rubyReceived: 0,
+  },
+  triggerFetchUserBalance: "",
+};
+
+const slice = createSlice({
+  name: "profile",
+  initialState,
+  reducers: {
+    setProfileProps(state, action: PayloadAction<IProfileStateForData>) {
+      return { ...state, ...action.payload };
+    },
+
+    clearProfileProps() {
+      return initialState;
+    },
+
+    updateSearchKeyword(state, action: PayloadAction<string>) {
+      state.searchKeyword = action.payload;
+    },
+
+    updateSwapToRuby(
+      state,
+      action: PayloadAction<{ vpc?: number; ruby?: number }>,
+    ) {
+      state.swapToRuby = {
+        ...state.swapToRuby,
+        ...action.payload,
+      };
+    },
+    resetSwapToRuby(state) {
+      state.swapToRuby = {
+        vpc: 0,
+        ruby: 0,
+      };
+    },
+    toggleComingSoonModal(
+      state,
+      action: PayloadAction<React.MouseEvent | undefined>,
+    ) {
+      if (action.payload) {
+        action.payload.preventDefault();
+      }
+      state.isOpenComingSoonModal = !state.isOpenComingSoonModal;
+    },
+    updateUserData(
+      state,
+      action: PayloadAction<Partial<IProfileStateForData["userData"]>>,
+    ) {
+      state.userData = {
+        ...state.userData,
+        ...action.payload,
+      };
+    },
+  },
+});
+
+export const {
+  setProfileProps,
+  updateSearchKeyword,
+  updateSwapToRuby,
+  clearProfileProps,
+  resetSwapToRuby,
+  toggleComingSoonModal,
+  updateUserData,
+} = slice.actions;
+
+export default slice.reducer;
