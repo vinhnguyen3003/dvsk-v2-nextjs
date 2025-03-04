@@ -28,17 +28,17 @@ const ToggleButtons = () => {
     <div className="absolute bottom-0 left-[8%] right-[8%] z-[4] flex h-[18%] justify-between">
       <div
         onClick={() => handleChooseViewType(RecruitmentInfoViewType.Left)}
-        className="flex h-[132px] w-[132px] cursor-pointer items-center justify-center rounded-full bg-[#6B0E01] transition-transform duration-500 ease-in-out hover:rotate-[360deg] hover:scale-110"
+        className="flex h-[132px] w-[132px] cursor-pointer items-center justify-center rounded-full bg-[#0A3A88] transition-transform duration-500 ease-in-out hover:rotate-[360deg] hover:scale-110"
       >
         {recruitmentInfoViewType === RecruitmentInfoViewType.Left ? (
           <X width={60} height={60} color="#F4F4ED" />
         ) : (
           <Image
-            src={`${GET_STATIC_IMAGE_URL}/assets/images/landing-page/drum-icon.svg`}
-            alt="drum-icon"
-            width={85}
-            height={85}
-            className="h-auto w-[85px]"
+            src={`${GET_STATIC_IMAGE_URL}/assets/images/landing-page/left-seal.png`}
+            alt="seal-icon"
+            width={70}
+            height={70}
+            className="h-auto w-[70px]"
           />
         )}
       </div>
@@ -50,11 +50,11 @@ const ToggleButtons = () => {
           <X width={60} height={60} color="#F4F4ED" />
         ) : (
           <Image
-            src={`${GET_STATIC_IMAGE_URL}/assets/images/landing-page/ball-icon.svg`}
-            alt="drum-icon"
-            width={85}
-            height={85}
-            className="h-auto w-[85px]"
+            src={`${GET_STATIC_IMAGE_URL}/assets/images/landing-page/right-seal.png`}
+            alt="seal-icon"
+            width={70}
+            height={70}
+            className="h-auto w-[70px]"
           />
         )}
       </div>

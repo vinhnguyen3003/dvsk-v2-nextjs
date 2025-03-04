@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
-import { ChevronsRight } from "lucide-react";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { INFO_CARD_LIST } from "@/constants/landingPage";
 import { useBoundActions } from "@/hooks/useBoundActions";
@@ -103,11 +102,12 @@ const CardStack = () => {
           onClick={() => removeCard(currentInfoCard + 1)}
           className="absolute right-0 top-1/2 z-[3] flex h-10 w-10 -translate-y-1/2 translate-x-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#6B0E01] hover:opacity-80 lg:h-20 lg:w-20"
         >
-          <ChevronsRight
+          <Image
+            src={`${GET_STATIC_IMAGE_URL}/assets/images/landing-page/pattern-arrow.svg`}
+            alt="arrow"
             width={40}
             height={40}
-            className="h-5 w-5 lg:h-10 lg:w-10"
-            color="#fff"
+            className="h-auto w-5 lg:w-10"
           />
         </span>
       )}

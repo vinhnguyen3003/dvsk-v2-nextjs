@@ -1,11 +1,12 @@
 import React from "react";
 import Image from "next/image";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import JoinNowMenu from "./JoinNowMenu";
 
 const LandingPageJoinNow = () => {
   return (
-    <div className="h-screen bg-[#BEC7C8] lg:h-[1080px]">
-      <div className="container flex h-full items-center justify-center">
+    <div className="min-h-screen bg-[#BEC7C8] lg:h-[1080px] lg:min-h-0">
+      <div className="container relative flex h-full flex-col items-center justify-center gap-10 px-6 py-10 pt-[30%] lg:pt-16">
         <div className="relative">
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/landing-page/join-us-banner.png`}
@@ -26,6 +27,7 @@ const LandingPageJoinNow = () => {
             className="absolute -top-[26%] left-1/2 h-auto w-[128px] -translate-x-1/2 lg:-top-[56%] lg:w-[280px]"
           />
         </div>
+        <JoinNowMenu />
       </div>
     </div>
   );

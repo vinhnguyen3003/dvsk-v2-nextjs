@@ -41,7 +41,7 @@ const LandingPageIntro = () => {
               key={content.id}
             >
               <p className="relative z-[2]">{content.value}</p>
-              <div className="absolute inset-0 z-[1] -skew-x-[10deg] bg-[#467599]" />
+              <div className="absolute inset-0 z-[1] -skew-x-[10deg] bg-[#000500]" />
             </div>
           ))}
         </div>
