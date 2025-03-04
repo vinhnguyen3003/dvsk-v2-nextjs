@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap");
+
 @layer base {
   @font-face {
     font-family: "calligraphy";
@@ -10,6 +12,15 @@
     font-style: normal;
     font-weight: 400;
     src: url(../../public/assets/fonts/utm/UTM_Spring.ttf);
+  }
+  @font-face {
+    font-family: "oswald";
+    src: url("https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap");
+    font-style: normal;
+    font-weight: 700;
+  }
+  :root {
+    --font-oswald: "Oswald", sans-serif;
   }
 }
 

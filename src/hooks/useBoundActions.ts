@@ -27,6 +27,10 @@ import {
   updateSearchKeyword,
   updateSwapToRuby,
 } from "@/reduxs/ProfileSlice";
+import {
+  clearLandingPageProps,
+  setLandingPageProps,
+} from "@/reduxs/LandingPageSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -60,6 +64,10 @@ export const useBoundActions = () => {
       updateSearchKeyword,
       updateSwapToRuby,
       resetSwapToRuby,
+
+      //Landing Page
+      setLandingPageProps,
+      clearLandingPageProps,
     },
     dispatch,
   );
