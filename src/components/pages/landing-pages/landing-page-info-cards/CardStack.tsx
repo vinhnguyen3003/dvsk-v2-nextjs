@@ -9,7 +9,7 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { useAppSelector } from "@/hooks/store";
 import { cn } from "@/utils";
 
-const CardStack = () => {
+const CardStack = ({ isIntersecting }: { isIntersecting: boolean }) => {
   const { setLandingPageProps } = useBoundActions();
   const currentInfoCard = useAppSelector(
     (state) => state.landingPage.currentInfoCard,
@@ -55,14 +55,19 @@ const CardStack = () => {
   }, [cards]);
 
   return (
-    <div className="relative h-[390px] w-[300px] flex-shrink-0 lg:h-[550px] lg:w-[450px]">
+    <div
+      className={cn(
+        "relative z-10 h-[390px] w-[300px] flex-shrink-0 -translate-x-[200%] -rotate-45 transition-transform duration-700 lg:h-[550px] lg:w-[450px]",
+        isIntersecting && "translate-x-0 rotate-0",
+      )}
+    >
       <AnimatePresence>
         {cards.map((card, index) => (
           <motion.div
             key={card.id}
             drag
             dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
-            onDragEnd={(event, info) => handleDragEnd(card.id, info)}
+            onDragEnd={(_, info) => handleDragEnd(card.id, info)}
             initial={{
               scale: 1,
               y: -index * 10,
@@ -74,7 +79,7 @@ const CardStack = () => {
               rotate: positions[card.id]?.rotate,
               transition: { type: "spring", stiffness: 300, damping: 20 },
             }}
-            whileDrag={{ scale: 1.05, zIndex: 4 }}
+            whileDrag={{ scale: 1.05, zIndex: 10 }}
             exit={{ opacity: 0, x: 400, y: 400, transition: { duration: 1 } }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             className="absolute z-[2] h-full w-full cursor-grab rounded-xl bg-contain bg-center bg-no-repeat"

@@ -8,7 +8,7 @@ import LandingPageJoinNow from "./landing-page-join-nows/LandingPageJoinNow";
 
 const LandingPage = () => {
   return (
-    <div className="-mt-1 overflow-hidden">
+    <div className="-mt-1">
       <LandingPageBanner />
       <LandingPageIntro />
       <LandingPageRecruitment />
