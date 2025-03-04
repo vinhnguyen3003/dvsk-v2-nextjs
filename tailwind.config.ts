@@ -66,7 +66,7 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        slideX: "slideX 150s linear infinite",
+        slideX: "slideX 100s linear infinite",
         shimmer: "shimmer 2.5s linear infinite",
         "slow-zoom": "slowZoom 30s linear infinite",
       },
