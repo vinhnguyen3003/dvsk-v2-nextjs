@@ -4,12 +4,15 @@ import { Table } from "@/components/ui/Table";
 import TableHistoryOfBlessingHeader from "./TableHistoryOfBlessingHeader";
 import TableHistoryOfBlessingBody from "./TableHistoryOfBlessingBody";
 
-interface TableProps {
+interface TableHistoryOfBlessingProps {
   data: { id: number; amount: number; status: string; time: string }[];
   itemsPerPage?: number;
 }
 
-const TableHistoryOfBlessing = ({ data, itemsPerPage = 10 }: TableProps) => {
+const TableHistoryOfBlessing = ({
+  data,
+  itemsPerPage = 10,
+}: TableHistoryOfBlessingProps) => {
   const [currentItems, setCurrentItems] = useState(data.slice(0, itemsPerPage));
   const [pageCount, setPageCount] = useState(
     Math.ceil(data.length / itemsPerPage),

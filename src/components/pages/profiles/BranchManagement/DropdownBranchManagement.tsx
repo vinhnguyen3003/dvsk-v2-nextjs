@@ -36,7 +36,7 @@ const DropdownBranchManagement = () => {
 
       {/* Phần bên phải */}
       <div className="flex w-full flex-col items-stretch gap-4 md:w-1/2 md:flex-row">
-        <DatePickerWithRange className="h-full w-full text-lg md:w-2/5" />
+        <DatePickerWithRange className="h-full w-full text-lg md:w-1/3" />
 
         <SearchTool />
       </div>
