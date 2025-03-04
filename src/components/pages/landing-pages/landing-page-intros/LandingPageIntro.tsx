@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import CharacterIntro from "./CharacterIntro";
+import IntroVideo from "./IntroVideo";
 
 const LandingPageIntro = () => {
   const contentList = [
@@ -40,7 +41,7 @@ const LandingPageIntro = () => {
               key={content.id}
             >
               <p className="relative z-[2]">{content.value}</p>
-              <div className="absolute inset-0 z-[1] -skew-x-[10deg] bg-[#467599]" />
+              <div className="absolute inset-0 z-[1] -skew-x-[10deg] bg-[#000500]" />
             </div>
           ))}
         </div>
@@ -53,6 +54,7 @@ const LandingPageIntro = () => {
         />
       </div>
       <CharacterIntro />
+      <IntroVideo />
     </div>
   );
 };

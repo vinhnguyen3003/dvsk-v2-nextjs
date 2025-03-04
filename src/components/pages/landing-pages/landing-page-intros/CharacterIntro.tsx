@@ -1,27 +1,45 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import TitleTag from "@/components/commons/TitleTag";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { cn } from "@/utils";
 
-const SWAP_TIME = 300;
+const SWAP_TIME = 200;
 
 const CharacterIntro = () => {
   const [currImageIndex, setCurrImageIndex] = useState(0);
+  const intervalRef = useRef<NodeJS.Timeout>(null);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
+  const handleSwapImage = () => {
+    if (intervalRef.current) return;
+
+    intervalRef.current = setInterval(() => {
       setCurrImageIndex((prev) => (prev + 1) % 4);
     }, SWAP_TIME);
-    return () => clearInterval(interval);
+  };
+
+  const handleCancelSwapImage = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    handleSwapImage();
+    return () => handleCancelSwapImage();
   }, []);
 
   return (
-    <div className="relative px-4 pb-24 md:px-6 md:pb-44">
+    <div className="relative px-4 pb-24 md:px-6 md:pb-40">
       <div className="container relative z-[2] flex flex-col items-center justify-center">
-        <div className="relative -mt-16 mb-16 h-[340px] w-[340px] md:-mt-6 md:h-[700px] md:w-[700px]">
+        <div
+          className="relative -mt-16 mb-16 h-[340px] w-[340px] md:-mt-6 md:h-[700px] md:w-[700px]"
+          onMouseEnter={handleCancelSwapImage}
+          onMouseLeave={handleSwapImage}
+        >
           {new Array(4).fill("").map((_, i) => (
             <Image
               key={i}
@@ -49,7 +67,7 @@ const CharacterIntro = () => {
         alt="roll"
         width={2000}
         height={120}
-        className="absolute left-0 top-0 h-[120px] w-auto max-w-none -translate-x-40 rotate-[8deg] md:h-auto md:w-[110vw] md:-translate-x-11"
+        className="absolute left-0 top-0 h-[120px] w-auto max-w-none -translate-x-40 rotate-[8deg] md:h-auto md:w-[110vw] md:-translate-x-40"
       />
     </div>
   );

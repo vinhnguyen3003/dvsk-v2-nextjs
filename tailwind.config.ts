@@ -12,6 +12,7 @@ export default {
       utmSpring: ["utmSpring", "sans-serif"],
       calligraphy: ["calligraphy", "sans-serif"],
       garamond: ["EB Garamond", "sans-serif"],
+      oswald: "var(--font-oswald)",
     },
     extend: {
       colors: {
@@ -50,6 +51,10 @@ export default {
           "50%": { transform: "translateY(10px)" },
           "100%": { transform: "translateY(0px)" },
         },
+        fade: {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -57,6 +62,7 @@ export default {
         slideX: "slideX 100s linear infinite",
         shimmer: "shimmer 2.5s linear infinite",
         "slow-zoom": "slowZoom 30s linear infinite",
+        fade: "fade 1.8s ease-out",
       },
     },
     container: {

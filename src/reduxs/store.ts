@@ -17,6 +17,7 @@ import MarketPlaceSlice from "./MarketPlaceSlice";
 import GiftboxSlice from "./GiftboxSlice";
 import NftSlice from "./NftSlice";
 import ReferralHistorySlice from "./ReferralHistorySlice";
+import LandingPageSlice from "./LandingPageSlice";
 
 const persistConfig = {
   key: "root",
@@ -31,6 +32,7 @@ const rootReducer = combineReducers({
   giftbox: GiftboxSlice,
   nft: NftSlice,
   referralHistory: ReferralHistorySlice,
+  landingPage: LandingPageSlice,
 });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 

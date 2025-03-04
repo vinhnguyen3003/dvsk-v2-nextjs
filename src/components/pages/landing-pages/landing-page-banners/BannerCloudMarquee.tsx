@@ -19,7 +19,7 @@ const BannerCloudMarquee = () => {
             alt="cloud"
             width={700}
             height={400}
-            className="absolute right-[24%] top-[30%] h-auto w-[140px] md:w-[700px]"
+            className="absolute right-[24%] top-[40%] h-auto w-[140px] md:w-[700px]"
           />
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/landing-page/Cloud5.png`}
@@ -42,7 +42,7 @@ const BannerCloudMarquee = () => {
             alt="cloud"
             width={700}
             height={400}
-            className="absolute right-[24%] top-[30%] h-auto w-[140px] md:w-[700px]"
+            className="absolute right-[24%] top-[40%] h-auto w-[140px] md:w-[700px]"
           />
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/landing-page/Cloud5.png`}
