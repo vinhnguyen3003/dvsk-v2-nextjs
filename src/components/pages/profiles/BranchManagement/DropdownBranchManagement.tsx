@@ -1,7 +1,6 @@
 "use client";
 
 import { DatePickerWithRange } from "@/components/ui/DatePickerRange";
-import SearchTool from "./features/SearchTool";
 import {
   Select,
   SelectContent,
@@ -9,37 +8,41 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/Select";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import Image from "next/image";
+import SearchTool from "./features/SearchTool";
 
 const DropdownBranchManagement = () => {
   return (
-    <div className="flex w-full flex-col gap-4 md:flex-row">
-      {/* Phần bên trái */}
-      <div className="flex w-full flex-col items-stretch gap-4 md:w-1/2 md:flex-row">
+    <div className="flex w-full flex-col justify-between md:h-[48px] md:w-[1600px] md:flex-row">
+      <div className="mx-4 flex flex-row">
         <Select>
-          <SelectTrigger className="h-full w-full border-2 border-black bg-blue-100 md:w-1/3">
-            <SelectValue placeholder="Chọn nhánh" />
+          <SelectTrigger className="h-[48px] w-2/5 border-2 border-[#000500] bg-[#E7EBEB] md:w-[199px]">
+            <SelectValue placeholder="Nhánh Dogbiker" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="dogbiker">Nhánh Dogbiker</SelectItem>
+            <SelectItem value="Dogbiker">Nhánh Dogbiker</SelectItem>
             <SelectItem value="branch2">Chi nhánh 2</SelectItem>
           </SelectContent>
         </Select>
 
-        <div className="border-black-600 flex h-full w-full items-center rounded-md border border-solid bg-blue-100 p-2 md:w-1/3">
-          Doanh số: 7689
-        </div>
-
-        <div className="border-black-600 flex h-full w-full items-center rounded-md border border-solid bg-blue-100 p-2 md:w-1/3">
+        <div className="ml-[4%] flex h-[48px] w-[56%] items-center justify-center rounded-md border border-solid border-[#000500] bg-[#E7EBEB] md:ml-[20px] md:w-[206px]">
           Tổng số thành viên: 11
         </div>
       </div>
-
-      {/* Phần bên phải */}
-      <div className="flex w-full flex-col items-stretch gap-4 md:w-1/2 md:flex-row">
-        <DatePickerWithRange className="h-full w-full text-lg md:w-1/3" />
-
-        <SearchTool />
+      <div className="mx-4 flex flex-row">
+        <div className="flex h-[48px] w-2/5 items-center justify-center rounded-md border border-solid border-[#000500] bg-[#E7EBEB] md:w-[181px]">
+          Doanh số: 7689
+          <Image
+            src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
+            alt="icon"
+            width={10}
+            height={10}
+          />
+        </div>
+        <DatePickerWithRange className="ml-[4%] h-[48px] text-lg md:ml-[20px] md:w-[250px]" />
       </div>
+      <SearchTool />
     </div>
   );
 };

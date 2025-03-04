@@ -3,18 +3,18 @@ import { TableHeader, TableRow, TableHead } from "@/components/ui/Table";
 
 const TableInvitationHistoryHeader = () => {
   return (
-    <TableHeader className="bg-blue-100">
+    <TableHeader className="bg-[#E7EBEB]">
       <TableRow>
-        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
+        <TableHead className="p-4 text-center text-lg font-bold text-[#0D49AA]">
           ID
         </TableHead>
-        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
+        <TableHead className="p-4 text-center text-lg font-bold text-[#0D49AA]">
           Username
         </TableHead>
-        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
+        <TableHead className="p-4 text-center text-lg font-bold text-[#0D49AA]">
           ID Cấp dưới
         </TableHead>
-        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
+        <TableHead className="p-4 text-center text-lg font-bold text-[#0D49AA]">
           Thời gian
         </TableHead>
       </TableRow>

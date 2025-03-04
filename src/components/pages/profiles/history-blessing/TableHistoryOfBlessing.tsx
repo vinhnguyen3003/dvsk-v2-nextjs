@@ -31,8 +31,8 @@ const TableHistoryOfBlessing = ({
   };
 
   return (
-    <div className="px-20">
-      <Table className="mt-4 w-full border-collapse text-center text-base">
+    <div className="md:px-20">
+      <Table className="w-full border-collapse text-center text-base md:mt-4">
         <TableHistoryOfBlessingHeader />
         <TableHistoryOfBlessingBody currentItems={currentItems} />
       </Table>

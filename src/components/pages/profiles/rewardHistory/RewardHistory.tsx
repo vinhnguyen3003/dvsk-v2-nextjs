@@ -80,10 +80,7 @@ const RewardHistory = () => {
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ NHẬN THƯỞNG</TitleTag>
       </div>
-      <div className="mx-auto mb-4 flex h-[48px] justify-end md:mx-12 md:w-[1600px]">
-        <DropdownRewardHistory />
-      </div>
-
+      <DropdownRewardHistory />
       <TableRewardHistory data={allData} />
     </div>
   );

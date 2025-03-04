@@ -42,10 +42,7 @@ const InvitationHistory = () => {
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ MỜI</TitleTag>
       </div>
-      <div className="mb-8 flex justify-start px-20">
-        <DropdownInvitationHistory />
-      </div>
-
+      <DropdownInvitationHistory />
       <TableInvitationHistory data={allData} />
     </div>
   );
