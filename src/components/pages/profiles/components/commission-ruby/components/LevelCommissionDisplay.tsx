@@ -6,9 +6,16 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { cn } from "@/utils";
 import { LEVEL_UP_REQUIREMENTS_WITH_BENEFITS } from "@/constants/profile";
+import { formatCommaAndDotForBalance } from "@/utils/format";
 
 const LevelCommissionDisplay = () => {
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
+  const { rubyAmount, rubyReceived } = useAppSelector(
+    (state) => state.profile.userData,
+  );
+
+  const rubyAmountFormatted = formatCommaAndDotForBalance(rubyAmount);
+  const rubyReceivedFormatted = formatCommaAndDotForBalance(rubyReceived);
 
   const levelData = LEVEL_UP_REQUIREMENTS_WITH_BENEFITS.find(
     (item) => item.level === currentLevel,
@@ -71,7 +78,9 @@ const LevelCommissionDisplay = () => {
 
       <LevelCommissionItem title="Số dư Ruby" className={itemBgStyleByLevel}>
         <div className="flex items-center justify-between">
-          <p className="font-garamond text-lg font-medium lg:text-xl">320</p>
+          <p className="font-garamond text-lg font-medium lg:text-xl">
+            {rubyAmountFormatted}
+          </p>
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
             alt="ruby"
@@ -82,7 +91,9 @@ const LevelCommissionDisplay = () => {
       </LevelCommissionItem>
       <LevelCommissionItem title="Ruby đã nhận" className={itemBgStyleByLevel}>
         <div className="flex items-center justify-between">
-          <p className="font-garamond text-lg font-medium lg:text-xl">32,000</p>
+          <p className="font-garamond text-lg font-medium lg:text-xl">
+            {rubyReceivedFormatted}
+          </p>
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
             alt="ruby"
@@ -95,7 +106,7 @@ const LevelCommissionDisplay = () => {
         title="Lịch sử nhận thưởng"
         className={itemBgStyleByLevel}
       >
-        <Link href="/" className="text-lg font-bold underline">
+        <Link href="#" className="text-lg font-bold underline">
           Xem chi tiết
         </Link>
       </LevelCommissionItem>

@@ -20,6 +20,9 @@ export interface IProfileState {
     mainBranchRevenueTotal: number;
     externalBranchRevenueTotal: number;
   };
+  isOpenComingSoonModal: boolean;
+  userData: IUserData;
+  triggerFetchUserBalance: string;
 }
 
 export interface IProfileStateForData {
@@ -37,6 +40,9 @@ export interface IProfileStateForData {
     mainBranchRevenueTotal: number;
     externalBranchRevenueTotal: number;
   };
+  isOpenComingSoonModal?: boolean;
+  userData?: IUserData;
+  triggerFetchUserBalance?: string;
 }
 
 export interface IProfileNftCard {
@@ -49,4 +55,13 @@ export interface IProfileNftCard {
   legion: Array<ILegionItem>;
   castle: ICastleItem;
   quantity: number;
+}
+
+export interface IUserData {
+  username: string;
+  idGame: string;
+  level: string;
+  walletAddress: string;
+  rubyAmount: number;
+  rubyReceived: number;
 }

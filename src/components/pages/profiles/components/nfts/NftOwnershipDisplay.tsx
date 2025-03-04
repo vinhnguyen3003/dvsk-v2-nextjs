@@ -49,8 +49,8 @@ const NftOwnershipDisplay = () => {
       </div>
       <div className="z-20 flex w-full flex-col items-center justify-center gap-6 px-4 pt-6 lg:gap-10">
         <SmallTitleTextBox>
-          <h3 className="profile-text-color z-10 text-sm font-bold uppercase sm:text-lg md:text-xl lg:text-[32px]">
-            Nfts của tôi
+          <h3 className="profile-text-color z-10 text-sm font-bold sm:text-lg md:text-xl lg:text-[32px]">
+            NFTs CỦA TÔI
           </h3>
         </SmallTitleTextBox>
         <NftSearchInput />
