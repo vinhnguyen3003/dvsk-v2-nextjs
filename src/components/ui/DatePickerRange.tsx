@@ -3,6 +3,7 @@
 import * as React from "react";
 import { CalendarIcon } from "@radix-ui/react-icons";
 import { addDays, format } from "date-fns";
+import { vi } from "date-fns/locale";
 import { DateRange } from "react-day-picker";
 
 import { cn } from "@/utils";
@@ -13,6 +14,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/Popover";
 import { Calendar } from "./Calendar";
+import { DD_MM_YYYY } from "@/utils/datetime";
 
 export function DatePickerWithRange({
   className,
@@ -38,14 +40,14 @@ export function DatePickerWithRange({
             {date?.from ? (
               date.to ? (
                 <>
-                  {format(date.from, "LLL dd, y")} -{" "}
-                  {format(date.to, "LLL dd, y")}
+                  {format(date.from, DD_MM_YYYY)} -{" "}
+                  {format(date.to, DD_MM_YYYY)}
                 </>
               ) : (
-                format(date.from, "LLL dd, y")
+                format(date.from, DD_MM_YYYY)
               )
             ) : (
-              <span>Pick a date</span>
+              <span>Từ ngày tới ngày</span>
             )}
           </Button>
         </PopoverTrigger>
@@ -53,6 +55,7 @@ export function DatePickerWithRange({
           <Calendar
             initialFocus
             mode="range"
+            locale={vi}
             defaultMonth={date?.from}
             selected={date}
             onSelect={setDate}

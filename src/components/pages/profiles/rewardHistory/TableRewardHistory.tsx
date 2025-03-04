@@ -7,7 +7,7 @@ interface TableRewardHistoryProps {
   data: {
     id: number;
     level: string;
-    commission: number;
+    commission: string;
     TransactionCode: string;
     amount: number;
     type: string;
@@ -17,10 +17,12 @@ interface TableRewardHistoryProps {
 
 const TableRewardHistory = ({ data }: TableRewardHistoryProps) => {
   return (
-    <Table className="mt-4 w-full border-collapse text-center text-base">
-      <TableRewardHistoryHeader />
-      <TableRewardHistoryBody currentItems={data} />
-    </Table>
+    <div className="mx-auto mt-44 px-4 md:mx-12 md:mt-auto">
+      <Table className="mt-4 h-auto w-full border-collapse text-center text-base md:h-[695px] md:w-[1600px]">
+        <TableRewardHistoryHeader />
+        <TableRewardHistoryBody currentItems={data} />
+      </Table>
+    </div>
   );
 };
 
