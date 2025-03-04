@@ -38,7 +38,7 @@ const ToggleButtons = () => {
             alt="seal-icon"
             width={70}
             height={70}
-            className="h-auto w-[70px]"
+            className="h-auto w-[80px]"
           />
         )}
       </div>
@@ -54,7 +54,7 @@ const ToggleButtons = () => {
             alt="seal-icon"
             width={70}
             height={70}
-            className="h-auto w-[70px]"
+            className="h-auto w-[80px]"
           />
         )}
       </div>

@@ -1,9 +1,17 @@
+"use client";
+
 import React from "react";
 import { LockKeyhole } from "lucide-react";
+import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+import { cn } from "@/utils";
 
 const ClockedRoadmapDisplay = ({ year }: { year: string }) => {
+  const { isIntersecting, ref } = useIntersectionObserver({
+    threshold: 0.4,
+  });
+
   return (
-    <div className="relative inline-block">
+    <div ref={ref} className="relative inline-block">
       <span className="font-oswald text-[100px] font-bold leading-none lg:text-[164px]">
         {year}
       </span>
@@ -15,7 +23,12 @@ const ClockedRoadmapDisplay = ({ year }: { year: string }) => {
           className="h-6 w-6 rotate-[20deg] lg:h-8 lg:w-8"
         />
       </span>
-      <div className="absolute bottom-0 left-1/2 w-fit -translate-x-1/2 translate-y-1/2 -rotate-[4deg] whitespace-nowrap rounded-lg bg-[#EDADC7] px-4 py-2 text-base font-bold text-black lg:text-xl">
+      <div
+        className={cn(
+          "absolute bottom-0 left-1/2 w-fit origin-left -translate-x-1/2 translate-y-1/2 -rotate-[4deg] scale-x-0 whitespace-nowrap rounded-lg bg-[#EDADC7] px-4 py-2 text-base font-bold text-black transition-transform duration-500 lg:text-xl",
+          isIntersecting && "scale-x-100",
+        )}
+      >
         Mở khóa 1-2 tuần sau khi được tiết lộ
       </div>
     </div>

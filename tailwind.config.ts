@@ -58,6 +58,11 @@ export default {
           "50%": { transform: "scale(1.1)" },
           "100%": { transform: "scale(1)" },
         },
+        zoomIn: {
+          "0%": { transform: "scale(0)" },
+          "50%": { transform: "scale(1.1)" },
+          "100%": { transform: "scale(1)" },
+        },
         float: {
           "0%": { transform: "translateY(0px)" },
           "50%": { transform: "translateY(10px)" },
@@ -74,6 +79,7 @@ export default {
         slideX: "slideX 100s linear infinite",
         shimmer: "shimmer 2.5s linear infinite",
         "slow-zoom": "slowZoom 30s linear infinite",
+        "zoom-in": "zoomIn 0.8s ease-out",
         fade: "fade 1.8s ease-out",
       },
     },

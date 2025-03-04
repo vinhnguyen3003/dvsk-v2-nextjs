@@ -22,7 +22,7 @@ const RoadmapList = ({ data }: { data: IRoadmapItem }) => {
               />
             </div>
             <span className="text-2xl font-bold">{roadmap.title}</span>
-            <p className="text-justify text-sm leading-relaxed">
+            <p className="text-justify text-sm font-medium leading-relaxed">
               {roadmap.content}
             </p>
           </div>
