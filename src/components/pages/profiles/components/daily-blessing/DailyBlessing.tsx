@@ -1,9 +1,10 @@
-import SmallTitleTextBox from "@/components/commons/SmallTitleTextBox";
-import { Button } from "@/components/ui/Button";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+
+import SmallTitleTextBox from "@/components/commons/SmallTitleTextBox";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import DailyBlessingButton from "./features/DailyBlessingButton";
 
 const DailyBlessing = () => {
   return (
@@ -52,22 +53,9 @@ const DailyBlessing = () => {
               Hôm nay bạn chưa nhận được phần thưởng của mình sao?
               <br /> Hãy điểm danh ngay để nhận quà liền tay nào!
             </p>
-            <Button
-              variant="primary"
-              className="relative h-[53px] w-[140px] overflow-hidden text-base font-semibold text-white md:text-lg lg:h-[63px] lg:w-[178px] lg:text-2xl"
-            >
-              Điểm danh
-              <div className="absolute h-full w-full">
-                <Image
-                  src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/info-bg-section.png`}
-                  alt="btn"
-                  fill
-                  className="object-cover object-left-top"
-                />
-              </div>
-            </Button>
+            <DailyBlessingButton />
             <Link
-              href="/"
+              href="#"
               className="text-base font-semibold text-[#E5BA54] underline md:text-lg lg:text-2xl"
             >
               Xem lịch sử nhận

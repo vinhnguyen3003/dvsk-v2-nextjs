@@ -1,6 +1,8 @@
 import { customDecimalRegex } from "./regex";
 
 export const formatTrxId = (trxId: string, length: number = 7) => {
+  if (!trxId) return "";
+
   return `${trxId?.slice(0, length)}...${trxId?.slice(
     trxId.length - length,
     trxId.length,

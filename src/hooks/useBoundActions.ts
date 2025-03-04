@@ -24,8 +24,10 @@ import {
   clearProfileProps,
   resetSwapToRuby,
   setProfileProps,
+  toggleComingSoonModal,
   updateSearchKeyword,
   updateSwapToRuby,
+  updateUserData,
 } from "@/reduxs/ProfileSlice";
 
 export const useBoundActions = () => {
@@ -60,6 +62,8 @@ export const useBoundActions = () => {
       updateSearchKeyword,
       updateSwapToRuby,
       resetSwapToRuby,
+      toggleComingSoonModal,
+      updateUserData,
     },
     dispatch,
   );
