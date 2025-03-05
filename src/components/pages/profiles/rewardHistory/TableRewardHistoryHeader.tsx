@@ -1,7 +1,7 @@
 "use client";
+import Image from "next/image";
 import { TableHeader, TableRow, TableHead } from "@/components/ui/Table";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import Image from "next/image";
 
 const TableRewardHistoryHeader = () => {
   return (

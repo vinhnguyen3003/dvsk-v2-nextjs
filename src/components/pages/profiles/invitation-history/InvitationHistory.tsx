@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import TitleTag from "@/components/commons/TitleTag";
+import BackToBtn from "../../commons/BackToBtn";
 import DropdownInvitationHistory from "./DropdownInvitationHistory";
 import TableInvitationHistory from "./TableInvitationHistory";
-import TitleTag from "@/components/commons/TitleTag";
 import InvitationHistoryBackground from "./InvitationHistoryBackground";
-import BackToBtn from "../../commons/BackToBtn";
 
 const InvitationHistory = () => {
-  const [allData] = useState([
+  const allData = [
     {
       id: 1,
       username: "KhoaHocc",
@@ -33,7 +32,7 @@ const InvitationHistory = () => {
       inviteeId: "0x222222222...",
       time: "30/01/2025 09:15",
     },
-  ]);
+  ];
 
   return (
     <div className="relative z-10 px-4 py-[100px] md:px-6">

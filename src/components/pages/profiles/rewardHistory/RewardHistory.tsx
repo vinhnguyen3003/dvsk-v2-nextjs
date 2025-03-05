@@ -1,6 +1,6 @@
 "use client";
-import TitleTag from "@/components/commons/TitleTag";
 
+import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "../../commons/BackToBtn";
 import DropdownRewardHistory from "./DropdownRewardHistory";
 import RewardHistoryBackground from "./RewardHistoryBackground";
