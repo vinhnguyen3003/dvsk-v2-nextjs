@@ -27,7 +27,7 @@ const HistoryOfBlessing = () => {
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ CHÚC PHÚC</TitleTag>
       </div>
-      <div className="mb-4 flex justify-end px-20">
+      <div className="flex justify-end md:mb-4 md:px-20">
         <DropdownHistoryOfBlessing />
       </div>
 

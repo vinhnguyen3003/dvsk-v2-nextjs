@@ -66,11 +66,11 @@ const BranchManagement = () => {
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>QUẢN LÝ NHÁNH</TitleTag>
       </div>
-      <div className="mb-4">
+      <div className="mx-8">
         <DropdownBranchManagement />
-      </div>
 
-      <TableBranchManagement data={allData} />
+        <TableBranchManagement data={allData} />
+      </div>
     </div>
   );
 };

@@ -12,7 +12,7 @@ interface TableBodyProps {
 
 const TableInvitationHistoryBody = ({ currentItems }: TableBodyProps) => {
   return (
-    <TableBody className="bg-white">
+    <TableBody className="bg-[#F4F4ED]">
       {currentItems.map((item) => (
         <TableRow key={item.id} className="border-b hover:bg-blue-50">
           <TableCell className="p-4 text-lg">{item.id}</TableCell>
