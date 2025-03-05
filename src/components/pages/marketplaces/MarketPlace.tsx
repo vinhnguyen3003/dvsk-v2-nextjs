@@ -6,6 +6,7 @@ import GiftExchange from "./gift-exchanges/GiftExchange";
 import ReferralInformation from "./referral-informations/ReferralInformation";
 import ExchangeTool from "./exchange-tools/ExchangeTool";
 import ExchangeHistory from "./exchange-histories/ExchangeHistory";
+import NoConnectWalletDisplay from "./features/NoConnectWalletDisplay";
 
 const MarketPlace = () => {
   return (
@@ -15,13 +16,16 @@ const MarketPlace = () => {
           <span className="uppercase">Thương trường</span>
         </TitleTag>
       </div>
-      <div className="mt-6 flex flex-col gap-6 md:mt-16 md:flex-row">
-        <BalanceInformation />
-        <WalletInformation />
-      </div>
-      <div className="mt-6 flex flex-col gap-6 md:flex-row">
-        <GiftExchange />
-        <ReferralInformation />
+      <div className="relative">
+        <div className="mt-6 flex flex-col gap-6 md:mt-16 md:flex-row">
+          <BalanceInformation />
+          <WalletInformation />
+        </div>
+        <div className="mt-6 flex flex-col gap-6 md:flex-row">
+          <GiftExchange />
+          <ReferralInformation />
+        </div>
+        <NoConnectWalletDisplay />
       </div>
       <ExchangeTool />
       <ExchangeHistory />

@@ -18,7 +18,10 @@ import { isProduction } from "@/constants/commons";
 import { toast } from "@/hooks/useToast";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
 import { MarketPlaceCurrency } from "@/types/marketPlace";
-import { DEFAULT_USDT_GIFT_RATE } from "@/constants/marketPlace";
+import {
+  DEFAULT_USDT_GIFT_RATE,
+  MAXIMUM_GIFTBOX_AMOUNT,
+} from "@/constants/marketPlace";
 import abiUsdtToken from "@/wagmi/abis/token.json";
 import {
   CONTRACT_ADDRESS,
@@ -52,6 +55,7 @@ const PurchaseBtn = () => {
   const lockedGiftbox = useAppSelector((state) => state.giftbox.lockedGiftbox);
   const wvpcPriceRate = useAppSelector((state) => state.giftbox.wvpcPriceRate);
   const giftboxData = useAppSelector((state) => state.giftbox.giftboxData);
+  const boughtGiftboxAmount = giftboxData?.userGiftbox?.completed.length || 0;
 
   const calculateGiftboxPrice = () => {
     if (!wvpcPriceRate) {
@@ -85,7 +89,7 @@ const PurchaseBtn = () => {
           userAddress: address as string,
         }),
       });
-      const token = await executeRecaptcha("form_submit");
+      const token = await executeRecaptcha("lock_giftbox");
       const data = await lockGiftbox({
         userAddress: address as string,
         boxNumber: selectedGiftbox,
@@ -166,7 +170,7 @@ const PurchaseBtn = () => {
             txHash: transactionReceipt.transactionHash,
           }),
         });
-        const token = await executeRecaptcha("form_submit");
+        const token = await executeRecaptcha("buy_giftbox");
 
         const data = await buyGiftbox({
           userAddress: address as string,
@@ -252,6 +256,8 @@ const PurchaseBtn = () => {
 
   const isDisableButton =
     !selectedGiftbox || isLoading || giftboxData?.isUserLocked;
+
+  if (boughtGiftboxAmount >= MAXIMUM_GIFTBOX_AMOUNT) return null;
 
   return (
     <Button

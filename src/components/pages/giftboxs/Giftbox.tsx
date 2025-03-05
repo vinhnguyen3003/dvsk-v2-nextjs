@@ -28,6 +28,7 @@ const Giftbox = () => {
         <div className="flex flex-1 flex-col justify-start gap-8">
           <GiftboxCountdown />
           <GiftboxStatistic />
+          <GiftboxList isUsingForMobile />
           <div className="flex flex-col justify-between gap-4 rounded-lg bg-[#F4F4ED] p-4 shadow">
             <CurrencyToggle />
             <GiftboxTransactionTabs />

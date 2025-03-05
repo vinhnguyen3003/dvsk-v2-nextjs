@@ -7,7 +7,6 @@ import GiftExchangeRateDisplay from "./GiftExchangeRateDisplay";
 import GiftClaimBtn from "./GiftClaimBtn";
 import GiftStatistic from "./GiftStatistic";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import ConnectWalletBtn from "../features/ConnectWalletBtn";
 
 const GiftExchange = () => {
   const { address } = useAccount();
@@ -20,7 +19,7 @@ const GiftExchange = () => {
         </span>
         <GiftExchangeRateDisplay />
       </div>
-      {address ? (
+      {address && (
         <>
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/icons/unsold-gift.svg`}
@@ -30,11 +29,9 @@ const GiftExchange = () => {
             className="mx-auto mt-2 h-16 w-16 md:h-24 md:w-24"
           />
           <GiftClaimBtn />
+          <GiftStatistic />
         </>
-      ) : (
-        <ConnectWalletBtn />
       )}
-      <GiftStatistic />
     </div>
   );
 };

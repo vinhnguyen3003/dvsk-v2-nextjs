@@ -3,7 +3,6 @@
 import React from "react";
 import { useAccount } from "wagmi";
 import CurrencyToggle from "./CurrencyToggle";
-import ConnectWalletBtn from "../features/ConnectWalletBtn";
 import { useAppSelector } from "@/hooks/store";
 import { genCurrencyDisplay } from "@/utils/marketPlace";
 import BalanceDisplay from "./BalanceDisplay";
@@ -23,7 +22,7 @@ const BalanceInformation = () => {
         </span>
         <CurrencyToggle />
       </div>
-      {address ? <BalanceDisplay /> : <ConnectWalletBtn />}
+      {address && <BalanceDisplay />}
     </div>
   );
 };

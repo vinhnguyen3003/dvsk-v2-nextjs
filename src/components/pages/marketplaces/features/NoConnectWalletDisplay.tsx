@@ -1,0 +1,19 @@
+"use client";
+
+import React from "react";
+import { useAccount } from "wagmi";
+import ConnectWalletBox from "./ConnectWalletBox";
+
+const NoConnectWalletDisplay = () => {
+  const { address } = useAccount();
+
+  if (address) return;
+
+  return (
+    <div className="absolute left-0 top-0 z-[3] flex h-full w-full items-center justify-center bg-[#F4F4EDE5]">
+      <ConnectWalletBox />
+    </div>
+  );
+};
+
+export default NoConnectWalletDisplay;
