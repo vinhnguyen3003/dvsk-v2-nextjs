@@ -32,12 +32,12 @@ const DropdownBranchManagement = () => {
       </div>
       <div className="mx-4 flex flex-row">
         <div className="flex h-[48px] w-2/5 items-center justify-center rounded-md border border-solid border-[#000500] bg-[#E7EBEB] md:w-[181px]">
-          Doanh số: 7689
+          Doanh số: 7689 &ensp;
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
             alt="icon"
-            width={10}
-            height={10}
+            width={16}
+            height={16}
           />
         </div>
         <DatePickerWithRange className="ml-[4%] h-[48px] text-lg md:ml-[20px] md:w-[250px]" />

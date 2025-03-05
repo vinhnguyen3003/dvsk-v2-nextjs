@@ -12,12 +12,12 @@ const TableHistoryOfBlessingHeader = () => {
         </TableHead>
         <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
           <span className="inline-flex items-center gap-1">
-            Số lượng
+            Số lượng &ensp;
             <Image
               src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
               alt="icon"
-              width={10}
-              height={10}
+              width={16}
+              height={16}
             />
           </span>
         </TableHead>
