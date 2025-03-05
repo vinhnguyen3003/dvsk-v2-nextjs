@@ -15,7 +15,7 @@ const ConnectWalletBtn = () => {
     <Button
       variant="outline"
       size="auto"
-      className="mx-auto w-fit md:w-full lg:px-4"
+      className="ml-auto w-fit sm:mx-auto md:w-full lg:px-4"
       onClick={handleOpenConnectWalletModal}
     >
       Liên kết ví

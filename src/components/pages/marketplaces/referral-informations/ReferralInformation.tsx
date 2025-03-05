@@ -6,7 +6,6 @@ import ReferralClaimBtns from "./ReferralClaimBtns";
 import YourRefCodeDisplay from "./YourRefCodeDisplay";
 import RefCodeInput from "./RefCodeInput";
 import ReferralClaimDisplay from "./ReferralClaimDisplay";
-import ConnectWalletBtn from "../features/ConnectWalletBtn";
 
 const ReferralInformation = () => {
   const { address } = useAccount();
@@ -21,7 +20,7 @@ const ReferralInformation = () => {
         <span className="font-bold text-[#BF0D0D]">5% hoa hồng</span> WVPC từ
         những người tham gia mua WVPC với link giới thiệu của chính bạn
       </div>
-      {address ? (
+      {address && (
         <>
           <div className="flex flex-col gap-4 md:flex-row">
             <YourRefCodeDisplay />
@@ -30,8 +29,6 @@ const ReferralInformation = () => {
           <ReferralClaimDisplay />
           <ReferralClaimBtns />
         </>
-      ) : (
-        <ConnectWalletBtn />
       )}
     </div>
   );

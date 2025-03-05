@@ -15,7 +15,7 @@ interface TableBranchManagementProps {
 
 const TableBranchManagement = ({ data }: TableBranchManagementProps) => {
   return (
-    <Table>
+    <Table className="mt-4 h-auto w-auto border-collapse text-center text-base md:w-[1600px]">
       <TableBranchManagementHeader />
       <TableBranchManagementBody currentItems={data} />
     </Table>

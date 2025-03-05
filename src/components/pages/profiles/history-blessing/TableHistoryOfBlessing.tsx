@@ -4,12 +4,15 @@ import { Table } from "@/components/ui/Table";
 import TableHistoryOfBlessingHeader from "./TableHistoryOfBlessingHeader";
 import TableHistoryOfBlessingBody from "./TableHistoryOfBlessingBody";
 
-interface TableProps {
+interface TableHistoryOfBlessingProps {
   data: { id: number; amount: number; status: string; time: string }[];
   itemsPerPage?: number;
 }
 
-const TableHistoryOfBlessing = ({ data, itemsPerPage = 10 }: TableProps) => {
+const TableHistoryOfBlessing = ({
+  data,
+  itemsPerPage = 10,
+}: TableHistoryOfBlessingProps) => {
   const [currentItems, setCurrentItems] = useState(data.slice(0, itemsPerPage));
   const [pageCount, setPageCount] = useState(
     Math.ceil(data.length / itemsPerPage),
@@ -28,8 +31,8 @@ const TableHistoryOfBlessing = ({ data, itemsPerPage = 10 }: TableProps) => {
   };
 
   return (
-    <div className="px-20">
-      <Table className="mt-4 w-full border-collapse text-center text-base">
+    <div className="md:px-20">
+      <Table className="w-full border-collapse text-center text-base md:mt-4">
         <TableHistoryOfBlessingHeader />
         <TableHistoryOfBlessingBody currentItems={currentItems} />
       </Table>

@@ -23,3 +23,5 @@ export const genCountdownTime = (time: number) => {
     hours,
   };
 };
+
+export const DD_MM_YYYY = "dd/MM/yyyy";
