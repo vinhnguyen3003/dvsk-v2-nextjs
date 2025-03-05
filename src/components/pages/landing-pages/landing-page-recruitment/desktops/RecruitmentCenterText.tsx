@@ -3,7 +3,11 @@ import { cn } from "@/utils";
 import { useAppSelector } from "@/hooks/store";
 import { RecruitmentInfoViewType } from "@/types/landingPage";
 
-const RecruitmentCenterText = () => {
+const RecruitmentCenterText = ({
+  isIntersecting,
+}: {
+  isIntersecting: boolean;
+}) => {
   const recruitmentInfoViewType = useAppSelector(
     (state) => state.landingPage.recruitmentInfoViewType,
   );
@@ -35,6 +39,7 @@ const RecruitmentCenterText = () => {
             className={cn(
               "inline-block translate-y-[280px] text-[240px] font-extrabold leading-none text-whiteBase transition-transform duration-500 ease-in-out",
               recruitmentInfoViewType === RecruitmentInfoViewType.None &&
+                isIntersecting &&
                 "translate-y-0 delay-500",
             )}
           >
@@ -46,6 +51,7 @@ const RecruitmentCenterText = () => {
             className={cn(
               "inline-block translate-y-[280px] text-[240px] font-extrabold leading-none text-whiteBase transition-transform duration-500 ease-in-out",
               recruitmentInfoViewType === RecruitmentInfoViewType.None &&
+                isIntersecting &&
                 "translate-y-0 delay-500",
             )}
           >
