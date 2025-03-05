@@ -21,7 +21,6 @@ const TableHistoryOfBlessingHeader = () => {
             />
           </span>
         </TableHead>
-
         <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
           Trạng thái
         </TableHead>
