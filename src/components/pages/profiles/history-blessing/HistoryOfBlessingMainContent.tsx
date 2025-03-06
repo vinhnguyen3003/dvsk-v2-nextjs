@@ -1,9 +1,8 @@
 "use client";
 import TitleTag from "@/components/commons/TitleTag";
-import DropdownHistoryOfBlessing from "./DropdownHistoryOfBlessing";
-import HistoryOfBlessingBackground from "./HistoryOfBlessingBackground";
-import TableHistoryOfBlessing from "./TableHistoryOfBlessing";
 import BackToBtn from "../../commons/BackToBtn";
+import DropdownHistoryOfBlessing from "./DropdownHistoryOfBlessing";
+import TableHistoryOfBlessing from "./TableHistoryOfBlessing";
 
 const allData = [
   { id: 1, amount: 200, status: "Đã nhận", time: "28/02/2025" },
@@ -19,10 +18,9 @@ const allData = [
   { id: 11, amount: 100, status: "Đã nhận", time: "20/02/2025" },
 ];
 
-const HistoryOfBlessing = () => {
+const HistoryOfBlessingMainContent = () => {
   return (
     <div className="relative z-10 px-4 py-[100px] md:px-6">
-      <HistoryOfBlessingBackground />
       <BackToBtn />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ CHÚC PHÚC</TitleTag>
@@ -30,10 +28,9 @@ const HistoryOfBlessing = () => {
       <div className="flex justify-end md:mb-4 md:px-20">
         <DropdownHistoryOfBlessing />
       </div>
-
       <TableHistoryOfBlessing data={allData} />
     </div>
   );
 };
 
-export default HistoryOfBlessing;
+export default HistoryOfBlessingMainContent;
