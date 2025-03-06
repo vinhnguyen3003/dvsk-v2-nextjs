@@ -30,7 +30,7 @@ const TableInvitationHistory = ({ data, itemsPerPage = 10 }: TableProps) => {
   };
 
   return (
-    <div className="h-auto md:ml-8 md:w-[1600px]">
+    <div className="h-auto w-full">
       <Table className="mt-4 w-full border-collapse text-center text-base">
         <TableInvitationHistoryHeader />
         <TableInvitationHistoryBody currentItems={currentItems} />

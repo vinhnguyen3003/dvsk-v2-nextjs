@@ -3,10 +3,9 @@
 import DropdownBranchManagement from "./DropdownBranchManagement";
 import TableBranchManagement from "./TableBranchManagement";
 import TitleTag from "@/components/commons/TitleTag";
-import BranchManagementBackground from "./BranchManagementBackground";
 import BackToBtn from "../../commons/BackToBtn";
 
-const BranchManagement = () => {
+const BranchManagementMainContent = () => {
   const allData = [
     {
       id: 1,
@@ -60,19 +59,17 @@ const BranchManagement = () => {
   ];
 
   return (
-    <div className="relative z-10 px-4 py-[100px] md:px-6">
-      <BranchManagementBackground />
+    <div className="relative z-10 h-full px-4 py-[100px] xl:px-6">
       <BackToBtn />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>QUẢN LÝ NHÁNH</TitleTag>
       </div>
-      <div className="mx-8">
+      <div className="container">
         <DropdownBranchManagement />
-
         <TableBranchManagement data={allData} />
       </div>
     </div>
   );
 };
 
-export default BranchManagement;
+export default BranchManagementMainContent;

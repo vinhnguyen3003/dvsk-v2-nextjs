@@ -15,7 +15,7 @@ import {
 
 const DropdownBranchManagement = () => {
   return (
-    <div className="flex h-[48px] w-full max-w-[1600px] flex-shrink-0 flex-col gap-4 md:flex-row">
+    <div className="flex w-full flex-col gap-4 md:flex md:flex-row md:flex-wrap md:items-center md:justify-center">
       <Button className="relative h-[48px] w-full rounded-2xl border border-solid border-[#E5BA54] bg-[#6B0E01] px-4 shadow-[0_0_10px_0_#FDCB5A66] md:w-[190px] md:px-6 lg:px-12">
         <div className="absolute h-full w-full overflow-hidden rounded-2xl shadow-[0_0_10px_0_#FDCB5A]">
           <Image
@@ -31,10 +31,13 @@ const DropdownBranchManagement = () => {
           </p>
         </div>
       </Button>
-      <DatePickerWithRange className="h-[48px] w-full text-base md:w-auto md:text-lg" />
+      <DatePickerWithRange
+        className="w-full text-base md:w-auto md:text-lg"
+        buttonClassName="h-[48px]"
+      />
       <div className="flex gap-2">
         <Select>
-          <SelectTrigger className="h-[48px] w-1/5 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] sm:w-[104px]">
+          <SelectTrigger className="h-[48px] w-1/5 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] md:w-[104px]">
             <SelectValue placeholder="Tầng" />
           </SelectTrigger>
           <SelectContent>
@@ -47,7 +50,7 @@ const DropdownBranchManagement = () => {
           </SelectContent>
         </Select>
         <Select>
-          <SelectTrigger className="h-[48px] w-1/4 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] sm:w-[149px]">
+          <SelectTrigger className="h-[48px] w-1/4 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] md:w-[149px]">
             <SelectValue placeholder="Hoa Hồng" />
           </SelectTrigger>
           <SelectContent>
@@ -67,7 +70,9 @@ const DropdownBranchManagement = () => {
           </SelectContent>
         </Select>
       </div>
-      <SearchTool />
+      <div className="w-4/5">
+        <SearchTool />
+      </div>
     </div>
   );
 };
