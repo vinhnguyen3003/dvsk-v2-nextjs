@@ -73,13 +73,15 @@ const allData = [
 
 const RewardHistoryMainContent = () => {
   return (
-    <div className="relative z-10 px-4 py-[100px] md:px-6">
+    <div className="relative z-10 px-4 py-[100px] xl:px-6">
       <BackToBtn />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ NHẬN THƯỞNG</TitleTag>
       </div>
-      <DropdownRewardHistory />
-      <TableRewardHistory data={allData} />
+      <div className="container">
+        <DropdownRewardHistory />
+        <TableRewardHistory data={allData} />
+      </div>
     </div>
   );
 };

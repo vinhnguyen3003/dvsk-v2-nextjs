@@ -20,15 +20,16 @@ const allData = [
 
 const HistoryOfBlessingMainContent = () => {
   return (
-    <div className="relative z-10 px-4 py-[100px] md:px-6">
+    <div className="relative z-10 px-4 py-[100px] xl:px-6">
       <BackToBtn />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ CHÚC PHÚC</TitleTag>
       </div>
-      <div className="flex justify-end md:mb-4 md:px-20">
+      <div className="container">
         <DropdownHistoryOfBlessing />
+
+        <TableHistoryOfBlessing data={allData} />
       </div>
-      <TableHistoryOfBlessing data={allData} />
     </div>
   );
 };
