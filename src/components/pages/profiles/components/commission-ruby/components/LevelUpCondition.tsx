@@ -150,7 +150,7 @@ const LevelUpConditionItem = ({
   return (
     <div
       className={cn(
-        "bg-gradient-radial-to-middle relative flex w-full flex-1 items-center justify-center rounded-2xl px-4 py-6 lg:h-[124px] lg:px-20 lg:py-10",
+        "relative flex w-full flex-1 items-center justify-center rounded-2xl bg-gradient-radial-to-middle px-4 py-6 lg:h-[124px] lg:px-20 lg:py-10",
         styleByLevel,
         className,
       )}

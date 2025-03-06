@@ -4,6 +4,7 @@ import React from "react";
 import { useAccount } from "wagmi";
 import ConnectWalletBtn from "../features/ConnectWalletBtn";
 import { useAppSelector } from "@/hooks/store";
+import { MAXIMUM_GIFTBOX_AMOUNT } from "@/constants/marketPlace";
 
 const AmountGiftboxStatistic = () => {
   const { address } = useAccount();
@@ -14,7 +15,8 @@ const AmountGiftboxStatistic = () => {
       <span className="text-xl md:text-2xl">Đã mua</span>
       {address ? (
         <span className="font-bold">
-          {giftboxData?.userGiftbox?.completed.length || 0}/5
+          {giftboxData?.userGiftbox?.completed.length || 0}/
+          {MAXIMUM_GIFTBOX_AMOUNT}
         </span>
       ) : (
         <ConnectWalletBtn />

@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useAccount } from "wagmi";
 import WalletAddressDisplay from "./WalletAddressDisplay";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import ConnectWalletBtn from "../features/ConnectWalletBtn";
 
 const WalletInformation = () => {
   const { address } = useAccount();
@@ -24,7 +23,7 @@ const WalletInformation = () => {
           className="h-6 w-6"
         />
       </div>
-      {address ? <WalletAddressDisplay /> : <ConnectWalletBtn />}
+      {address && <WalletAddressDisplay />}
     </div>
   );
 };
