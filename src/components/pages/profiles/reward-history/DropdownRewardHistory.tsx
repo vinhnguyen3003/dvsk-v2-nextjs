@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { DatePickerWithRange } from "@/components/ui/DatePickerRange";
 import {
   Select,
@@ -11,11 +10,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/Select";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const DropdownBranchManagement = () => {
   return (
-    <div className="flex w-full flex-col gap-4 md:flex md:flex-row md:flex-wrap md:items-center md:justify-center">
-      <Button className="relative h-[48px] w-full rounded-2xl border border-solid border-[#E5BA54] bg-[#6B0E01] px-4 shadow-[0_0_10px_0_#FDCB5A66] md:w-[190px] md:px-6 lg:px-12">
+    <div className="flex w-full flex-col gap-4 lg:flex lg:flex-row lg:items-center lg:justify-center">
+      <Button className="relative h-[48px] w-full rounded-2xl border border-solid border-[#E5BA54] bg-[#6B0E01] px-4 shadow-[0_0_10px_0_#FDCB5A66] lg:w-[190px] lg:px-12 lg:px-6">
         <div className="absolute h-full w-full overflow-hidden rounded-2xl shadow-[0_0_10px_0_#FDCB5A]">
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/bg-button-receive-ruby.png`}
@@ -25,18 +25,18 @@ const DropdownBranchManagement = () => {
           />
         </div>
         <div className="inline-flex items-center justify-center gap-2">
-          <p className="profile-text-color text-base font-bold md:text-xl lg:text-xl">
+          <p className="profile-text-color text-base font-bold lg:text-xl">
             Thưởng tân binh
           </p>
         </div>
       </Button>
       <DatePickerWithRange
-        className="w-full text-base md:w-auto md:text-lg"
+        className="w-full text-base lg:w-auto lg:text-lg"
         buttonClassName="h-[48px]"
       />
       <div className="flex gap-2">
         <Select>
-          <SelectTrigger className="h-[48px] w-1/5 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] md:w-[104px]">
+          <SelectTrigger className="h-[48px] w-1/5 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] lg:w-[104px]">
             <SelectValue placeholder="Tầng" />
           </SelectTrigger>
           <SelectContent>
@@ -49,7 +49,7 @@ const DropdownBranchManagement = () => {
           </SelectContent>
         </Select>
         <Select>
-          <SelectTrigger className="h-[48px] w-1/4 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] md:w-[149px]">
+          <SelectTrigger className="h-[48px] w-1/4 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] lg:w-[149px]">
             <SelectValue placeholder="Hoa Hồng" />
           </SelectTrigger>
           <SelectContent>

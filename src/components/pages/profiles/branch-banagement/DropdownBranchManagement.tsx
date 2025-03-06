@@ -1,6 +1,8 @@
 "use client";
 
 import { DatePickerWithRange } from "@/components/ui/DatePickerRange";
+import Image from "next/image";
+import SearchTool from "./features/SearchTool";
 import {
   Select,
   SelectContent,
@@ -9,8 +11,6 @@ import {
   SelectValue,
 } from "@/components/ui/Select";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import Image from "next/image";
-import SearchTool from "./features/SearchTool";
 
 const DropdownBranchManagement = () => {
   return (
