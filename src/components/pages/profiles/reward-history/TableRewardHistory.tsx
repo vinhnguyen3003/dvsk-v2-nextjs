@@ -17,8 +17,8 @@ interface TableRewardHistoryProps {
 
 const TableRewardHistory = ({ data }: TableRewardHistoryProps) => {
   return (
-    <div className="mx-auto mt-44 px-4 md:mx-12 md:mt-auto">
-      <Table className="mt-4 h-auto w-full border-collapse text-center text-base md:h-[695px] md:w-[1600px]">
+    <div>
+      <Table className="mt-4 h-auto w-full border-collapse text-center text-base xl:h-[695px] xl:w-full">
         <TableRewardHistoryHeader />
         <TableRewardHistoryBody currentItems={data} />
       </Table>

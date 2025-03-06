@@ -5,7 +5,7 @@ const SearchTool = () => {
     <Input
       type="search"
       placeholder="Tìm kiếm theo tên"
-      className="h-[48px] w-auto rounded border border-[#6B0E01] px-4 py-3 text-base placeholder:text-[#6B0E01] md:w-[739px] md:text-xl"
+      className="h-[48px] w-full rounded border border-[#6B0E01] px-4 py-3 text-base placeholder:text-[#6B0E01] md:text-xl"
     />
   );
 };

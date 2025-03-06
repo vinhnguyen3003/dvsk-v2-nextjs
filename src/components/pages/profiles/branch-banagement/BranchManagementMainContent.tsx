@@ -59,12 +59,12 @@ const BranchManagementMainContent = () => {
   ];
 
   return (
-    <div className="relative z-10 px-4 py-[100px] md:px-6">
+    <div className="relative z-10 h-full px-4 py-[100px] xl:px-6">
       <BackToBtn />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>QUẢN LÝ NHÁNH</TitleTag>
       </div>
-      <div className="mx-8">
+      <div className="container">
         <DropdownBranchManagement />
         <TableBranchManagement data={allData} />
       </div>
