@@ -12,7 +12,7 @@ const MainHeader = () => {
       }}
       className="relative z-50 h-16 w-full bg-cover bg-center md:h-20"
     >
-      <div className="container relative z-10 flex h-full items-center justify-between px-6 lg:px-0">
+      <div className="container relative z-10 flex h-full items-center justify-between gap-4 px-6 lg:px-0">
         <div className="h-14 md:h-full">
           <MainLogo />
         </div>
