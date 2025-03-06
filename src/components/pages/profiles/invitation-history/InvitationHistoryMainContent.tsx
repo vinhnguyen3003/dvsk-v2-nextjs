@@ -4,9 +4,8 @@ import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "../../commons/BackToBtn";
 import DropdownInvitationHistory from "./DropdownInvitationHistory";
 import TableInvitationHistory from "./TableInvitationHistory";
-import InvitationHistoryBackground from "./InvitationHistoryBackground";
 
-const InvitationHistory = () => {
+const InvitationHistoryMainContent = () => {
   const allData = [
     {
       id: 1,
@@ -36,7 +35,6 @@ const InvitationHistory = () => {
 
   return (
     <div className="relative z-10 px-4 py-[100px] md:px-6">
-      <InvitationHistoryBackground />
       <BackToBtn />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ MỜI</TitleTag>
@@ -47,4 +45,4 @@ const InvitationHistory = () => {
   );
 };
 
-export default InvitationHistory;
+export default InvitationHistoryMainContent;

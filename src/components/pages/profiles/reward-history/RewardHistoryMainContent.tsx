@@ -3,7 +3,6 @@
 import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "../../commons/BackToBtn";
 import DropdownRewardHistory from "./DropdownRewardHistory";
-import RewardHistoryBackground from "./RewardHistoryBackground";
 import TableRewardHistory from "./TableRewardHistory";
 
 const allData = [
@@ -72,10 +71,9 @@ const allData = [
   },
 ];
 
-const RewardHistory = () => {
+const RewardHistoryMainContent = () => {
   return (
     <div className="relative z-10 px-4 py-[100px] md:px-6">
-      <RewardHistoryBackground />
       <BackToBtn />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ NHẬN THƯỞNG</TitleTag>
@@ -85,4 +83,4 @@ const RewardHistory = () => {
     </div>
   );
 };
-export default RewardHistory;
+export default RewardHistoryMainContent;
