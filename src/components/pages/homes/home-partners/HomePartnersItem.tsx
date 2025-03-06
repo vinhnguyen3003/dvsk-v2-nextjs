@@ -5,6 +5,7 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 interface IProps {
   name: string;
   image: string;
+  role: string;
 }
 
 const HomePartnersItem = ({ item }: { item: IProps }) => {
@@ -16,16 +17,11 @@ const HomePartnersItem = ({ item }: { item: IProps }) => {
           src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${item.image}`}
           width={300}
           height={224}
-          className="h-full w-full rounded-t-2xl object-cover"
+          className="h-full w-full rounded-t-2xl object-contain"
         />
       </div>
       <div className="p-2 md:p-6">
-        <p className="text-xs md:text-base">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat.
-        </p>
+        <p className="text-xs md:text-base">{item.role}</p>
       </div>
     </div>
   );

@@ -7,38 +7,26 @@ import HomeDevelopmentTeamsItem from "./HomeDevelopmentTeamsItem";
 
 const HomeDevelopmentTeams = () => {
   const listDevelopmentTeam = [
-    { image: "development-team-sample.png", name: "Nguyễn Văn A", role: "CEO" },
-    { image: "development-team-sample.png", name: "Nguyễn Văn B", role: "CTO" },
+    { image: "huynh-thanh-hoa.png", name: "Huỳnh Thành Hoa", role: "CEO" },
+    { image: "nguyen-quang-linh.png", name: "Nguyễn Quang Linh", role: "COO" },
     {
-      image: "development-team-sample.png",
-      name: "Nguyễn Văn C",
-      role: "FE Development",
+      image: "nguyen-khanh-trinh.png",
+      name: "Nguyễn Khánh Trình",
+      role: "Frontend Dev",
     },
     {
-      image: "development-team-sample.png",
-      name: "Nguyễn Văn D",
-      role: "BE Development",
+      image: "nguyen-ba-khanh.png",
+      name: "Nguyễn Bá Khánh",
+      role: "Frontend Dev",
     },
+    { image: "le-tuan-khang.png", name: "Lê Tuấn Khang", role: "Backend Dev" },
+    { image: "nguyen-van-an.png", name: "Nguyễn Văn An", role: "Backend Dev" },
     {
-      image: "development-team-sample.png",
-      name: "Nguyễn Văn E",
-      role: "Tester",
+      image: "nguyen-hoang-huy.png",
+      name: "Nguyễn Hoàng Huy",
+      role: "Backend Dev",
     },
-    {
-      image: "development-team-sample.png",
-      name: "Nguyễn Văn F",
-      role: "Designer",
-    },
-    {
-      image: "development-team-sample.png",
-      name: "Nguyễn Văn G",
-      role: "FE Development",
-    },
-    {
-      image: "development-team-sample.png",
-      name: "Nguyễn Văn H",
-      role: "BE Development",
-    },
+    { image: "nguyen-duc-chinh.png", name: "Nguyễn Đức Chinh", role: "Design" },
   ];
 
   return (
