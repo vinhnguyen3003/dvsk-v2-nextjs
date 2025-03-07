@@ -2,6 +2,7 @@
 
 import React, { useMemo } from "react";
 import { Loader2 } from "lucide-react";
+import Link from "next/link";
 import TitleTag from "@/components/commons/TitleTag";
 import StoreItemList from "./store-item-lists/StoreItemList";
 import { IStoreCardItem, PackageName } from "@/types/store";
@@ -14,7 +15,7 @@ const chestData = [
     label: "Rương 1",
     price: 100,
     description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+      "Mở rương để nhận phần thưởng ngẫu nhiên, bao gồm ruby, VPC và NFTs",
     image: "chest-1.png",
   },
   {
@@ -23,7 +24,7 @@ const chestData = [
     label: "Rương 2",
     price: 100,
     description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+      "Mở rương để nhận phần thưởng ngẫu nhiên, bao gồm ruby, VPC và NFTs",
     image: "chest-2.png",
   },
   {
@@ -32,7 +33,7 @@ const chestData = [
     label: "Rương 3",
     price: 100,
     description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+      "Mở rương để nhận phần thưởng ngẫu nhiên, bao gồm ruby, VPC và NFTs",
     image: "chest-3.png",
   },
   {
@@ -41,7 +42,7 @@ const chestData = [
     label: "Rương 4",
     price: 100,
     description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+      "Mở rương để nhận phần thưởng ngẫu nhiên, bao gồm ruby, VPC và NFTs",
     image: "chest-4.png",
   },
 ] as Array<IStoreCardItem>;
@@ -94,11 +95,17 @@ const Store = () => {
         </TitleTag>
       </div>
       <div className="z-0 mt-6 flex h-full w-full flex-col gap-4 lg:container lg:mt-16 lg:gap-6">
+        <Link
+          href="/store/history"
+          className="ml-auto text-base font-bold text-[#6B0E01] underline underline-offset-2 hover:opacity-80 lg:text-2xl"
+        >
+          Xem lịch sử mua
+        </Link>
         {fetchPackageListLoading ? (
           <div className="flex h-[100px] w-full items-center justify-center">
             <Loader2
               className="h-8 w-8 animate-spin sm:h-14 sm:w-14"
-              color="#6b0e01"
+              color="#6B0E01"
             />
           </div>
         ) : (

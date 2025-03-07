@@ -6,7 +6,6 @@ import { getPackageList } from "@/apis/store.api";
 import { isProduction } from "@/constants/commons";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 
 const HandleDataLayout = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -32,7 +31,7 @@ const HandleDataLayout = () => {
       }
     } catch (error) {
       toast({
-        description: `${ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+        description: "Không thể tải danh sách vật phẩm",
         status: "error",
       });
       if (!isProduction) {

@@ -1,24 +1,90 @@
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { useReCaptcha } from "next-recaptcha-v3";
+import { useAccount } from "wagmi";
+import { GET_STATIC_IMAGE_URL, isProduction } from "@/constants/commons";
 import { cn } from "@/utils";
-import { IStoreCardItem } from "@/types/store";
+import {
+  AcceptCurrency,
+  IStoreCardItem,
+  PackageName,
+  PackageType,
+} from "@/types/store";
 import { Button } from "@/components/ui/Button";
+import { buyPackage } from "@/apis/store.api";
+import { toast } from "@/hooks/useToast";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import { signMessage } from "@wagmi/core";
+import { config } from "@/wagmi/config";
+import { genBuyPackageSign } from "@/utils/signature";
+import { useBoundActions } from "@/hooks/useBoundActions";
 
 const StoreItem = ({
   isChestCard = false,
   isTraderCard = false,
   label,
+  name,
   price,
   description,
   currentRuby = 0,
   image,
   imageGradientClassName,
 }: IStoreCardItem) => {
-  const handleBuyPackage = async () => {};
+  const { address } = useAccount();
+  const { executeRecaptcha } = useReCaptcha();
+  const { setWalletConnectProps } = useBoundActions();
+  const [loading, setLoading] = useState(false);
+
+  const handleBuyPackage = async () => {
+    if (!address) {
+      setWalletConnectProps({ isOpenModalConnectWallet: true });
+      return;
+    }
+    setLoading(true);
+    try {
+      const signature = await signMessage(config, {
+        account: address,
+        message: genBuyPackageSign({
+          packageName: name as string,
+          userAddress: address as string,
+        }),
+      });
+
+      const token = await executeRecaptcha("buy_package");
+
+      const data = await buyPackage({
+        captchaToken: token,
+        walletAddress: address as string,
+        signature,
+        packageName: name as PackageName,
+        type: PackageType.Card,
+        currency: AcceptCurrency.Ruby,
+      });
+      if (data?.success) {
+        toast({
+          description: "Mua vật phẩm thành công",
+          status: "success",
+        });
+      } else {
+        toast({
+          status: "error",
+          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+        });
+      }
+    } catch (error) {
+      toast({
+        description: `${ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+        status: "error",
+      });
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
+    setLoading(false);
+  };
 
   return (
-    <div className="relative flex h-[324px] w-full flex-col rounded-2xl bg-white p-4 shadow-xl sm:h-[400px] sm:w-[300px] md:w-full lg:h-[500px] lg:w-[320px] 2xl:h-[608px] 2xl:w-[368px]">
+    <div className="relative flex h-[324px] w-full flex-col rounded-lg bg-white p-4 shadow-xl sm:h-[400px] sm:w-[300px] md:w-full lg:h-[500px] lg:w-[320px] 2xl:h-[608px] 2xl:w-[368px]">
       <figure className="relative h-full w-full rounded-2xl">
         {isChestCard ? (
           <div>
@@ -56,7 +122,7 @@ const StoreItem = ({
         <div className="text-sm font-bold capitalize text-[#000500] lg:!text-xl">
           {label}
         </div>
-        <div className="no-scrollbar line-clamp-2 h-14 overflow-y-scroll text-xs text-[#000500] sm:!line-clamp-none lg:!h-24 lg:!text-sm">
+        <div className="no-scrollbar line-clamp-2 h-14 overflow-y-auto text-xs text-[#000500] sm:!line-clamp-none lg:!h-24 lg:!text-sm">
           <span>{description}</span>
         </div>
         <div className="flex flex-col items-start justify-between gap-1 md:flex-row md:items-center">
@@ -76,8 +142,11 @@ const StoreItem = ({
               className="mb-1 h-4 w-4 object-contain sm:!h-5 sm:!w-5"
             />
           </div>
+
           <Button
+            loading={loading}
             onClick={handleBuyPackage}
+            disabled={isTraderCard || isChestCard}
             className="relative h-10 w-full rounded-lg border border-solid border-[#E5BA54] bg-[#6B0E01] px-6 font-bold text-whiteBase shadow-[0_0_10px_0_#FDCB5A66] hover:opacity-80 md:h-[48px] md:w-fit lg:px-12"
           >
             <div className="absolute h-full w-full overflow-hidden shadow-[0_0_10px_0_#FDCB5A]">

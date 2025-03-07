@@ -37,6 +37,8 @@ export enum PackageType {
 export enum AcceptCurrency {
   Usdt = "USDT",
   Wvpc = "WVPC",
+  Vpl = "VPL",
+  Ruby = "RUBY",
 }
 
 export enum PackageName {

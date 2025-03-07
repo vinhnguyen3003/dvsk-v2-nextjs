@@ -10,6 +10,7 @@ export const ERROR_CODE = {
   NOT_GIFTBOX_OWNER: "not_giftbox_owner",
   ALREADY_BOUGHT: "already_bought",
   TRY_AGAIN: "try_again",
+  INSUFFICIENT_FUNDS: "insufficient_funds",
 };
 
 export const ERROR_MESSAGE = {
@@ -24,6 +25,7 @@ export const ERROR_MESSAGE = {
   [ERROR_CODE.NOT_GIFTBOX_OWNER]: "Bạn chưa chọn hộp quà này",
   [ERROR_CODE.ALREADY_BOUGHT]: "Hộp quà đã được mua",
   [ERROR_CODE.TRY_AGAIN]: "Có lỗi xảy ra, vui lòng thử lại",
+  [ERROR_CODE.INSUFFICIENT_FUNDS]: "Số dư không đủ",
 };
 
 export const WEB3_ERROR_PATTERN = {
