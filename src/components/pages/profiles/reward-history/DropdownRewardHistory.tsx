@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import SearchTool from "./features/SearchTool";
 import { Button } from "@/components/ui/Button";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { DatePickerWithRange } from "@/components/ui/DatePickerRange";
@@ -69,9 +68,6 @@ const DropdownBranchManagement = () => {
             <SelectItem value="typeBuyChest">Mua Rương</SelectItem>
           </SelectContent>
         </Select>
-      </div>
-      <div className="w-4/5">
-        <SearchTool />
       </div>
     </div>
   );
