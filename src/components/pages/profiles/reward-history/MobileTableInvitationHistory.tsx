@@ -75,10 +75,12 @@ const MobileTableRewardHistory = ({ currentItems }: TableMobileProps) => {
                     {item.amount}
                   </span>
                 </div>
-                <div className="mt-1 flex items-center justify-end text-[#0D49AA]">
+                <div className="mt-1 flex items-center justify-between text-[#0D49AA]">
+                  <span>Thời gian</span>
                   <span>Loại</span>
                 </div>
-                <div className="mt-1 flex items-center justify-end">
+                <div className="mt-1 flex items-center justify-between">
+                  <span>{item.time}</span>
                   <span>{item.type}</span>
                 </div>
               </div>
