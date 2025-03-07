@@ -16,10 +16,10 @@ const StoreBackground = () => {
 
   return (
     <Image
-      src={`${GET_STATIC_IMAGE_URL}/assets/images/marketplace/marketplace-${isMinTablet ? "desktop" : "mobile"}-bg.png`}
+      src={`${GET_STATIC_IMAGE_URL}/assets/images/game-market/store-${isMinTablet ? "desktop" : "mobile"}-bg.png`}
       alt="background"
-      width={800}
-      height={72}
+      width={1900}
+      height={1000}
       className="absolute inset-0 z-[-1] h-full w-full object-cover object-center"
     />
   );
