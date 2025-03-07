@@ -4,6 +4,7 @@ import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "../../commons/BackToBtn";
 import DropdownInvitationHistory from "./DropdownInvitationHistory";
 import TableInvitationHistory from "./TableInvitationHistory";
+import MobileTableInvitationHistory from "./MobileTableInvitationHistory";
 
 const InvitationHistoryMainContent = () => {
   const allData = [
@@ -41,7 +42,13 @@ const InvitationHistoryMainContent = () => {
       </div>
       <div className="container">
         <DropdownInvitationHistory />
-        <TableInvitationHistory data={allData} />
+
+        <div className="hidden sm:block">
+          <TableInvitationHistory data={allData} />
+        </div>
+        <div className="block sm:hidden">
+          <MobileTableInvitationHistory currentItems={allData} />
+        </div>
       </div>
     </div>
   );
