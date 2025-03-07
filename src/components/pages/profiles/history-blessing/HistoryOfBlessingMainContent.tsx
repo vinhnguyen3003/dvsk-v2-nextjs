@@ -3,6 +3,7 @@ import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "../../commons/BackToBtn";
 import DropdownHistoryOfBlessing from "./DropdownHistoryOfBlessing";
 import TableHistoryOfBlessing from "./TableHistoryOfBlessing";
+import MobileTableHistoryOfBlessing from "./MobileTableHistoryOfBlessing";
 
 const allData = [
   { id: 1, amount: 200, status: "Đã nhận", time: "28/02/2025" },
@@ -27,8 +28,12 @@ const HistoryOfBlessingMainContent = () => {
       </div>
       <div className="container">
         <DropdownHistoryOfBlessing />
-
-        <TableHistoryOfBlessing data={allData} />
+        <div className="hidden sm:block">
+          <TableHistoryOfBlessing data={allData} />
+        </div>
+        <div className="block sm:hidden">
+          <MobileTableHistoryOfBlessing currentItems={allData} />
+        </div>
       </div>
     </div>
   );
