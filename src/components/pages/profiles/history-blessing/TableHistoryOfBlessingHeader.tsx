@@ -8,9 +8,6 @@ const TableHistoryOfBlessingHeader = () => {
     <TableHeader>
       <TableRow className="bg-blue-100">
         <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
-          ID
-        </TableHead>
-        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
           <span className="inline-flex items-center gap-1">
             Số lượng &ensp;
             <Image
@@ -21,9 +18,7 @@ const TableHistoryOfBlessingHeader = () => {
             />
           </span>
         </TableHead>
-        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
-          Trạng thái
-        </TableHead>
+
         <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
           Thời gian
         </TableHead>

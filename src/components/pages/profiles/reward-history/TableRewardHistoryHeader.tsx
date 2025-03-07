@@ -34,7 +34,7 @@ const TableRewardHistoryHeader = () => {
           Loại
         </TableHead>
         <TableHead className="p-2 text-center text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
-          thời gian
+          Thời gian
         </TableHead>
       </TableRow>
     </TableHeader>

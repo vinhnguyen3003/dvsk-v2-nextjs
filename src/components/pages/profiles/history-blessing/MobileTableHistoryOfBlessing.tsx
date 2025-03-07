@@ -36,16 +36,16 @@ const MobileTableHistoryOfBlessing = ({ currentItems }: TableMobileProps) => {
         ) : (
           <>
             {currentDisplayedItems.map((item, index) => (
-              <div key={item.id} className="font-garamond font-semibold">
+              <div key={item.id} className="px-4 font-garamond font-semibold">
                 {index !== 0 && (
                   <div className="flex justify-center py-4">
                     <hr className="w-[90%] border border-[#A2AFB1]" />
                   </div>
                 )}
-                <div className="flex items-center justify-between">
-                  <span className="text-[#0D49AA]">
+                <div className="flex items-center justify-between text-[#0D49AA]">
+                  <span>
                     <span className="inline-flex items-center gap-1">
-                      {indexOfFirstItem + index + 1}.Số lượng &ensp;
+                      {indexOfFirstItem + index + 1}. Số lượng &ensp;
                       <Image
                         src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
                         alt="icon"
@@ -54,10 +54,11 @@ const MobileTableHistoryOfBlessing = ({ currentItems }: TableMobileProps) => {
                       />
                     </span>
                   </span>
-                  <span className="text-gray-700">{item.time}</span>
+                  <span>Thời gian</span>
                 </div>
-                <div className="mt-1 flex items-center justify-between">
-                  <span className="text-gray-700">{item.amount} &ensp;</span>
+                <div className="ml-4 mt-1 flex items-center justify-between">
+                  <span className="text-black">{item.amount} &ensp;</span>
+                  <span className="text-black">{item.time} &ensp;</span>
                 </div>
               </div>
             ))}

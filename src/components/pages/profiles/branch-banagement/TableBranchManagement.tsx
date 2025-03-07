@@ -6,7 +6,7 @@ import TableBranchManagementBody from "./TableBranchManagementBody";
 interface TableBranchManagementProps {
   data: {
     id: number;
-    username: string;
+
     level: string;
     commission: number;
     inviteeId: string;

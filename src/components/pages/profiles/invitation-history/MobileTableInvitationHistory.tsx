@@ -41,14 +41,12 @@ const MobileTableInvitationHistory = ({ currentItems }: TableMobileProps) => {
                   </div>
                 )}
                 <div className="flex items-center justify-between text-[#0D49AA]">
-                  <span>{indexOfFirstItem + index + 1}. Username</span>
-                  <span>Thời gian</span>
                   <span>ID cấp dưới</span>
+                  <span>Thời gian</span>
                 </div>
                 <div className="mt-1 flex items-center justify-between">
-                  <span>{item.username}</span>
-                  <span>{item.time}</span>
                   <span>{item.inviteeId}</span>
+                  <span>{item.time}</span>
                 </div>
               </div>
             ))}
