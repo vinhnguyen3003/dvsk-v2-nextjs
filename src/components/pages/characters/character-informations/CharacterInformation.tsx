@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { notFound, useParams } from "next/navigation";
 import IntroInformation from "./introduces/IntroInformation";
 import BiographyInformation from "./biographies/BiographyInformation";
-import { CHARACTER_LIST } from "@/constants/character";
+import { CURRENT_CHARACTER_LIST } from "@/constants/character";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useAppSelector } from "@/hooks/store";
 
@@ -17,7 +17,7 @@ const CharacterInformation = () => {
   );
 
   useEffect(() => {
-    const characterData = CHARACTER_LIST.find(
+    const characterData = CURRENT_CHARACTER_LIST.find(
       (character) => character.id === params?.id,
     );
     if (!characterData) {

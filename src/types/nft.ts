@@ -25,8 +25,8 @@ export interface INftItem {
   level: number;
   biography: string;
   model: string;
-  skills: Array<ISkillItem>;
-  legion: Array<ILegionItem>;
+  skills: Array<Partial<ISkillItem>>;
+  legion: Array<Partial<ILegionItem>>;
   castle: ICastleItem;
   quantity: number;
 }
