@@ -5,7 +5,7 @@ import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import { ISkillItem } from "@/types/character";
 import { cn } from "@/utils";
 
-const SkillInformation = ({ data }: { data: Array<ISkillItem> }) => {
+const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
   const isSmallTablet = useMediaQuery({
     query: `(min-width: ${MEDIA_QUERY.TABLET}px)`,
   });
@@ -43,7 +43,7 @@ const SkillInformation = ({ data }: { data: Array<ISkillItem> }) => {
               </span>
             </div>
             <span className="text-center text-2xl font-bold text-[#6B0E01] md:text-lg md:font-medium">
-              {skill.name}
+              {skill.label}
             </span>
           </div>
         ))}

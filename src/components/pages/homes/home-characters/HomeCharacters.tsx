@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/Carousel";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import HomeCharacterContent from "./home-character-contents/HomeCharacterContent";
-import { CHARACTER_LIST } from "@/constants/character";
+import { CURRENT_CHARACTER_LIST } from "@/constants/character";
 
 const HomeCharacters = () => {
   const nextButtonRef = useRef<HTMLButtonElement>(null);
@@ -66,7 +66,7 @@ const HomeCharacters = () => {
           }}
         >
           <CarouselContent>
-            {CHARACTER_LIST.map((character) => {
+            {CURRENT_CHARACTER_LIST.map((character) => {
               return (
                 <CarouselItem key={character.id}>
                   <HomeCharacterContent character={character} />

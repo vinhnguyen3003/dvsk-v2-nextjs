@@ -45,7 +45,7 @@ const CharacterItem = ({ data }: { data: ICharacterItem }) => {
     >
       <div className="relative mb-6 h-[350px] w-full overflow-hidden rounded-lg sm:h-[400px]">
         <Image
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/2d/${data.model}`}
+          src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/models/3D/${data.model}`}
           alt="character"
           width={380}
           height={400}

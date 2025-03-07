@@ -26,7 +26,7 @@ const IntroInformation = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#FEFEFCE5] to-[#F4F4EDE5]" />
         <div className="absolute bottom-0 left-0 z-[3] h-1/2 w-full bg-gradient-to-b from-transparent to-[#F4F4ED] lg:h-1/4" />
         <Image
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/big-character-sample.png`}
+          src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/models/3D/${characterData.model}`}
           alt="divider"
           width={1000}
           height={1400}
