@@ -26,6 +26,8 @@ export default {
           "radial-gradient(90% 115% at 100% 0%, var(--tw-gradient-stops))",
         "gradient-radial-to-middle":
           "radial-gradient(104.22% 102.82% at 50% 0%, var(--tw-gradient-stops))",
+        "selected-gradient":
+          "linear-gradient(to bottom, #6B0E01 0%, #9E2502 33%, #C71D02 66%, #D11B02 100%)", // Gradient cho nút được chọn
       }),
       colors: {
         blackBase: "#2B3334",
