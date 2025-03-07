@@ -22,7 +22,7 @@ const LegionInformation = ({ data }: { data: Array<ILegionItem> }) => {
               className="h-[80px] w-[80px] object-cover object-center lg:h-[100px] lg:w-[100px]"
             />
             <span className="text-center text-sm font-medium text-[#000500] md:text-lg">
-              {legion.name}
+              {legion.label}
             </span>
           </div>
         ))}
