@@ -3,56 +3,49 @@
 import DropdownBranchManagement from "./DropdownBranchManagement";
 import TableBranchManagement from "./TableBranchManagement";
 import TitleTag from "@/components/commons/TitleTag";
-import BranchManagementBackground from "./BranchManagementBackground";
 import BackToBtn from "../../commons/BackToBtn";
+import MobileTableBranchManagement from "./MobileTableBranchManagement";
 
-const BranchManagement = () => {
+const BranchManagementMainContent = () => {
   const allData = [
     {
       id: 1,
-      username: "KhoaHocc",
       level: "F1",
       commission: 1000,
       inviteeId: "0x3a2b5c7f8e...",
     },
     {
       id: 2,
-      username: "KhoaHocc1",
       level: "F2",
       commission: 1000,
       inviteeId: "0x3a2b5c7f8e...",
     },
     {
       id: 3,
-      username: "KhoaHocc2",
       level: "F3",
       commission: 1000,
       inviteeId: "0x3a2b5c7f8e...",
     },
     {
       id: 4,
-      username: "KhoaHocc3",
       level: "F4",
       commission: 1000,
       inviteeId: "0x3a2b5c7f8e...",
     },
     {
       id: 5,
-      username: "KhoaHocc4",
       level: "F5",
       commission: 1000,
       inviteeId: "0x3a2b5c7f8e...",
     },
     {
       id: 6,
-      username: "KhoaHocc",
       level: "F1",
       commission: 12.5,
       inviteeId: "0x3a2b5c7f8e...",
     },
     {
       id: 7,
-      username: "KhoaHocc1",
       level: "F2",
       commission: 12.5,
       inviteeId: "0x3a2b5c7f8e...",
@@ -60,19 +53,22 @@ const BranchManagement = () => {
   ];
 
   return (
-    <div className="relative z-10 px-4 py-[100px] md:px-6">
-      <BranchManagementBackground />
+    <div className="relative z-10 h-full px-4 py-[100px] xl:px-6">
       <BackToBtn />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>QUẢN LÝ NHÁNH</TitleTag>
       </div>
-      <div className="mx-8">
+      <div className="container">
         <DropdownBranchManagement />
-
-        <TableBranchManagement data={allData} />
+        <div className="hidden sm:block">
+          <TableBranchManagement data={allData} />
+        </div>
+        <div className="block sm:hidden">
+          <MobileTableBranchManagement currentItems={allData} />
+        </div>
       </div>
     </div>
   );
 };
 
-export default BranchManagement;
+export default BranchManagementMainContent;

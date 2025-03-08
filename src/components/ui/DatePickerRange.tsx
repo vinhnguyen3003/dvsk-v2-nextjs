@@ -18,7 +18,8 @@ import { DD_MM_YYYY } from "@/utils/datetime";
 
 export function DatePickerWithRange({
   className,
-}: React.HTMLAttributes<HTMLDivElement>) {
+  buttonClassName,
+}: React.HTMLAttributes<HTMLDivElement> & { buttonClassName: string }) {
   const [date, setDate] = React.useState<DateRange | undefined>({
     from: new Date(),
     to: addDays(new Date(), 20),
@@ -34,6 +35,7 @@ export function DatePickerWithRange({
             className={cn(
               "w-full justify-start bg-white text-left font-normal",
               !date && "text-muted-foreground",
+              buttonClassName,
             )}
           >
             <CalendarIcon className="mr-2 h-4 w-4" />
