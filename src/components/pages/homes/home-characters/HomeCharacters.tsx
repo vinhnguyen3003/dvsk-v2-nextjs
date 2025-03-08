@@ -32,7 +32,7 @@ const HomeCharacters = () => {
   };
 
   return (
-    <div className="relative flex h-full items-center justify-center bg-whiteBase py-20 md:py-40">
+    <div className="relative flex h-full items-center justify-center bg-whiteBase pb-0 pt-14 md:py-40">
       <Image
         alt="banner-character"
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/banner-character.png`}
@@ -47,8 +47,8 @@ const HomeCharacters = () => {
         height={654}
         className="absolute top-0 h-full w-full"
       />
-      <div className="relative h-full w-full">
-        <div className="mb-8 w-full text-center md:mb-16">
+      <div className="relative flex h-full w-full flex-col gap-6 lg:max-h-[1080px] lg:gap-4">
+        <div className="w-full text-center">
           <TitleTag>
             <p>Nhân vật</p>
           </TitleTag>

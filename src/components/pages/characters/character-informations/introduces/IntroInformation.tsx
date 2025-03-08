@@ -20,7 +20,7 @@ const IntroInformation = () => {
         style={{
           backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/characters/character-info-desktop-bg.png)`,
         }}
-        className="relative min-h-[60vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat px-6 lg:min-h-[calc(100vh-84px)]"
+        className="relative min-h-[60vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat px-6 lg:h-[calc(100vh-84px)] lg:max-h-[1080px]"
       >
         <BackToBtn />
         <div className="absolute inset-0 bg-gradient-to-b from-[#FEFEFCE5] to-[#F4F4EDE5]" />
@@ -28,12 +28,12 @@ const IntroInformation = () => {
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/models/3D/${characterData.model}`}
           alt="divider"
-          width={1000}
-          height={1400}
-          className="absolute bottom-[8%] right-0 h-auto w-full scale-150 object-fill sm:scale-100 lg:bottom-0 lg:h-[80vh] lg:w-auto"
+          width={1500}
+          height={2000}
+          className="absolute right-0 top-[20%] h-auto w-full scale-150 object-fill sm:scale-[120%] lg:-right-[5%] lg:top-[15%] lg:h-[100vh] lg:w-auto"
         />
       </div>
-      <div className="relative left-0 top-0 z-10 mt-[-2px] flex h-auto w-full flex-col items-center justify-start gap-2 bg-[#F4F4ED] pb-10 pt-10 lg:absolute lg:top-[52px] lg:mt-0 lg:h-[calc(100vh-103px)] lg:w-2/3 lg:overflow-y-auto lg:bg-transparent lg:pt-0 xl:w-1/2 min-[1920px]:justify-center">
+      <div className="relative left-0 top-0 z-10 mt-[-2px] flex h-auto w-full flex-col items-center justify-start gap-2 bg-[#F4F4ED] pb-10 pt-10 lg:absolute lg:top-[52px] lg:mt-0 lg:h-[calc(100vh-103px)] lg:max-h-[1080px] lg:w-2/3 lg:overflow-y-auto lg:bg-transparent lg:pt-0 xl:w-1/2 min-[1920px]:justify-center">
         <span className="font-utmSpring text-4xl leading-none text-[#6B0E01] lg:text-[80px]">
           {characterData.name}
         </span>
