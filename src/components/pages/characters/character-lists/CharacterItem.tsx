@@ -49,7 +49,7 @@ const CharacterItem = ({ data }: { data: ICharacterItem }) => {
           alt="character"
           width={380}
           height={400}
-          className="absolute -bottom-[20%] left-0 z-10 h-full w-full object-contain object-bottom sm:-bottom-[15%] sm:h-auto sm:scale-150 sm:object-cover"
+          className="absolute -bottom-[20%] left-0 z-10 h-full w-full object-contain object-bottom sm:top-[22%] sm:h-auto sm:scale-150 sm:object-cover"
         />
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/${byLevelThemeData.bgImage}`}
