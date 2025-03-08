@@ -7,6 +7,14 @@ const RoadmapThumbnailGrid = ({ data }: { data: IRoadmapItem }) => {
   const [roadmapItem1, roadmapItem2, roadmapItem3, roadmapItem4, roadmapItem5] =
     data.data;
 
+  const renderRoadmapContent = (content: Array<string>) => {
+    return content.map((item, index, contents) => (
+      <span className="text-xl leading-snug" key={index}>
+        {contents.length > 1 && "* "} {item}
+      </span>
+    ));
+  };
+
   return (
     <div className="flex w-full flex-col gap-10">
       <div className="relative flex h-[500px] w-full gap-10 [clip-path:polygon(0%_0,100%_0%,100%_75%,0%_100%)]">
@@ -29,9 +37,7 @@ const RoadmapThumbnailGrid = ({ data }: { data: IRoadmapItem }) => {
               <span className="text-[32px] font-bold leading-snug">
                 {roadmapItem1.title}
               </span>
-              <span className="text-xl leading-snug">
-                {roadmapItem1.content}
-              </span>
+              {renderRoadmapContent(roadmapItem1.content)}
             </div>
             <div className="absolute -right-[8%] bottom-0 w-[50%]">
               <Image
@@ -57,9 +63,7 @@ const RoadmapThumbnailGrid = ({ data }: { data: IRoadmapItem }) => {
               <span className="text-[32px] font-bold leading-snug">
                 {roadmapItem2.title}
               </span>
-              <span className="text-xl leading-snug">
-                {roadmapItem2.content}
-              </span>
+              {renderRoadmapContent(roadmapItem2.content)}
             </div>
             <div className="absolute -right-[8%] bottom-0 w-[50%]">
               <Image
@@ -92,9 +96,7 @@ const RoadmapThumbnailGrid = ({ data }: { data: IRoadmapItem }) => {
               <span className="text-[32px] font-bold leading-snug">
                 {roadmapItem3.title}
               </span>
-              <span className="text-xl leading-snug">
-                {roadmapItem3.content}
-              </span>
+              {renderRoadmapContent(roadmapItem3.content)}
             </div>
           </div>
         </div>
@@ -120,9 +122,7 @@ const RoadmapThumbnailGrid = ({ data }: { data: IRoadmapItem }) => {
               <span className="text-[32px] font-bold leading-snug">
                 {roadmapItem4.title}
               </span>
-              <span className="text-xl leading-snug">
-                {roadmapItem4.content}
-              </span>
+              {renderRoadmapContent(roadmapItem4.content)}
             </div>
           </div>
         </div>
@@ -137,9 +137,7 @@ const RoadmapThumbnailGrid = ({ data }: { data: IRoadmapItem }) => {
               <span className="text-[32px] font-bold leading-snug">
                 {roadmapItem5.title}
               </span>
-              <span className="text-xl leading-snug">
-                {roadmapItem5.content}
-              </span>
+              {renderRoadmapContent(roadmapItem5.content)}
             </div>
             <div className="absolute -right-[8%] bottom-0 w-[50%]">
               <Image

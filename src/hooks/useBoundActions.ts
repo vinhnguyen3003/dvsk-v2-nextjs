@@ -34,6 +34,7 @@ import {
   setLandingPageProps,
 } from "@/reduxs/LandingPageSlice";
 import { clearStoreProps, setStoreProps } from "@/reduxs/StoreSlice";
+import { clearHomeProps, setHomeProps } from "@/reduxs/HomeSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -77,6 +78,10 @@ export const useBoundActions = () => {
       //Store
       setStoreProps,
       clearStoreProps,
+
+      //Home
+      setHomeProps,
+      clearHomeProps,
     },
     dispatch,
   );

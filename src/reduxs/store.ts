@@ -20,6 +20,7 @@ import ReferralHistorySlice from "./ReferralHistorySlice";
 import ProfileSlice from "./ProfileSlice";
 import LandingPageSlice from "./LandingPageSlice";
 import StoreSlice from "./StoreSlice";
+import HomeSlice from "./HomeSlice";
 
 const persistConfig = {
   key: "root",
@@ -37,6 +38,7 @@ const rootReducer = combineReducers({
   profile: ProfileSlice,
   landingPage: LandingPageSlice,
   store: StoreSlice,
+  home: HomeSlice,
 });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
