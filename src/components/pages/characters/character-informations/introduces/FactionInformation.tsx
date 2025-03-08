@@ -7,7 +7,7 @@ const FactionInformation = ({ data }: { data: Partial<ICastleItem> }) => {
   return (
     <div className="mt-2 flex flex-col items-center justify-center gap-1 md:mt-10 md:flex-row md:gap-5">
       <Image
-        src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${data.image}`}
+        src={`${GET_STATIC_IMAGE_URL}/assets/images/castles/${data.image}`}
         alt="flag"
         width={140}
         height={100}

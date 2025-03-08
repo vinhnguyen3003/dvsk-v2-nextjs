@@ -28,19 +28,19 @@ export const CASTLE_DATA = {
     image: "tay-quang-thanh.svg",
   },
   hoaPhuongThanh: {
-    name: "Hỏa Phượng Thành",
+    label: "Hỏa Phượng Thành",
     description:
       'Hỏa Phượng Thành nằm ở trung tâm một vùng đồng bằng lửa, được bao quanh bởi các mạch núi lửa ngầm hoạt động âm ỉ. Nơi đây nổi tiếng với khí hậu khô cằn, mặt đất đỏ rực và những dải dung nham chảy qua các khe núi, tạo thành cảnh sắc huyền ảo nhưng cũng đầy nguy hiểm. Thành phố được xây dựng với những tòa tháp lửa cao chót vót, mang phong cách kiến trúc rực rỡ, sử dụng đá bazan và pha lê lửa đặc trưng. Tên gọi "Hỏa Phượng Thành" bắt nguồn từ truyền thuyết về Phượng Hoàng Lửa – sinh vật thần thoại biểu tượng cho sự tái sinh và bất khuất. Theo truyền thuyết, Phượng Hoàng đã từng hy sinh để bảo vệ vùng đất khỏi một thảm họa thiên nhiên, và từ đó linh hồn của nó hòa quyện vào ngọn lửa bất diệt, trở thành sức mạnh bảo vệ thành phố. Hỏa Phượng Thành là trung tâm khai thác khoáng sản quý hiếm, đặc biệt là hồng ngọc lửa và pha lê dung nham, những vật liệu chỉ tìm thấy trong lòng đất nóng bỏng của vùng này. Nền kinh tế của thành phố dựa vào việc trao đổi các tài nguyên độc đáo và sản xuất vũ khí từ thép lửa. Văn hóa Hỏa Phượng Thành gắn liền với sự mạnh mẽ, ý chí vươn lên từ nghịch cảnh. Lễ hội Phượng Hoàng Tái Sinh là sự kiện quan trọng nhất trong năm, khi người dân thắp sáng hàng ngàn ngọn lửa và trình diễn điệu múa Phượng Hoàng để tôn vinh sự sống và hy vọng.',
     image: "hoa-phuong-thanh.svg",
   },
   thanLongThanh: {
-    name: "Thần Long Thành",
+    label: "Thần Long Thành",
     description:
       "Thần Long Thành, được xây dựng trên đỉnh một ngọn núi linh thiêng, là biểu tượng của sức mạnh và sự bảo hộ trong vương quốc. Thành được đặt tên theo truyền thuyết về Long Thần, một vị thần rồng được cho là đã bảo vệ vùng đất khỏi tai họa hàng ngàn năm trước. Với các bức tường thành được xây từ đá đen huyền bí và những ngọn tháp vươn cao chạm mây, Thần Long Thành mang vẻ uy nghi và bất khả xâm phạm. Người dân kể rằng Long Thần đã trao cho vùng đất này một viên ngọc rồng kỳ diệu – biểu tượng của sức mạnh và hòa bình. Viên ngọc được cất giữ trong lòng thành, trở thành nguồn sức mạnh bảo vệ người dân khỏi các thế lực xấu xa. Tuy nhiên, viên ngọc cũng thu hút những kẻ tham lam muốn chiếm đoạt nó để làm bá chủ thiên hạ.",
     image: "than-long-thanh.svg",
   },
   leHoaThanh: {
-    name: "Lê Hoa Thành",
+    label: "Lê Hoa Thành",
     description:
       "Lê Hoa Thành nằm ở trung tâm một thung lũng trù phú, được bao quanh bởi những cánh đồng lúa và những ngọn núi đầy hoa lê trắng muốt. Mặc dù mang vẻ ngoài yên bình, Lê Hoa Thành luôn là mục tiêu của các thế lực ngoại bang và những kẻ tham lam quyền lực trong vương quốc. Một lời tiên tri cổ xưa đã nói rằng: “Kẻ nào nắm giữ Lê Hoa Thành sẽ có quyền kiểm soát toàn bộ vương quốc.” Theo truyền thuyết, Lê Hoa Thành được xây dựng trên một vùng đất thiêng do một nữ thần ban phước. Vào mỗi mùa xuân, hoa lê nở rộ trắng cả bầu trời, tượng trưng cho lòng trung thành và sự trong sạch.",
     image: "le-hoa-thanh.svg",
@@ -108,31 +108,31 @@ export const CHARACTER_LIST = [
     model: "TranHungDao.png",
     skills: [
       {
-        name: "Sông cồn sóng động",
+        label: "Sông cồn sóng động",
         description:
           "Sông cồn sóng động: Kỹ năng chủ động dùng sức mạnh nước tấn công kẻ địch",
         image: "skill-sample.png",
       },
       {
-        name: "Thủy quái thần quân ",
+        label: "Thủy quái thần quân ",
         description:
           "Thủy quái thần quân: Triệu hồi thủy quái sông Đà hỗ trợ tấn công (Chủ động)",
         image: "skill-sample.png",
       },
       {
-        name: "Môn sinh của Thần ",
+        label: "Môn sinh của Thần ",
         description:
           "Môn sinh của Thần: Tăng sản lượng sản xuất trong thế lực lên 20% (Bị động)",
         image: "skill-sample.png",
       },
       {
-        name: "Tản Viên chi hồn ",
+        label: "Tản Viên chi hồn ",
         description:
           "Tản Viên chi hồn: Tăng sức mạnh tấn công bộ binh lên 5%, tăng khả năng phòng thủ trước cung binh thêm 10%. Sức mạnh che chở vĩ đại đến từ Tản Viên Sơn Thánh",
         image: "skill-sample.png",
       },
       {
-        name: "Chủ soát kỳ nhân ",
+        label: "Chủ soát kỳ nhân ",
         description:
           "Chủ soái kỳ nhân: Tăng chỉ số binh đoàn Kỳ Nhân lên 25% (Bị động)",
         image: "skill-sample.png",
@@ -140,15 +140,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Bộ binh",
+        label: "Bộ binh",
         image: "skill-sample.png",
       },
       {
-        name: "Kỵ binh",
+        label: "Kỵ binh",
         image: "skill-sample.png",
       },
       {
-        name: "Kỳ nhân binh",
+        label: "Kỳ nhân binh",
         image: "skill-sample.png",
       },
     ],
@@ -169,30 +169,30 @@ export const CHARACTER_LIST = [
     model: "TranThuDo.png",
     skills: [
       {
-        name: "Thiên tài chỉ huy",
+        label: "Thiên tài chỉ huy",
         description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
         image: "skill-sample.png",
       },
       {
-        name: "Mài sắt thành kim",
+        label: "Mài sắt thành kim",
         description:
           "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
         image: "skill-sample.png",
       },
       {
-        name: "Túc trí đa mưu",
+        label: "Túc trí đa mưu",
         description:
           "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
         image: "skill-sample.png",
       },
       {
-        name: "Nội bất xuất ngoại bất nhập",
+        label: "Nội bất xuất ngoại bất nhập",
         description:
           "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
         image: "skill-sample.png",
       },
       {
-        name: "Minh chủ vô song",
+        label: "Minh chủ vô song",
         description:
           "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
         image: "skill-sample.png",
@@ -200,15 +200,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Kỵ binh",
+        label: "Kỵ binh",
         image: "skill-sample.png",
       },
       {
-        name: "Cung binh",
+        label: "Cung binh",
         image: "skill-sample.png",
       },
       {
-        name: "Bộ binh",
+        label: "Bộ binh",
         image: "skill-sample.png",
       },
     ],
@@ -229,30 +229,30 @@ export const CHARACTER_LIST = [
     model: "TranQuocToan.png",
     skills: [
       {
-        name: "Ngọn lửa sinh mệnh",
+        label: "Ngọn lửa sinh mệnh",
         description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
         image: "skill-sample.png",
       },
       {
-        name: "Thiêu đối sinh mệnh",
+        label: "Thiêu đối sinh mệnh",
         description:
           "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
         image: "skill-sample.png",
       },
       {
-        name: "Khiên dung nham",
+        label: "Khiên dung nham",
         description:
           "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
         image: "skill-sample.png",
       },
       {
-        name: "Khéo tay hay làm",
+        label: "Khéo tay hay làm",
         description:
           "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
         image: "skill-sample.png",
       },
       {
-        name: "Kẻ báo thù",
+        label: "Kẻ báo thù",
         description:
           "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
         image: "skill-sample.png",
@@ -260,15 +260,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Kỵ binh",
+        label: "Kỵ binh",
         image: "skill-sample.png",
       },
       {
-        name: "Cung binh",
+        label: "Cung binh",
         image: "skill-sample.png",
       },
       {
-        name: "Hỏa pháo",
+        label: "Hỏa pháo",
         image: "skill-sample.png",
       },
     ],
@@ -289,30 +289,30 @@ export const CHARACTER_LIST = [
     model: "LyNam.png",
     skills: [
       {
-        name: "Thần long chi tử",
+        label: "Thần long chi tử",
         description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
         image: "skill-sample.png",
       },
       {
-        name: "Trí tuệ sắc nhọn",
+        label: "Trí tuệ sắc nhọn",
         description:
           "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
         image: "skill-sample.png",
       },
       {
-        name: "Bảo hộ của rồng",
+        label: "Bảo hộ của rồng",
         description:
           "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
         image: "skill-sample.png",
       },
       {
-        name: "Thiên tài kỹ thuật",
+        label: "Thiên tài kỹ thuật",
         description:
           "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
         image: "skill-sample.png",
       },
       {
-        name: "Long hồn chi ngữ",
+        label: "Long hồn chi ngữ",
         description:
           "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
         image: "skill-sample.png",
@@ -320,15 +320,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Kỵ binh",
+        label: "Kỵ binh",
         image: "skill-sample.png",
       },
       {
-        name: "Cung binh",
+        label: "Cung binh",
         image: "skill-sample.png",
       },
       {
-        name: "Hỏa pháo",
+        label: "Hỏa pháo",
         image: "skill-sample.png",
       },
     ],
@@ -349,30 +349,30 @@ export const CHARACTER_LIST = [
     model: "TranNghiaLo.png",
     skills: [
       {
-        name: "Bài sơn đảo hải",
+        label: "Bài sơn đảo hải",
         description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
         image: "skill-sample.png",
       },
       {
-        name: "Hung thần chi hồn",
+        label: "Hung thần chi hồn",
         description:
           "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
         image: "skill-sample.png",
       },
       {
-        name: "Thần Lực trời sinh",
+        label: "Thần Lực trời sinh",
         description:
           "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
         image: "skill-sample.png",
       },
       {
-        name: "Vua Núi",
+        label: "Vua Núi",
         description:
           "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
         image: "skill-sample.png",
       },
       {
-        name: "Hổ Gầm",
+        label: "Hổ Gầm",
         description:
           "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
         image: "skill-sample.png",
@@ -380,15 +380,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Kỵ binh",
+        label: "Kỵ binh",
         image: "skill-sample.png",
       },
       {
-        name: "Cung binh",
+        label: "Cung binh",
         image: "skill-sample.png",
       },
       {
-        name: "Hỏa pháo",
+        label: "Hỏa pháo",
         image: "skill-sample.png",
       },
     ],
@@ -409,30 +409,30 @@ export const CHARACTER_LIST = [
     model: "TranNghiaLo.png",
     skills: [
       {
-        name: "Đội quân giàu có",
+        label: "Đội quân giàu có",
         description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
         image: "skill-sample.png",
       },
       {
-        name: "Mùa màng bội thu",
+        label: "Mùa màng bội thu",
         description:
           "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
         image: "skill-sample.png",
       },
       {
-        name: "Kho lương bất khả xâm phạm",
+        label: "Kho lương bất khả xâm phạm",
         description:
           "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
         image: "skill-sample.png",
       },
       {
-        name: "Hai chiếc liềm",
+        label: "Hai chiếc liềm",
         description:
           "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
         image: "skill-sample.png",
       },
       {
-        name: "Thần Nông chi tử",
+        label: "Thần Nông chi tử",
         description:
           "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
         image: "skill-sample.png",
@@ -440,15 +440,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Bộ binh",
+        label: "Bộ binh",
         image: "skill-sample.png",
       },
       {
-        name: "Cung binh",
+        label: "Cung binh",
         image: "skill-sample.png",
       },
       {
-        name: "Kỵ binh",
+        label: "Kỵ binh",
         image: "skill-sample.png",
       },
     ],
@@ -469,30 +469,30 @@ export const CHARACTER_LIST = [
     model: "TranNghiaLo.png",
     skills: [
       {
-        name: "Thế Ngoại Đào Nguyên",
+        label: "Thế Ngoại Đào Nguyên",
         description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
         image: "skill-sample.png",
       },
       {
-        name: "Công tử vô song",
+        label: "Công tử vô song",
         description:
           "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
         image: "skill-sample.png",
       },
       {
-        name: "Lãng tử hồi đầu",
+        label: "Lãng tử hồi đầu",
         description:
           "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
         image: "skill-sample.png",
       },
       {
-        name: "Thập toàn thập mỹ",
+        label: "Thập toàn thập mỹ",
         description:
           "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
         image: "skill-sample.png",
       },
       {
-        name: "Phụ thân chi nghĩa",
+        label: "Phụ thân chi nghĩa",
         description:
           "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
         image: "skill-sample.png",
@@ -500,15 +500,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Bộ binh",
+        label: "Bộ binh",
         image: "skill-sample.png",
       },
       {
-        name: "Cung binh",
+        label: "Cung binh",
         image: "skill-sample.png",
       },
       {
-        name: "Quân sư",
+        label: "Quân sư",
         image: "skill-sample.png",
       },
     ],
@@ -529,30 +529,30 @@ export const CHARACTER_LIST = [
     model: "TranNghiaLo.png",
     skills: [
       {
-        name: "Quang Kiếm Tàn Ảnh",
+        label: "Quang Kiếm Tàn Ảnh",
         description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
         image: "skill-sample.png",
       },
       {
-        name: "Thiên Quang Hộ Thể",
+        label: "Thiên Quang Hộ Thể",
         description:
           "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
         image: "skill-sample.png",
       },
       {
-        name: "Quang Ảnh Kiếm Lưu",
+        label: "Quang Ảnh Kiếm Lưu",
         description:
           "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
         image: "skill-sample.png",
       },
       {
-        name: "Kiếm Vũ Thiên Quang",
+        label: "Kiếm Vũ Thiên Quang",
         description:
           "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
         image: "skill-sample.png",
       },
       {
-        name: "Thiên Quang Trấn Pháp (Chiêu Cuối)",
+        label: "Thiên Quang Trấn Pháp (Chiêu Cuối)",
         description:
           "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
         image: "skill-sample.png",
@@ -560,15 +560,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Cavalry",
+        label: "Cavalry",
         image: "skill-sample.png",
       },
       {
-        name: "Sweeper",
+        label: "Sweeper",
         image: "skill-sample.png",
       },
       {
-        name: "Mobility",
+        label: "Mobility",
         image: "skill-sample.png",
       },
     ],
@@ -589,30 +589,30 @@ export const CHARACTER_LIST = [
     model: "TranNghiaLo.png",
     skills: [
       {
-        name: "Hỏa Long Trảm",
+        label: "Hỏa Long Trảm",
         description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
         image: "skill-sample.png",
       },
       {
-        name: "Phượng Hoàng Bạo Phát",
+        label: "Phượng Hoàng Bạo Phát",
         description:
           "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
         image: "skill-sample.png",
       },
       {
-        name: "Hỏa Phụng Lưu Nghi",
+        label: "Hỏa Phụng Lưu Nghi",
         description:
           "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
         image: "skill-sample.png",
       },
       {
-        name: "Bất Diệt Phượng Hoàng",
+        label: "Bất Diệt Phượng Hoàng",
         description:
           "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
         image: "skill-sample.png",
       },
       {
-        name: "Thần Phụng Quy Nhất",
+        label: "Thần Phụng Quy Nhất",
         description:
           "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
         image: "skill-sample.png",
@@ -620,15 +620,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Command",
+        label: "Command",
         image: "skill-sample.png",
       },
       {
-        name: "siege",
+        label: "siege",
         image: "skill-sample.png",
       },
       {
-        name: "Skill",
+        label: "Skill",
         image: "skill-sample.png",
       },
     ],
@@ -649,30 +649,30 @@ export const CHARACTER_LIST = [
     model: "TranNghiaLo.png",
     skills: [
       {
-        name: "Kiếm Vũ Long Hành",
+        label: "Kiếm Vũ Long Hành",
         description: "Tăng 25% sức mạnh cho đội quân dưới trướng",
         image: "skill-sample.png",
       },
       {
-        name: "Hộ Chủ Long Giáp",
+        label: "Hộ Chủ Long Giáp",
         description:
           "Trí tuệ như sao sáng, học tập không ngừng nghỉ, giảm thời gian nghiên cứu khoa kỹ 10% ",
         image: "skill-sample.png",
       },
       {
-        name: "Kiếm Long Thịnh Nộ",
+        label: "Kiếm Long Thịnh Nộ",
         description:
           "Tăng 10% chỉ số binh đoàn khi tác chiến tại các địa hình đặc biệt.",
         image: "skill-sample.png",
       },
       {
-        name: "Long Ảnh Kiếm Kích",
+        label: "Long Ảnh Kiếm Kích",
         description:
           "Trong tình trạng không có binh đoàn bị phái ra khỏi thành, phòng thủ toàn thành tăng 30%",
         image: "skill-sample.png",
       },
       {
-        name: "Thần Long Kiếm Vũ",
+        label: "Thần Long Kiếm Vũ",
         description:
           "Sức mạnh của một vị minh quân, tăng mọi chỉ số sản xuất và giảm thời gian khoa kỹ thêm 10%",
         image: "skill-sample.png",
@@ -680,15 +680,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Cavalry",
+        label: "Cavalry",
         image: "skill-sample.png",
       },
       {
-        name: "siege",
+        label: "siege",
         image: "skill-sample.png",
       },
       {
-        name: "Skill",
+        label: "Skill",
         image: "skill-sample.png",
       },
     ],
@@ -709,31 +709,31 @@ export const CHARACTER_LIST = [
     model: "TranNghiaLo.png",
     skills: [
       {
-        name: "Kiếm Hoa Đảo Hải",
+        label: "Kiếm Hoa Đảo Hải",
         description:
           "Gây thiệt hại lớn cho mục tiêu (Hiệu lực DMG {0}) và chữa lành một phần quân bị thương nhẹ (Hiệu lực chữa lành {1}).",
         image: "skill-sample.png",
       },
       {
-        name: "Nhất Kiếm Nhất Hoa",
+        label: "Nhất Kiếm Nhất Hoa",
         description:
           "Đội gây thêm {0} thiệt hại cho phe nổi dậy và các quân trung lập.",
         image: "skill-sample.png",
       },
       {
-        name: "Chia Sẻ Chiến Công",
+        label: "Chia Sẻ Chiến Công",
         description:
           "Tăng mức tăng EXP cho tất cả Chỉ huy trong Biệt đội thêm {0}.",
         image: "skill-sample.png",
       },
       {
-        name: "Hoa Khai",
+        label: "Hoa Khai",
         description:
           "Khi ra khỏi trận chiến, chữa lành một phần quân bị thương nhẹ (Hiệu lực chữa lành {0}).",
         image: "skill-sample.png",
       },
       {
-        name: "Kiếm Hoa Chấn Vũ",
+        label: "Kiếm Hoa Chấn Vũ",
         description:
           "Khi ra khỏi trận chiến, chữa lành một phần quân bị thương nhẹ (Hiệu lực chữa lành 2.000).",
         image: "skill-sample.png",
@@ -741,15 +741,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Cavalry",
+        label: "Cavalry",
         image: "skill-sample.png",
       },
       {
-        name: "siege",
+        label: "siege",
         image: "skill-sample.png",
       },
       {
-        name: "Skill",
+        label: "Skill",
         image: "skill-sample.png",
       },
     ],
@@ -770,27 +770,27 @@ export const CHARACTER_LIST = [
     model: "TranNghiaLo.png",
     skills: [
       {
-        name: "Tây Quang Nữ Thục",
+        label: "Tây Quang Nữ Thục",
         description: "Tăng 20% khả năng hồi phục quân đội khi nghỉ ngơi",
         image: "skill-sample.png",
       },
       {
-        name: "Mỹ Nhân Quốc",
+        label: "Mỹ Nhân Quốc",
         description: "Tăng 15% năng suất tài nguyên khi thu thập",
         image: "skill-sample.png",
       },
       {
-        name: "Quang Ảnh Vệ Nữ",
+        label: "Quang Ảnh Vệ Nữ",
         description: "Tăng 10% khả năng phòng thủ khi trấn thủ",
         image: "skill-sample.png",
       },
       {
-        name: "Thần Nữ",
+        label: "Thần Nữ",
         description: "Giảm 10% sát thương nhận vào khi giao tranh",
         image: "skill-sample.png",
       },
       {
-        name: "Vì đại nghĩa",
+        label: "Vì đại nghĩa",
         description:
           "Tăng 10% tốc độ di chuyển và 10% khả năng kháng sát thương",
         image: "skill-sample.png",
@@ -798,15 +798,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Mutil-Talent",
+        label: "Mutil-Talent",
         image: "skill-sample.png",
       },
       {
-        name: "Gather",
+        label: "Gather",
         image: "skill-sample.png",
       },
       {
-        name: "Support",
+        label: "Support",
         image: "skill-sample.png",
       },
     ],
@@ -827,25 +827,25 @@ export const CHARACTER_LIST = [
     model: "TranNghiaLo.png",
     skills: [
       {
-        name: "Vân Quân Kích",
+        label: "Vân Quân Kích",
         description:
           "Yêu cầu thịnh nộ: 1000 (mana tiêu hao khi tướng dùng skill chủ động).\nGây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 200) \n- Tăng số nhân DMG trực tiếp: 200/ 300/ 400/ 500/ 600",
         image: "skill-sample.png",
       },
       {
-        name: "Thần Kỵ Vận Tốc",
+        label: "Thần Kỵ Vận Tốc",
         description:
           "Tăng SPD di chuyển của kỵ binh thêm 1% và ATK thêm 1%.\n\n- Tăng tốc SPD du lịch của kỵ binh: 1%/ 2%/ 3%/ 4%/ 5%\n- Tăng ATK kỵ binh: 1%/ 2%/ 3%/ 4%/ 5%. \n\nMở khóa khi vị tướng được thăng cấp lên 2 sao",
         image: "skill-sample.png",
       },
       {
-        name: "Khiên Nhãn Thần",
+        label: "Khiên Nhãn Thần",
         description:
           "Khi bị tấn công, có 10% cơ hội giảm 10% toàn bộ thiệt hại phải nhận trong lượt tiếp theo.\n\n- Giảm DMG: 10%/ 15%/ 20%/ 30%/ 40%\n\nMở khóa khi vị tướng được thăng cấp lên 3 sao",
         image: "skill-sample.png",
       },
       {
-        name: "Thiên Nhãn",
+        label: "Thiên Nhãn",
         description:
           "Khi còn lại ít hơn 50% quân, tăng DMG gây ra thêm 2% và tốc độ di chuyển thêm 2%.\n\n- Tăng tốc DMG: 2%/ 4%/ 7%/ 10%/ 15%.\n- Tăng tốc SPD di chuyển: 2%/ 4%/ 7%/ 10%/ 15%. \n\nMở khóa khi vị tướng được thăng cấp lên 4 sao",
         image: "skill-sample.png",
@@ -853,15 +853,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Cavalry",
+        label: "Cavalry",
         image: "skill-sample.png",
       },
       {
-        name: "Generalr",
+        label: "Generalr",
         image: "skill-sample.png",
       },
       {
-        name: "Mobility",
+        label: "Mobility",
         image: "skill-sample.png",
       },
     ],
@@ -882,25 +882,25 @@ export const CHARACTER_LIST = [
     model: "TranNghiaLo.png",
     skills: [
       {
-        name: "Hỏa Phượng Liệt Sát",
+        label: "Hỏa Phượng Liệt Sát",
         description:
           "Yêu cầu thịnh nộ: 1000 (mana tiêu hao khi tướng dùng skill chủ động). Gây DMG cho một mục tiêu (Hiệu lực DMG 50) và ở lượt tiếp theo, gây thêm DMG mỗi giây cho cùng một mục tiêu (Hiệu lực DMG 50) trong 3 giây.\n- Tăng số nhân DMG trực tiếp: 50/ 70/ 90/ 120/ 150.\n- Tăng tốc hệ số DMG bổ sung: 50/ 70/ 90/ 120/ 150",
         image: "skill-sample.png",
       },
       {
-        name: "Thạch Điền Cơ",
+        label: "Thạch Điền Cơ",
         description:
           "Tăng SPD thu thập gỗ thêm 3% và SPD thu thập Quặng sắt và Lúa thêm 2%.\n- Khai thác gỗ SPD Boost: 3%/ 6%/ 10%/ 15%/ 20%.\n- Thu thập SPD Boost (Tài nguyên khác): 2%/ 4%/ 7%/ 10%/ 15%.\n\n mở khóa khi vị tướng được thăng cấp lên 2 sao",
         image: "skill-sample.png",
       },
       {
-        name: "Phượng Lôi Trấn Định",
+        label: "Phượng Lôi Trấn Định",
         description:
           "Tăng sức chứa quân đội thêm 5%.\n- Tăng sức chứa: 5%/ 10%/ 15%/ 20%/ 30%.\n\n mở khóa khi vị tướng được thăng cấp lên 3 sao",
         image: "skill-sample.png",
       },
       {
-        name: "Phượng Hoàng Quân Sách",
+        label: "Phượng Hoàng Quân Sách",
         description:
           "Nhận thêm tài nguyên 2% khi thu thập.\n- Tăng tốc thu thập tài nguyên: 2%/ 4%/ 6%/ 8%/ 10%.\n\n mở khóa khi vị tướng được thăng cấp lên 4 sao",
         image: "skill-sample.png",
@@ -908,15 +908,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Multi - Talent",
+        label: "Multi - Talent",
         image: "skill-sample.png",
       },
       {
-        name: "Gather",
+        label: "Gather",
         image: "skill-sample.png",
       },
       {
-        name: "Skill",
+        label: "Skill",
         image: "skill-sample.png",
       },
     ],
@@ -937,25 +937,25 @@ export const CHARACTER_LIST = [
     model: "LeNgoc.png",
     skills: [
       {
-        name: "Độc Tiễn",
+        label: "Độc Tiễn",
         description:
           "Yêu cầu thịnh nộ: 1000 (mana tiêu hao khi tướng dùng skill chủ động). Gây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 50).\n- Tăng số nhân DMG trực tiếp: 50/ 60/ 70/ 80/ 100",
         image: "skill-sample.png",
       },
       {
-        name: "Xạ Tiễn Đoạt Mệnh",
+        label: "Xạ Tiễn Đoạt Mệnh",
         description:
           "Toàn đội quân gây thêm 2% thiệt hại cho quân nổi dậy.\n- DMG Boost chống lại quân địch: 2%/ 4%/ 6%/ 8%/ 10%.\n\n mở khóa khi vị tướng được thăng cấp lên 2 sao",
         image: "skill-sample.png",
       },
       {
-        name: "Hùng Tiễn Đoạt Phách",
+        label: "Hùng Tiễn Đoạt Phách",
         description:
           "Tăng ATK cho cung thủ thêm 1%.\n- Cung thủ tăng ATK: 1%/ 2%/ 3%/ 4%/ 5%.\n\n mở khóa khi vị tướng được thăng cấp lên 3 sao",
         image: "skill-sample.png",
       },
       {
-        name: "Thần Tiễn Hộ Thân",
+        label: "Thần Tiễn Hộ Thân",
         description:
           "Tăng DEF của cung thủ lên 1%.\n- Tăng tốc DEF của cung thủ lên: 1%/ 2%/ 3%/ 4%/ 5%.\n\n mở khóa khi vị tướng được thăng cấp lên 4 sao",
         image: "skill-sample.png",
@@ -963,15 +963,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Archer",
+        label: "Archer",
         image: "skill-sample.png",
       },
       {
-        name: "Sweeper",
+        label: "Sweeper",
         image: "skill-sample.png",
       },
       {
-        name: "Skill",
+        label: "Skill",
         image: "skill-sample.png",
       },
     ],
@@ -992,25 +992,25 @@ export const CHARACTER_LIST = [
     model: "LeHoa.png",
     skills: [
       {
-        name: "Thiên Kích",
+        label: "Thiên Kích",
         description:
           "Yêu cầu thịnh nộ: 1000 (mana tiêu hao khi tướng dùng skill chủ động).\n Gây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 75) và giảm tốc độ di chuyển của mục tiêu đó đi 10% trong 3 giây.\n- Tăng số nhân DMG trực tiếp: 75/ 100/ 125/ 150/ 200.\n- Giảm SPD di chuyển của kẻ thù: 10%/ 15%/ 20%/ 25%/ 30%.",
         image: "skill-sample.png",
       },
       {
-        name: "Nhiếp chính",
+        label: "Nhiếp chính",
         description:
           "Tăng SPD thu thập cho tất cả các loại tài nguyên thêm 3%.\n- Thu thập SPD boost: 3%/ 6%/ 10%/ 14%/ 18%.\n\n mở khóa khi chỉ huy được thăng cấp lên 2 sao",
         image: "skill-sample.png",
       },
       {
-        name: "Chánh nữ",
+        label: "Chánh nữ",
         description:
           "Tăng sức chứa quân đội thêm 5%.\n- Tăng tốc tải: 5%/ 10%/ 15%/ 20%/ 30%.\n\n mở khóa khi chỉ huy được thăng cấp lên 3 sao",
         image: "skill-sample.png",
       },
       {
-        name: "Mẫu Quân Hưng Thịnh",
+        label: "Mẫu Quân Hưng Thịnh",
         description:
           "Tăng sức chứa của toàn đội thêm 2% và giảm ATK thêm 2%.\n- Tăng kích thước đội quân: 2%/ 4%/ 6%/ 8%/ 10%.\n- Giảm ATK của kẻ địch: 2%/ 4%/ 6%/ 8%/ 10%.\n\nMở khóa khi chỉ huy được thăng cấp lên 4 sao",
         image: "skill-sample.png",
@@ -1018,15 +1018,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Mutil Talent",
+        label: "Mutil Talent",
         image: "skill-sample.png",
       },
       {
-        name: "Gather",
+        label: "Gather",
         image: "skill-sample.png",
       },
       {
-        name: "Skill",
+        label: "Skill",
         image: "skill-sample.png",
       },
     ],
@@ -1047,25 +1047,25 @@ export const CHARACTER_LIST = [
     model: "TrieuThanh.png",
     skills: [
       {
-        name: "Hạ Hổ",
+        label: "Hạ Hổ",
         description:
           "Yêu cầu thịnh nộ: 1000 (mana tiêu hao khi tướng dùng skill chủ động). Lập tức gây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 50). - Tăng số nhân DMG trực tiếp: 50/ 60/ 70/ 80/ 100",
         image: "skill-sample.png",
       },
       {
-        name: "Bảo giáp vô song",
+        label: "Bảo giáp vô song",
         description:
           "Tăng DEF của đội quân thêm 1%. - Tăng tốc DEF: 1%/ 2%/ 2%/ 3%/ 3%.\n\n mở khóa khi chỉ huy được thăng cấp lên 2 sao",
         image: "skill-sample.png",
       },
       {
-        name: "Tinh Quân Thịnh Tài",
+        label: "Tinh Quân Thịnh Tài",
         description:
           "Tăng SPD thu thập đội thêm 2% và sức chứa đội thêm 2%. - Thu thập SPD boost: 2%/ 4%/ 6%/ 8%/ 10%. - Tăng tốc tải: 2%/ 4%/ 6%/ 8%/ 10%.\n\n mở khóa khi chỉ huy được thăng cấp lên 3 sao",
         image: "skill-sample.png",
       },
       {
-        name: "Cường Quân",
+        label: "Cường Quân",
         description:
           "Tăng sức chứa của đội thêm 1%. - Tăng kích thước đội quân: 1%/ 2%/ 3%/ 4%/ 5%.\n\n mở khóa khi chỉ huy được thăng cấp lên 4 sao",
         image: "skill-sample.png",
@@ -1073,15 +1073,15 @@ export const CHARACTER_LIST = [
     ],
     legion: [
       {
-        name: "Mutil Talent",
+        label: "Mutil Talent",
         image: "skill-sample.png",
       },
       {
-        name: "Gather",
+        label: "Gather",
         image: "skill-sample.png",
       },
       {
-        name: "Offense",
+        label: "Offense",
         image: "skill-sample.png",
       },
     ],
@@ -1102,43 +1102,43 @@ export const CHARACTER_LIST = [
     model: "LePhongHoan.png",
     skills: [
       {
-        name: "Hoa Ưng Trảm",
+        label: "Hoa Ưng Trảm",
         description:
           "Tấn công tối đa 3 kẻ địch trong khu vực hình quạt một lần (hiệu lực DMG 150) và gây thêm DMG cho cùng kẻ thù đó ở lượt tiếp theo (hiệu lực DMG 50). nhận 10 nộ ứng vối mỗi kẻ địch trúng kỹ năng này. ",
         image: "skill-sample.png",
       },
       {
-        name: "Vệ Tướng",
+        label: "Vệ Tướng",
         description: "chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Lê Hoa Trận",
+        label: "Lê Hoa Trận",
         description: "chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Kỳ Kỹ",
+        label: "Kỳ Kỹ",
         description: "chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Hoa Ưng Kiếm Trận",
+        label: "Hoa Ưng Kiếm Trận",
         description: "chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Infantry",
+        label: "Infantry",
         image: "skill-sample.png",
       },
       {
-        name: "Garrison",
+        label: "Garrison",
         image: "skill-sample.png",
       },
       {
-        name: "Skill",
+        label: "Skill",
         image: "skill-sample.png",
       },
     ],
@@ -1159,42 +1159,42 @@ export const CHARACTER_LIST = [
     model: "HoangVanThanh.png",
     skills: [
       {
-        name: "Vệ Long Trận",
+        label: "Vệ Long Trận",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Long Kích",
+        label: "Long Kích",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Vệ Long Đội",
+        label: "Vệ Long Đội",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Thao Quân",
+        label: "Thao Quân",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Bậc Thầy Dụng Binh",
+        label: "Bậc Thầy Dụng Binh",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Command",
+        label: "Command",
         image: "skill-sample.png",
       },
       {
-        name: "Garrison",
+        label: "Garrison",
         image: "skill-sample.png",
       },
       {
-        name: "Skill",
+        label: "Skill",
         image: "skill-sample.png",
       },
     ],
@@ -1215,42 +1215,42 @@ export const CHARACTER_LIST = [
     model: "NgoHienMinh.png",
     skills: [
       {
-        name: "Thạch trụ Tây Sơn",
+        label: "Thạch trụ Tây Sơn",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Phản Kích Thần Tốc",
+        label: "Phản Kích Thần Tốc",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Ý Chí Tây Quang",
+        label: "Ý Chí Tây Quang",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Sơn Quân Thao Lược",
+        label: "Sơn Quân Thao Lược",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Tây Quang Chiến Khí",
+        label: "Tây Quang Chiến Khí",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Đa tài",
+        label: "Đa tài",
         image: "skill-sample.png",
       },
       {
-        name: "Thu Thập",
+        label: "Thu Thập",
         image: "skill-sample.png",
       },
       {
-        name: "Sức Mạnh",
+        label: "Sức Mạnh",
         image: "skill-sample.png",
       },
     ],
@@ -1271,42 +1271,42 @@ export const CHARACTER_LIST = [
     model: "NgoTrungLap.png",
     skills: [
       {
-        name: "Tỏa Hồn Tiễn",
+        label: "Tỏa Hồn Tiễn",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Long Tiễn Đội",
+        label: "Long Tiễn Đội",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Tinh Tường",
+        label: "Tinh Tường",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Bản Năng Thợ Săn",
+        label: "Bản Năng Thợ Săn",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Tỏa Hồn Tiễn Trận",
+        label: "Tỏa Hồn Tiễn Trận",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Cung Thủ",
+        label: "Cung Thủ",
         image: "skill-sample.png",
       },
       {
-        name: "Đồn Trú",
+        label: "Đồn Trú",
         image: "skill-sample.png",
       },
       {
-        name: "Kỹ Năng",
+        label: "Kỹ Năng",
         image: "skill-sample.png",
       },
     ],
@@ -1327,42 +1327,42 @@ export const CHARACTER_LIST = [
     model: "TranLinhChi.png",
     skills: [
       {
-        name: "Chấm Dứt Đàm Phán",
+        label: "Chấm Dứt Đàm Phán",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Phản Công Hiệu Quả",
+        label: "Phản Công Hiệu Quả",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Huyết Tiễn Thuật",
+        label: "Huyết Tiễn Thuật",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Tiến Công Dồn Dập",
+        label: "Tiến Công Dồn Dập",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Hỏa Phụng Thần Cung Giám",
+        label: "Hỏa Phụng Thần Cung Giám",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Cung thủ",
+        label: "Cung thủ",
         image: "skill-sample.png",
       },
       {
-        name: "Đốn trú",
+        label: "Đốn trú",
         image: "skill-sample.png",
       },
       {
-        name: "Kỹ Năng",
+        label: "Kỹ Năng",
         image: "skill-sample.png",
       },
     ],
@@ -1383,42 +1383,42 @@ export const CHARACTER_LIST = [
     model: "HoQuyNhan.png",
     skills: [
       {
-        name: "Hành Quyết Công Khai",
+        label: "Hành Quyết Công Khai",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Vệ Long Thuẫn",
+        label: "Vệ Long Thuẫn",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Hành Quân Vạn Dặm",
+        label: "Hành Quân Vạn Dặm",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Trả Đòn",
+        label: "Trả Đòn",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Bản Lĩnh Thiên Tài",
+        label: "Bản Lĩnh Thiên Tài",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Bộ Binh",
+        label: "Bộ Binh",
         image: "skill-sample.png",
       },
       {
-        name: "Đồn Trú",
+        label: "Đồn Trú",
         image: "skill-sample.png",
       },
       {
-        name: "Sức Mạnh",
+        label: "Sức Mạnh",
         image: "skill-sample.png",
       },
     ],
@@ -1439,42 +1439,42 @@ export const CHARACTER_LIST = [
     model: "TranLinhChi.png",
     skills: [
       {
-        name: "Nhất Kích Tất Sát",
+        label: "Nhất Kích Tất Sát",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Dã Nhân",
+        label: "Dã Nhân",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Ưng Nhãn",
+        label: "Ưng Nhãn",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Thần Lực",
+        label: "Thần Lực",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Chúa Sơn Lâm",
+        label: "Chúa Sơn Lâm",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Archer",
+        label: "Archer",
         image: "skill-sample.png",
       },
       {
-        name: "General",
+        label: "General",
         image: "skill-sample.png",
       },
       {
-        name: "Skill",
+        label: "Skill",
         image: "skill-sample.png",
       },
     ],
@@ -1495,42 +1495,42 @@ export const CHARACTER_LIST = [
     model: "TranNgocLan.png",
     skills: [
       {
-        name: "Mũi Tên Bạc",
+        label: "Mũi Tên Bạc",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Chăm Chú",
+        label: "Chăm Chú",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Tinh Anh",
+        label: "Tinh Anh",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Xạ Thần",
+        label: "Xạ Thần",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Nữ Trung Hào Kiệt",
+        label: "Nữ Trung Hào Kiệt",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Command",
+        label: "Command",
         image: "skill-sample.png",
       },
       {
-        name: "Sweeper",
+        label: "Sweeper",
         image: "skill-sample.png",
       },
       {
-        name: "Support",
+        label: "Support",
         image: "skill-sample.png",
       },
     ],
@@ -1551,42 +1551,42 @@ export const CHARACTER_LIST = [
     model: "LeHoangDung.png",
     skills: [
       {
-        name: "Kiếm Vũ",
+        label: "Kiếm Vũ",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Thiểm Kích",
+        label: "Thiểm Kích",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Can Đảm",
+        label: "Can Đảm",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Uyển Chuyển",
+        label: "Uyển Chuyển",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Chuyển Bại Thành Thắng",
+        label: "Chuyển Bại Thành Thắng",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Muti-Talent",
+        label: "Muti-Talent",
         image: "skill-sample.png",
       },
       {
-        name: "Gather",
+        label: "Gather",
         image: "skill-sample.png",
       },
       {
-        name: "Support",
+        label: "Support",
         image: "skill-sample.png",
       },
     ],
@@ -1607,42 +1607,42 @@ export const CHARACTER_LIST = [
     model: "LeHoangSi.png",
     skills: [
       {
-        name: "Kinh Bang Tế Thế",
+        label: "Kinh Bang Tế Thế",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Mưu Lược",
+        label: "Mưu Lược",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Thiên Tài",
+        label: "Thiên Tài",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Thần Toán",
+        label: "Thần Toán",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Nhìn Xa Trông Rộng",
+        label: "Nhìn Xa Trông Rộng",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Multi-Talent",
+        label: "Multi-Talent",
         image: "skill-sample.png",
       },
       {
-        name: "Gather",
+        label: "Gather",
         image: "skill-sample.png",
       },
       {
-        name: "Offense",
+        label: "Offense",
         image: "skill-sample.png",
       },
     ],
@@ -1663,42 +1663,42 @@ export const CHARACTER_LIST = [
     model: "LeManhChien.png",
     skills: [
       {
-        name: "Mưa Tên Tầm Thấp",
+        label: "Mưa Tên Tầm Thấp",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Tên Độc",
+        label: "Tên Độc",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Ám Tiễn",
+        label: "Ám Tiễn",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Quả Cảm",
+        label: "Quả Cảm",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
       {
-        name: "Xuyên Y Phá Giáp",
+        label: "Xuyên Y Phá Giáp",
         description: "Chưa cập nhật",
         image: "skill-sample.png",
       },
     ],
     legion: [
       {
-        name: "Command",
+        label: "Command",
         image: "skill-sample.png",
       },
       {
-        name: "Siege",
+        label: "Siege",
         image: "skill-sample.png",
       },
       {
-        name: "Offense",
+        label: "Offense",
         image: "skill-sample.png",
       },
     ],
@@ -1780,29 +1780,29 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "ngo-luc.png",
     skills: [
       {
-        name: "Vua sấm sét",
+        label: "Vua sấm sét",
         description:
           "Kỹ năng chủ động, Cần có nộ khí: 1000, Chữa lành các đơn vị bị thương nhẹ trong đội của Ngô Lực (hiệu lực đồi máu 600), đồng thời trong khu vực hình quạt đi 10% và 5% trong 2 giây.",
         image: "ngo-luc/1.png",
       },
       {
-        name: "Thiêu đối sinh mệnh",
+        label: "Thiêu đối sinh mệnh",
         description:
           "Kỹ năng bị động. Tăng mức giảm sát thương nhận vào thêm 5% và sát thương phản công thêm 4%.",
         image: "ngo-luc/2.png",
       },
       {
-        name: "Khiên dung nham",
+        label: "Khiên dung nham",
         description: "Kỹ năng bị động. Tăng ATK và DEF của bộ binh thêm 5%.",
         image: "ngo-luc/3.png",
       },
       {
-        name: "Khéo tay hay làm",
+        label: "Khéo tay hay làm",
         description: "Tăng khả năng hồi máu của đội lên 10%.",
         image: "ngo-luc/4.png",
       },
       {
-        name: "Kẻ báo thù",
+        label: "Kẻ báo thù",
         description:
           "Giảm 5% thiệt hại nhận được và tăng 2% thiệt hại bộ binh đối với các đơn vị kỵ binh, đồng thời giảm 50% SPD di chuyển mục tiêu trong 5 giây sau mỗi 10 giây.",
         image: "ngo-luc/5.png",
@@ -1821,30 +1821,30 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "tran-nghia-lo.png",
     skills: [
       {
-        name: "Bài sơn đảo hải",
+        label: "Bài sơn đảo hải",
         description:
           "Kỹ năng chủ động. Cần có nộ khí: 1000, Mỗi đòn tấn công trong 3 giây tiếp theo có 80% cơ hội gây thêm DMG (Hiệu lực DMG 400) cho mục tiêu.",
         image: "tran-nghia-lo/1.png",
       },
       {
-        name: "Hung thần chi hồn",
+        label: "Hung thần chi hồn",
         description:
           "Kỹ năng bị động. Các đòn tấn công cơ bản có 10% cơ hội chữa lành một phần đơn vị bị thương nhẹ (Hiệu lực hồi máu 500). Chỉ có thể kích hoạt 5 giây một lần.",
         image: "tran-nghia-lo/2.png",
       },
       {
-        name: "Thần Lực trời sinh",
+        label: "Thần Lực trời sinh",
         description:
           "Kỹ năng bị động. Khi tấn công một thành trì, tăng tất cả thiệt hại gây ra thêm 2%.",
         image: "tran-nghia-lo/3.png",
       },
       {
-        name: "Vua Núi",
+        label: "Vua Núi",
         description: "Kỹ năng bị động. Tăng quy mô đội hình thêm 3%.",
         image: "tran-nghia-lo/4.png",
       },
       {
-        name: "Hổ Gầm",
+        label: "Hổ Gầm",
         description:
           "Nâng cần kỹ năng: tàn bạo. Cần có nộ khí: 1000. Chưa thức tỉnh: Mỗi đòn tấn công trong 3 giây tiếp theo có 80% cơ hội gây thêm DMG (Hiệu lực DMG 800) cho mục tiêu. Đã thức tỉnh: Mỗi đòn tấn công trong 3 giây tiếp theo có 100% cơ hội gây thêm DMG cho mục tiêu.",
         image: "tran-nghia-lo/5.png",
@@ -1863,31 +1863,31 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "tran-ngoc-lan.png",
     skills: [
       {
-        name: "Mũi Tên Bạc",
+        label: "Mũi Tên Bạc",
         description:
           "Kỹ năng chủ động. Cần có nội khí: 1000. Gây DMG cho tối đa 5 mục tiêu trong khu vực hình quạt (Hiệu lực DMG 400) và giảm ATK, DEF và HP cỉa chúng xuống 10% trong 2 giây.",
         image: "tran-ngoc-lan/1.png",
       },
       {
-        name: "Chăm Chú",
+        label: "Chăm Chú",
         description:
           "Kỹ năng bị động. Giảm DMG phản công nhận được thêm 5% và các đòn tấn công có 10% cơ hội giảm SPD di chuyển của kỵ binh xuống 20% và SPD di chuyển của các đơn vị khác xuống 10% trong 3 giây.",
         image: "tran-ngoc-lan/2.png",
       },
       {
-        name: "Tinh Anh",
+        label: "Tinh Anh",
         description:
           "Kỹ năng bị động. Đội gây thêm 5% thiệt hại cho phe nổi dậy và các đơn vị trung lập. Đồng thời tăng mức tăng EXP cho tất cả tướng lĩnh trong đội quân thêm 5%.",
         image: "tran-ngoc-lan/3.png",
       },
       {
-        name: "Xạ Thần",
+        label: "Xạ Thần",
         description:
           "Kỹ năng bị động. Khi tướng lĩnh này dẫn đầu một cuộc tấn công tập hợp, hãy tăng quy mô đội tập hợp lên 2%. Đồng thời tăng tất cả DMG gây thêm 5% nếu đội quân bao gồm 3 loại đơn vị trở lên.",
         image: "tran-ngoc-lan/4.png",
       },
       {
-        name: "Nữ Trung Hào Kiệt",
+        label: "Nữ Trung Hào Kiệt",
         description: "Kỹ năng bị động. Tăng 200 nộ sau khi sử dụng kỹ năng.",
         image: "tran-ngoc-lan/5.png",
       },
@@ -1904,30 +1904,30 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "le-hoang-dung.png",
     skills: [
       {
-        name: "Kiếm Vũ",
+        label: "Kiếm Vũ",
         description:
           "Kỹ năng chủ động. Cần có nộ khí: 1000. Chữa lành một phần đơn vị bị thương nhẹ ( Hiệu lực chữa lành 150) cho bản thân và các Đội đồng minh gần đó (tối đa 5 đơn vị), đồng thời tăng DEF của mục tiêu bị ảnh hưởng lên 5% trong 2 giây.",
         image: "le-hoang-dung/1.png",
       },
       {
-        name: "Thiểm Kích",
+        label: "Thiểm Kích",
         description:
           "Kỹ năng bị động. Tăng SPD thu thập quặng sắt thêm 5% và SPD thu thập lúa, gỗ và vàng thêm 3%.",
         image: "le-hoang-dung/2.png",
       },
       {
-        name: "Can Đảm",
+        label: "Can Đảm",
         description: "Kỹ năng bị động. Tăng tải đội hình thêm 10%",
         image: "le-hoang-dung/3.png",
       },
       {
-        name: "Uyển Chuyển",
+        label: "Uyển Chuyển",
         description:
           "Kỹ năng bị động. Khi thu thập tài nguyên trên bản đồ, tăng ATK của vũ khí công thành thêm 10% và DEF thêm 10%.",
         image: "le-hoang-dung/4.png",
       },
       {
-        name: "Chuyển Bại Thành Thắng",
+        label: "Chuyển Bại Thành Thắng",
         description:
           "Kỹ năng bị động. Tăng tài nguyên thu được thêm 10% sau khi thu thập.",
         image: "le-hoang-dung/5.png",
@@ -1946,31 +1946,31 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "le-hoang-si.png",
     skills: [
       {
-        name: "Thần long chi tử",
+        label: "Thần long chi tử",
         description:
           "Kỹ năng chủ động. Cần có nộ khí: 1000. Gây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 600) và giảm nộ khí của họ xuống 50",
         image: "le-hoang-si/1.png",
       },
       {
-        name: "Mưu Lược",
+        label: "Mưu Lược",
         description:
           "Kỹ năng bị động. Tăng SPD thu thập vàng thêm 5% và SPD thu thập lúa, gỗ và quặng sắt thêm 3%.",
         image: "le-hoang-si/2.png",
       },
       {
-        name: "Thiên Tài",
+        label: "Thiên Tài",
         description:
           "Kỹ năng bị động. Khi thu thập tài nguyên trên bản đồ, tăng DEF và HP của vũ khí công thành thêm 10%.",
         image: "le-hoang-si/3.png",
       },
       {
-        name: "Thần Toán",
+        label: "Thần Toán",
         description:
           "Kỹ năng bị động. Khi đội quân chỉ bao gồm các đơn vị vũ khí công thành, các đòn tấn công cơ bản có 10% cơ hội gây thêm DMG (Hiệu lực DMG 500).",
         image: "le-hoang-si/4.png",
       },
       {
-        name: "Nhìn Xa Trông Rộng",
+        label: "Nhìn Xa Trông Rộng",
         description:
           "Kỹ năng bị động. Tăng tài nguyên thu được thêm 10% sau khi thu thập",
         image: "le-hoang-si/5.png",
@@ -1989,30 +1989,30 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "tran-linh-chi.png",
     skills: [
       {
-        name: "Chấm Dứt Đàm Phán",
+        label: "Chấm Dứt Đàm Phán",
         description:
           "Kỹ năng chủ động. Cần có nộ khí: 1000. Loại bỏ tất cả các trạng thái tiêu cực và hiệu ứng điều khiển. Đồng thời gây thiệt hại lớn cho tối đa 3 mục tiêu trong khi vực hình quạt (Hiệu lực DMG 150) và ở lượt tiếp theo, gây thêm DMG mỗi  giây cho cùng mục tiêu (Hiệu lực DMG 100) trong 2 giây.",
         image: "tran-linh-chi/1.png",
       },
       {
-        name: "Phản Công Hiệu Quả",
+        label: "Phản Công Hiệu Quả",
         description:
           "Kỹ năng bị động. Khi được triển khai với tư cách tướng lĩnh phòng thủ, DMG đội phản công của đội phòng thủ sẽ tăng thêm 1%.",
         image: "tran-linh-chi/2.png",
       },
       {
-        name: "Huyết Tiễn Thuật",
+        label: "Huyết Tiễn Thuật",
         description: "Kỹ năng bị động. Tăng ATK thêm 4% và DEF thêm 4%.",
         image: "tran-linh-chi/3.png",
       },
       {
-        name: "Tiến Công Dồn Dập",
+        label: "Tiến Công Dồn Dập",
         description:
           "Các đòn tấn công cơ bản có 10% cơ hội gây thêm DMG mỗi giây cho mục tiêu (Hiệu lực DMG 150) trong 2 giây. ",
         image: "tran-linh-chi/4.png",
       },
       {
-        name: "Hỏa Phụng Thần Cung Giám",
+        label: "Hỏa Phụng Thần Cung Giám",
         description: "Tăng ATK và DEF thêm 15%.",
         image: "tran-linh-chi/5.png",
       },
@@ -2030,31 +2030,31 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "ho-quy-nhan.png",
     skills: [
       {
-        name: "Hành Quyết Công Khai",
+        label: "Hành Quyết Công Khai",
         description:
           "Kỹ năng chủ động. Cần có nội khí: 1000. Gây thiệt hại lớn cho một mục tiêu( Hiệu lực DMG 300) và giảm DEF của mục tiêu đó xuống 10% trong 2 giây.",
         image: "ho-quy-nhan/1.png",
       },
       {
-        name: "Vệ Long Thuẫn",
+        label: "Vệ Long Thuẫn",
         description:
           "Kỹ năng bị động. Khi được triển khai với tư cách Tướng lĩnh phòng thủ, DEF của đội phòng thủ sẽ tăng thêm 1%.",
         image: "ho-quy-nhan/2.png",
       },
       {
-        name: "Hành Quân Vạn Dặm",
+        label: "Hành Quân Vạn Dặm",
         description:
           "Kỹ năng bị động. Tăng ATK của bộ binh thêm 4% và DEF thêm 4%.",
         image: "ho-quy-nhan/3.png",
       },
       {
-        name: "Trả Đòn",
+        label: "Trả Đòn",
         description:
           "Kỹ năng bị động. Khi bị tấn công, có 10% cơ hội tăng thiệt hại gây ra thêm 20% ở lượt sau.",
         image: "ho-quy-nhan/4.png",
       },
       {
-        name: "Bản Lĩnh Thiên Tài",
+        label: "Bản Lĩnh Thiên Tài",
         description: "Kỹ năng bị động. Tăng ATK và DEF của bộ binh thêm 15%.",
         image: "ho-quy-nhan/5.png",
       },
@@ -2072,30 +2072,30 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "le-quang-khai.png",
     skills: [
       {
-        name: "Hỏa Long Trảm",
+        label: "Hỏa Long Trảm",
         description:
           "Kỹ năng chủ động. Cần có nộ khí: 1000. Gây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 400)",
         image: "le-quang-khai/1.png",
       },
       {
-        name: "Phượng Hoàng Bạo Phát",
+        label: "Phượng Hoàng Bạo Phát",
         description:
           "Kỹ năng bị động. Khi tấn công một thành trì trong hơn 30 giây, tăng ATK của đội thêm 5% trong 120 giây.",
         image: "le-quang-khai/2.png",
       },
       {
-        name: "Hỏa Phụng Lưu Nghi",
+        label: "Hỏa Phụng Lưu Nghi",
         description:
           "Kỹ năng bị động. Khi tướng lĩnh này sử dụng kỹ năng chủ động, sẽ gây thêm DMG có mục tiêu ở lượt sau (Hiệu lực DMG 150).",
         image: "le-quang-khai/3.png",
       },
       {
-        name: "Bất Diệt Phượng Hoàng",
+        label: "Bất Diệt Phượng Hoàng",
         description: "Kỹ năng bị động. Tăng quy mô đội hình thêm 2%.",
         image: "le-quang-khai/4.png",
       },
       {
-        name: "Thần Phụng Quy Nhất",
+        label: "Thần Phụng Quy Nhất",
         description:
           "Nâng cấp kỹ năng: Thánh kiếm. Cần có nộ khí 1000. Chưa thức tỉnh: Gây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 850). Đã thức tỉnh: Gây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 1.100).",
         image: "le-quang-khai/5.png",
@@ -2114,31 +2114,31 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "ly-minh-uy.png",
     skills: [
       {
-        name: "Kiếm Hoa Đảo Hải",
+        label: "Kiếm Hoa Đảo Hải",
         description:
           "Kỹ năng chủ động. Cần có nội khí: 1000. Gây thiệt hại lớn cho mục tiêu (Hiệu lực DMG 150) và chữa lành một phần quân bị thương nhẹ (Hiệu lực chữa lành 600).",
         image: "ly-minh-uy/1.png",
       },
       {
-        name: "Nhất Kiếm Nhất Hoa",
+        label: "Nhất Kiếm Nhất Hoa",
         description:
           "Kỹ năng bị động. Đội gây thêm 5% thiệt hại cho phe nổi dậy và các quân trung lập.",
         image: "ly-minh-uy/2.png",
       },
       {
-        name: "Chia Sẻ Chiến Công",
+        label: "Chia Sẻ Chiến Công",
         description:
           "Kỹ năng bị động. Tăng mức tăng EXP cho tất cả tướng lĩnh trong đội quân thêm 10%.",
         image: "ly-minh-uy/3.png",
       },
       {
-        name: "Hoa Khai",
+        label: "Hoa Khai",
         description:
           "Kỹ năng bị động. Khi ra khỏi trận chiến, chữa lành một phần quân bị thương nhẹ (Hiệu lực chữa lành 500).",
         image: "ly-minh-uy/4.png",
       },
       {
-        name: "Kiếm Hoa Chấn Vũ",
+        label: "Kiếm Hoa Chấn Vũ",
         description:
           "Nâng cấp kỹ năng: Sức sống. Chưa thức tỉnh: Khi ra khỏi trận chiến, chữa lành một phần đơn vị bị thương nhẹ (Hiệu lực chữa lành 1000). Đã thức tỉnh: Khi ra khỏi trận chiến, chữa lành một phần quân bị thương nhẹ (Hiệu lực chữa lành 2.000).",
         image: "ly-minh-uy/5.png",
@@ -2157,31 +2157,31 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "ly-an-tu.png",
     skills: [
       {
-        name: "Tây Quang Nữ Thục",
+        label: "Tây Quang Nữ Thục",
         description:
           "Kỹ năng chủ động. Cần có nội khí: 1000. Tăng HP bộ binh của bản thân và đồng minh thêm 10%, Thủ kỵ binh thêm 10%. ATK của cung thủ thêm 10% và cung cấp thêm 15 nội khí mỗi giây trong 2 giây.",
         image: "ly-an-tu/1.png",
       },
       {
-        name: "Mỹ Nhân Quốc",
+        label: "Mỹ Nhân Quốc",
         description:
           "Kỹ năng bị động. Tăng SPD thu thập đội thêm 5% và tải đội thêm 5%.",
         image: "ly-an-tu/2.png",
       },
       {
-        name: "Quang Ảnh Vệ Nữ",
+        label: "Quang Ảnh Vệ Nữ",
         description:
           "Kỹ năng bị động. Các đòn tấn công cơ bản có 10% cơ hội chữa lành một phần đơn vị bị thương nhẹ (Hiệu lực hồi máu 150). Chỉ có thể kích hoạt 5 giây một lần.",
         image: "ly-an-tu/3.png",
       },
       {
-        name: "Thần Nữ",
+        label: "Thần Nữ",
         description:
           "Kỹ năng bị động. Các đòn tấn công cơ bản gây thêm 10% thiệt hại.",
         image: "ly-an-tu/4.png",
       },
       {
-        name: "Vì đại nghĩa",
+        label: "Vì đại nghĩa",
         description:
           "Nâng cấp kỹ năng: Vẻ đẹp hoàn hỏa. Chưa thức tình: Tăng HP bộ binh của bản thân và đồng minh thêm 30%, thủ kỵ binh thêm 30%, ATK của cung thủ thêm 30% và cấp thêm 40 nội khí mỗi giây trong 2 giây. Đã thức tỉnh: Tăng HP cho bộ binh của bản thân và đồng minh thêm 30%, DEF của kỵ binh thêm 30% và ATK của cung thủ thêm 30%, đồng thời cấp thêm 50 Rage mỗi giây trong 4 giây.",
         image: "ly-an-tu/5.png",
@@ -2200,24 +2200,24 @@ export const PHASE_2_CHARACTER_LIST = [
     model: "ly-phuong.png",
     skills: [
       {
-        name: "Hỏa Phượng Liệt Sát",
+        label: "Hỏa Phượng Liệt Sát",
         description:
           "Kỹ năng chủ động. Yêu cầu thịnh nộ: 1000. Gây DMG cho một mục tiêu (Hiệu lực DMG 50) và ở lượt tiếp theo, gây thêm DMG mỗi giây cho cùng một mục tiêu (Hiệu lực DMG 50) trong 3 giây.",
         image: "ly-phuong/1.png",
       },
       {
-        name: "Thạch Điền Cơ",
+        label: "Thạch Điền Cơ",
         description:
           "Kỹ năng bị động. Tăng SPD thu thập gỗ thêm 3% và SPD thu thập Quặng sắt và Lúa thêm 2%",
         image: "ly-phuong/2.png",
       },
       {
-        name: "Phượng Lôi Trấn Định",
+        label: "Phượng Lôi Trấn Định",
         description: "Kỹ năng bị động. Tăng sức chứa quân đội thêm 5%",
         image: "ly-phuong/3.png",
       },
       {
-        name: "Phượng Hoàng Quân Sách",
+        label: "Phượng Hoàng Quân Sách",
         description: "Kỹ năng bị động. Nhận thêm tài nguyên 2% khi thu thập.",
         image: "ly-phuong/4.png",
       },

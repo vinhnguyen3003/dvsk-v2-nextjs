@@ -32,8 +32,8 @@ const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
               )}
             >
               <Image
-                src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/skill-sample.png`}
-                alt="flag"
+                src={`${GET_STATIC_IMAGE_URL}/assets/images/skills/${skill.image}`}
+                alt="skill"
                 width={100}
                 height={100}
                 className="h-[56px] w-[56px] flex-shrink-0 object-cover object-center md:h-[80px] md:w-[80px]"
