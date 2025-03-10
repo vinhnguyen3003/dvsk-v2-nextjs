@@ -30,14 +30,13 @@ const NftGiftCardDialog = () => {
       <DialogTitle />
       <DialogContent
         showCloseButton={false}
-        className="max-h-[90vh] max-w-[360px] overflow-hidden rounded-lg p-0 xl:w-[85vw] xl:max-w-[1520px]"
+        className="max-h-[650px] max-w-[360px] overflow-hidden rounded-lg p-0 xl:max-h-[90vh] xl:w-[85vw] xl:max-w-[1520px]"
       >
         <NftGiftCardBackground />
-        <div className="absolute bottom-0 left-0 z-[6] h-1/2 w-full bg-gradient-to-b from-transparent to-[#6B0E01]" />
         <div className="absolute inset-0 z-10 flex flex-col justify-between xl:justify-start">
           <NftTagName />
           <NftSkill />
-          <div className="mb-[18%] mt-6 flex max-w-[640px] flex-col items-center gap-2 px-4 pl-[2%] xl:mb-0">
+          <div className="mb-[18%] mt-6 flex max-w-[640px] flex-col items-center gap-2 px-4 xl:mb-0 xl:pl-[2%]">
             <span className="bg-gradient-to-r from-[#FFF4A8] to-[#EBFF6C] bg-clip-text text-base font-bold italic text-transparent xl:text-3xl">
               Sở Hữu Huyền Thoại - Chinh Phục Đỉnh Cao
             </span>

@@ -218,11 +218,7 @@ const NftCharacterSlider = () => {
                   "flex h-[600px] cursor-pointer items-center justify-center active:cursor-grabbing lg:h-[700px] xl:pl-8",
                 )}
               >
-                <NftCharacterCard
-                  isCenter={isCenter}
-                  level={item.level}
-                  name={item.name}
-                />
+                <NftCharacterCard isCenter={isCenter} data={item} />
               </CarouselItem>
             );
           })}
