@@ -3,18 +3,13 @@ import { useMediaQuery } from "react-responsive";
 
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
-
-interface IProps {
-  phase1: string;
-  phase2: string;
-  phase3: string;
-}
+import { IDevelopmentRoadmapItem } from "@/types/roadmap";
 
 const HomeRoadmapContentItem = ({
-  item,
+  data,
   indexItem,
 }: {
-  item: IProps;
+  data: IDevelopmentRoadmapItem;
   indexItem: number;
 }) => {
   const [mounted] = useCheckHydrationMismatch();
@@ -32,10 +27,14 @@ const HomeRoadmapContentItem = ({
       }}
       className="relative h-full pb-4"
     >
-      <div className="flex h-full flex-col items-start gap-4 rounded-2xl bg-gradient-to-b from-[#A63B2C] to-[#6B0E01] px-4 py-10 text-sm font-medium text-whiteBase md:gap-10 md:px-6 md:py-16 md:text-2xl">
-        <p>{item.phase1}</p>
-        <p>{item.phase2}</p>
-        <p>{item.phase3}</p>
+      <div className="flex h-full flex-col items-start gap-4 rounded-2xl bg-gradient-to-b from-[#A63B2C] to-[#6B0E01] px-4 py-10 text-sm text-whiteBase md:gap-10 md:px-6 md:py-16 md:text-2xl">
+        <div className="font-extrabold">{data.timeLine}</div>
+        <div className="font-semibold">{data.title}:</div>
+        {data.content.map((item, index) => (
+          <p key={index} className="font-normal">
+            * {item}
+          </p>
+        ))}
       </div>
 
       <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
