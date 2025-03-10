@@ -14,7 +14,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/Carousel";
-import { CHARACTER_LIST } from "@/constants/character";
+import { ALL_CHARACTER_LIST } from "@/constants/character";
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import { FUNCTION_NAME } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
@@ -90,7 +90,7 @@ const NftCharacterSlider = () => {
 
   const fetchUserNFT = async () => {
     const listBalanceOfUserNft = await Promise.all(
-      CHARACTER_LIST.map((item) => {
+      ALL_CHARACTER_LIST.map((item) => {
         return readContract(config, {
           abi: nftAbi,
           address: ADDRESS_TOKEN,
@@ -101,12 +101,12 @@ const NftCharacterSlider = () => {
     );
 
     const updateCharacterList = listBalanceOfUserNft.map((quantity, index) => {
-      return { ...CHARACTER_LIST[index], quantity: Number(quantity) };
+      return { ...ALL_CHARACTER_LIST[index], quantity: Number(quantity) };
     });
 
     const getCharacterListOwn = updateCharacterList.filter(
       (item) => item.quantity !== 0,
-    );
+    ) as Array<IProfileNftCard>;
 
     let indexChar = 0;
     if (getCharacterListOwn.length <= 2 || isSmallDesktop) {
@@ -218,11 +218,7 @@ const NftCharacterSlider = () => {
                   "flex h-[600px] cursor-pointer items-center justify-center active:cursor-grabbing lg:h-[700px] xl:pl-8",
                 )}
               >
-                <NftCharacterCard
-                  isCenter={isCenter}
-                  level={item.level}
-                  name={item.name}
-                />
+                <NftCharacterCard isCenter={isCenter} data={item} />
               </CarouselItem>
             );
           })}

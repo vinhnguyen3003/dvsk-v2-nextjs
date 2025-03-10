@@ -15,6 +15,11 @@ export const NAV_MENU = [
     link: "/market-place",
   },
   {
+    name: "store",
+    label: "Cửa hàng",
+    link: "/store",
+  },
+  {
     name: "nft",
     label: "NFTs",
     link: "/nft",

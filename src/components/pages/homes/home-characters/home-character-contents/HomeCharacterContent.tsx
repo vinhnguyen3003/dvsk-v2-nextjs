@@ -54,24 +54,24 @@ const HomeCharacterContent = ({ character }: { character: ICharacterItem }) => {
         </Button>
       </div>
 
-      <div className="relative h-full w-full lg:w-[55%]">
+      <div className="relative w-full overflow-hidden md:h-screen md:max-h-[1000px] md:w-[55%]">
         {isMobile ? (
           <Image
-            src={`${GET_STATIC_IMAGE_URL}/assets/images/home/full-character-sample.png`}
+            src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/models/3D/${character.model}`}
             alt="character"
             width={390}
             height={427}
-            className="h-full w-full"
+            className="relative h-auto w-full translate-y-10 scale-110"
           />
         ) : (
           <>
             <div className="absolute bottom-0 left-0 z-[3] h-1/2 w-full bg-gradient-to-b from-transparent to-[#F4F4ED] lg:h-1/4" />
             <Image
-              src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/big-character-sample.png`}
+              src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/models/3D/${character.model}`}
               alt="character"
               width={1000}
               height={1400}
-              className="h-full"
+              className="relative top-[26%] h-auto w-full scale-150"
             />
           </>
         )}

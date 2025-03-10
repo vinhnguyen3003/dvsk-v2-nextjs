@@ -5,7 +5,7 @@ import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import { ISkillItem } from "@/types/character";
 import { cn } from "@/utils";
 
-const SkillInformation = ({ data }: { data: Array<ISkillItem> }) => {
+const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
   const isSmallTablet = useMediaQuery({
     query: `(min-width: ${MEDIA_QUERY.TABLET}px)`,
   });
@@ -32,8 +32,8 @@ const SkillInformation = ({ data }: { data: Array<ISkillItem> }) => {
               )}
             >
               <Image
-                src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/skill-sample.png`}
-                alt="flag"
+                src={`${GET_STATIC_IMAGE_URL}/assets/images/skills/${skill.image}`}
+                alt="skill"
                 width={100}
                 height={100}
                 className="h-[56px] w-[56px] flex-shrink-0 object-cover object-center md:h-[80px] md:w-[80px]"
@@ -42,13 +42,20 @@ const SkillInformation = ({ data }: { data: Array<ISkillItem> }) => {
                 {skill.description}
               </span>
             </div>
-            <span className="text-center text-2xl font-bold text-[#6B0E01] md:text-lg md:font-medium">
-              {skill.name}
+            <span
+              className={cn(
+                "text-center text-2xl font-bold md:text-lg md:font-medium",
+                selectedSkill === index
+                  ? "text-[#6B0E01]"
+                  : "text-[#6B0E01] md:text-[#404C4E]",
+              )}
+            >
+              {skill.label}
             </span>
           </div>
         ))}
       </div>
-      <span className="mt-2 hidden whitespace-pre-line px-10 text-center text-2xl font-bold text-[#2B3334] md:inline-block">
+      <span className="mt-2 hidden whitespace-pre-line px-10 text-center text-2xl font-bold text-[#6B0E01] md:inline-block">
         {data[selectedSkill]?.description}
       </span>
     </>
