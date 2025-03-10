@@ -32,7 +32,7 @@ const NftCharInfo = () => {
         ) : (
           <span className="text-base font-semibold md:text-3xl">
             Bạn hiện chưa sở hữu bất kỳ nhân vật nào. Vui lòng mua hộp quà để bổ
-            sung nhân vật và trải nghiệm gameplay phong phú hơn.
+            sung nhân vật và trải nghiệm lối chơi phong phú hơn.
           </span>
         )}
       </div>

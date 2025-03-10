@@ -6,8 +6,8 @@ import LevelInformation from "./LevelInformation";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import FactionInformation from "./FactionInformation";
 import SkillInformation from "./SkillInformation";
-import BackToBtn from "./BackToBtn";
 import { useAppSelector } from "@/hooks/store";
+import BackToButton from "@/components/commons/BackToButton";
 
 const IntroInformation = () => {
   const characterData = useAppSelector(
@@ -22,7 +22,7 @@ const IntroInformation = () => {
         }}
         className="relative min-h-[60vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat px-6 lg:min-h-[calc(100vh-84px)]"
       >
-        <BackToBtn />
+        <BackToButton className="relative translate-y-0 pl-4 pt-4" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#FEFEFCE5] to-[#F4F4EDE5]" />
         <div className="absolute bottom-0 left-0 z-[3] h-1/2 w-full bg-gradient-to-b from-transparent to-[#F4F4ED] lg:h-1/4" />
         <Image
