@@ -8,23 +8,27 @@ import HomeDevelopmentTeamsItem from "./HomeDevelopmentTeamsItem";
 const HomeDevelopmentTeams = () => {
   const listDevelopmentTeam = [
     { image: "huynh-thanh-hoa.png", name: "Huỳnh Thành Hoa", role: "CEO" },
-    { image: "nguyen-quang-linh.png", name: "Nguyễn Quang Linh", role: "COO" },
+    { image: "nguyen-quang-linh.png", name: "Nguyễn Quang Linh", role: "CTO" },
     {
       image: "nguyen-khanh-trinh.png",
       name: "Nguyễn Khánh Trình",
-      role: "Frontend Dev",
+      role: "Product Team Leader",
     },
     {
       image: "nguyen-ba-khanh.png",
       name: "Nguyễn Bá Khánh",
-      role: "Frontend Dev",
+      role: "Engineering Team Leader",
     },
-    { image: "le-tuan-khang.png", name: "Lê Tuấn Khang", role: "Backend Dev" },
+    {
+      image: "le-tuan-khang.png",
+      name: "Lê Tuấn Khang",
+      role: "Design Team Leader",
+    },
     { image: "nguyen-van-an.png", name: "Nguyễn Văn An", role: "Backend Dev" },
     {
       image: "nguyen-hoang-huy.png",
       name: "Nguyễn Hoàng Huy",
-      role: "Backend Dev",
+      role: "Frontend Dev",
     },
     { image: "nguyen-duc-chinh.png", name: "Nguyễn Đức Chinh", role: "Design" },
   ];
