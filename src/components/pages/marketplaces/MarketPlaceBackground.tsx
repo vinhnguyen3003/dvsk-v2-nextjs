@@ -17,7 +17,7 @@ const MarketPlaceBackground = () => {
   return (
     <Image
       src={`${GET_STATIC_IMAGE_URL}/assets/images/marketplace/marketplace-${isMinTablet ? "desktop" : "mobile"}-bg.png`}
-      alt="btn"
+      alt="background"
       width={800}
       height={72}
       className="absolute inset-0 z-[-1] h-full w-full object-cover object-center"

@@ -33,6 +33,7 @@ import {
   clearLandingPageProps,
   setLandingPageProps,
 } from "@/reduxs/LandingPageSlice";
+import { clearStoreProps, setStoreProps } from "@/reduxs/StoreSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -72,6 +73,10 @@ export const useBoundActions = () => {
       //Landing Page
       setLandingPageProps,
       clearLandingPageProps,
+
+      //Store
+      setStoreProps,
+      clearStoreProps,
     },
     dispatch,
   );

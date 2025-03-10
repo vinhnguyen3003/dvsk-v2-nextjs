@@ -24,7 +24,7 @@ const MobileSidebarMenu = () => {
   return (
     <Drawer direction="right" open={isOpen} onOpenChange={handleChangeDrawer}>
       <DrawerTrigger asChild>
-        <Menu className="h-7 w-7 cursor-pointer text-[#DED38B] md:hidden" />
+        <Menu className="h-7 w-7 cursor-pointer text-[#DED38B] lg:hidden" />
       </DrawerTrigger>
       <DrawerContent className="flex h-full w-full flex-col rounded-none bg-gradient-to-b from-[#751000] to-[#000000]">
         <MobileSidebarMenuHeader />
