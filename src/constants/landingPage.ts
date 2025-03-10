@@ -1,3 +1,6 @@
+import { IRoadmapItem } from "@/types/landingPage";
+import { DEVELOPMENT_ROADMAP } from "./roadmap";
+
 export const INFO_CARD_LIST = [
   {
     id: 7,
@@ -50,42 +53,39 @@ export const INFO_CARD_LIST = [
   },
 ];
 
-export const LAUNCHING_ROADMAP_DATA = {
+export const LAUNCHING_ROADMAP_DATA: Record<number, IRoadmapItem> = {
   2024: {
     year: "2024",
     data: [
       {
-        title: "Tham Gia Ngay !",
-        content:
-          "Nhân vật của bạn sẽ chinh phục những con đường riêng biệt, duy nhất và đậm chất cá nhân. Đội ngũ phát triển của chúng tôi không ngừng sáng tạo, mang đến những bản cập nhật mới nhất. Liên tục bổ sung vật phẩm mới qua các đợt phát hành và hợp tác chiến lược. Điều này không chỉ giúp nâng cấp kỹ năng và sức mạnh nhân vật mà còn mang đến trải nghiệm mới mẻ. Thế giới game mở rộng với thử thách mới, sự kiện đặc biệt và nhiệm vụ hấp dẫn, đảm bảo bạn luôn có điều để khám phá và chinh phục.",
+        title: `Quý 1 (${DEVELOPMENT_ROADMAP[2024][0].timeLine}): ${DEVELOPMENT_ROADMAP[2024][0].title}`,
+        content: DEVELOPMENT_ROADMAP[2024][0].content,
         image: "roadmap-character-1.png",
         thumbnailImage: "roadmap-thumbnail-1.png",
       },
       {
-        title: "Nhận Tướng Mạnh",
-        content:
-          'Với tính năng "Mua, Chọn và Khóa Hộp Quà Ngẫu Nhiên", người chơi sẽ có cơ hội mua hộp quà đặc biệt và nhận những tướng mạnh ngẫu nhiên. Tham gia sự kiện và thu thập vật phẩm quý giá để đổi lấy phần thưởng hấp dẫn. Nâng cấp tướng của bạn và trở thành người dẫn đầu! Tính năng này mang đến sự bất ngờ và hồi hộp khi mở hộp quà và khám phá những tướng mạnh. Tham gia ngay để trải nghiệm cảm giác hồi hộp và sở hữu tướng mạnh mẽ nhất!',
+        title: `Quý 2 (${DEVELOPMENT_ROADMAP[2024][1].timeLine}): ${DEVELOPMENT_ROADMAP[2024][1].title}`,
+        content: DEVELOPMENT_ROADMAP[2024][1].content,
         image: "roadmap-character-2.png",
         thumbnailImage: "roadmap-thumbnail-2.png",
       },
       {
         title: "Khám Phá Thế Giới Game",
-        content:
+        content: [
           'Với tính năng "Mua, Chọn và Khóa Hộp Quà Ngẫu Nhiên"! Người chơi sẽ có cơ hội mua hộp quà đặc biệt và nhận những tướng mạnh ngẫu nhiên. Tham gia sự kiện và thu thập vật phẩm quý giá để đổi lấy những phần thưởng hấp dẫn. Nâng cấp tướng của bạn và trở thành người dẫn đầu!',
+        ],
         image: "roadmap-crown.png",
         thumbnailImage: "roadmap-thumbnail-3.png",
       },
       {
-        title: "Nhận Phần Thưởng Cuối Sự Kiện",
-        content:
-          "Cuối mỗi sự kiện, bạn sẽ nhận được các vật phẩm thưởng hoặc tài nguyên quý giá. Càng mạnh, bạn càng chinh phục được nhiều hơn và phần thưởng càng hấp dẫn. Những vật phẩm và tài nguyên này có thể buôn bán hoặc trao đổi, mang đến trải nghiệm phong phú và đa dạng. Hãy tham gia ngay để thu thập những phần thưởng đáng mơ ước!",
+        title: `Quý 2 (${DEVELOPMENT_ROADMAP[2024][2].timeLine}): ${DEVELOPMENT_ROADMAP[2024][2].title}`,
+        content: DEVELOPMENT_ROADMAP[2024][2].content,
         image: "roadmap-arrows.png",
         thumbnailImage: "roadmap-thumbnail-4.png",
       },
       {
-        title: "Khám Phá Cốt Truyện Đằng Sau Mỗi Vị Tướng",
-        content:
-          "Trong thế giới huyền bí và kịch tính, mỗi vị tướng không chỉ là chiến binh mạnh mẽ mà còn là một câu chuyện chưa từng được kể. Khám phá cốt truyện đằng sau mỗi tướng và để mình bị cuốn vào những bí mật và những trận chiến đầy vinh quang. Nếu may mắn sở hữu tướng với kỹ năng độc nhất hoặc binh chủng đặc thù, bạn đã nắm giữ điều kỳ diệu. Mỗi tướng là mảnh ghép trong bức tranh toàn cảnh, góp phần tạo nên sự đa dạng và sâu sắc. Tham gia ngay để viết nên câu chuyện của riêng bạn!",
+        title: `Quý 2 (${DEVELOPMENT_ROADMAP[2024][3].timeLine}): ${DEVELOPMENT_ROADMAP[2024][3].title}`,
+        content: DEVELOPMENT_ROADMAP[2024][3].content,
         image: "roadmap-character-3.png",
         thumbnailImage: "roadmap-thumbnail-5.png",
       },
@@ -95,37 +95,34 @@ export const LAUNCHING_ROADMAP_DATA = {
     year: "2025",
     data: [
       {
-        title: "Tham Gia Ngay !",
-        content:
-          "Nhân vật của bạn sẽ chinh phục những con đường riêng biệt, duy nhất và đậm chất cá nhân. Đội ngũ phát triển của chúng tôi không ngừng sáng tạo, mang đến những bản cập nhật mới nhất. Liên tục bổ sung vật phẩm mới qua các đợt phát hành và hợp tác chiến lược. Điều này không chỉ giúp nâng cấp kỹ năng và sức mạnh nhân vật mà còn mang đến trải nghiệm mới mẻ. Thế giới game mở rộng với thử thách mới, sự kiện đặc biệt và nhiệm vụ hấp dẫn, đảm bảo bạn luôn có điều để khám phá và chinh phục.",
+        title: `Quý 1 (${DEVELOPMENT_ROADMAP[2025][0].timeLine}): ${DEVELOPMENT_ROADMAP[2025][0].title}`,
+        content: DEVELOPMENT_ROADMAP[2025][0].content,
         image: "roadmap-character-1.png",
         thumbnailImage: "roadmap-thumbnail-1.png",
       },
       {
-        title: "Nhận Tướng Mạnh",
-        content:
-          'Với tính năng "Mua, Chọn và Khóa Hộp Quà Ngẫu Nhiên", người chơi sẽ có cơ hội mua hộp quà đặc biệt và nhận những tướng mạnh ngẫu nhiên. Tham gia sự kiện và thu thập vật phẩm quý giá để đổi lấy phần thưởng hấp dẫn. Nâng cấp tướng của bạn và trở thành người dẫn đầu! Tính năng này mang đến sự bất ngờ và hồi hộp khi mở hộp quà và khám phá những tướng mạnh. Tham gia ngay để trải nghiệm cảm giác hồi hộp và sở hữu tướng mạnh mẽ nhất!',
+        title: `Quý 2 (${DEVELOPMENT_ROADMAP[2025][1].timeLine}): ${DEVELOPMENT_ROADMAP[2025][1].title}`,
+        content: DEVELOPMENT_ROADMAP[2025][1].content,
         image: "roadmap-character-2.png",
         thumbnailImage: "roadmap-thumbnail-2.png",
       },
       {
         title: "Khám Phá Thế Giới Game",
-        content:
+        content: [
           'Với tính năng "Mua, Chọn và Khóa Hộp Quà Ngẫu Nhiên"! Người chơi sẽ có cơ hội mua hộp quà đặc biệt và nhận những tướng mạnh ngẫu nhiên. Tham gia sự kiện và thu thập vật phẩm quý giá để đổi lấy những phần thưởng hấp dẫn. Nâng cấp tướng của bạn và trở thành người dẫn đầu!',
+        ],
         image: "roadmap-crown.png",
         thumbnailImage: "roadmap-thumbnail-3.png",
       },
       {
-        title: "Nhận Phần Thưởng Cuối Sự Kiện",
-        content:
-          "Cuối mỗi sự kiện, bạn sẽ nhận được các vật phẩm thưởng hoặc tài nguyên quý giá. Càng mạnh, bạn càng chinh phục được nhiều hơn và phần thưởng càng hấp dẫn. Những vật phẩm và tài nguyên này có thể buôn bán hoặc trao đổi, mang đến trải nghiệm phong phú và đa dạng. Hãy tham gia ngay để thu thập những phần thưởng đáng mơ ước!",
+        title: `Quý 3 (${DEVELOPMENT_ROADMAP[2025][2].timeLine}): ${DEVELOPMENT_ROADMAP[2025][2].title}`,
+        content: DEVELOPMENT_ROADMAP[2025][2].content,
         image: "roadmap-arrows.png",
         thumbnailImage: "roadmap-thumbnail-4.png",
       },
       {
-        title: "Khám Phá Cốt Truyện Đằng Sau Mỗi Vị Tướng",
-        content:
-          "Trong thế giới huyền bí và kịch tính, mỗi vị tướng không chỉ là chiến binh mạnh mẽ mà còn là một câu chuyện chưa từng được kể. Khám phá cốt truyện đằng sau mỗi tướng và để mình bị cuốn vào những bí mật và những trận chiến đầy vinh quang. Nếu may mắn sở hữu tướng với kỹ năng độc nhất hoặc binh chủng đặc thù, bạn đã nắm giữ điều kỳ diệu. Mỗi tướng là mảnh ghép trong bức tranh toàn cảnh, góp phần tạo nên sự đa dạng và sâu sắc. Tham gia ngay để viết nên câu chuyện của riêng bạn!",
+        title: `Quý 4 (${DEVELOPMENT_ROADMAP[2025][3].timeLine}): ${DEVELOPMENT_ROADMAP[2025][3].title}`,
+        content: DEVELOPMENT_ROADMAP[2025][3].content,
         image: "roadmap-character-3.png",
         thumbnailImage: "roadmap-thumbnail-5.png",
       },

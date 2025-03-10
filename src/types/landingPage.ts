@@ -17,7 +17,7 @@ export interface IRoadmapItem {
   year: string;
   data: Array<{
     title: string;
-    content: string;
+    content: Array<string>;
     image: string;
     thumbnailImage: string;
   }>;
