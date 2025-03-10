@@ -13,7 +13,7 @@ interface TableMobileProps {
   }[];
 }
 
-const MobileTablePurchaseHistory = ({ currentItems }: TableMobileProps) => {
+const MobileTableMilitaryCard = ({ currentItems }: TableMobileProps) => {
   const itemsPerPage = 5;
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = Math.ceil(currentItems.length / itemsPerPage);
@@ -75,16 +75,13 @@ const MobileTablePurchaseHistory = ({ currentItems }: TableMobileProps) => {
                   <span>{items.item}</span>
                   <span>{items.money}</span>
                 </div>
-                {items.item !== "Thẻ thương nhân" && (
-                  <div className="mt-1 flex items-center justify-end text-[#0D49AA]">
-                    Trạng thái
-                  </div>
-                )}
-                {items.item !== "Thẻ thương nhân" && (
-                  <div className="mt-1 flex items-center justify-end">
-                    {items.status}
-                  </div>
-                )}
+                <div className="mt-1 flex items-center justify-end text-[#0D49AA]">
+                  Trạng thái
+                </div>
+
+                <div className="mt-1 flex items-center justify-end">
+                  {items.status}
+                </div>
               </div>
             ))}
           </>
@@ -125,4 +122,4 @@ const MobileTablePurchaseHistory = ({ currentItems }: TableMobileProps) => {
   );
 };
 
-export default MobileTablePurchaseHistory;
+export default MobileTableMilitaryCard;

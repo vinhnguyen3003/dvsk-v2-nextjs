@@ -4,7 +4,7 @@ import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "../../commons/BackToBtn";
 import DropdownRewardHistory from "./DropdownRewardHistory";
 import TableRewardHistory from "./TableRewardHistory";
-import MobileTableRewardHistory from "./MobileTableInvitationHistory";
+import MobileTableRewardHistory from "./MobileTableRewardHistory";
 
 const allData = [
   {
