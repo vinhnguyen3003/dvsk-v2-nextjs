@@ -15,7 +15,7 @@ const HomeDesktopFlag = () => {
 
   const listData = [
     { content: "Nhân Vật", title: "Tìm hiểu" },
-    { content: "Gameplay", title: "Tìm hiểu" },
+    { content: "Lối chơi", title: "Tìm hiểu" },
     { content: "Cốt Truyện", title: "Tìm hiểu" },
     { content: "5 sao", title: "Săn tướng" },
   ];
