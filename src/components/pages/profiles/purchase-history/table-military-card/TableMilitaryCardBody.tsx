@@ -1,7 +1,7 @@
 import React from "react";
 import { TableBody, TableRow, TableCell } from "@/components/ui/Table";
 
-interface TablePurchaseHistoryBodyProps {
+interface TableMilitaryCardBodyProps {
   currentItems: {
     TransactionCode: string;
     status: string;
@@ -11,9 +11,9 @@ interface TablePurchaseHistoryBodyProps {
   }[];
 }
 
-const TablePurchaseHistoryBody = ({
+const TableMilitaryCardBody = ({
   currentItems,
-}: TablePurchaseHistoryBodyProps) => {
+}: TableMilitaryCardBodyProps) => {
   return (
     <TableBody className="bg-white">
       {currentItems.map((items) => (
@@ -32,4 +32,4 @@ const TablePurchaseHistoryBody = ({
   );
 };
 
-export default TablePurchaseHistoryBody;
+export default TableMilitaryCardBody;
