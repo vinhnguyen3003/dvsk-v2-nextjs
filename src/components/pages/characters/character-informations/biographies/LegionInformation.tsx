@@ -15,7 +15,7 @@ const LegionInformation = ({ data }: { data: Array<ILegionItem> }) => {
             key={generateUUID()}
           >
             <Image
-              src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/skill-sample.png`}
+              src={`${GET_STATIC_IMAGE_URL}/assets/images/legions/${legion.image}`}
               alt="flag"
               width={100}
               height={100}

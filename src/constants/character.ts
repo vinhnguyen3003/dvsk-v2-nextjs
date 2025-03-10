@@ -50,51 +50,51 @@ export const CASTLE_DATA = {
 export const LEGION_DATA = {
   boBinh: {
     label: "Bộ binh",
-    image: "skill-sample.png",
+    image: "bo-binh.png",
   },
   canQuet: {
     label: "Càn quét",
-    image: "skill-sample.png",
+    image: "can-quet.png",
   },
   congThanh: {
     label: "Công thành",
-    image: "skill-sample.png",
+    image: "cong-thanh.png",
   },
   daTai: {
     label: "Đa tài",
-    image: "skill-sample.png",
+    image: "da-tai.png",
   },
   hoTro: {
     label: "Hỗ trợ",
-    image: "skill-sample.png",
+    image: "ho-tro.png",
   },
   hoaLuc: {
     label: "Hỏa Lực",
-    image: "skill-sample.png",
+    image: "hoa-luc.png",
   },
   kyNang: {
     label: "Kỹ Năng",
-    image: "skill-sample.png",
+    image: "ky-nang.png",
   },
   phongThu: {
     label: "Phòng Thủ",
-    image: "skill-sample.png",
+    image: "phong-thu.png",
   },
   thanhTri: {
     label: "Thành Trì",
-    image: "skill-sample.png",
+    image: "thanh-tri.png",
   },
   thuThap: {
     label: "Thu Thập",
-    image: "skill-sample.png",
+    image: "thu-thap.png",
   },
   yeuCau: {
     label: "Yêu Cầu",
-    image: "skill-sample.png",
+    image: "yeu-cau.png",
   },
   cungThu: {
     label: "Cung thủ",
-    image: "skill-sample.png",
+    image: "cung-thu.png",
   },
 };
 
