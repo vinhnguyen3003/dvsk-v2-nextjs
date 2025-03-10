@@ -24,7 +24,7 @@ export const INFO_CARD_LIST = [
     id: 4,
     title: "Sản phẩm",
     content:
-      "Trong thời gian qua, mục tiêu của chúng tôi luôn là cung cấp sản phẩm, thiết kế, trải nghiệm người dùng và gameplay hàng đầu. Chúng tôi đặt trọng tâm vào việc sáng tạo gameplay và xây dựng nhân vật đặc sắc, tạo ra những sự khác biệt nổi bật và một thế giới thống nhất. Mọi chi tiết đều được chúng tôi chăm chút tỉ mỉ, và điều đó sẽ được thể hiện rõ ràng!",
+      "Trong thời gian qua, mục tiêu của chúng tôi luôn là cung cấp sản phẩm, thiết kế, trải nghiệm người dùng và lối chơi hàng đầu. Chúng tôi đặt trọng tâm vào việc sáng tạo lối chơi và xây dựng nhân vật đặc sắc, tạo ra những sự khác biệt nổi bật và một thế giới thống nhất. Mọi chi tiết đều được chúng tôi chăm chút tỉ mỉ, và điều đó sẽ được thể hiện rõ ràng!",
     tickerKey: 4,
   },
   {

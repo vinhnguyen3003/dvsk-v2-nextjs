@@ -29,7 +29,7 @@ const ClockedRoadmapDisplay = ({ year }: { year: string }) => {
           isIntersecting && "scale-x-100",
         )}
       >
-        Mở khóa 1-2 tuần sau khi được tiết lộ
+        Sẽ mở khóa sau khi được tiết lộ
       </div>
     </div>
   );
