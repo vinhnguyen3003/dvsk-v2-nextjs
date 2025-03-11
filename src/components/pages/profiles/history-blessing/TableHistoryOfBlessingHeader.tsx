@@ -8,6 +8,9 @@ const TableHistoryOfBlessingHeader = () => {
     <TableHeader>
       <TableRow className="bg-blue-100">
         <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
+          Thời gian
+        </TableHead>
+        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
           <span className="inline-flex items-center gap-1">
             Số lượng &ensp;
             <Image
@@ -17,10 +20,6 @@ const TableHistoryOfBlessingHeader = () => {
               height={16}
             />
           </span>
-        </TableHead>
-
-        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
-          Thời gian
         </TableHead>
       </TableRow>
     </TableHeader>

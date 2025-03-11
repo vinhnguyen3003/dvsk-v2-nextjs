@@ -1,6 +1,17 @@
 import dayjs from "dayjs";
+import timezone from "dayjs/plugin/timezone";
+import utc from "dayjs/plugin/utc";
 import duration from "dayjs/plugin/duration";
+
+import { DateOptions } from "@/types/datetime";
+
 dayjs.extend(duration);
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+export const DD_MM_YYYY = "dd/MM/yyyy";
+export const YYYY_MM_DD = "YYYY-MM-DD";
+export const USER_TIMEZONE = "Asia/Bangkok";
 
 export const calculateTimeLeft = (endDate: string): number => {
   const now = dayjs();
@@ -24,4 +35,9 @@ export const genCountdownTime = (time: number) => {
   };
 };
 
-export const DD_MM_YYYY = "dd/MM/yyyy";
+export function getDateTimeFormat(date?: Date, options?: Partial<DateOptions>) {
+  const _options = { format: YYYY_MM_DD, timezone: USER_TIMEZONE, ...options };
+  return dayjs
+    .tz(date ?? new Date(), _options?.timezone)
+    .format(_options.format);
+}
