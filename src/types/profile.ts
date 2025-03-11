@@ -12,16 +12,6 @@ export enum ACCEPTED_CURRENCY {
   WVPC = "WVPC",
   RUBY = "RUBY",
 }
-export enum DAILY_CHECKING_STATUS {
-  SUCCESS = "success",
-  PENDING = "pending",
-  FAILED = "failed",
-}
-export enum BLOCKCHAIN_CALL_STATUS {
-  SCHEDULED = "scheduled",
-  EXECUTED = "executed",
-  FAILED = "failed",
-}
 export enum BLOCKCHAIN_NETWORK {
   WEB2 = "web2",
   BSC = "bsc",
@@ -49,6 +39,10 @@ export interface IProfileState {
   triggerFetchClaimSummary: string;
   blessingHistory: IDefaultTableResponse<IDailyBlessingHistoryResponse>;
   blessingHistoryLoading: boolean;
+  verifyTxHash: string;
+  swapRubyLoading: boolean;
+  depositRubyHistory: IDefaultTableResponse<IDepositRubyHistoryResponse>;
+  depositRubyHistoryLoading: boolean;
 }
 
 export interface IProfileStateForData {
@@ -72,6 +66,10 @@ export interface IProfileStateForData {
   triggerFetchClaimSummary?: string;
   blessingHistory?: IDefaultTableResponse<IDailyBlessingHistoryResponse>;
   blessingHistoryLoading?: boolean;
+  verifyTxHash?: string;
+  swapRubyLoading?: boolean;
+  depositRubyHistory?: IDefaultTableResponse<IDepositRubyHistoryResponse>;
+  depositRubyHistoryLoading?: boolean;
 }
 
 export interface IProfileNftCard {
@@ -90,7 +88,6 @@ export interface IUserData {
   username: string;
   idGame: string;
   level: string;
-  walletAddress: string;
   rubyAmount: number;
   rubyReceived: number;
   maxClaimableAmount: number;
@@ -109,4 +106,23 @@ export interface IDailyBlessingHistoryResponse {
   currency: string;
   status: string;
   metadata: unknown;
+}
+
+export interface IDepositRubyHistoryResponse {
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  id: string;
+  userId: string;
+  txHash: string;
+  amount: number;
+  currency: string;
+  topupAmount: number;
+  topupCurrency: string;
+  refCode: string;
+  status: string;
+  fromNetwork: string;
+  metadata: {
+    exchangeRate: number;
+  };
 }

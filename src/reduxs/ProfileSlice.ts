@@ -24,7 +24,6 @@ const initialState: IProfileState = {
     username: "",
     idGame: "",
     level: "",
-    walletAddress: "",
     rubyAmount: 0,
     rubyReceived: 0,
     maxClaimableAmount: 0,
@@ -34,6 +33,10 @@ const initialState: IProfileState = {
   triggerFetchClaimSummary: "",
   blessingHistory: DEFAULT_INIT_TABLE_RESPONSE,
   blessingHistoryLoading: false,
+  verifyTxHash: "",
+  swapRubyLoading: false,
+  depositRubyHistory: DEFAULT_INIT_TABLE_RESPONSE,
+  depositRubyHistoryLoading: false,
 };
 
 const slice = createSlice({

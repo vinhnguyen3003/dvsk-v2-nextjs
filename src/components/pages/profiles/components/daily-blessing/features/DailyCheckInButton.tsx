@@ -1,6 +1,9 @@
+"use client";
+
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect, useMemo, useState } from "react";
 import { useAccount } from "wagmi";
+import { signMessage } from "@wagmi/core";
 
 import { Button } from "@/components/ui/Button";
 import {
@@ -10,7 +13,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/Tooltip";
 import { useBoundActions } from "@/hooks/useBoundActions";
-import { signMessage } from "@wagmi/core";
 import { config } from "@/wagmi/config";
 import { genDailyClaimSign } from "@/utils/signature";
 import { claimDailyBlessing, getDailyClaimStatus } from "@/apis/profile.api";
@@ -130,7 +132,7 @@ const DailyCheckInButton = () => {
         <Tooltip>
           <TooltipTrigger
             disabled
-            className="shadow-text bg-red h-[53px] w-[140px] bg-gradient-to-t from-[#6B0E01] to-[#BF0D0D] text-base leading-none text-[#F6DFA9] disabled:opacity-80 md:text-lg lg:h-[63px] lg:w-[178px] lg:text-2xl"
+            className="shadow-text h-[53px] w-[140px] bg-gradient-to-t from-[#6B0E01] to-[#BF0D0D] text-base leading-none text-[#F6DFA9] disabled:opacity-80 md:text-lg lg:h-[63px] lg:w-[178px] lg:text-2xl"
           >
             Điểm danh
           </TooltipTrigger>

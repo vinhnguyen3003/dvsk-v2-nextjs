@@ -4,10 +4,10 @@ import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect } from "react";
 import { useAccount } from "wagmi";
 
-import { useBoundActions } from "@/hooks/useBoundActions";
-import { useAppSelector } from "@/hooks/store";
-import { isProduction } from "@/constants/commons";
 import { getClaimSummary, getUserRubyBalance } from "@/apis/profile.api";
+import { isProduction } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 
 const ProfileInitData = () => {
@@ -21,12 +21,6 @@ const ProfileInitData = () => {
   const triggerFetchClaimSummary = useAppSelector(
     (state) => state.profile.triggerFetchClaimSummary,
   );
-
-  const handleGetWalletAddress = () => {
-    updateUserData({
-      walletAddress: account || "",
-    });
-  };
 
   const handleGetUserBalance = async () => {
     if (!loaded) return;
@@ -83,11 +77,11 @@ const ProfileInitData = () => {
   };
 
   useEffect(() => {
-    handleGetWalletAddress();
-  }, [account]);
-
-  useEffect(() => {
-    if (!account) return;
+    if (!account) {
+      updateUserData({
+        rubyAmount: 0,
+      });
+    }
 
     handleGetUserBalance();
   }, [account, loaded, triggerFetchUserBalance]);

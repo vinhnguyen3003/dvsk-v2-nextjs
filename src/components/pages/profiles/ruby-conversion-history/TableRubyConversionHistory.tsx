@@ -1,52 +1,72 @@
 "use client";
-import { useState, useMemo } from "react";
-import { Table } from "@/components/ui/Table";
-import TableBranchManagementHeader from "./TableRubyConversionHistoryHeader";
-import TableBranchManagementBody from "./TableRubyConversionHistoryBody";
+
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
 import MainPagination from "@/components/commons/Pagination";
+import TableRowEmpty from "@/components/commons/TableRowEmpty";
+import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
+import { Table, TableBody } from "@/components/ui/Table";
+import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import TableRubyConversionHistoryContent from "./TableRubyConversionHistoryContent";
+import TableRubyConversionHistoryHeader from "./TableRubyConversionHistoryHeader";
 
-interface TableBranchManagementProps {
-  data: {
-    transactionCode: string;
-    network: number;
-    numberWVPC: number;
-    numberRuby: number;
-    status: string;
-    time: string;
-  }[];
-  itemsPerPage?: number;
-}
-
-const TableRubyConversionHistory = ({
-  data,
-  itemsPerPage = 5, // Default items per page is 10
-}: TableBranchManagementProps) => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalItems = useMemo(() => data.length, [data]);
-
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentDisplayedItems = useMemo(
-    () => data.slice(indexOfFirstItem, indexOfLastItem),
-    [data, indexOfFirstItem, indexOfLastItem],
+const TableRubyConversionHistory = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  // Local state
+  const [currPage, setCurrPage] = useState<number>(1);
+  // Redux
+  const depositRubyHistoryRows = useAppSelector(
+    (state) => state.profile.depositRubyHistory.rows,
+  );
+  const depositRubyHistoryTotal = useAppSelector(
+    (state) => state.profile.depositRubyHistory.total,
+  );
+  const depositRubyHistoryLoading = useAppSelector(
+    (state) => state.profile.depositRubyHistoryLoading,
   );
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+  const handleChangePage = (value: number) => {
+    setCurrPage(value);
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
   };
+
+  useEffect(() => {
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+    }
+  }, [searchParams]);
 
   return (
     <div className="flex flex-col">
-      <Table className="mt-4 h-auto w-auto border-collapse text-center text-base md:w-[1600px]">
-        <TableBranchManagementHeader />
-        <TableBranchManagementBody currentItems={currentDisplayedItems} />
+      <Table className="mt-4 h-auto w-full border-collapse bg-white text-center text-base">
+        <TableRubyConversionHistoryHeader />
+        <TableBody>
+          {depositRubyHistoryLoading ? (
+            <TableRowSkeleton className="h-20" />
+          ) : (
+            <>
+              {depositRubyHistoryRows?.length > 0 ? (
+                depositRubyHistoryRows?.map((item) => (
+                  <TableRubyConversionHistoryContent key={item?.id} {...item} />
+                ))
+              ) : (
+                <TableRowEmpty />
+              )}
+            </>
+          )}
+        </TableBody>
       </Table>
       <div className="mt-4 flex justify-center">
         <MainPagination
-          currentPage={currentPage}
-          total={totalItems}
-          pageSize={itemsPerPage}
-          handlePageChange={handlePageChange}
+          currentPage={currPage}
+          total={depositRubyHistoryTotal}
+          handlePageChange={handleChangePage}
         />
       </div>
     </div>

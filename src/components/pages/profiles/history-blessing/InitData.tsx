@@ -3,8 +3,8 @@
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
+import { useAccount } from "wagmi";
 
-import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { DEFAULT_INIT_TABLE_RESPONSE, isProduction } from "@/constants/commons";
@@ -13,15 +13,13 @@ import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 
 const HistoryOfBlessingInitData = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
+  const { address: account } = useAccount();
   const searchParams = useSearchParams();
   const fromDate = searchParams.get("from");
   const toDate = searchParams.get("to");
   const offset = searchParams.get("offset");
   // Redux
   const { setProfileProps } = useBoundActions();
-  const account = useAppSelector(
-    (state) => state.profile.userData.walletAddress,
-  );
 
   const handleFetchBlessingHistory = async () => {
     if (!account) {

@@ -80,3 +80,27 @@ export const WEB3_ERROR_PATTERN = {
   PROVIDER_NOT_FOUND: "Provider not found",
   NOT_INSTALL: "not installed",
 };
+
+export const STATUS_CODE = {
+  SUCCESS: "success",
+  PENDING: "pending",
+  FAILED: "failed",
+  SCHEDULED: "scheduled",
+  EXECUTED: "executed",
+  OPENED: "opened",
+  PURCHASED: "purchased",
+  PURCHASE_FAILED: "purchase_failed",
+  OPEN_FAILED: "open_failed",
+};
+
+export const STATUS_MESSAGES = {
+  [STATUS_CODE.SUCCESS]: "Thành công",
+  [STATUS_CODE.PENDING]: "Đang chờ",
+  [STATUS_CODE.FAILED]: "Thất bại",
+  [STATUS_CODE.SCHEDULED]: "Đã lên lịch",
+  [STATUS_CODE.EXECUTED]: "Đã thực hiện",
+  [STATUS_CODE.OPENED]: "Đã mở",
+  [STATUS_CODE.PURCHASED]: "Đã mua",
+  [STATUS_CODE.PURCHASE_FAILED]: "Mua thất bại",
+  [STATUS_CODE.OPEN_FAILED]: "Mở thất bại",
+};

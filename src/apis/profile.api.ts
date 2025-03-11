@@ -1,6 +1,6 @@
 import restConnector from "@/connectors/AxiosRestConnector";
 import { DEFAULT_PAGE_SIZE, DEFAULT_SORT } from "@/constants/commons";
-import { ACCEPTED_CURRENCY, DAILY_CHECKING_STATUS } from "@/types/profile";
+import { ACCEPTED_CURRENCY } from "@/types/profile";
 import { genCaptchaHeader } from "@/utils/captcha";
 
 export const getUserRubyBalance = async ({
@@ -51,7 +51,7 @@ export const getDailyBlessingHistory = async ({
   captchaToken,
 }: {
   walletAddress: string;
-  status?: DAILY_CHECKING_STATUS;
+  status?: string;
   fromDate?: string;
   toDate?: string;
   limit?: number;

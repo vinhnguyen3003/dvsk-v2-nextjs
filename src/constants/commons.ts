@@ -90,6 +90,7 @@ export const TOAST_STATUS = {
 export const GIFTBOX_CLOCKED_COUNTDOWN_TIME = 5 * 60 * 1000;
 export const DEFAULT_PAGE_SIZE = 10;
 export const DEFAULT_DISPLAY_PAGINATION = 10;
+export const DEFAULT_PAGE_SIZE_MOBILE = 5;
 export const DEFAULT_SORT = "-createdAt";
 export const DEFAULT_INIT_TABLE_RESPONSE = {
   rows: [],
@@ -97,4 +98,4 @@ export const DEFAULT_INIT_TABLE_RESPONSE = {
   total: 0,
   offset: 0,
 };
-export const DEFAULT_PAGE_SIZE_MOBILE = 5;
+export const DEFAULT_NETWORK = "bsc";

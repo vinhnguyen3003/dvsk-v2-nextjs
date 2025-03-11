@@ -6,6 +6,7 @@ import {
   DEFAULT_PAGE_SIZE_MOBILE,
   GET_STATIC_IMAGE_URL,
 } from "@/constants/commons";
+import CopyButton from "@/components/commons/CopyButton";
 
 interface TableMobileProps {
   currentItems: {
@@ -78,7 +79,8 @@ const MobileTableRewardHistory = ({
                   </span>
                 </div>
                 <div className="mt-1 flex items-center justify-between">
-                  <span>{item.TransactionCode}</span>
+                  <span>{item.TransactionCode} &ensp;</span>
+                  <CopyButton value={item.TransactionCode} />
                   <span className="inline-flex items-center gap-1">
                     {item.amount}
                   </span>
