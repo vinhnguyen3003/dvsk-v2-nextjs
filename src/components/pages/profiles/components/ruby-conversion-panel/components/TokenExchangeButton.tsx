@@ -53,6 +53,7 @@ const TokenExchangeButton = () => {
       });
       return;
     }
+    if (swapRubyLoading) return;
 
     try {
       setProfileProps({ swapRubyLoading: true });
@@ -126,6 +127,7 @@ const TokenExchangeButton = () => {
         variant="primary"
         className="w-full lg:w-fit lg:px-8 lg:py-5"
         onClick={handleDepositRuby}
+        disabled={swapRubyLoading}
       >
         <p className="font-garamond text-lg font-bold text-[#F6DFA9] [text-shadow:0_0_5px_0_#FDCB5AB2] lg:text-xl">
           {swapRubyLoading ? <Loader2 className="animate-spin" /> : "Trao đổi"}
