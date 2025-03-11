@@ -1,18 +1,18 @@
 "use client";
 
 import { format } from "date-fns";
+import { LinkIcon } from "lucide-react";
+import Link from "next/link";
 
 import CopyButton from "@/components/commons/CopyButton";
-import { TableRow, TableCell } from "@/components/ui/Table";
+import { TableCell, TableRow } from "@/components/ui/Table";
+import { GET_STATIC_SCAN_URL } from "@/constants/commons";
 import { DD_MM_YYYY_HH_MM } from "@/constants/datetime";
-import { IDepositRubyHistoryResponse } from "@/types/profile";
-import { formatTrxId, formatCommaAndDotForBalance } from "@/utils/format";
-import { cn } from "@/utils";
-import { getStatusClass } from "@/constants/profile";
 import { STATUS_MESSAGES } from "@/constants/message";
-import Link from "next/link";
-import { LinkIcon } from "lucide-react";
-import { DEFAULT_SCAN_URL } from "@/constants/commons";
+import { getStatusClass } from "@/constants/profile";
+import { IDepositRubyHistoryResponse } from "@/types/profile";
+import { cn } from "@/utils";
+import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
 
 const TableRubyConversionHistoryContent = ({
   txHash,
@@ -46,7 +46,7 @@ const TableRubyConversionHistoryContent = ({
       </TableCell>
       <TableCell className="p-4 text-lg">
         <Link
-          href={`${DEFAULT_SCAN_URL}/${txHash}`}
+          href={`${GET_STATIC_SCAN_URL}/${txHash}`}
           target="_blank"
           rel="noreferrer noopener"
           className="inline-flex w-full items-center justify-center text-blue-500 underline"

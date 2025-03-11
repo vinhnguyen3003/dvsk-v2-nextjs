@@ -2,13 +2,13 @@ import { format } from "date-fns";
 import Image from "next/image";
 
 import CopyButton from "@/components/commons/CopyButton";
-import { DEFAULT_SCAN_URL, GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { GET_STATIC_IMAGE_URL, GET_STATIC_SCAN_URL } from "@/constants/commons";
 import { DD_MM_YYYY_HH_MM } from "@/constants/datetime";
-import { IDepositRubyHistoryResponse } from "@/types/profile";
-import { formatTrxId, formatCommaAndDotForBalance } from "@/utils/format";
 import { STATUS_MESSAGES } from "@/constants/message";
-import { cn } from "@/utils";
 import { getStatusClass } from "@/constants/profile";
+import { IDepositRubyHistoryResponse } from "@/types/profile";
+import { cn } from "@/utils";
+import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
 import Link from "next/link";
 
 const MobileTableRubyConversionHistoryContent = ({
@@ -62,7 +62,7 @@ const MobileTableRubyConversionHistoryContent = ({
       </div>
       <div className="mt-1 flex items-center justify-between">
         <Link
-          href={`${DEFAULT_SCAN_URL}/${txHash}`}
+          href={`${GET_STATIC_SCAN_URL}/${txHash}`}
           target="_blank"
           rel="noreferrer noopener"
           className="uppercase text-blue-500 underline"
