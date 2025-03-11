@@ -9,7 +9,7 @@ const DropdownHistoryOfBlessing = ({
   buttonClassName?: string;
 }) => {
   return (
-    <div className={cn(`mr-auto ${className}`)}>
+    <div className={cn("mr-auto", className)}>
       <DatePickerWithRange buttonClassName={buttonClassName} />
     </div>
   );

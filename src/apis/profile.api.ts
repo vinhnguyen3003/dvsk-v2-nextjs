@@ -30,12 +30,12 @@ export const getClaimSummary = async ({
   walletAddress: string;
   captchaToken: string;
 }) => {
-  const data = await restConnector().get(
-    `daily-check-in/claim-summary?walletAddress=${walletAddress}`,
-    {
-      ...genCaptchaHeader(captchaToken),
+  const data = await restConnector().get("daily-check-in/claim-summary", {
+    params: {
+      walletAddress,
     },
-  );
+    ...genCaptchaHeader(captchaToken),
+  });
 
   return data;
 };
