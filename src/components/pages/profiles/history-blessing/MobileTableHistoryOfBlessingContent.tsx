@@ -33,6 +33,7 @@ const MobileTableHistoryOfBlessingContent = ({
               <span>Thời gian</span>
 
               <span className="inline-flex items-center gap-1">
+                <span>Số lượng</span>
                 <Image
                   src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
                   alt="icon"
@@ -41,7 +42,7 @@ const MobileTableHistoryOfBlessingContent = ({
                 />
               </span>
             </div>
-            <div className="ml-4 mt-1 flex items-center justify-between">
+            <div className="mt-1 flex items-center justify-between">
               <span className="text-black">{timeFormatted} &ensp;</span>
               <span className="text-black">{amountFormatted} &ensp;</span>
             </div>
