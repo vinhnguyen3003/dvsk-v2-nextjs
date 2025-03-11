@@ -77,7 +77,11 @@ const ProfileInitData = () => {
   };
 
   useEffect(() => {
-    if (!account) return;
+    if (!account) {
+      updateUserData({
+        rubyAmount: 0,
+      });
+    }
 
     handleGetUserBalance();
   }, [account, loaded, triggerFetchUserBalance]);

@@ -99,3 +99,6 @@ export const DEFAULT_INIT_TABLE_RESPONSE = {
   offset: 0,
 };
 export const DEFAULT_NETWORK = "bsc";
+export const DEFAULT_SCAN_URL = isProduction
+  ? "https://bscscan.com/tx"
+  : "https://testnet.bscscan.com/tx";

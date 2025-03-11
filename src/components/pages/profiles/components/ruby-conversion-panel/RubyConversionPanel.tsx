@@ -19,7 +19,7 @@ const RubyConversionPanel = () => {
             {WVPC_EXCHANGE_RATE} WVPC = {RUBY_EXCHANGE_RATE} RUBY
           </p>
           <Link
-            href="/profile/swap-history"
+            href="/profile/history-swap"
             className="cursor-pointer text-sm font-semibold text-[#6B0E01] underline lg:!text-2xl"
           >
             Lịch sử quy đổi
