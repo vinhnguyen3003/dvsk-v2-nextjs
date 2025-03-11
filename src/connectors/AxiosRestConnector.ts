@@ -1,7 +1,13 @@
 import axios from "axios";
 import Cookie from "js-cookie";
 
-import { ACCESS_TOKEN, TEMP_ACCESS_TOKEN } from "@/constants/auth";
+import {
+  ACCESS_TOKEN,
+  TEMP_ACCESS_TOKEN,
+  USER_SIGNATURE_KEY,
+  USER_WALLET_KEY,
+} from "@/constants/auth";
+import { removeAuthCookies } from "@/utils/auth";
 
 const restConnector = (cookie?: string) => {
   const CreateRestConnector = axios.create({
@@ -11,6 +17,8 @@ const restConnector = (cookie?: string) => {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${cookie ? cookie : Cookie.get(ACCESS_TOKEN)}`,
+      "X-Trace-Wallet": Cookie.get(USER_WALLET_KEY),
+      "X-Trace-Signature": Cookie.get(USER_SIGNATURE_KEY),
     },
   });
 
@@ -22,6 +30,7 @@ const restConnector = (cookie?: string) => {
       if (error.response && error.response.status === 401) {
         Cookie.remove(ACCESS_TOKEN);
         Cookie.remove(TEMP_ACCESS_TOKEN);
+        removeAuthCookies();
         window.location.reload();
       }
       return Promise.reject(error);

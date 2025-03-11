@@ -7,6 +7,7 @@ import { getGiftboxHistory } from "@/apis/giftbox.api";
 import { IGiftboxItem } from "@/types/giftbox";
 import MainPagination from "@/components/commons/Pagination";
 import { DEFAULT_PAGE_SIZE, isProduction } from "@/constants/commons";
+import { checkIsValidAuth } from "@/utils/auth";
 
 const ExchangeHistoryList = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -41,7 +42,7 @@ const ExchangeHistoryList = () => {
   };
 
   useEffect(() => {
-    if (!loaded || !address) return;
+    if (!loaded || !checkIsValidAuth() || !address) return;
 
     handleGetGiftboxHistory();
   }, [address, loaded, currPage]);

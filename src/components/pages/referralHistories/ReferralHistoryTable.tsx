@@ -6,6 +6,7 @@ import { getUserReferralHistory } from "@/apis/referralHistory.api";
 import { isProduction } from "@/constants/commons";
 import ReferralHistoryTableContent from "./ReferralHistoryTableContent";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { checkIsValidAuth } from "@/utils/auth";
 
 const ReferralHistoryTable = () => {
   const { setReferralHistoryProps } = useBoundActions();
@@ -26,7 +27,7 @@ const ReferralHistoryTable = () => {
   };
 
   useEffect(() => {
-    if (!address || !loaded) return;
+    if (!address || !checkIsValidAuth() || !loaded) return;
 
     fetchUserRefHistory();
   }, [address, loaded]);

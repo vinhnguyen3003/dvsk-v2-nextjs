@@ -3,11 +3,12 @@
 import React from "react";
 import { useAccount } from "wagmi";
 import ConnectWalletBox from "./ConnectWalletBox";
+import { checkIsValidAuth } from "@/utils/auth";
 
 const NoConnectWalletDisplay = () => {
   const { address } = useAccount();
 
-  if (address) return;
+  if (address && checkIsValidAuth()) return;
 
   return (
     <div className="absolute left-0 top-0 z-[3] flex h-full w-full items-center justify-center bg-[#F4F4EDE5]">

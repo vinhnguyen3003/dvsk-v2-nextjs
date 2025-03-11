@@ -19,6 +19,7 @@ import {
 } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
+import { checkIsValidAuth } from "@/utils/auth";
 
 const HandleDataLayout = () => {
   const { setMarketPlaceProps, setGiftboxProps } = useBoundActions();
@@ -106,13 +107,13 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!address || !chainId) return;
+    if (!address || !checkIsValidAuth() || !chainId) return;
 
     handleGetWalletBalance();
   }, [address, chainId, selectedCurrency]);
 
   useEffect(() => {
-    if (!address || !loaded) return;
+    if (!address || !checkIsValidAuth() || !loaded) return;
 
     handleGetMyReferralInfo();
     handleGetMyReferralReward();

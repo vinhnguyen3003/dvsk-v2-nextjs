@@ -1,6 +1,9 @@
 import { connect } from "@wagmi/core";
 import { LoaderCircle } from "lucide-react";
+import Cookie from "js-cookie";
+import { useDisconnect } from "wagmi";
 import { injected, walletConnect } from "wagmi/connectors";
+import { signMessage } from "@wagmi/core";
 
 import { Button } from "@/components/ui/Button";
 import { isProduction } from "@/constants/commons";
@@ -11,6 +14,8 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { cn } from "@/utils";
 import { config } from "@/wagmi/config";
+import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
+import { genConnectionRequestSign } from "@/utils/signature";
 
 const connector = walletConnect({
   projectId: process.env.NEXT_PUBLIC_WAllETCONNECT_PROJECT_ID || "",
@@ -23,6 +28,39 @@ const ConnectWalletModalContent = () => {
   const walletSelected = useAppSelector(
     (state) => state.walletConnect.walletSelected,
   );
+  const { disconnect } = useDisconnect();
+
+  const handleSignConnectionMessage = async (address: string) => {
+    const signature = await signMessage(config, {
+      account: address as `0x${string}`,
+      message: genConnectionRequestSign(address),
+    });
+    if (!signature) {
+      toast({
+        description: "Kết nối ví thất bại, vui lòng thử lại.",
+        status: "error",
+      });
+      disconnect();
+      return;
+    }
+
+    Cookie.set(USER_WALLET_KEY, address, {
+      expires: 365,
+    });
+    Cookie.set(USER_SIGNATURE_KEY, signature, {
+      expires: 365,
+    });
+
+    setWalletConnectProps({
+      isOpenModalConnectWallet: false,
+    });
+    toast({
+      description: "Kết nối ví thành công!",
+      status: "success",
+      duration: 2000,
+    });
+    window.location.reload();
+  };
 
   /* eslint-disable */
   const activateConnector = async (
@@ -35,14 +73,7 @@ const ConnectWalletModalContent = () => {
       const result = await connect(config, { connector });
 
       if (result.accounts[0]) {
-        setWalletConnectProps({
-          isOpenModalConnectWallet: false,
-        });
-        toast({
-          description: "Kết nối ví thành công!",
-          status: "success",
-          duration: 2000,
-        });
+        await handleSignConnectionMessage(result.accounts[0]);
       }
       setWalletConnectProps({
         walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
@@ -52,6 +83,7 @@ const ConnectWalletModalContent = () => {
       setWalletConnectProps({
         walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
       });
+      disconnect();
       if (!isProduction) console.log(error);
 
       if (

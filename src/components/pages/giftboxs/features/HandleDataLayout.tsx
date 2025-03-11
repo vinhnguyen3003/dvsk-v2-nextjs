@@ -18,6 +18,7 @@ import {
 import { useAppSelector } from "@/hooks/store";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
 import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
+import { checkIsValidAuth } from "@/utils/auth";
 
 const HandleDataLayout = () => {
   const { setGiftboxProps } = useBoundActions();
@@ -80,13 +81,13 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!address || !chainId) return;
+    if (!address || !checkIsValidAuth() || !chainId) return;
 
     handleGetWalletBalance();
   }, [address, chainId, selectedCurrency]);
 
   useEffect(() => {
-    if (!address || !loaded) return;
+    if (!address || !checkIsValidAuth() || !loaded) return;
 
     handleGetGiftboxStatus();
   }, [address, loaded, triggerReloadGiftboxData]);

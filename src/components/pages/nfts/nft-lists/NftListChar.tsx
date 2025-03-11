@@ -6,6 +6,7 @@ import NftCharCarousel from "./NftCharCarousel";
 import NftCharInfo from "./NftCharInfo";
 import { Button } from "@/components/ui/Button";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { checkIsValidAuth } from "@/utils/auth";
 
 const NftListChar = () => {
   const { setWalletConnectProps } = useBoundActions();
@@ -15,7 +16,7 @@ const NftListChar = () => {
     setWalletConnectProps({ isOpenModalConnectWallet: true });
   };
 
-  if (!address) {
+  if (!address || !checkIsValidAuth()) {
     return (
       <div className="flex flex-col items-center justify-center gap-8 pb-20">
         <p className="text-base font-semibold md:text-3xl">
