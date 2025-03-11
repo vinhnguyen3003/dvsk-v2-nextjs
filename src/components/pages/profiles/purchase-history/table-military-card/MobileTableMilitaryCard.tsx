@@ -1,7 +1,11 @@
 "use client";
-import { useState } from "react";
+import MainPagination from "@/components/commons/Pagination";
+import {
+  DEFAULT_PAGE_SIZE_MOBILE,
+  GET_STATIC_IMAGE_URL,
+} from "@/constants/commons";
 import Image from "next/image";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { useMemo, useState } from "react";
 
 interface TableMobileProps {
   currentItems: {
@@ -11,13 +15,15 @@ interface TableMobileProps {
     money: number;
     time: string;
   }[];
+  itemsPerPage?: number;
 }
 
-const MobileTableMilitaryCard = ({ currentItems }: TableMobileProps) => {
-  const itemsPerPage = 5;
+const MobileTableMilitaryCard = ({
+  currentItems,
+  itemsPerPage = DEFAULT_PAGE_SIZE_MOBILE,
+}: TableMobileProps) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = Math.ceil(currentItems.length / itemsPerPage);
-
+  const totalItems = useMemo(() => currentItems.length, [currentItems]);
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentDisplayedItems = currentItems.slice(
@@ -87,36 +93,13 @@ const MobileTableMilitaryCard = ({ currentItems }: TableMobileProps) => {
           </>
         )}
       </div>
-      <div className="mt-4 flex items-center justify-center gap-2">
-        <button
-          className={`text-2xl text-[#6B0E01] ${currentPage === 1 ? "cursor-not-allowed opacity-50" : ""}`}
-          onClick={() => handlePageChange(currentPage - 1)}
-          disabled={currentPage === 1}
-        >
-          «
-        </button>
-        {[...Array(totalPages)].map((_, index) => (
-          <button
-            key={index}
-            className={`h-8 w-7 rounded-lg text-lg ${
-              currentPage === index + 1
-                ? "bg-selected-gradient text-white"
-                : "bg-[#F6DFA9] text-black"
-            }`}
-            onClick={() => handlePageChange(index + 1)}
-          >
-            {index + 1}
-          </button>
-        ))}
-        <button
-          className={`text-2xl text-[#6B0E01] ${
-            currentPage === totalPages ? "cursor-not-allowed opacity-50" : ""
-          }`}
-          onClick={() => handlePageChange(currentPage + 1)}
-          disabled={currentPage === totalPages}
-        >
-          »
-        </button>
+      <div className="mt-4 flex items-center justify-center">
+        <MainPagination
+          currentPage={currentPage}
+          total={totalItems}
+          pageSize={itemsPerPage}
+          handlePageChange={handlePageChange}
+        />
       </div>
     </div>
   );
