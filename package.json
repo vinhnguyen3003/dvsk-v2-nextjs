@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "prettier --check ./src/**/*.{ts,tsx} && eslint ./src/**/*.{ts,tsx}",
     "format": "prettier --write ./**/*.{js,ts,tsx,json} --write ./**/**/*.{js,ts,tsx,json}",
+    "pm2:restart": "pm2 restart dvsk-client",
     "lint-fix": "eslint --fix",
     "prepare": "husky"
   },
