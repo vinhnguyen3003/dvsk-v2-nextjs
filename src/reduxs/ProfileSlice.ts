@@ -35,6 +35,8 @@ const initialState: IProfileState = {
   blessingHistoryLoading: false,
   verifyTxHash: "",
   swapRubyLoading: false,
+  depositRubyHistory: DEFAULT_INIT_TABLE_RESPONSE,
+  depositRubyHistoryLoading: false,
 };
 
 const slice = createSlice({

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useAccount } from "wagmi";
 
 import SmallTitleTextBox from "@/components/commons/SmallTitleTextBox";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
@@ -11,10 +12,8 @@ import { formatCommaAndDotForBalance } from "@/utils/format";
 import DailyBlessingButton from "./features/DailyBlessingButton";
 
 const DailyBlessing = () => {
+  const { address: walletAddress } = useAccount();
   const { setWalletConnectProps } = useBoundActions();
-  const walletAddress = useAppSelector(
-    (state) => state.profile.userData.walletAddress,
-  );
   const claimedAmount = useAppSelector((state) => {
     const data = state.profile.userData.claimedAmount;
     return formatCommaAndDotForBalance(data);

@@ -10,14 +10,9 @@ const TableHistoryOfBlessingContent = ({
   createdAt,
   amount,
   id,
-  loading,
-}: IDailyBlessingHistoryResponse & { loading?: boolean }) => {
+}: IDailyBlessingHistoryResponse) => {
   const timeFormatted = format(new Date(createdAt), DD_MM_YYYY_HH_MM);
   const amountFormatted = formatCommaAndDotForBalance(amount);
-
-  if (loading) {
-    return <Skeleton className="h-[400px] w-full" />;
-  }
 
   return (
     <TableRow key={id} className="border-b hover:bg-blue-50">

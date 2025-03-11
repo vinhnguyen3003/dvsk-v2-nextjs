@@ -52,11 +52,7 @@ const TableHistoryOfBlessing = () => {
               <>
                 {rows?.length > 0 ? (
                   rows.map((item) => (
-                    <TableHistoryOfBlessingContent
-                      key={item?.id}
-                      {...item}
-                      loading={blessingHistoryLoading}
-                    />
+                    <TableHistoryOfBlessingContent key={item?.id} {...item} />
                   ))
                 ) : (
                   <TableRowEmpty />

@@ -1,3 +1,5 @@
+import { STATUS_CODE } from "./message";
+
 export const WVPC_EXCHANGE_RATE = 1;
 export const RUBY_EXCHANGE_RATE = 4;
 
@@ -48,3 +50,21 @@ export const LEVEL_UP_REQUIREMENTS_WITH_BENEFITS = [
     totalRubyInOtherBranch: 100000,
   },
 ];
+
+export const getStatusClass = (status: string) => {
+  switch (status) {
+    case STATUS_CODE.SUCCESS:
+    case STATUS_CODE.EXECUTED:
+    case STATUS_CODE.PURCHASED:
+      return "text-green-600";
+    case STATUS_CODE.FAILED:
+    case STATUS_CODE.OPEN_FAILED:
+    case STATUS_CODE.PURCHASE_FAILED:
+      return "text-red-600";
+    case STATUS_CODE.PENDING:
+    case STATUS_CODE.SCHEDULED:
+      return "text-blue-600";
+    default:
+      return "";
+  }
+};
