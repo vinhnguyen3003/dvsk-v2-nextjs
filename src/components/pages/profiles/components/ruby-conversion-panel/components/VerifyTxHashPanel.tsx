@@ -1,29 +1,27 @@
 "use client";
 
-import { useAccount } from "wagmi";
+import { signMessage } from "@wagmi/core";
 import { Loader2 } from "lucide-react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { signMessage } from "@wagmi/core";
+import { useAccount } from "wagmi";
 
+import { depositRuby } from "@/apis/swapRuby.api";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/Accordion";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { isProduction } from "@/constants/commons";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
-import { useConnectorByName } from "@/pkgs/augmentlab-wallet-connector/connector";
-import { useAugmentlabsWalletContext } from "@/pkgs/augmentlab-wallet-connector/context";
-import { swapRubyServices } from "@/services/SwapRubyServices";
 import { generateUUID } from "@/utils";
+import { genDepositCryptoSign } from "@/utils/signature";
 import { config } from "@/wagmi/config";
-import { isProduction } from "@/constants/commons";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
-import { Button } from "@/components/ui/Button";
-
-declare const window: any;
 
 const VerifyTxHashPanel = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -59,12 +57,15 @@ const VerifyTxHashPanel = () => {
 
       const signature = await signMessage(config, {
         account: userAddress,
-        message: "",
+        message: genDepositCryptoSign({
+          txHash: verifyTxHash,
+          userAddress,
+        }),
       });
 
       const captchaToken = await executeRecaptcha("deposit_ruby");
 
-      const data = await swapRubyServices.depositRuby({
+      const data = await depositRuby({
         userAddress,
         txHash: verifyTxHash,
         signature,
@@ -109,17 +110,18 @@ const VerifyTxHashPanel = () => {
           <label htmlFor="txHash" className="text-base lg:!text-xl">
             Mã giao dịch:
           </label>
-          <input
+          <Input
             id="txHash"
             placeholder="Vui lòng nhập mã giao dịch"
             value={verifyTxHash}
-            className="h-10 w-full rounded-[4px] border border-solid px-2 outline-none focus-visible:ring-0 lg:!w-1/3"
+            className="h-10 w-full rounded-[4px] border border-solid px-2 outline-none focus-visible:ring-0 md:text-lg lg:w-1/3"
             onChange={handleChangeVerifyHash}
           />
           <Button
             disabled={swapRubyLoading}
+            variant="primary"
             onClick={handleVerifyHash}
-            className="bg-red w-full md:!w-fit lg:!px-8 lg:!py-2"
+            className="w-full lg:w-fit lg:px-8 lg:py-2"
           >
             {swapRubyLoading ? (
               <Loader2 className="animate-spin" />
