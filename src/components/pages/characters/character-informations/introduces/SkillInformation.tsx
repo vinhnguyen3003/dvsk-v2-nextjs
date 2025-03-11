@@ -55,7 +55,7 @@ const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
           </div>
         ))}
       </div>
-      <span className="mt-2 hidden whitespace-pre-line px-10 text-center text-2xl font-bold text-[#6B0E01] md:inline-block">
+      <span className="mt-2 hidden whitespace-pre-line px-10 text-center text-2xl font-bold text-[#6B0E01] md:inline-block md:min-h-40">
         {data[selectedSkill]?.description}
       </span>
     </>

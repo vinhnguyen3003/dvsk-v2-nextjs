@@ -3,18 +3,17 @@ import Image from "next/image";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import NftCharCloud from "@/components/pages/nfts/nft-lists/nft-char-images/NftCharCloud";
 import { cn } from "@/utils";
+import { ICharacterItem } from "@/types/character";
 
 const PlotLineDetailCharacterCard = ({
-  level,
-  name,
+  data,
   className,
 }: {
-  level: number;
-  name: string;
+  data: ICharacterItem;
   className?: string;
 }) => {
   const overlayByLevel = () => {
-    switch (level) {
+    switch (data?.level) {
       case 1:
         return <></>;
       case 2:
@@ -54,19 +53,19 @@ const PlotLineDetailCharacterCard = ({
     >
       <div className="absolute h-full w-full">
         <Image
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/character-${level}-star-bg.png`}
-          alt={`bg-${level}-star`}
+          src={`${GET_STATIC_IMAGE_URL}/assets/images/character-${data?.level}-star-bg.png`}
+          alt={`bg-${data?.level}-star`}
           fill
           objectFit="cover"
         />
       </div>
 
-      <div className="absolute inset-x-1/2 top-1/4 h-[500px] w-[355px] -translate-x-1/2">
+      <div className="absolute top-[54%] z-20 flex h-full w-full scale-[220%] items-center justify-center">
         <Image
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/nfts/character-${level}-star-sample.png`}
+          src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/models/3D/${data.model}`}
           alt="character"
           fill
-          objectFit="contain"
+          className="object-scale-down object-top"
         />
       </div>
 
@@ -77,16 +76,16 @@ const PlotLineDetailCharacterCard = ({
 
       <div className="absolute bottom-10 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-1">
         <p className="whitespace-nowrap font-utmSpring text-[32px] font-medium capitalize leading-8 text-white lg:text-[40px] lg:leading-10">
-          {name}
+          {data?.name}
         </p>
         <div className="my-1 flex">
-          {new Array(level).fill(null).map((_, index) => (
+          {new Array(data?.level).fill(null).map((_, index) => (
             <i key={index} className="icon-star text-[#E5BA54] lg:text-xl" />
           ))}
         </div>
       </div>
-      {/* Border */}
 
+      {/* Border */}
       <div className="absolute z-50 h-full w-full">
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/character-border.png`}

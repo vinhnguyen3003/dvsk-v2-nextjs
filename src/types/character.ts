@@ -27,6 +27,7 @@ export interface ICastleItem {
   label: string;
   description: string;
   image: string;
+  name: string;
 }
 export interface ILegionItem {
   label: string;
@@ -44,4 +45,11 @@ export enum StarFilterType {
   Four = "4",
   Three = "3",
   Two = "2",
+}
+
+export enum CastleName {
+  TayQuangThanh = "tay-quang-thanh",
+  ThanLongThanh = "than-long-thanh",
+  LeHoaThanh = "le-hoa-thanh",
+  HoaPhuongThanh = "hoa-phuong-thanh",
 }
