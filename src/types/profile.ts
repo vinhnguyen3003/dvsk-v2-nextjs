@@ -4,6 +4,29 @@ import {
   ISkillItem,
   StarFilterType,
 } from "./character";
+import { IDefaultTableResponse } from "./common";
+
+export enum ACCEPTED_CURRENCY {
+  USDT = "USDT",
+  VPL = "VPL",
+  WVPC = "WVPC",
+  RUBY = "RUBY",
+}
+export enum DAILY_CHECKING_STATUS {
+  SUCCESS = "success",
+  PENDING = "pending",
+  FAILED = "failed",
+}
+export enum BLOCKCHAIN_CALL_STATUS {
+  SCHEDULED = "scheduled",
+  EXECUTED = "executed",
+  FAILED = "failed",
+}
+export enum BLOCKCHAIN_NETWORK {
+  WEB2 = "web2",
+  BSC = "bsc",
+  VNC = "vnc",
+}
 
 export interface IProfileState {
   listNftOwn: Array<IProfileNftCard>;
@@ -23,6 +46,9 @@ export interface IProfileState {
   isOpenComingSoonModal: boolean;
   userData: IUserData;
   triggerFetchUserBalance: string;
+  triggerFetchClaimSummary: string;
+  blessingHistory: IDefaultTableResponse<IDailyBlessingHistoryResponse>;
+  blessingHistoryLoading: boolean;
 }
 
 export interface IProfileStateForData {
@@ -43,6 +69,9 @@ export interface IProfileStateForData {
   isOpenComingSoonModal?: boolean;
   userData?: IUserData;
   triggerFetchUserBalance?: string;
+  triggerFetchClaimSummary?: string;
+  blessingHistory?: IDefaultTableResponse<IDailyBlessingHistoryResponse>;
+  blessingHistoryLoading?: boolean;
 }
 
 export interface IProfileNftCard {
@@ -64,4 +93,20 @@ export interface IUserData {
   walletAddress: string;
   rubyAmount: number;
   rubyReceived: number;
+  maxClaimableAmount: number;
+  claimedAmount: number;
+}
+
+export interface IDailyBlessingHistoryResponse {
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  id: number;
+  userId: string;
+  claimDate: string;
+  amount: number;
+  refCode: string;
+  currency: string;
+  status: string;
+  metadata: unknown;
 }
