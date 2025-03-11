@@ -12,7 +12,7 @@ import {
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import Image from "next/image";
 
-const DropdownBranchManagement = () => {
+const DropdownRewardHistory = () => {
   return (
     <div className="flex w-full flex-col gap-4 lg:flex lg:flex-row lg:items-center lg:justify-start">
       <div className="flex w-1/2 flex-row lg:w-auto">
@@ -32,7 +32,7 @@ const DropdownBranchManagement = () => {
           </div>
         </Button>
         <DatePickerWithRange
-          className="mx-4 text-base lg:text-lg"
+          className="ml-2 text-base lg:text-lg"
           buttonClassName="h-[48px]"
         />
       </div>
@@ -75,4 +75,4 @@ const DropdownBranchManagement = () => {
   );
 };
 
-export default DropdownBranchManagement;
+export default DropdownRewardHistory;

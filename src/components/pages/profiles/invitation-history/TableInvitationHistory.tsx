@@ -1,32 +1,37 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import ReactPaginate from "react-paginate";
+import React, { useState, useEffect, useMemo } from "react";
 import { Table } from "@/components/ui/Table";
 import TableInvitationHistoryHeader from "./TableInvitationHistoryHeader";
 import TableInvitationHistoryBody from "./TableInvitationHistoryBody";
+import MainPagination from "@/components/commons/Pagination";
+import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 
 interface TableProps {
   data: { id: number; username: string; inviteeId: string; time: string }[];
   itemsPerPage?: number;
 }
 
-const TableInvitationHistory = ({ data, itemsPerPage = 10 }: TableProps) => {
-  const [currentItems, setCurrentItems] = useState(data.slice(0, itemsPerPage));
-  const [pageCount, setPageCount] = useState(
-    Math.ceil(data.length / itemsPerPage),
-  );
-  const [itemOffset, setItemOffset] = useState(0);
+const TableInvitationHistory = ({
+  data,
+  itemsPerPage = DEFAULT_PAGE_SIZE,
+}: TableProps) => {
+  const [currentItems, setCurrentItems] = useState<
+    { id: number; username: string; inviteeId: string; time: string }[]
+  >([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize] = useState(itemsPerPage);
+
+  const totalItems = useMemo(() => data.length, [data]);
 
   useEffect(() => {
-    const endOffset = itemOffset + itemsPerPage;
-    setCurrentItems(data.slice(itemOffset, endOffset));
-    setPageCount(Math.ceil(data.length / itemsPerPage));
-  }, [itemOffset, itemsPerPage, data]);
+    const offset = (currentPage - 1) * pageSize;
+    const paginatedItems = data.slice(offset, offset + pageSize);
+    setCurrentItems(paginatedItems);
+  }, [currentPage, data, pageSize]);
 
-  const handlePageClick = (event: { selected: number }) => {
-    const newOffset = (event.selected * itemsPerPage) % data.length;
-    setItemOffset(newOffset);
+  const handlePageChange = (newPage: number) => {
+    setCurrentPage(newPage);
   };
 
   return (
@@ -36,20 +41,11 @@ const TableInvitationHistory = ({ data, itemsPerPage = 10 }: TableProps) => {
         <TableInvitationHistoryBody currentItems={currentItems} />
       </Table>
 
-      <ReactPaginate
-        breakLabel="..."
-        nextLabel="next >"
-        onPageChange={handlePageClick}
-        pageRangeDisplayed={5}
-        pageCount={pageCount}
-        previousLabel="< previous"
-        renderOnZeroPageCount={null}
-        containerClassName="flex justify-center mt-4"
-        pageClassName="px-4 py-2 mx-1 border rounded"
-        previousClassName="px-4 py-2 mx-1 border rounded"
-        nextClassName="px-4 py-2 mx-1 border rounded"
-        activeClassName="bg-blue-500 text-white"
-        disabledClassName="opacity-50 cursor-not-allowed"
+      <MainPagination
+        currentPage={currentPage}
+        total={totalItems}
+        pageSize={pageSize}
+        handlePageChange={handlePageChange}
       />
     </div>
   );

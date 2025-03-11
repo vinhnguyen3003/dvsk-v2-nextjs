@@ -97,3 +97,4 @@ export const DEFAULT_INIT_TABLE_RESPONSE = {
   total: 0,
   offset: 0,
 };
+export const DEFAULT_PAGE_SIZE_MOBILE = 5;
