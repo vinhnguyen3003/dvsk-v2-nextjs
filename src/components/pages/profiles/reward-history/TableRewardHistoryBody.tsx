@@ -1,5 +1,6 @@
 import React from "react";
 import { TableBody, TableRow, TableCell } from "@/components/ui/Table";
+import CopyButton from "@/components/commons/CopyButton";
 
 interface TableRewardHistoryBodyProps {
   currentItems: {
@@ -31,7 +32,10 @@ const TableRewardHistoryBody = ({
               {item.commission}
             </div>
           </TableCell>
-          <TableCell className="p-4 text-lg">{item.TransactionCode}</TableCell>
+          <TableCell className="p-4 text-lg">
+            <span>{item.TransactionCode} &ensp;</span>
+            <CopyButton value={item.TransactionCode} />
+          </TableCell>
           <TableCell className="p-4 text-lg">{item.amount}</TableCell>
           <TableCell className="p-4 text-lg">{item.type}</TableCell>
           <TableCell className="p-4 text-lg">{item.time}</TableCell>

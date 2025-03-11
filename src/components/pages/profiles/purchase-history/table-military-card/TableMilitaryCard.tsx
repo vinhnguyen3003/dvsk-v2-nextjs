@@ -2,8 +2,9 @@
 import { Table } from "@/components/ui/Table";
 import TableMilitaryCardHeader from "./TableMilitaryCardHeader";
 import TableMilitaryCardBody from "./TableMilitaryCardBody";
-import ReactPaginate from "react-paginate";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
+import MainPagination from "@/components/commons/Pagination";
+import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 
 interface TableMilitaryCardProps {
   data: {
@@ -18,46 +19,36 @@ interface TableMilitaryCardProps {
 
 const TableMilitaryCard = ({
   data,
-  itemsPerPage = 5,
+  itemsPerPage = DEFAULT_PAGE_SIZE,
 }: TableMilitaryCardProps) => {
   const [currentItems, setCurrentItems] = useState(data.slice(0, itemsPerPage));
-  const [pageCount, setPageCount] = useState(
-    Math.ceil(data.length / itemsPerPage),
-  );
-  const [itemOffset, setItemOffset] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalItems = useMemo(() => data.length, [data]);
 
   useEffect(() => {
-    const endOffset = itemOffset + itemsPerPage;
-    setCurrentItems(data.slice(itemOffset, endOffset));
-    setPageCount(Math.ceil(data.length / itemsPerPage));
-  }, [itemOffset, itemsPerPage, data]);
+    const offset = (currentPage - 1) * itemsPerPage;
+    const endOffset = offset + itemsPerPage;
+    setCurrentItems(data.slice(offset, endOffset));
+  }, [currentPage, itemsPerPage, data]);
 
-  const handlePageClick = (event: { selected: number }) => {
-    const newOffset = (event.selected * itemsPerPage) % data.length;
-    setItemOffset(newOffset);
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
   };
-  //Thẻ quân hưởng
+
   return (
     <div>
       <Table className="mt-4 h-full w-full border-collapse overflow-hidden rounded-md text-center text-base">
         <TableMilitaryCardHeader />
         <TableMilitaryCardBody currentItems={currentItems} />
       </Table>
-      <ReactPaginate
-        breakLabel="..."
-        nextLabel="next >"
-        onPageChange={handlePageClick}
-        pageRangeDisplayed={5}
-        pageCount={pageCount}
-        previousLabel="< previous"
-        renderOnZeroPageCount={null}
-        containerClassName="flex justify-center mt-4"
-        pageClassName="px-4 py-2 mx-1 border rounded"
-        previousClassName="px-4 py-2 mx-1 border rounded"
-        nextClassName="px-4 py-2 mx-1 border rounded"
-        activeClassName="bg-blue-500 text-white"
-        disabledClassName="opacity-50 cursor-not-allowed"
-      />
+      <div className="mt-4 flex justify-center">
+        <MainPagination
+          currentPage={currentPage}
+          total={totalItems}
+          pageSize={itemsPerPage}
+          handlePageChange={handlePageChange}
+        />
+      </div>
     </div>
   );
 };

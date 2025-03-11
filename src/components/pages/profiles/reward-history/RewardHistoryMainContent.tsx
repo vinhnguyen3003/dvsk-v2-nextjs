@@ -70,6 +70,42 @@ const allData = [
     type: "Thưởng hoa hồng",
     time: "27/11/20 20:50",
   },
+  {
+    id: 8,
+    level: "F2",
+    commission: "5%",
+    TransactionCode: "0x3a2b55c7f8e...",
+    amount: 200,
+    type: "Thưởng hoa hồng",
+    time: "27/11/20 20:50",
+  },
+  {
+    id: 9,
+    level: "F2",
+    commission: "5%",
+    TransactionCode: "0x3a12b55c7f8e...",
+    amount: 200,
+    type: "Thưởng hoa hồng",
+    time: "27/11/20 20:50",
+  },
+  {
+    id: 10,
+    level: "F2",
+    commission: "5%",
+    TransactionCode: "0x32a2b55c7f8e...",
+    amount: 200,
+    type: "Thưởng hoa hồng",
+    time: "27/11/20 20:50",
+  },
+  {
+    id: 11,
+    level: "F2",
+    commission: "5%",
+    TransactionCode: "0x23a2b55c7f8e...",
+    amount: 200,
+    type: "Thưởng hoa hồng",
+    time: "27/11/20 20:50",
+  },
 ];
 
 const RewardHistoryMainContent = () => {

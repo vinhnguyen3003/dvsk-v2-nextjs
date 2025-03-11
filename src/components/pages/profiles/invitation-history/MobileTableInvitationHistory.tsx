@@ -1,5 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import MainPagination from "@/components/commons/Pagination";
+import { DEFAULT_PAGE_SIZE_MOBILE } from "@/constants/commons";
+import CopyButton from "@/components/commons/CopyButton";
 
 interface TableMobileProps {
   currentItems: {
@@ -8,13 +11,15 @@ interface TableMobileProps {
     inviteeId: string;
     time: string;
   }[];
+  itemsPerPage?: number;
 }
 
-const MobileTableInvitationHistory = ({ currentItems }: TableMobileProps) => {
-  const itemsPerPage = 5;
+const MobileTableInvitationHistory = ({
+  currentItems,
+  itemsPerPage = DEFAULT_PAGE_SIZE_MOBILE,
+}: TableMobileProps) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = Math.ceil(currentItems.length / itemsPerPage);
-
+  const totalItems = useMemo(() => currentItems.length, [currentItems]);
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentDisplayedItems = currentItems.slice(
@@ -45,7 +50,10 @@ const MobileTableInvitationHistory = ({ currentItems }: TableMobileProps) => {
                   <span>Thời gian</span>
                 </div>
                 <div className="mt-1 flex items-center justify-between">
-                  <span>{item.inviteeId}</span>
+                  <div className="flex items-center">
+                    <span>{item.inviteeId} &ensp;</span>
+                    <CopyButton value={item.inviteeId} />
+                  </div>
                   <span>{item.time}</span>
                 </div>
               </div>
@@ -53,36 +61,13 @@ const MobileTableInvitationHistory = ({ currentItems }: TableMobileProps) => {
           </>
         )}
       </div>
-      <div className="mt-4 flex items-center justify-center gap-2">
-        <button
-          className={`text-2xl text-[#6B0E01] ${currentPage === 1 ? "cursor-not-allowed opacity-50" : ""}`}
-          onClick={() => handlePageChange(currentPage - 1)}
-          disabled={currentPage === 1}
-        >
-          «
-        </button>
-        {[...Array(totalPages)].map((_, index) => (
-          <button
-            key={index}
-            className={`h-8 w-7 rounded-lg text-lg ${
-              currentPage === index + 1
-                ? "bg-selected-gradient text-white"
-                : "bg-[#F6DFA9] text-black"
-            }`}
-            onClick={() => handlePageChange(index + 1)}
-          >
-            {index + 1}
-          </button>
-        ))}
-        <button
-          className={`text-2xl text-[#6B0E01] ${
-            currentPage === totalPages ? "cursor-not-allowed opacity-50" : ""
-          }`}
-          onClick={() => handlePageChange(currentPage + 1)}
-          disabled={currentPage === totalPages}
-        >
-          »
-        </button>
+      <div className="mt-4 flex items-center justify-center">
+        <MainPagination
+          currentPage={currentPage}
+          total={totalItems}
+          pageSize={itemsPerPage}
+          handlePageChange={handlePageChange}
+        />
       </div>
     </div>
   );

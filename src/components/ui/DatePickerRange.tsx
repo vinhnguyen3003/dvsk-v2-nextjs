@@ -19,7 +19,7 @@ import { DD_MM_YYYY } from "@/utils/datetime";
 export function DatePickerWithRange({
   className,
   buttonClassName,
-}: React.HTMLAttributes<HTMLDivElement> & { buttonClassName: string }) {
+}: React.HTMLAttributes<HTMLDivElement> & { buttonClassName?: string }) {
   const [date, setDate] = React.useState<DateRange | undefined>({
     from: new Date(),
     to: addDays(new Date(), 20),
