@@ -51,7 +51,7 @@ const MobileTableHistoryOfBlessing = () => {
       <MainPagination
         currentPage={currPage}
         total={total}
-        handlePageChange={(value) => handleChangePage(value)}
+        handlePageChange={handleChangePage}
       />
     </div>
   );
