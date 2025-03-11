@@ -9,7 +9,6 @@ import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
 import { Table, TableBody } from "@/components/ui/Table";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
-import { IDailyBlessingHistoryResponse } from "@/types/profile";
 import TableHistoryOfBlessingContent from "./TableHistoryOfBlessingContent";
 import TableHistoryOfBlessingHeader from "./TableHistoryOfBlessingHeader";
 
@@ -18,11 +17,7 @@ const TableHistoryOfBlessing = () => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   // Local state
-  const [total, setTotal] = useState(0);
   const [currPage, setCurrPage] = useState<number>(1);
-  const [historyList, setHistoryList] = useState<
-    Array<IDailyBlessingHistoryResponse>
-  >([]);
   // Redux
   const blessingHistory = useAppSelector(
     (state) => state.profile.blessingHistory,
@@ -30,6 +25,7 @@ const TableHistoryOfBlessing = () => {
   const blessingHistoryLoading = useAppSelector(
     (state) => state.profile.blessingHistoryLoading,
   );
+  const { rows, total } = blessingHistory;
 
   const handleChangePage = (value: number) => {
     setCurrPage(value);
@@ -44,11 +40,6 @@ const TableHistoryOfBlessing = () => {
     }
   }, [currPage, searchParams]);
 
-  useEffect(() => {
-    setHistoryList(blessingHistory.rows);
-    setTotal(blessingHistory.total);
-  }, [blessingHistory]);
-
   return (
     <>
       <div className="my-4 w-full">
@@ -59,8 +50,8 @@ const TableHistoryOfBlessing = () => {
               <TableRowSkeleton className="h-20" />
             ) : (
               <>
-                {historyList?.length > 0 ? (
-                  historyList.map((item) => (
+                {rows?.length > 0 ? (
+                  rows.map((item) => (
                     <TableHistoryOfBlessingContent
                       key={item?.id}
                       {...item}
@@ -78,7 +69,7 @@ const TableHistoryOfBlessing = () => {
       <MainPagination
         currentPage={currPage}
         total={total}
-        handlePageChange={(value) => handleChangePage(value)}
+        handlePageChange={handleChangePage}
       />
     </>
   );

@@ -1,44 +1,49 @@
 "use client";
 
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import MainPagination from "@/components/commons/Pagination";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
-import { IDailyBlessingHistoryResponse } from "@/types/profile";
 import MobileTableHistoryOfBlessingContent from "./MobileTableHistoryOfBlessingContent";
 
 const MobileTableHistoryOfBlessing = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
   // Local state
-  const [total, setTotal] = useState(0);
   const [currPage, setCurrPage] = useState<number>(1);
-  const [historyList, setHistoryList] = useState<
-    Array<IDailyBlessingHistoryResponse>
-  >([]);
   const blessingHistory = useAppSelector(
     (state) => state.profile.blessingHistory,
   );
   const blessingHistoryLoading = useAppSelector(
     (state) => state.profile.blessingHistoryLoading,
   );
+  const { rows, total } = blessingHistory;
 
   const handleChangePage = (value: number) => {
     setCurrPage(value);
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
   };
 
   useEffect(() => {
-    setHistoryList(blessingHistory.rows);
-    setTotal(blessingHistory.total);
-  }, [blessingHistory]);
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+    }
+  }, [currPage, searchParams]);
 
   return (
     <div>
-      <div className="mt-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
+      <div className="my-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
         {blessingHistoryLoading ? (
-          <Skeleton className="h-[400px] w-full rounded-xl bg-slate-100" />
+          <Skeleton className="h-20 w-full rounded-xl bg-slate-100" />
         ) : (
           <div>
-            <MobileTableHistoryOfBlessingContent historyList={historyList} />
+            <MobileTableHistoryOfBlessingContent historyList={rows} />
           </div>
         )}
       </div>
@@ -46,7 +51,7 @@ const MobileTableHistoryOfBlessing = () => {
       <MainPagination
         currentPage={currPage}
         total={total}
-        handlePageChange={(value) => handleChangePage(value)}
+        handlePageChange={handleChangePage}
       />
     </div>
   );

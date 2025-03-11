@@ -38,7 +38,7 @@ export default {
         greenBase: "#1DC167",
         redBase: "#FF5B42",
         blueBase: "#4ccaf4",
-        accent: "#FDCB5A",
+        accent: "#F6DFA9",
       },
       keyframes: {
         "accordion-down": {

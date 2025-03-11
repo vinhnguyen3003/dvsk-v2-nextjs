@@ -1,22 +1,22 @@
 "use client";
 
-import * as React from "react";
 import { CalendarIcon } from "@radix-ui/react-icons";
 import { addDays, format } from "date-fns";
 import { vi } from "date-fns/locale";
+import { X } from "lucide-react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import * as React from "react";
 import { DateRange } from "react-day-picker";
 
-import { cn } from "@/utils";
 import { Button } from "@/components/ui/Button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/Popover";
-import { Calendar } from "./Calendar";
+import { cn } from "@/utils";
 import { DD_MM_YYYY } from "@/utils/datetime";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { X } from "lucide-react";
+import { Calendar } from "./Calendar";
 
 export function DatePickerWithRange({
   className,
@@ -126,6 +126,11 @@ export function DatePickerWithRange({
             selected={date}
             onSelect={handleSelect}
             numberOfMonths={2}
+            classNames={{
+              day_range_start: "bg-[#6B0E01] text-white",
+              day_range_end: "bg-[#6B0E01] text-white",
+              day_selected: "bg-[#B0E01]",
+            }}
           />
         </PopoverContent>
       </Popover>

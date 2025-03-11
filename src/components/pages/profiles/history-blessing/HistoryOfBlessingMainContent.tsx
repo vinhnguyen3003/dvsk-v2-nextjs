@@ -1,4 +1,5 @@
 "use client";
+
 import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "../../commons/BackToBtn";
 import DropdownHistoryOfBlessing from "./DropdownHistoryOfBlessing";
@@ -7,7 +8,7 @@ import MobileTableHistoryOfBlessing from "./MobileTableHistoryOfBlessing";
 
 const HistoryOfBlessingMainContent = () => {
   return (
-    <div className="relative z-10 px-4 py-[100px] xl:px-6">
+    <div className="relative z-10 min-h-screen px-4 py-[100px] xl:px-6">
       <BackToBtn path="/profile" />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ CHÚC PHÚC</TitleTag>
