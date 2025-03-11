@@ -9,11 +9,7 @@ const DailyBlessingButton = () => {
 
   const account = userData?.walletAddress;
 
-  return account ? (
-    <DailyCheckInButton walletAddress={account} />
-  ) : (
-    <ConnectWalletButton />
-  );
+  return account ? <DailyCheckInButton /> : <ConnectWalletButton />;
 };
 
 export default DailyBlessingButton;
