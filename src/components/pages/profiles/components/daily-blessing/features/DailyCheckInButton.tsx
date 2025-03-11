@@ -1,5 +1,6 @@
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect, useMemo, useState } from "react";
+import { useAccount } from "wagmi";
 
 import { Button } from "@/components/ui/Button";
 import {
@@ -8,11 +9,23 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/Tooltip";
+import { useBoundActions } from "@/hooks/useBoundActions";
+import { signMessage } from "@wagmi/core";
+import { config } from "@/wagmi/config";
+import { genDailyClaimSign } from "@/utils/signature";
+import { claimDailyBlessing, getDailyClaimStatus } from "@/apis/profile.api";
+import { formatCommaAndDotForBalance } from "@/utils/format";
+import { generateUUID } from "@/utils";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import { toast } from "@/hooks/useToast";
+import { isProduction } from "@/constants/commons";
 
-const DailyCheckInButton = ({ walletAddress }: { walletAddress: string }) => {
-  const { loaded } = useReCaptcha();
+const DailyCheckInButton = () => {
+  const { executeRecaptcha, loaded } = useReCaptcha();
+  const { address } = useAccount();
   // Redux
-  const [dailyBlessingStatus] = useState<{
+  const { setProfileProps } = useBoundActions();
+  const [dailyBlessingStatus, setDailyBlessingStatus] = useState<{
     isClaimed: boolean;
     allowClaim: boolean;
   }>({ isClaimed: false, allowClaim: false });
@@ -25,21 +38,91 @@ const DailyCheckInButton = ({ walletAddress }: { walletAddress: string }) => {
       return "Hôm nay bạn đã nhận chúc phúc rồi";
     }
     return "";
-  }, [dailyBlessingStatus, walletAddress]);
+  }, [dailyBlessingStatus, address]);
 
   const handleClaimDailyBlessing = async () => {
-    // TODO: Implement claim daily blessing
-  };
+    try {
+      const captchaToken = await executeRecaptcha("daily_check_in");
 
+      const signature = await signMessage(config, {
+        account: address,
+        message: genDailyClaimSign({ userAddress: address as string }),
+      });
+
+      const { data } = await claimDailyBlessing({
+        walletAddress: address || "",
+        captchaToken,
+        signature,
+      });
+      if (data?.success) {
+        const rubyClaimed = formatCommaAndDotForBalance(data?.data);
+        toast({
+          status: "success",
+          description: `Bạn đã nhận được ${rubyClaimed} RUBY từ chúc phúc hàng ngày`,
+        });
+        await handleCheckClaimStatus();
+        setProfileProps({
+          triggerFetchUserBalance: generateUUID(),
+          triggerFetchClaimSummary: generateUUID(),
+        });
+      } else {
+        if (data?.code) {
+          const errorMessage = ERROR_MESSAGE[data.code || ERROR_CODE.TRY_AGAIN];
+          toast({
+            status: "error",
+            description: errorMessage,
+          });
+          return;
+        }
+      }
+    } catch (error) {
+      toast({
+        status: "error",
+        description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
+      });
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
+  };
   const handleCheckClaimStatus = async () => {
-    // TODO: Implement check claim status
+    try {
+      const captchaToken = await executeRecaptcha("check_daily_check_in");
+      const { data } = await getDailyClaimStatus({
+        walletAddress: address || "",
+        captchaToken,
+      });
+      if (data?.success) {
+        const res = data?.data;
+        setDailyBlessingStatus({
+          isClaimed: res?.isClaimed,
+          allowClaim: res?.allowClaim,
+        });
+      } else {
+        toast({
+          status: "error",
+          description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
+        });
+        setDailyBlessingStatus({
+          isClaimed: false,
+          allowClaim: false,
+        });
+      }
+    } catch (error) {
+      toast({
+        status: "error",
+        description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
+      });
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
   };
-
   useEffect(() => {
     if (!loaded) return;
 
     handleCheckClaimStatus();
-  }, [loaded, walletAddress]);
+  }, [loaded, address]);
 
   return (
     <TooltipProvider delayDuration={500}>
@@ -57,7 +140,8 @@ const DailyCheckInButton = ({ walletAddress }: { walletAddress: string }) => {
         </Tooltip>
       ) : (
         <Button
-          className="bg-red h-[53px] w-[140px] text-base text-white md:text-lg lg:h-[63px] lg:w-[178px] lg:text-2xl"
+          variant="primary"
+          className="h-[53px] w-[140px] text-base text-white md:text-lg lg:h-[63px] lg:w-[178px] lg:text-2xl"
           onClick={handleClaimDailyBlessing}
         >
           Điểm danh

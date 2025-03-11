@@ -2,6 +2,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 import { StarFilterType } from "@/types/character";
 import { IProfileState, IProfileStateForData } from "@/types/profile";
+import { DEFAULT_INIT_TABLE_RESPONSE } from "@/constants/commons";
 
 const initialState: IProfileState = {
   listNftOwn: [],
@@ -26,8 +27,13 @@ const initialState: IProfileState = {
     walletAddress: "",
     rubyAmount: 0,
     rubyReceived: 0,
+    maxClaimableAmount: 0,
+    claimedAmount: 0,
   },
   triggerFetchUserBalance: "",
+  triggerFetchClaimSummary: "",
+  blessingHistory: DEFAULT_INIT_TABLE_RESPONSE,
+  blessingHistoryLoading: false,
 };
 
 const slice = createSlice({

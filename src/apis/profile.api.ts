@@ -1,0 +1,116 @@
+import restConnector from "@/connectors/AxiosRestConnector";
+import { DEFAULT_PAGE_SIZE, DEFAULT_SORT } from "@/constants/commons";
+import { ACCEPTED_CURRENCY, DAILY_CHECKING_STATUS } from "@/types/profile";
+import { genCaptchaHeader } from "@/utils/captcha";
+
+export const getUserRubyBalance = async ({
+  walletAddress,
+  currency = ACCEPTED_CURRENCY.RUBY,
+  captchaToken,
+}: {
+  walletAddress: string;
+  currency?: ACCEPTED_CURRENCY;
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get("/balances/self", {
+    params: {
+      walletAddress,
+      currency,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};
+
+export const getClaimSummary = async ({
+  walletAddress,
+  captchaToken,
+}: {
+  walletAddress: string;
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get(
+    `daily-check-in/claim-summary?walletAddress=${walletAddress}`,
+    {
+      ...genCaptchaHeader(captchaToken),
+    },
+  );
+
+  return data;
+};
+
+export const getDailyBlessingHistory = async ({
+  walletAddress,
+  status,
+  fromDate,
+  toDate,
+  offset,
+  limit = DEFAULT_PAGE_SIZE,
+  sort = DEFAULT_SORT,
+  captchaToken,
+}: {
+  walletAddress: string;
+  status?: DAILY_CHECKING_STATUS;
+  fromDate?: string;
+  toDate?: string;
+  limit?: number;
+  sort?: string;
+  offset?: number;
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get("/daily-check-in/histories", {
+    params: {
+      walletAddress,
+      status,
+      fromDate,
+      toDate,
+      offset,
+      limit,
+      sort,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};
+
+export const claimDailyBlessing = async ({
+  walletAddress,
+  captchaToken,
+  signature,
+}: {
+  walletAddress: string;
+  captchaToken: string;
+  signature: string;
+}) => {
+  const data = await restConnector().post(
+    "/daily-check-in/claim",
+    {
+      walletAddress,
+      signature,
+    },
+    {
+      ...genCaptchaHeader(captchaToken),
+    },
+  );
+
+  return data;
+};
+
+export const getDailyClaimStatus = async ({
+  walletAddress,
+  captchaToken,
+}: {
+  walletAddress: string;
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get("/daily-check-in/eligibility", {
+    params: {
+      walletAddress,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};
