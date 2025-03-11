@@ -1,57 +1,86 @@
-import React, { useState, useEffect } from "react";
-import ReactPaginate from "react-paginate";
-import { Table } from "@/components/ui/Table";
+"use client";
+
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
+import MainPagination from "@/components/commons/Pagination";
+import TableRowEmpty from "@/components/commons/TableRowEmpty";
+import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
+import { Table, TableBody } from "@/components/ui/Table";
+import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import { IDailyBlessingHistoryResponse } from "@/types/profile";
+import TableHistoryOfBlessingContent from "./TableHistoryOfBlessingContent";
 import TableHistoryOfBlessingHeader from "./TableHistoryOfBlessingHeader";
-import TableHistoryOfBlessingBody from "./TableHistoryOfBlessingBody";
 
-interface TableHistoryOfBlessingProps {
-  data: { id: number; amount: number; status: string; time: string }[];
-  itemsPerPage?: number;
-}
-
-const TableHistoryOfBlessing = ({
-  data,
-  itemsPerPage = 10,
-}: TableHistoryOfBlessingProps) => {
-  const [currentItems, setCurrentItems] = useState(data.slice(0, itemsPerPage));
-  const [pageCount, setPageCount] = useState(
-    Math.ceil(data.length / itemsPerPage),
+const TableHistoryOfBlessing = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  // Local state
+  const [total, setTotal] = useState(0);
+  const [currPage, setCurrPage] = useState<number>(1);
+  const [historyList, setHistoryList] = useState<
+    Array<IDailyBlessingHistoryResponse>
+  >([]);
+  // Redux
+  const blessingHistory = useAppSelector(
+    (state) => state.profile.blessingHistory,
   );
-  const [itemOffset, setItemOffset] = useState(0);
+  const blessingHistoryLoading = useAppSelector(
+    (state) => state.profile.blessingHistoryLoading,
+  );
 
-  useEffect(() => {
-    const endOffset = itemOffset + itemsPerPage;
-    setCurrentItems(data.slice(itemOffset, endOffset));
-    setPageCount(Math.ceil(data.length / itemsPerPage));
-  }, [itemOffset, itemsPerPage, data]);
-
-  const handlePageClick = (event: { selected: number }) => {
-    const newOffset = (event.selected * itemsPerPage) % data.length;
-    setItemOffset(newOffset);
+  const handleChangePage = (value: number) => {
+    setCurrPage(value);
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
   };
 
+  useEffect(() => {
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+    }
+  }, [currPage, searchParams]);
+
+  useEffect(() => {
+    setHistoryList(blessingHistory.rows);
+    setTotal(blessingHistory.total);
+  }, [blessingHistory]);
+
   return (
-    <div className="mt-4 w-full">
-      <Table className="w-full border-collapse text-center text-base">
-        <TableHistoryOfBlessingHeader />
-        <TableHistoryOfBlessingBody currentItems={currentItems} />
-      </Table>
-      <ReactPaginate
-        breakLabel="..."
-        nextLabel="next >"
-        onPageChange={handlePageClick}
-        pageRangeDisplayed={5}
-        pageCount={pageCount}
-        previousLabel="< previous"
-        renderOnZeroPageCount={null}
-        containerClassName="flex justify-center mt-4"
-        pageClassName="px-4 py-2 mx-1 border rounded"
-        previousClassName="px-4 py-2 mx-1 border rounded"
-        nextClassName="px-4 py-2 mx-1 border rounded"
-        activeClassName="bg-blue-500 text-white"
-        disabledClassName="opacity-50 cursor-not-allowed"
+    <>
+      <div className="my-4 w-full">
+        <Table className="w-full border-collapse text-center text-base">
+          <TableHistoryOfBlessingHeader />
+          <TableBody className="bg-white">
+            {blessingHistoryLoading ? (
+              <TableRowSkeleton className="h-20" />
+            ) : (
+              <>
+                {historyList?.length > 0 ? (
+                  historyList.map((item) => (
+                    <TableHistoryOfBlessingContent
+                      key={item?.id}
+                      {...item}
+                      loading={blessingHistoryLoading}
+                    />
+                  ))
+                ) : (
+                  <TableRowEmpty />
+                )}
+              </>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+      <MainPagination
+        currentPage={currPage}
+        total={total}
+        handlePageChange={(value) => handleChangePage(value)}
       />
-    </div>
+    </>
   );
 };
 
