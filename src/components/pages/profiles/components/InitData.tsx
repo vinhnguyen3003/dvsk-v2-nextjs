@@ -4,15 +4,17 @@ import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect } from "react";
 import { useAccount } from "wagmi";
 
-import { useAppSelector } from "@/hooks/store";
-import { isProduction } from "@/constants/commons";
 import { getClaimSummary, getUserRubyBalance } from "@/apis/profile.api";
+import { isProduction } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 
 const ProfileInitData = () => {
   const { address: account } = useAccount();
   const { loaded, executeRecaptcha } = useReCaptcha();
   // Redux
+  const { updateUserData } = useBoundActions();
   const triggerFetchUserBalance = useAppSelector(
     (state) => state.profile.triggerFetchUserBalance,
   );

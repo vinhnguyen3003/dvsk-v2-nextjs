@@ -14,7 +14,7 @@ const RubyInputSwapPanel = () => {
         placeholder="0.0"
         value={rubyValue}
         className="mt-2 rounded border-none p-2 text-lg shadow-none outline-none ring-0 lg:text-2xl"
-        min={0}
+        readOnly
       />
     </div>
   );
