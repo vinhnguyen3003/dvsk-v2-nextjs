@@ -3,7 +3,7 @@ import Image from "next/image";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { ICastleItem } from "@/types/character";
 
-const FactionInformation = ({ data }: { data: ICastleItem }) => {
+const FactionInformation = ({ data }: { data: Partial<ICastleItem> }) => {
   return (
     <div className="mt-12 flex flex-col items-center lg:mt-24 lg:flex-row lg:items-start lg:gap-8">
       <Image
