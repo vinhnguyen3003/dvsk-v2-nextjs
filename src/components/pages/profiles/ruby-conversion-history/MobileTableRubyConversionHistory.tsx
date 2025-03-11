@@ -1,12 +1,12 @@
 "use client";
 import { useState, useMemo } from "react";
-import { Copy } from "lucide-react";
 import Image from "next/image";
 import {
   DEFAULT_PAGE_SIZE_MOBILE,
   GET_STATIC_IMAGE_URL,
 } from "@/constants/commons";
 import MainPagination from "@/components/commons/Pagination";
+import CopyButton from "@/components/commons/CopyButton";
 
 interface TableMobileProps {
   currentItems: {
@@ -39,12 +39,6 @@ const MobileTableRubyConversionHistory = ({
     setCurrentPage(page);
   };
 
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      alert("Mã giao dịch đã được sao chép!");
-    });
-  };
-
   return (
     <div>
       <div className="mt-4 flex h-full flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
@@ -63,15 +57,9 @@ const MobileTableRubyConversionHistory = ({
                   </span>
                   <span className="text-gray-700">{item.time}</span>
                 </div>
-                <div className="mt-1 flex items-center justify-between">
-                  <span className="text-gray-700">
-                    {item.transactionCode} &ensp;
-                    <button
-                      onClick={() => copyToClipboard(item.transactionCode)}
-                    >
-                      <Copy></Copy>
-                    </button>
-                  </span>
+                <div className="mt-1 flex items-center justify-start">
+                  <span>{item.transactionCode} &ensp;</span>
+                  <CopyButton value={item.transactionCode} />
                 </div>
                 <div className="mt-4 flex items-center justify-between font-garamond font-semibold">
                   <span className="text-[#0D49AA]">Số lượng WVPC</span>

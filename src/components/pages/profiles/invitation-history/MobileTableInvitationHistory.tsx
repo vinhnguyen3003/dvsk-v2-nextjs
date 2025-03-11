@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import MainPagination from "@/components/commons/Pagination";
 import { DEFAULT_PAGE_SIZE_MOBILE } from "@/constants/commons";
+import CopyButton from "@/components/commons/CopyButton";
 
 interface TableMobileProps {
   currentItems: {
@@ -49,7 +50,10 @@ const MobileTableInvitationHistory = ({
                   <span>Thời gian</span>
                 </div>
                 <div className="mt-1 flex items-center justify-between">
-                  <span>{item.inviteeId}</span>
+                  <div className="flex items-center">
+                    <span>{item.inviteeId} &ensp;</span>
+                    <CopyButton value={item.inviteeId} />
+                  </div>
                   <span>{item.time}</span>
                 </div>
               </div>

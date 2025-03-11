@@ -1,4 +1,5 @@
 "use client";
+import CopyButton from "@/components/commons/CopyButton";
 import MainPagination from "@/components/commons/Pagination";
 import {
   DEFAULT_PAGE_SIZE_MOBILE,
@@ -60,10 +61,11 @@ const MobileTableMilitaryCard = ({
                   </span>
                 </div>
                 <div className="mt-1 flex items-center justify-between">
-                  <span>{items.TransactionCode}</span>
-                  <span className="inline-flex items-center gap-1">
-                    {items.time}
-                  </span>
+                  <div className="flex items-center">
+                    <span>{items.TransactionCode} &ensp;</span>
+                    <CopyButton value={items.TransactionCode} />
+                  </div>
+                  <span>{items.time}</span>
                 </div>
                 <div className="mt-1 flex items-center justify-between text-[#0D49AA]">
                   <span>Vật phẩm</span>
