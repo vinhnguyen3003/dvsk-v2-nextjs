@@ -20,11 +20,6 @@ export const NAV_MENU = [
     link: "/store",
   },
   {
-    name: "nft",
-    label: "NFTs",
-    link: "/nft",
-  },
-  {
     name: "character",
     label: "Nhân vật",
     link: "/character",
