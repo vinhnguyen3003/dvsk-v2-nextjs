@@ -12,7 +12,10 @@ import {
 const DropdownRubyConversionHistory = () => {
   return (
     <div className="flex flex-row">
-      <DatePickerWithRange className="ml-[4%] text-lg md:ml-[20px] md:w-[250px]" />
+      <DatePickerWithRange
+        className="text-lg md:ml-[20px] md:w-[250px]"
+        buttonClassName=""
+      />
       <Select>
         <SelectTrigger className="ml-4 h-[48px] border-2 border-[#6B0E01] bg-[#F4F4ED] text-xl text-[#082C66] md:w-[199px]">
           <SelectValue placeholder="Trạng thái" />
