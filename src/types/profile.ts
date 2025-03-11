@@ -49,6 +49,8 @@ export interface IProfileState {
   triggerFetchClaimSummary: string;
   blessingHistory: IDefaultTableResponse<IDailyBlessingHistoryResponse>;
   blessingHistoryLoading: boolean;
+  verifyTxHash: string;
+  swapRubyLoading: boolean;
 }
 
 export interface IProfileStateForData {
@@ -72,6 +74,8 @@ export interface IProfileStateForData {
   triggerFetchClaimSummary?: string;
   blessingHistory?: IDefaultTableResponse<IDailyBlessingHistoryResponse>;
   blessingHistoryLoading?: boolean;
+  verifyTxHash?: string;
+  swapRubyLoading?: boolean;
 }
 
 export interface IProfileNftCard {
@@ -90,7 +94,6 @@ export interface IUserData {
   username: string;
   idGame: string;
   level: string;
-  walletAddress: string;
   rubyAmount: number;
   rubyReceived: number;
   maxClaimableAmount: number;

@@ -3,6 +3,7 @@ import { ArrowRightLeft } from "lucide-react";
 import RubyInputSwapPanel from "./components/RubyInputSwapPanel";
 import VpcInputSwapPanel from "./components/VpcInputSwapPanel";
 import TokenExchangeButton from "./components/TokenExchangeButton";
+import { RUBY_EXCHANGE_RATE, WVPC_EXCHANGE_RATE } from "@/constants/profile";
 
 const RubyConversionPanel = () => {
   return (
@@ -11,7 +12,9 @@ const RubyConversionPanel = () => {
         <h3 className="text-xl font-bold lg:text-center lg:text-[32px]">
           Quy đổi WVPC sang RUBY
         </h3>
-        <p className="text-sm font-semibold lg:text-2xl">1 RUBY = 4 VPC</p>
+        <p className="text-sm font-semibold lg:text-2xl">
+          {WVPC_EXCHANGE_RATE} WVPC = {RUBY_EXCHANGE_RATE} RUBY
+        </p>
       </div>
       <div className="flex w-full flex-col items-center justify-center lg:flex-row">
         <VpcInputSwapPanel />

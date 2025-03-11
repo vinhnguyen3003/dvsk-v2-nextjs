@@ -14,12 +14,16 @@ import {
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
+import { useConnectorByName } from "@/pkgs/augmentlab-wallet-connector/connector";
+import { useAugmentlabsWalletContext } from "@/pkgs/augmentlab-wallet-connector/context";
 import { swapRubyServices } from "@/services/SwapRubyServices";
 import { generateUUID } from "@/utils";
 import { config } from "@/wagmi/config";
 import { isProduction } from "@/constants/commons";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { Button } from "@/components/ui/Button";
+
+declare const window: any;
 
 const VerifyTxHashPanel = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
