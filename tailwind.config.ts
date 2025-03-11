@@ -30,6 +30,7 @@ export default {
           "linear-gradient(to bottom, #6B0E01 0%, #9E2502 33%, #C71D02 66%, #D11B02 100%)", // Gradient cho nút được chọn
       }),
       colors: {
+        primary: "#FF5B42",
         blackBase: "#2B3334",
         whiteBase: "#F4F4ED",
         grayBase: "#A2AFB1",
@@ -37,6 +38,7 @@ export default {
         greenBase: "#1DC167",
         redBase: "#FF5B42",
         blueBase: "#4ccaf4",
+        accent: "#F6DFA9",
       },
       keyframes: {
         "accordion-down": {
