@@ -11,13 +11,13 @@ interface IProps {
 const HomePartnersItem = ({ item }: { item: IProps }) => {
   return (
     <div className="rounded-2xl bg-whiteBase font-medium text-black">
-      <div className="h-[100px] w-full rounded-2xl md:h-[224px]">
+      <div className="flex h-[100px] w-full items-center justify-center rounded-2xl md:h-[224px]">
         <Image
           alt={item.name}
           src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${item.image}`}
           width={300}
           height={224}
-          className="h-full w-full rounded-t-2xl object-contain"
+          className="rounded-t-2xl object-contain md:h-[120px] md:w-[173px]"
         />
       </div>
       <div className="p-2 md:p-6">
