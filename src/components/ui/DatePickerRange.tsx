@@ -129,7 +129,7 @@ export function DatePickerWithRange({
             classNames={{
               day_range_start: "bg-[#6B0E01] text-white",
               day_range_end: "bg-[#6B0E01] text-white",
-              day_selected: "bg-[#B0E01]",
+              day_range_middle: "bg-[#F6DFA9]",
             }}
           />
         </PopoverContent>
