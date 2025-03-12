@@ -5,12 +5,15 @@ import { useMediaQuery } from "react-responsive";
 import { MEDIA_QUERY } from "@/constants/commons";
 import RoadmapThumbnailGrid from "./RoadmapThumbnailGrid";
 import { LAUNCHING_ROADMAP_DATA } from "@/constants/landingPage";
+import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 
 const DesktopRoadmap = () => {
   const isDesktopLaptop = useMediaQuery({
     query: `(min-width: ${MEDIA_QUERY.DESKTOP_LAPTOP}px)`,
   });
-  if (!isDesktopLaptop) return null;
+  const [mounted] = useCheckHydrationMismatch();
+
+  if (!isDesktopLaptop || !mounted) return null;
 
   return (
     <div className="flex flex-col gap-[200px]">
