@@ -8,7 +8,7 @@ import MobileTableHistoryOfBlessing from "./MobileTableHistoryOfBlessing";
 
 const HistoryOfBlessingMainContent = () => {
   return (
-    <div className="relative z-10 min-h-screen px-4 py-[100px] xl:px-6">
+    <div className="relative z-10 min-h-[160vh] px-4 py-[80px] xl:px-6">
       <BackToBtn path="/profile" />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ CHÚC PHÚC</TitleTag>
