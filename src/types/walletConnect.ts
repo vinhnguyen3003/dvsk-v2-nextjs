@@ -4,10 +4,14 @@ export interface IWalletConnectState {
   isOpenModalConnectWallet: boolean;
   walletSelected: E_CONNECTOR_DISPLAY_NAMES;
   isOpenModalWalletTools: boolean;
+  userWallet: string;
+  userSignature: string;
 }
 
 export interface IWalletConnectStateForData {
   isOpenModalConnectWallet?: boolean;
   walletSelected?: E_CONNECTOR_DISPLAY_NAMES;
   isOpenModalWalletTools?: boolean;
+  userWallet?: string;
+  userSignature?: string;
 }

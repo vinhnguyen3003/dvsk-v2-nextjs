@@ -41,6 +41,10 @@ const ConnectWalletModalContent = () => {
         status: "error",
       });
       disconnect();
+      setWalletConnectProps({
+        userSignature: "",
+        userWallet: "",
+      });
       return;
     }
 
@@ -53,13 +57,14 @@ const ConnectWalletModalContent = () => {
 
     setWalletConnectProps({
       isOpenModalConnectWallet: false,
+      userSignature: signature,
+      userWallet: address,
     });
     toast({
       description: "Kết nối ví thành công!",
       status: "success",
       duration: 2000,
     });
-    window.location.reload();
   };
 
   /* eslint-disable */
@@ -82,6 +87,8 @@ const ConnectWalletModalContent = () => {
     } catch (error: any) {
       setWalletConnectProps({
         walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
+        userSignature: "",
+        userWallet: "",
       });
       disconnect();
       if (!isProduction) console.log(error);

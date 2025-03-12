@@ -6,12 +6,16 @@ import { getUserReferralHistory } from "@/apis/referralHistory.api";
 import { isProduction } from "@/constants/commons";
 import ReferralHistoryTableContent from "./ReferralHistoryTableContent";
 import { useBoundActions } from "@/hooks/useBoundActions";
-import { checkIsValidAuth } from "@/utils/auth";
+import { useAppSelector } from "@/hooks/store";
 
 const ReferralHistoryTable = () => {
   const { setReferralHistoryProps } = useBoundActions();
   const { address } = useAccount();
   const { executeRecaptcha, loaded } = useReCaptcha();
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const fetchUserRefHistory = async () => {
     try {
@@ -27,10 +31,10 @@ const ReferralHistoryTable = () => {
   };
 
   useEffect(() => {
-    if (!address || !checkIsValidAuth() || !loaded) return;
+    if (!address || !isConnectedWallet || !loaded) return;
 
     fetchUserRefHistory();
-  }, [address, loaded]);
+  }, [address, loaded, isConnectedWallet]);
 
   return (
     <div className="overflow-x-auto">

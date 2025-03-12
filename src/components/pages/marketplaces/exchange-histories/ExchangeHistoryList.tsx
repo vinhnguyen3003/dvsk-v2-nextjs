@@ -7,7 +7,7 @@ import { getGiftboxHistory } from "@/apis/giftbox.api";
 import { IGiftboxItem } from "@/types/giftbox";
 import MainPagination from "@/components/commons/Pagination";
 import { DEFAULT_PAGE_SIZE, isProduction } from "@/constants/commons";
-import { checkIsValidAuth } from "@/utils/auth";
+import { useAppSelector } from "@/hooks/store";
 
 const ExchangeHistoryList = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -16,6 +16,10 @@ const ExchangeHistoryList = () => {
   const [total, setTotal] = useState(0);
   const [currPage, setCurrPage] = useState<number>(1);
   const [isLoading, setIsLoading] = useState(false);
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const handleGetGiftboxHistory = async () => {
     setIsLoading(true);
@@ -42,10 +46,10 @@ const ExchangeHistoryList = () => {
   };
 
   useEffect(() => {
-    if (!loaded || !checkIsValidAuth() || !address) return;
+    if (!loaded || !isConnectedWallet || !address) return;
 
     handleGetGiftboxHistory();
-  }, [address, loaded, currPage]);
+  }, [address, loaded, currPage, isConnectedWallet]);
 
   return (
     <>

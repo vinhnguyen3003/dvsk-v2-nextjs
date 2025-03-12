@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+
 import Image from "next/image";
 import { useAccount, useDisconnect } from "wagmi";
 import { Wallet } from "lucide-react";
@@ -12,7 +12,7 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { formatTrxId } from "@/utils/format";
 import { toast } from "@/hooks/useToast";
 import { useHandleCopy } from "@/hooks/useHandleCopy";
-import { checkIsValidAuth, removeAuthCookies } from "@/utils/auth";
+import { removeAuthCookies } from "@/utils/auth";
 
 const WalletToolsModal = () => {
   const { setWalletConnectProps } = useBoundActions();
@@ -26,6 +26,10 @@ const WalletToolsModal = () => {
     try {
       disconnect();
       removeAuthCookies();
+      setWalletConnectProps({
+        userSignature: "",
+        userWallet: "",
+      });
 
       toast({
         description: "Ngắt kết nối ví thành công!",
@@ -45,12 +49,6 @@ const WalletToolsModal = () => {
     if (!address) return;
     handleCopy(address);
   };
-
-  useEffect(() => {
-    if (!checkIsValidAuth()) {
-      setTimeout(() => disconnect(), 800);
-    }
-  }, []);
 
   return (
     <Dialog

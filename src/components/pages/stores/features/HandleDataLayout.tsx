@@ -6,11 +6,16 @@ import { getPackageList } from "@/apis/store.api";
 import { isProduction } from "@/constants/commons";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
+import { useAppSelector } from "@/hooks/store";
 
 const HandleDataLayout = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
 
   const { setStoreProps } = useBoundActions();
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const handleFetchPackageList = async () => {
     setStoreProps({
@@ -44,10 +49,10 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || !isConnectedWallet) return;
 
     handleFetchPackageList();
-  }, [loaded]);
+  }, [loaded, isConnectedWallet]);
   return null;
 };
 

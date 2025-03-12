@@ -18,7 +18,6 @@ import {
 import { useAppSelector } from "@/hooks/store";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
 import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
-import { checkIsValidAuth } from "@/utils/auth";
 
 const HandleDataLayout = () => {
   const { setGiftboxProps } = useBoundActions();
@@ -29,6 +28,10 @@ const HandleDataLayout = () => {
   );
   const triggerReloadGiftboxData = useAppSelector(
     (state) => state.giftbox.triggerReloadGiftboxData,
+  );
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
   );
 
   const handleGetWvpcPriceRate = async () => {
@@ -81,16 +84,16 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!address || !checkIsValidAuth() || !chainId) return;
+    if (!address || !isConnectedWallet || !chainId) return;
 
     handleGetWalletBalance();
-  }, [address, chainId, selectedCurrency]);
+  }, [address, chainId, selectedCurrency, isConnectedWallet]);
 
   useEffect(() => {
-    if (!address || !checkIsValidAuth() || !loaded) return;
+    if (!address || !isConnectedWallet || !loaded) return;
 
     handleGetGiftboxStatus();
-  }, [address, loaded, triggerReloadGiftboxData]);
+  }, [address, loaded, triggerReloadGiftboxData, isConnectedWallet]);
 
   useEffect(() => {
     handleGetWvpcPriceRate();

@@ -19,7 +19,6 @@ import {
 } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
-import { checkIsValidAuth } from "@/utils/auth";
 
 const HandleDataLayout = () => {
   const { setMarketPlaceProps, setGiftboxProps } = useBoundActions();
@@ -27,6 +26,10 @@ const HandleDataLayout = () => {
   const { address, chainId } = useAccount();
   const selectedCurrency = useAppSelector(
     (state) => state.marketPlace.selectedCurrency,
+  );
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
   );
 
   const handleGetWvpcPriceRate = async () => {
@@ -107,18 +110,18 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!address || !checkIsValidAuth() || !chainId) return;
+    if (!address || !isConnectedWallet || !chainId) return;
 
     handleGetWalletBalance();
-  }, [address, chainId, selectedCurrency]);
+  }, [address, chainId, selectedCurrency, isConnectedWallet]);
 
   useEffect(() => {
-    if (!address || !checkIsValidAuth() || !loaded) return;
+    if (!address || !isConnectedWallet || !loaded) return;
 
     handleGetMyReferralInfo();
     handleGetMyReferralReward();
     handleGetGiftboxStatus();
-  }, [address, loaded]);
+  }, [address, loaded, isConnectedWallet]);
 
   useEffect(() => {
     handleGetWvpcPriceRate();

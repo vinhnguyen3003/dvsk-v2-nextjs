@@ -9,7 +9,6 @@ import StoreItemList from "./store-item-lists/StoreItemList";
 import { IStoreCardItem, PackageName } from "@/types/store";
 import { useAppSelector } from "@/hooks/store";
 import ConnectWalletBox from "./features/ConnectWalletBox";
-import { checkIsValidAuth } from "@/utils/auth";
 
 const chestData = [
   {
@@ -68,6 +67,10 @@ const Store = () => {
   const fetchPackageListLoading = useAppSelector(
     (state) => state.store.fetchPackageListLoading,
   );
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
   const { address } = useAccount();
 
   const packageData: IStoreCardItem[] = useMemo(() => {
@@ -98,7 +101,7 @@ const Store = () => {
           <span className="uppercase">Cửa hàng</span>
         </TitleTag>
       </div>
-      {address && checkIsValidAuth() ? (
+      {address && isConnectedWallet ? (
         <div className="z-0 mt-6 flex h-full w-full flex-col gap-4 lg:container lg:mt-16 lg:gap-6">
           <Link
             href="/store/history"
