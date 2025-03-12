@@ -26,9 +26,9 @@ const MobileSidebarMenu = () => {
       <DrawerTrigger asChild>
         <Menu className="h-7 w-7 cursor-pointer text-[#DED38B] lg:hidden" />
       </DrawerTrigger>
-      <DrawerContent className="flex h-full w-full flex-col rounded-none bg-gradient-to-b from-[#751000] to-[#000000]">
+      <DrawerContent className="flex h-full w-full flex-col overflow-x-hidden rounded-none bg-gradient-to-b from-[#751000] to-[#000000]">
         <MobileSidebarMenuHeader />
-        <div className="flex-1 overflow-y-auto overflow-x-hidden pb-10">
+        <div className="flex-1 overflow-y-auto pb-10">
           <MobileSidebarMenuList />
           <DownloadGameMobileGroupButton />
           <div className="mx-auto my-10 h-[2px] w-[85%] bg-gradient-to-r from-white/10 via-[#DED38B] to-white/10" />
