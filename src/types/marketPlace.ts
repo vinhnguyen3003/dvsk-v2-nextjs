@@ -2,7 +2,7 @@ export interface IMarketPlaceState {
   selectedCurrency: MarketPlaceCurrency;
   currencyInputValue: string;
   wvpcPriceRate: number;
-  refCodeInp: string;
+  refCode: string;
   myReferralInfo?: IMyReferralInfoItem;
   myReferralReward: number;
   myWalletBalance: number;
@@ -12,7 +12,7 @@ export interface IMarketPlaceForData {
   selectedCurrency?: MarketPlaceCurrency;
   currencyInputValue?: string;
   wvpcPriceRate?: number;
-  refCodeInp?: string;
+  refCode?: string;
   myReferralInfo?: IMyReferralInfoItem;
   myReferralReward?: number;
   myWalletBalance?: number;

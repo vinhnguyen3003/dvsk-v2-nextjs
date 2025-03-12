@@ -1,41 +1,73 @@
 "use client";
 
-import React, { ChangeEvent, useState } from "react";
-import { useReCaptcha } from "next-recaptcha-v3";
 import { Loader2 } from "lucide-react";
-import { useAccount } from "wagmi";
+import { useReCaptcha } from "next-recaptcha-v3";
+import { ChangeEvent, useEffect, useState } from "react";
+import { useAccount, useSignMessage } from "wagmi";
+
+import { applyReferralCode, getMyReferralInfo } from "@/apis/marketPlace.api";
+import CopyButton from "@/components/commons/CopyButton";
 import { Input } from "@/components/ui/Input";
-import { useBoundActions } from "@/hooks/useBoundActions";
-import { useAppSelector } from "@/hooks/store";
-import { cn } from "@/utils";
 import { isProduction } from "@/constants/commons";
-import { toast } from "@/hooks/useToast";
-import { applyReferralCode } from "@/apis/marketPlace.api";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import { useAppSelector } from "@/hooks/store";
+import { useBoundActions } from "@/hooks/useBoundActions";
+import { toast } from "@/hooks/useToast";
+import { cn } from "@/utils";
+import { genApplyReferralSign } from "@/utils/signature";
 
 const RefCodeInput = () => {
   const { address } = useAccount();
-  const [isApplyLoading, setIsApplyLoading] = useState(false);
+  const { signMessageAsync } = useSignMessage();
   const { executeRecaptcha, loaded } = useReCaptcha();
+  // Local state
+  const [isApplyLoading, setIsApplyLoading] = useState(false);
+  const [referralCodeInput, setReferralCodeInput] = useState("");
+  // Redux
   const { setMarketPlaceProps } = useBoundActions();
-  const refCodeInp = useAppSelector((state) => state.marketPlace.refCodeInp);
+  const refCode = useAppSelector((state) => state.marketPlace.refCode);
+
   const handleChangeInput = (e: ChangeEvent<HTMLInputElement>) => {
-    setMarketPlaceProps({
-      refCodeInp: e.target.value,
-    });
+    setReferralCodeInput(e.target.value);
+  };
+
+  const fetchMyReferral = async () => {
+    if (!address) return;
+    try {
+      const tokenRecaptcha = await executeRecaptcha("fetch_referral_code");
+
+      const response = await getMyReferralInfo(address, tokenRecaptcha);
+
+      if (response?.success) {
+        setMarketPlaceProps({
+          refCode: response?.data.referrerCode || "",
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const handleApplyRefCode = async () => {
-    if (!refCodeInp || !address || !loaded) return;
+    if (!referralCodeInput || !address || !loaded) return;
 
     setIsApplyLoading(true);
     try {
-      const token = await executeRecaptcha("form_submit");
+      const token = await executeRecaptcha("apply_referral_code");
+
+      const signature = await signMessageAsync({
+        message: genApplyReferralSign({
+          userAddress: address || "",
+          referralCode: referralCodeInput,
+        }),
+        account: address,
+      });
 
       const data = await applyReferralCode({
         userId: address,
         token,
-        referrerCode: refCodeInp,
+        referrerCode: referralCodeInput,
+        signature,
       });
 
       if (data.success) {
@@ -44,12 +76,13 @@ const RefCodeInput = () => {
           description: "Nhập mã giới thiệu thành công",
         });
         setMarketPlaceProps({
-          refCodeInp: "",
+          refCode: referralCodeInput,
         });
       } else {
         toast({
           status: "error",
-          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          description:
+            ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
     } catch (error) {
@@ -62,25 +95,42 @@ const RefCodeInput = () => {
     setIsApplyLoading(false);
   };
 
+  useEffect(() => {
+    if (address && loaded) {
+      fetchMyReferral();
+    }
+  }, [address, loaded]);
+
   return (
     <div className="flex flex-1 flex-col gap-1">
       <span className="text-base text-[#000500]">Nhập mã giới thiệu</span>
-      <div className="flex h-10 overflow-hidden rounded border border-solid border-[#BF0D0D]">
+      <div className="relative flex h-10 overflow-hidden rounded border border-solid border-[#BF0D0D]">
         <Input
           className="h-full w-2/3 border-none text-[#000500] shadow-none outline-none focus-visible:ring-0 md:text-xl"
-          value={refCodeInp}
+          value={refCode ? refCode : referralCodeInput}
           onChange={handleChangeInput}
+          readOnly={refCode?.length > 0}
         />
-        <div
-          className={cn(
-            "flex h-full w-1/3 min-w-fit cursor-pointer select-none items-center justify-center bg-[#BF0D0D] px-2 text-base text-whiteBase hover:opacity-80",
-            (!refCodeInp || isApplyLoading) && "pointer-events-none opacity-50",
-          )}
-          onClick={handleApplyRefCode}
-        >
-          Xác nhận
-          {isApplyLoading && <Loader2 className="ml-2 h-4 w-4 animate-spin" />}
-        </div>
+        {refCode?.length > 0 ? (
+          <CopyButton
+            className="absolute right-2 top-3 lg:!top-1/2 lg:!-translate-y-1/2"
+            value={refCode}
+          />
+        ) : (
+          <div
+            className={cn(
+              "flex h-full w-1/3 min-w-fit cursor-pointer select-none items-center justify-center bg-[#BF0D0D] px-2 text-base text-whiteBase hover:opacity-80",
+              (!referralCodeInput || isApplyLoading) &&
+                "pointer-events-none opacity-50",
+            )}
+            onClick={handleApplyRefCode}
+          >
+            Xác nhận
+            {isApplyLoading && (
+              <Loader2 className="ml-2 h-4 w-4 animate-spin" />
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
