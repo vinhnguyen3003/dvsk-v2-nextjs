@@ -35,7 +35,7 @@ const MobileTableRubyConversionHistoryContent = ({
           <span>{txHashFormatted} &ensp;</span>
           <CopyButton value={txHash} />
         </div>
-        <span className="text-gray-700">{timeFormatted}</span>
+        <span className="text-end text-gray-700">{timeFormatted}</span>
       </div>
       <div className="mt-4 flex items-center justify-between font-semibold">
         <span className="text-[#0D49AA]">Số lượng WVPC</span>

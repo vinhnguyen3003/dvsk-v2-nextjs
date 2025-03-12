@@ -1,18 +1,15 @@
 "use client";
-import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import CopyButton from "@/components/commons/CopyButton";
 import MainPagination from "@/components/commons/Pagination";
+import { Skeleton } from "@/components/ui/Skeleton";
 import {
   DEFAULT_PAGE_SIZE,
   DEFAULT_PAGE_SIZE_MOBILE,
-  GET_STATIC_IMAGE_URL,
 } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import MobileTableRubyConversionHistoryContent from "./MobileTableRubyConversionHistoryContent";
-import { Skeleton } from "@/components/ui/Skeleton";
 
 const MobileTableRubyConversionHistory = () => {
   const router = useRouter();
@@ -51,11 +48,18 @@ const MobileTableRubyConversionHistory = () => {
           <div>
             {depositRubyHistoryRows.length > 0 ? (
               <div>
-                {depositRubyHistoryRows.map((item) => (
-                  <MobileTableRubyConversionHistoryContent
-                    key={item.id}
-                    {...item}
-                  />
+                {depositRubyHistoryRows.map((item, index) => (
+                  <div key={item.id}>
+                    {index !== 0 && (
+                      <div className="mb-6 mt-4 flex justify-center">
+                        <hr className="m-0 h-px w-[90%] border-b border-solid border-gray-200" />
+                      </div>
+                    )}
+                    <MobileTableRubyConversionHistoryContent
+                      key={item.id}
+                      {...item}
+                    />
+                  </div>
                 ))}
               </div>
             ) : (
@@ -70,7 +74,6 @@ const MobileTableRubyConversionHistory = () => {
         <MainPagination
           currentPage={currPage}
           total={depositRubyHistoryTotal}
-          pageSize={DEFAULT_PAGE_SIZE_MOBILE}
           handlePageChange={handleChangePage}
         />
       </div>
