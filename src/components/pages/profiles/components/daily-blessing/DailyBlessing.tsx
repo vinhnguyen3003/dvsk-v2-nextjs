@@ -21,6 +21,10 @@ const DailyBlessing = () => {
   const maxClaimableAmount = useAppSelector(
     (state) => state.profile.userData.maxClaimableAmount,
   );
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const handleOpenConnectWalletModal = () => {
     if (!address) setWalletConnectProps({ isOpenModalConnectWallet: true });
@@ -81,7 +85,7 @@ const DailyBlessing = () => {
             >
               Xem lịch sử nhận
             </Link>
-            {address && (
+            {address && isConnectedWallet && (
               <p className="profile-text-color inline-flex text-center text-sm font-semibold text-white md:text-base lg:text-lg">
                 Số dư Ruby nhận được:&nbsp;
                 {claimedAmount}/{maxClaimableAmount}&nbsp;

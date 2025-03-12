@@ -21,6 +21,10 @@ const ProfileInitData = () => {
   const triggerFetchClaimSummary = useAppSelector(
     (state) => state.profile.triggerFetchClaimSummary,
   );
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const handleGetUserBalance = async () => {
     if (!loaded) return;
@@ -79,7 +83,7 @@ const ProfileInitData = () => {
   };
 
   useEffect(() => {
-    if (!address) {
+    if (!address || !isConnectedWallet) {
       updateUserData({
         rubyAmount: 0,
       });
@@ -87,12 +91,12 @@ const ProfileInitData = () => {
     }
 
     handleGetUserBalance();
-  }, [loaded, triggerFetchUserBalance, address]);
+  }, [loaded, triggerFetchUserBalance, address, isConnectedWallet]);
   useEffect(() => {
-    if (!address) return;
+    if (!address || !isConnectedWallet) return;
 
     handleGetClaimSummary();
-  }, [loaded, triggerFetchClaimSummary, address]);
+  }, [loaded, triggerFetchClaimSummary, address, isConnectedWallet]);
 
   return null;
 };
