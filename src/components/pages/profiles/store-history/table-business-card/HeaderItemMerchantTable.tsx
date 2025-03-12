@@ -8,7 +8,6 @@ interface HeaderItem {
 }
 
 const HeaderItemMerchantTable: HeaderItem[] = [
-  { label: "Mã giao dịch", isImage: false },
   { label: "Vật phẩm", isImage: false },
   { label: "Trạng thái", isImage: false },
   { label: "Thời gian", isImage: false },

@@ -1,21 +1,10 @@
-import CopyButton from "@/components/commons/CopyButton";
-import { getStatusClass } from "@/constants/store";
-import { IBuyPackagesHistoryResponse } from "@/types/store";
 import { cn } from "@/utils";
 import { format } from "date-fns";
+import { getStatusClass } from "@/constants/store";
+import { IBuyPackagesHistoryResponse } from "@/types/store";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
 
 export const BodyItemMerchantTable = (data: IBuyPackagesHistoryResponse) => [
-  {
-    key: "id",
-    content: (
-      <span className="flex items-center justify-center">
-        {data.id} &nbsp;
-        <CopyButton value="Sao chép" />
-      </span>
-    ),
-    className: "p-4 text-lg",
-  },
   {
     key: "name",
     content: "Thẻ thương nhân",

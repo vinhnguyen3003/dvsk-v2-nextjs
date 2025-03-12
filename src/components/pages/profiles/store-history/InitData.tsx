@@ -9,8 +9,8 @@ import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { getBuyPackagesHistory } from "@/apis/store.api";
-import { isProduction } from "@/utils";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import { isProduction } from "@/constants/commons";
 
 const StoreInitData = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();

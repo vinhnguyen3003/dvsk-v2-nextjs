@@ -55,4 +55,3 @@ export const isNumberAndDot = (value: string): boolean => {
   if (!value) return false;
   return onlyNumberAndDot.test(value);
 };
-export const isProduction = process.env.NEXT_PUBLIC_DEV === "production";
