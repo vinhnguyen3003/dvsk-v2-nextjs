@@ -8,7 +8,6 @@ interface HeaderItem {
 }
 
 const HeaderItemMilitaryTable: HeaderItem[] = [
-  { label: "Mã giao dịch", isImage: false },
   { label: "Vật phẩm", isImage: false },
   {
     label: "Số lượng",
