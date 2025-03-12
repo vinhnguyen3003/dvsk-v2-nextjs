@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import { Star } from "lucide-react";
 import Image from "next/image";
 
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
@@ -65,9 +64,9 @@ const NftCharacterCard = ({
         </p>
         <div className="my-3 flex gap-2">
           {new Array(data.level).fill(null).map((_, index) => (
-            <Star
+            <i
               key={index}
-              className="h-5 w-5 fill-[#E5BA54] text-[#E5BA54] md:h-9 md:w-9"
+              className="icon-star text-2xl text-[#E5BA54] lg:text-4xl"
             />
           ))}
         </div>

@@ -4,13 +4,13 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import MainPagination from "@/components/commons/Pagination";
-import TableRowEmpty from "@/components/commons/TableRowEmpty";
 import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
 import { Table, TableBody } from "@/components/ui/Table";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import TableHistoryOfBlessingContent from "./TableHistoryOfBlessingContent";
 import TableHistoryOfBlessingHeader from "./TableHistoryOfBlessingHeader";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 
 const TableHistoryOfBlessing = () => {
   const router = useRouter();
@@ -43,24 +43,24 @@ const TableHistoryOfBlessing = () => {
   return (
     <>
       <div className="my-4 w-full">
-        <Table className="w-full border-collapse text-center text-base">
-          <TableHistoryOfBlessingHeader />
-          <TableBody className="bg-white">
-            {blessingHistoryLoading ? (
-              <TableRowSkeleton className="h-20" />
-            ) : (
-              <>
-                {rows?.length ? (
-                  rows.map((item) => (
+        {rows?.length ? (
+          <Table className="w-full border-collapse text-center text-base">
+            <TableHistoryOfBlessingHeader />
+            <TableBody className="bg-white">
+              {blessingHistoryLoading ? (
+                <TableRowSkeleton className="h-20" />
+              ) : (
+                <>
+                  {rows.map((item) => (
                     <TableHistoryOfBlessingContent key={item?.id} {...item} />
-                  ))
-                ) : (
-                  <TableRowEmpty />
-                )}
-              </>
-            )}
-          </TableBody>
-        </Table>
+                  ))}
+                </>
+              )}
+            </TableBody>
+          </Table>
+        ) : (
+          <NoResultsDisplay />
+        )}
       </div>
       <MainPagination
         currentPage={currPage}
