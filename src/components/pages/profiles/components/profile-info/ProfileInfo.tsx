@@ -9,12 +9,12 @@ import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
 import ProfileInfoItem from "./ProfileInfoItem";
 
 const ProfileInfo = () => {
-  const { address: walletAddress } = useAccount();
+  const { address } = useAccount();
   const rubyAmount = useAppSelector(
     (state) => state.profile.userData.rubyAmount,
   );
   const rubyAmountFormatted = formatCommaAndDotForBalance(rubyAmount);
-  const walletAddressFormatted = formatTrxId(walletAddress as string);
+  const walletAddressFormatted = formatTrxId(address as string);
 
   return (
     <section className="relative flex w-full items-center justify-around overflow-hidden rounded-lg bg-[#400801] p-6 md:px-12 md:py-8">

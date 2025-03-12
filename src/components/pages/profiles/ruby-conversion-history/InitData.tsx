@@ -40,8 +40,8 @@ const RubyConversionHistoryInitData = () => {
       const data = await getDepositRubyHistory({
         userAddress: address || "",
         captchaToken,
-        fromDate: fromDate ? fromDate : undefined,
-        toDate: toDate ? toDate : undefined,
+        fromDate: fromDate || undefined,
+        toDate: toDate || undefined,
       });
       if (data?.success) {
         setProfileProps({
@@ -64,8 +64,10 @@ const RubyConversionHistoryInitData = () => {
   };
 
   useEffect(() => {
+    if (isConnecting) return;
+
     handleFetchDepositRubyHistory();
-  }, [loaded, address, fromDate, toDate]);
+  }, [loaded, address, fromDate, toDate, isConnecting]);
 
   return null;
 };

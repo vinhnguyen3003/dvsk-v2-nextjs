@@ -1,6 +1,5 @@
 import { format } from "date-fns";
 
-import { Skeleton } from "@/components/ui/Skeleton";
 import { TableCell, TableRow } from "@/components/ui/Table";
 import { DD_MM_YYYY_HH_MM } from "@/constants/datetime";
 import { IDailyBlessingHistoryResponse } from "@/types/profile";
