@@ -31,7 +31,7 @@ const LandingPageSidebarMenu = () => {
   return (
     <Drawer direction="right" open={isOpen} onOpenChange={handleChangeDrawer}>
       <DrawerTrigger asChild>
-        <span className="inline-flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full bg-[#6B0E01] hover:opacity-85">
+        <span className="inline-flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full bg-[#6B0E01] hover:opacity-85 md:hidden">
           <Menu className="h-7 w-7 text-[#DED38B]" />
         </span>
       </DrawerTrigger>
