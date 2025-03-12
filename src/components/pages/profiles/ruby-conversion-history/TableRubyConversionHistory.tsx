@@ -51,7 +51,7 @@ const TableRubyConversionHistory = () => {
             <TableRowSkeleton className="h-20" />
           ) : (
             <>
-              {depositRubyHistoryRows?.length > 0 ? (
+              {depositRubyHistoryRows?.length ? (
                 depositRubyHistoryRows?.map((item) => (
                   <TableRubyConversionHistoryContent key={item?.id} {...item} />
                 ))

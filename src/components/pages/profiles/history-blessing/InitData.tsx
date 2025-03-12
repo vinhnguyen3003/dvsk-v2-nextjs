@@ -13,7 +13,7 @@ import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 
 const HistoryOfBlessingInitData = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
-  const { address: account } = useAccount();
+  const { address } = useAccount();
   const searchParams = useSearchParams();
   const fromDate = searchParams.get("from");
   const toDate = searchParams.get("to");
@@ -22,7 +22,7 @@ const HistoryOfBlessingInitData = () => {
   const { setProfileProps } = useBoundActions();
 
   const handleFetchBlessingHistory = async () => {
-    if (!account) {
+    if (!address) {
       toast({
         description: ERROR_MESSAGE[ERROR_CODE.WALLET_NOT_FOUND],
         status: "error",
@@ -41,7 +41,7 @@ const HistoryOfBlessingInitData = () => {
         fromDate: fromDate ? fromDate : undefined,
         toDate: toDate ? toDate : undefined,
         offset: offset ? Number(offset) : undefined,
-        walletAddress: account,
+        walletAddress: address,
       });
       if (data?.success) {
         setProfileProps({
@@ -69,7 +69,7 @@ const HistoryOfBlessingInitData = () => {
     if (!loaded) return;
 
     handleFetchBlessingHistory();
-  }, [account, loaded, fromDate, toDate, offset]);
+  }, [address, loaded, fromDate, toDate, offset]);
 
   return null;
 };

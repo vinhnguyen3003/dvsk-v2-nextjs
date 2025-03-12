@@ -24,12 +24,12 @@ const DropdownRubyConversionHistory = () => {
         buttonClassName="sm:h-[48px] w-full"
       />
       <Select>
-        <SelectTrigger className="border-2 border-[#6B0E01] bg-[#F4F4ED] text-xl text-[#082C66] sm:h-[48px] sm:w-fit md:w-[199px]">
+        <SelectTrigger className="border-2 border-[#6B0E01] bg-[#F4F4ED] text-base text-[#082C66] sm:h-[48px] sm:w-fit md:w-[199px] lg:text-xl">
           <SelectValue placeholder="Trạng thái" />
         </SelectTrigger>
         <SelectContent className="bg-[#F4F4ED] text-[#082C66]">
           {swapRubyHistoryFilterOptions.map((item) => (
-            <SelectItem key={item} value={item}>
+            <SelectItem key={item} value={item} disabled>
               {STATUS_MESSAGES[item]}
             </SelectItem>
           ))}

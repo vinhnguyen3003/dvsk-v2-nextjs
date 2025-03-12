@@ -48,11 +48,18 @@ const MobileTableRubyConversionHistory = () => {
           <div>
             {depositRubyHistoryRows.length > 0 ? (
               <div>
-                {depositRubyHistoryRows.map((item) => (
-                  <MobileTableRubyConversionHistoryContent
-                    key={item.id}
-                    {...item}
-                  />
+                {depositRubyHistoryRows.map((item, index) => (
+                  <div key={item.id}>
+                    {index !== 0 && (
+                      <div className="mb-6 mt-4 flex justify-center">
+                        <hr className="m-0 h-px w-[90%] border-b border-solid border-gray-200" />
+                      </div>
+                    )}
+                    <MobileTableRubyConversionHistoryContent
+                      key={item.id}
+                      {...item}
+                    />
+                  </div>
                 ))}
               </div>
             ) : (
@@ -67,7 +74,6 @@ const MobileTableRubyConversionHistory = () => {
         <MainPagination
           currentPage={currPage}
           total={depositRubyHistoryTotal}
-          pageSize={DEFAULT_PAGE_SIZE_MOBILE}
           handlePageChange={handleChangePage}
         />
       </div>

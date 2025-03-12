@@ -111,7 +111,7 @@ export function DatePickerWithRange({
             <Button
               variant="ghost"
               onClick={handleResetSelect}
-              className="relative right-0 top-0 p-2"
+              className="relative right-0 top-0 p-2 hover:bg-gray-100"
             >
               <X />
             </Button>
