@@ -1,4 +1,5 @@
 import restConnector from "@/connectors/AxiosRestConnector";
+import { DEFAULT_PAGE_SIZE, DEFAULT_SORT } from "@/constants/commons";
 import { AcceptCurrency, PackageName, PackageType } from "@/types/store";
 import { genCaptchaHeader } from "@/utils/captcha";
 
@@ -36,6 +37,44 @@ export const buyPackage = async ({
     },
     genCaptchaHeader(captchaToken),
   );
+
+  return data;
+};
+
+export const getBuyPackagesHistory = async ({
+  captchaToken,
+  walletAddress,
+  status,
+  name,
+  fromDate,
+  toDate,
+  limit = DEFAULT_PAGE_SIZE,
+  sort = DEFAULT_SORT,
+  offset,
+}: {
+  captchaToken: string;
+  walletAddress: string;
+  status?: string;
+  name?: string;
+  fromDate?: string;
+  toDate?: string;
+  limit?: number;
+  sort?: string;
+  offset?: number;
+}) => {
+  const { data } = await restConnector().get("/purchase-packages/histories", {
+    params: {
+      walletAddress,
+      status,
+      name,
+      fromDate,
+      toDate,
+      limit,
+      sort,
+      offset,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
 
   return data;
 };
