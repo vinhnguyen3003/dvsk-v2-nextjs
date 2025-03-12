@@ -110,8 +110,3 @@ export interface IDailyBlessingHistoryResponse {
   status: string;
   metadata: unknown;
 }
-export enum BLOCKCHAIN_CALL_STATUS {
-  SCHEDULED = "scheduled",
-  EXECUTED = "executed",
-  FAILED = "failed",
-}
