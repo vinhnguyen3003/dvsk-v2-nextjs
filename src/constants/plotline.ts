@@ -1,8 +1,9 @@
+import { CastleName } from "@/types/character";
 import { GET_STATIC_IMAGE_URL } from "./commons";
 
 export const PLOT_LINE_LIST = [
   {
-    id: "tay-quang-thanh",
+    id: CastleName.TayQuangThanh,
     logo: `${GET_STATIC_IMAGE_URL}/assets/images/stories/tay-quang-logo.png`,
     logoDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/tay-quang-detail-logo.png`,
     name: "Tây Quang",
@@ -19,7 +20,7 @@ export const PLOT_LINE_LIST = [
       "Không chỉ là một pháo đài kiên cố, Tây Quang Thành còn là biểu tượng của lòng trung thành, ánh sáng hy vọng, và sự hòa hợp văn hóa giữa các dân tộc vùng biên cương.",
   },
   {
-    id: "than-long-thanh",
+    id: CastleName.ThanLongThanh,
     logo: `${GET_STATIC_IMAGE_URL}/assets/images/stories/than-long-logo.png`,
     logoDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/than-long-detail-logo.png`,
     name: "Thần Long",
@@ -34,7 +35,7 @@ export const PLOT_LINE_LIST = [
       "Viên ngọc được cất giữ trong lòng thành, trở thành nguồn sức mạnh bảo vệ người dân khỏi các thế lực xấu xa. Tuy nhiên, viên ngọc cũng thu hút những kẻ tham lam muốn chiếm đoạt nó để làm bá chủ thiên hạ.",
   },
   {
-    id: "le-hoa-thanh",
+    id: CastleName.LeHoaThanh,
     logo: `${GET_STATIC_IMAGE_URL}/assets/images/stories/le-hoa-logo.png`,
     logoDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/le-hoa-detail-logo.png`,
     name: "Lê Hoa",
@@ -53,7 +54,7 @@ export const PLOT_LINE_LIST = [
       "Vào mỗi mùa xuân, hoa lê nở rộ trắng cả bầu trời, tượng trưng cho lòng trung thành và sự trong sạch.",
   },
   {
-    id: "hoa-phuong-thanh",
+    id: CastleName.HoaPhuongThanh,
     logo: `${GET_STATIC_IMAGE_URL}/assets/images/stories/hoa-phuong-logo.png`,
     logoDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/hoa-phuong-detail-logo.png`,
     name: "Hỏa Phượng",

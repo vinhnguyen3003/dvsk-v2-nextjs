@@ -30,7 +30,7 @@ const IntroInformation = () => {
           alt="divider"
           width={1500}
           height={2000}
-          className="absolute right-0 top-[20%] h-auto w-full scale-[160%] object-fill lg:right-0 lg:top-[35%] lg:h-[100vh] lg:w-auto min-[1920px]:-right-[5%] min-[1920px]:scale-[140%]"
+          className="absolute right-0 top-[20%] h-auto w-full scale-[160%] object-fill lg:right-0 lg:top-[30%] lg:h-[100vh] lg:w-auto lg:scale-[180%] min-[1920px]:-right-[5%] min-[1920px]:scale-[140%]"
         />
       </div>
       <div className="relative left-0 top-0 z-10 mt-[-2px] flex h-auto w-full flex-col items-center justify-start gap-2 bg-[#F4F4ED] pb-10 pt-10 lg:absolute lg:top-[52px] lg:mt-0 lg:h-[calc(100vh-103px)] lg:max-h-[1080px] lg:w-2/3 lg:overflow-y-auto lg:bg-transparent lg:pt-0 xl:w-1/2 min-[1920px]:justify-center">

@@ -28,7 +28,7 @@ const PlotLineDetailArtWorkSession = () => {
   return (
     <div className="my-28 flex w-full flex-col items-center justify-center gap-8 lg:gap-16">
       <TitleTag>
-        <span className="uppercase">ArtWork</span>
+        <span className="uppercase">Hình ảnh</span>
       </TitleTag>
       <div className="relative hidden h-full w-full flex-wrap items-center justify-center gap-6 md:flex">
         {Array.from({ length: 5 }).map((_, index) => (
@@ -76,6 +76,9 @@ const PlotLineDetailArtWorkSession = () => {
           ))}
         </div>
       </div>
+      <p className="mt-6 text-base font-bold text-whiteBase md:-mt-6 md:text-xl">
+        *Hình ảnh được tạo ra với sự hỗ trợ của AI
+      </p>
     </div>
   );
 };
