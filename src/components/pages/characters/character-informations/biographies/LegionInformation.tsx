@@ -4,7 +4,7 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { ILegionItem } from "@/types/character";
 import { generateUUID } from "@/utils";
 
-const LegionInformation = ({ data }: { data: Array<ILegionItem> }) => {
+const LegionInformation = ({ data }: { data: Array<Partial<ILegionItem>> }) => {
   return (
     <div className="mt-10 flex flex-col items-center gap-10 lg:mt-24 lg:flex-row lg:items-start">
       <span className="mt-4 text-3xl font-bold lg:text-6xl">Binh Đoàn</span>
