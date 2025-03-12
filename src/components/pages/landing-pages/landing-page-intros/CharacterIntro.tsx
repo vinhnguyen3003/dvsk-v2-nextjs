@@ -7,7 +7,7 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { cn } from "@/utils";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 
-const SWAP_TIME = 200;
+const SWAP_TIME = 450;
 
 const CharacterIntro = () => {
   const { isIntersecting, ref } = useIntersectionObserver({

@@ -17,7 +17,7 @@ const RoadmapThumbnailGrid = ({ data }: { data: IRoadmapItem }) => {
 
   return (
     <div className="flex w-full flex-col gap-10">
-      <div className="relative flex h-[500px] w-full gap-10 [clip-path:polygon(0%_0,100%_0%,100%_75%,0%_100%)]">
+      <div className="relative flex h-[500px] w-full gap-10 overflow-hidden [clip-path:polygon(0%_0,100%_0%,100%_75%,0%_100%)]">
         <div className="absolute left-0 top-0 flex h-full w-[38%] items-center justify-center bg-[#EDADC7] [clip-path:polygon(0%_0,94%_0%,68%_100%,0%_100%)]">
           <span
             className="-translate-x-[20%] font-oswald text-[168px] font-bold text-[#000500]"
@@ -51,7 +51,7 @@ const RoadmapThumbnailGrid = ({ data }: { data: IRoadmapItem }) => {
           </div>
         </div>
       </div>
-      <div className="-mt-28 flex h-[540px] w-full gap-10 [clip-path:polygon(0%_20%,100%_0%,100%_100%,0%_85%)]">
+      <div className="-mt-28 flex h-[540px] w-full gap-10 overflow-hidden [clip-path:polygon(0%_20%,100%_0%,100%_100%,0%_85%)]">
         <div
           className="group w-2/3 cursor-pointer bg-cover bg-center"
           style={{
@@ -101,7 +101,7 @@ const RoadmapThumbnailGrid = ({ data }: { data: IRoadmapItem }) => {
           </div>
         </div>
       </div>
-      <div className="-mt-20 flex h-[580px] w-full gap-10 [clip-path:polygon(0%_0,100%_14%,100%_100%,0%_100%)]">
+      <div className="-mt-20 flex h-[580px] w-full gap-10 overflow-hidden [clip-path:polygon(0%_0,100%_14%,100%_100%,0%_100%)]">
         <div
           className="group w-1/3 cursor-pointer bg-cover bg-center"
           style={{
