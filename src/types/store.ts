@@ -1,11 +1,49 @@
+import { IDefaultTableResponse } from "./common";
+
+export interface IBuyPackageMetadata {
+  id: string;
+  name: string;
+  type: string;
+  price: number;
+  currency: string;
+  metadata: unknown;
+  createdAt: string;
+  deletedAt: string | null;
+  updatedAt: string;
+}
+export interface IBuyPackagesHistoryResponse {
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  id: number;
+  userId: string;
+  name: string;
+  type: string;
+  refCode: string;
+  currency: string;
+  status: string;
+  metadata: IBuyPackageMetadata;
+}
 export interface IStoreState {
+  isOpenComingSoonModal: boolean;
   packageList: IPackage[];
   fetchPackageListLoading: boolean;
+  buyPackageHistory: IDefaultTableResponse<IBuyPackagesHistoryResponse>;
+  filterBy: {
+    name: string;
+    status: string;
+  };
 }
 
 export interface IStoreStateForData {
+  isOpenComingSoonModal?: boolean;
   packageList?: IPackage[];
   fetchPackageListLoading?: boolean;
+  buyPackageHistory?: IDefaultTableResponse<IBuyPackagesHistoryResponse>;
+  filterBy?: {
+    name: string;
+    status: string;
+  };
 }
 
 export interface IPackage {
@@ -45,4 +83,9 @@ export enum PackageName {
   MilitaryCard = "military_card",
   MerchantCard = "merchant_card",
   Chest = "chest",
+}
+export enum PACKAGE_PURCHASE_STATUS {
+  SUCCESS = "purchased",
+  PURCHASE_FAILED = "purchased_failed",
+  PENDING = "pending",
 }
