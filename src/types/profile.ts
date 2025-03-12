@@ -126,8 +126,3 @@ export interface IDepositRubyHistoryResponse {
     exchangeRate: number;
   };
 }
-export enum BLOCKCHAIN_CALL_STATUS {
-  SCHEDULED = "scheduled",
-  EXECUTED = "executed",
-  FAILED = "failed",
-}
