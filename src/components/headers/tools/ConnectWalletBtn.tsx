@@ -37,13 +37,13 @@ const ConnectWalletBtn = () => {
           <ChevronDown />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-full bg-[#FFFFFF80] px-4 shadow-[0_0_5px_0_#FDCB5AB2] lg:px-6">
-        <DropdownMenuItem className="cursor-pointer text-[#6B0E01] transition-all hover:opacity-50 lg:text-xl">
+      <DropdownMenuContent className="w-full border-[2px] border-solid border-[#E5BA54] !bg-[#2B0600] px-3 py-2 shadow-[0_0_10px_0_#FDCB5A66] md:px-4">
+        <DropdownMenuItem className="cursor-pointer text-whiteBase transition-all hover:bg-white/50 hover:text-[#6B0E01] lg:text-xl">
           <Link href="/profile">Hồ sơ cá nhân</Link>
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={handleOpenModalWalletTools}
-          className="cursor-pointer text-[#6B0E01] transition-all hover:opacity-50 lg:text-xl"
+          className="cursor-pointer text-whiteBase transition-all hover:bg-white/50 hover:text-[#6B0E01] lg:text-xl"
         >
           Ngắt kết nối ví
         </DropdownMenuItem>

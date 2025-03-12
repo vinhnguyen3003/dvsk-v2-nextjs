@@ -19,7 +19,7 @@ const MobileSidebarMenuItem = ({
   const router = useRouter();
   const pathname = usePathname();
 
-  const isActive = pathname === data.link;
+  const isActive = pathname?.startsWith(data.link);
 
   const handleCloseDrawer = () => {
     setHeaderProps({ isOpenSidebarMenu: false });
