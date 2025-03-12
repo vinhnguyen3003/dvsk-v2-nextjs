@@ -13,7 +13,7 @@ import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 
 const HistoryOfBlessingInitData = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
-  const { address } = useAccount();
+  const { address, isConnected } = useAccount();
   const searchParams = useSearchParams();
   const fromDate = searchParams.get("from");
   const toDate = searchParams.get("to");
@@ -67,9 +67,10 @@ const HistoryOfBlessingInitData = () => {
 
   useEffect(() => {
     if (!loaded) return;
-
-    handleFetchBlessingHistory();
-  }, [address, loaded, fromDate, toDate, offset]);
+    if (isConnected) {
+      handleFetchBlessingHistory();
+    }
+  }, [isConnected, loaded, fromDate, toDate, offset]);
 
   return null;
 };

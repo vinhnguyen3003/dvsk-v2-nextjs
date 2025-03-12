@@ -11,7 +11,7 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 
 const ProfileInitData = () => {
-  const { address } = useAccount();
+  const { address, isConnected } = useAccount();
   const { loaded, executeRecaptcha } = useReCaptcha();
   // Redux
   const { updateUserData } = useBoundActions();
@@ -24,6 +24,7 @@ const ProfileInitData = () => {
 
   const handleGetUserBalance = async () => {
     if (!loaded) return;
+    if (!isConnected) return;
 
     try {
       const captchaToken = await executeRecaptcha("get_user_balance");
@@ -50,6 +51,7 @@ const ProfileInitData = () => {
 
   const handleGetClaimSummary = async () => {
     if (!loaded) return;
+    if (!isConnected) return;
 
     try {
       const captchaToken = await executeRecaptcha("get_claim_summary");
@@ -77,19 +79,20 @@ const ProfileInitData = () => {
   };
 
   useEffect(() => {
-    if (!address) {
+    if (!isConnected) {
       updateUserData({
         rubyAmount: 0,
       });
+      return;
     }
 
     handleGetUserBalance();
-  }, [address, loaded, triggerFetchUserBalance]);
+  }, [loaded, triggerFetchUserBalance, isConnected]);
   useEffect(() => {
-    if (!address) return;
+    if (!isConnected) return;
 
     handleGetClaimSummary();
-  }, [address, loaded, triggerFetchClaimSummary]);
+  }, [loaded, triggerFetchClaimSummary, isConnected]);
 
   return null;
 };

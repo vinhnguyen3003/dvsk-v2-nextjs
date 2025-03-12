@@ -15,7 +15,11 @@ import {
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { isProduction } from "@/constants/commons";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import {
+  ERROR_CODE,
+  ERROR_MESSAGE,
+  WEB3_ERROR_PATTERN,
+} from "@/constants/message";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
@@ -87,22 +91,32 @@ const VerifyTxHashPanel = () => {
           description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
         });
       }
-    } catch (error) {
+      /* eslint-disable */
+    } catch (error: any) {
       if (!isProduction) console.error(error);
-      toast({
-        status: "error",
-        description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
-      });
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          status: "error",
+          description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
+        });
+      }
     }
     setProfileProps({ swapRubyLoading: false });
   };
 
   return (
     <Accordion type="single" collapsible>
-      <AccordionItem value="item-1">
+      <AccordionItem value="item-1" className="inline">
         <AccordionTrigger
           disableIcon={true}
-          className="flex w-full cursor-pointer flex-col items-center justify-center text-sm font-semibold text-[#6B0E01] lg:!text-lg"
+          className="mx-auto w-full flex-grow-0 cursor-pointer flex-col items-center justify-center whitespace-nowrap text-sm font-semibold text-[#6B0E01] lg:!text-lg"
         >
           Xác minh mã giao dịch?
         </AccordionTrigger>
