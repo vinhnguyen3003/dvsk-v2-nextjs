@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+
 import LevelInformation from "./LevelInformation";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import FactionInformation from "./FactionInformation";
