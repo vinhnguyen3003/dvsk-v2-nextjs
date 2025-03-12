@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { Star } from "lucide-react";
+
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { ICharacterItem } from "@/types/character";
 import { cn } from "@/utils";
@@ -69,9 +69,9 @@ const CharacterItem = ({ data }: { data: ICharacterItem }) => {
         <span className="text-3xl font-bold text-[#000500]">{data.name}</span>
         <div className="flex gap-1">
           {new Array(data.level || 0).fill(null).map((_, index) => (
-            <Star
+            <i
               key={index}
-              className="h-6 w-6 fill-[#E5BA54] text-[#E5BA54]"
+              className="icon-star text-xl text-[#E5BA54] lg:text-2xl"
             />
           ))}
         </div>
