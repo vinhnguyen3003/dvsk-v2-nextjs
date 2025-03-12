@@ -10,7 +10,7 @@ const ProfileInfoItem: React.FC<ProfileInfoItemProps> = ({
   content,
 }) => {
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex flex-1 flex-col items-center gap-2">
       <h4 className="profile-text-color text-sm font-semibold md:text-xl lg:text-2xl">
         {label}:
       </h4>
