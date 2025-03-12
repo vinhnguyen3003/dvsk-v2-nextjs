@@ -2,13 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import CharacterItem from "./CharacterItem";
-import { CHARACTER_LIST } from "@/constants/character";
+import { CURRENT_CHARACTER_LIST } from "@/constants/character";
 import { useAppSelector } from "@/hooks/store";
 import { StarFilterType } from "@/types/character";
 import { convertVIEtaENG } from "@/utils";
 
 const CharacterList = () => {
-  const [characterList, setCharacterList] = useState(CHARACTER_LIST);
+  const [characterList, setCharacterList] = useState(CURRENT_CHARACTER_LIST);
   const searchKeyword = useAppSelector(
     (state) => state.character.searchKeyword,
   );
@@ -20,7 +20,7 @@ const CharacterList = () => {
     const parseSearchKeyword = convertVIEtaENG(
       searchKeyword.toLocaleLowerCase(),
     );
-    const newCharacterList = CHARACTER_LIST.filter((character) => {
+    const newCharacterList = CURRENT_CHARACTER_LIST.filter((character) => {
       const convertedCharacterName = convertVIEtaENG(
         character.name.toLowerCase(),
       );

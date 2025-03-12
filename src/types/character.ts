@@ -18,22 +18,23 @@ export interface ICharacterItem {
   level: number;
   biography: string;
   model: string;
-  skills: Array<ISkillItem>;
-  legion: Array<ILegionItem>;
-  castle: ICastleItem;
+  skills: Array<Partial<ISkillItem>>;
+  legion: Array<Partial<ILegionItem>>;
+  castle: Partial<ICastleItem>;
 }
 
 export interface ICastleItem {
-  name: string;
+  label: string;
   description: string;
   image: string;
+  name: string;
 }
 export interface ILegionItem {
-  name: string;
+  label: string;
   image: string;
 }
 export interface ISkillItem {
-  name: string;
+  label: string;
   description: string;
   image: string;
 }
@@ -44,4 +45,11 @@ export enum StarFilterType {
   Four = "4",
   Three = "3",
   Two = "2",
+}
+
+export enum CastleName {
+  TayQuangThanh = "tay-quang-thanh",
+  ThanLongThanh = "than-long-thanh",
+  LeHoaThanh = "le-hoa-thanh",
+  HoaPhuongThanh = "hoa-phuong-thanh",
 }

@@ -8,6 +8,7 @@ import { useRef } from "react";
 import TitleTag from "@/components/commons/TitleTag";
 import { PLOT_LINE_LIST } from "@/constants/plotline";
 import PlotLineDetailCharacterCard from "./PlotLineDetailCharacterCard";
+import { PHASE_2_CHARACTER_LIST } from "@/constants/character";
 
 const PlotLineDetailCharacterSession = () => {
   const params = useParams();
@@ -21,16 +22,9 @@ const PlotLineDetailCharacterSession = () => {
   if (!plotLineItem) return null;
   const { name } = plotLineItem;
 
-  const listCharacter = [
-    { level: 4, name: "Lý An Tư" },
-    { level: 4, name: "Lê Hoa" },
-    { level: 5, name: "Lưu Quang" },
-    { level: 3, name: "Ngô Thành" },
-    { level: 3, name: "Lý Thanh" },
-    { level: 5, name: "Ngô Hiển Minh" },
-    { level: 3, name: "Lê Hoàng Sĩ" },
-  ];
-  const doubleListCharacter = listCharacter.concat(listCharacter);
+  const listCharacter = PHASE_2_CHARACTER_LIST.filter(
+    (character) => character.castle?.name === params.id,
+  );
 
   return (
     <div className="my-28 flex w-full flex-col items-center justify-center gap-8 lg:gap-16">
@@ -38,21 +32,20 @@ const PlotLineDetailCharacterSession = () => {
         <span className="uppercase">{name} Tướng</span>
       </TitleTag>
       <div className="hidden h-full w-full flex-wrap items-center justify-center gap-5 md:flex">
-        {listCharacter.map(({ level, name }, index) => (
-          <PlotLineDetailCharacterCard key={index} level={level} name={name} />
+        {listCharacter.map((data, index) => (
+          <PlotLineDetailCharacterCard key={index} data={data} />
         ))}
       </div>
       {/* Embla Carousel */}
       <div className="embla overflow-hidden md:hidden" ref={emblaRef}>
         <div className="embla__container flex w-screen">
-          {doubleListCharacter.map(({ level, name }, index) => (
+          {listCharacter.map((data, index) => (
             <div
               className="embla__slide flex min-w-[260px] items-center justify-center bg-transparent text-xl font-bold"
               key={index}
             >
               <PlotLineDetailCharacterCard
-                level={level}
-                name={name}
+                data={data}
                 className="mx-2 h-[440px] w-[260px]"
               />
             </div>

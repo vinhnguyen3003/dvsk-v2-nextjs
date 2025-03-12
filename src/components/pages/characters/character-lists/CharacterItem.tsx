@@ -45,11 +45,11 @@ const CharacterItem = ({ data }: { data: ICharacterItem }) => {
     >
       <div className="relative mb-6 h-[350px] w-full overflow-hidden rounded-lg sm:h-[400px]">
         <Image
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/2d/${data.model}`}
+          src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/models/3D/${data.model}`}
           alt="character"
           width={380}
           height={400}
-          className="absolute -bottom-[20%] left-0 z-10 h-full w-full object-contain object-bottom sm:-bottom-[15%] sm:h-auto sm:scale-150 sm:object-cover"
+          className="absolute -bottom-[22%] left-0 z-10 h-full w-full scale-[160%] object-contain object-bottom sm:top-[22%] sm:h-auto sm:scale-150 sm:object-cover"
         />
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/${byLevelThemeData.bgImage}`}
