@@ -1,4 +1,4 @@
-import { PACKAGE_PURCHASE_STATUS, PackageName } from "@/types/store";
+import { PackageName } from "@/types/store";
 
 export const ERROR_CODE = {
   USER_NOT_FOUND: "user_not_found",
