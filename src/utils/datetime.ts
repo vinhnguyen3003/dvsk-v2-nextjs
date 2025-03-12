@@ -11,6 +11,7 @@ dayjs.extend(timezone);
 
 export const DD_MM_YYYY = "dd/MM/yyyy";
 export const YYYY_MM_DD = "YYYY-MM-DD";
+export const DD_MM_YYYY_HH_MM = "dd/MM/yyyy HH:mm";
 export const USER_TIMEZONE = "Asia/Bangkok";
 
 export const calculateTimeLeft = (endDate: string): number => {

@@ -1,3 +1,5 @@
+import { PACKAGE_PURCHASE_STATUS, PackageName } from "@/types/store";
+
 export const ERROR_CODE = {
   USER_NOT_FOUND: "user_not_found",
   INVALID_SIGNATURE: "invalid_signature",
@@ -79,4 +81,15 @@ export const WEB3_ERROR_PATTERN = {
   USER_REJECTED_THE_REQUEST: "User rejected the request",
   PROVIDER_NOT_FOUND: "Provider not found",
   NOT_INSTALL: "not installed",
+};
+
+export const PACKAGE_STATUS_LABELS: Record<PACKAGE_PURCHASE_STATUS, string> = {
+  [PACKAGE_PURCHASE_STATUS.SUCCESS]: "Thành công",
+  [PACKAGE_PURCHASE_STATUS.PURCHASE_FAILED]: "Thất bại",
+  [PACKAGE_PURCHASE_STATUS.PENDING]: "Đang chờ",
+};
+export const PACKAGE_NAME_LABELS: Record<PackageName, string> = {
+  [PackageName.MilitaryCard]: "Thẻ Quân Sự",
+  [PackageName.MerchantCard]: "Thẻ Thương Nhân",
+  [PackageName.Chest]: "Rương",
 };
