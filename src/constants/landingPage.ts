@@ -78,13 +78,13 @@ export const LAUNCHING_ROADMAP_DATA: Record<number, IRoadmapItem> = {
         thumbnailImage: "roadmap-thumbnail-3.png",
       },
       {
-        title: `Quý 2 (${DEVELOPMENT_ROADMAP[2024][2].timeLine}): ${DEVELOPMENT_ROADMAP[2024][2].title}`,
+        title: `Quý 3 (${DEVELOPMENT_ROADMAP[2024][2].timeLine}): ${DEVELOPMENT_ROADMAP[2024][2].title}`,
         content: DEVELOPMENT_ROADMAP[2024][2].content,
         image: "roadmap-arrows.png",
         thumbnailImage: "roadmap-thumbnail-4.png",
       },
       {
-        title: `Quý 2 (${DEVELOPMENT_ROADMAP[2024][3].timeLine}): ${DEVELOPMENT_ROADMAP[2024][3].title}`,
+        title: `Quý 4 (${DEVELOPMENT_ROADMAP[2024][3].timeLine}): ${DEVELOPMENT_ROADMAP[2024][3].title}`,
         content: DEVELOPMENT_ROADMAP[2024][3].content,
         image: "roadmap-character-3.png",
         thumbnailImage: "roadmap-thumbnail-5.png",
