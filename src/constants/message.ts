@@ -107,11 +107,6 @@ export const STATUS_MESSAGES = {
   [STATUS_CODE.OPEN_FAILED]: "Mở thất bại",
 };
 
-export const PACKAGE_STATUS_LABELS: Record<PACKAGE_PURCHASE_STATUS, string> = {
-  [PACKAGE_PURCHASE_STATUS.SUCCESS]: "Thành công",
-  [PACKAGE_PURCHASE_STATUS.PURCHASE_FAILED]: "Thất bại",
-  [PACKAGE_PURCHASE_STATUS.PENDING]: "Đang chờ",
-};
 export const PACKAGE_NAME_LABELS: Record<PackageName, string> = {
   [PackageName.MilitaryCard]: "Thẻ Quân Sự",
   [PackageName.MerchantCard]: "Thẻ Thương Nhân",

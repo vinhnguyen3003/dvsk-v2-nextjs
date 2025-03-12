@@ -6,8 +6,8 @@ import { Label } from "@radix-ui/react-dropdown-menu";
 import { IBuyPackagesHistoryResponse } from "@/types/store";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import { getStatusClass } from "@/constants/store";
 import { formatCommaAndDotForBalance } from "@/utils/format";
+import { getStatusClass } from "@/constants/profile";
 
 interface BuyPackageItemProps {
   item: IBuyPackagesHistoryResponse;
