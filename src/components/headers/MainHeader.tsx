@@ -1,3 +1,5 @@
+"use client";
+
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import MainLogo from "../brands/MainLogo";
 import DesktopHeaderNavbar from "./desktops/navbars/DesktopHeaderNavbar";

@@ -8,10 +8,12 @@
     "start": "next start",
     "lint": "prettier --check ./src/**/*.{ts,tsx} && eslint ./src/**/*.{ts,tsx}",
     "format": "prettier --write ./**/*.{js,ts,tsx,json} --write ./**/**/*.{js,ts,tsx,json}",
+    "pm2:restart": "pm2 restart dvsk-client",
     "lint-fix": "eslint --fix",
     "prepare": "husky"
   },
   "dependencies": {
+    "@radix-ui/react-accordion": "^1.2.3",
     "@radix-ui/react-checkbox": "^1.1.3",
     "@radix-ui/react-dialog": "^1.1.4",
     "@radix-ui/react-dropdown-menu": "^2.1.6",

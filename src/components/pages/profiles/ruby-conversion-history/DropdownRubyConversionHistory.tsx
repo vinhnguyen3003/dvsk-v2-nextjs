@@ -8,25 +8,31 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/Select";
+import { STATUS_CODE, STATUS_MESSAGES } from "@/constants/message";
 
 const DropdownRubyConversionHistory = () => {
+  const swapRubyHistoryFilterOptions = [
+    STATUS_CODE.SUCCESS,
+    STATUS_CODE.PENDING,
+    STATUS_CODE.FAILED,
+  ];
+
   return (
-    <div className="flex flex-row">
-      <DatePickerWithRange className="text-lg" buttonClassName="h-[48px]" />
+    <div className="flex w-full flex-col items-center justify-center gap-1 sm:flex-row sm:justify-start">
+      <DatePickerWithRange
+        className="w-full text-lg sm:w-fit"
+        buttonClassName="sm:h-[48px] w-full"
+      />
       <Select>
-        <SelectTrigger className="ml-4 h-[48px] border-2 border-[#6B0E01] bg-[#F4F4ED] text-xl text-[#082C66] md:w-[199px]">
+        <SelectTrigger className="border-2 border-[#6B0E01] bg-[#F4F4ED] text-base text-[#082C66] sm:h-[48px] sm:w-fit md:w-[199px] lg:text-xl">
           <SelectValue placeholder="Trạng thái" />
         </SelectTrigger>
         <SelectContent className="bg-[#F4F4ED] text-[#082C66]">
-          <SelectItem value="success">
-            <div>Đã nhận</div>
-          </SelectItem>
-          <SelectItem value="waitting">
-            <div>Đang chờ</div>
-          </SelectItem>
-          <SelectItem value="failed">
-            <div>Thất bại</div>
-          </SelectItem>
+          {swapRubyHistoryFilterOptions.map((item) => (
+            <SelectItem key={item} value={item} disabled>
+              {STATUS_MESSAGES[item]}
+            </SelectItem>
+          ))}
         </SelectContent>
       </Select>
     </div>

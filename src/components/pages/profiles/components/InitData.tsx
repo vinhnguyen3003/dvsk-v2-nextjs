@@ -4,14 +4,14 @@ import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect } from "react";
 import { useAccount } from "wagmi";
 
-import { useBoundActions } from "@/hooks/useBoundActions";
-import { useAppSelector } from "@/hooks/store";
-import { isProduction } from "@/constants/commons";
 import { getClaimSummary, getUserRubyBalance } from "@/apis/profile.api";
+import { isProduction } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 
 const ProfileInitData = () => {
-  const { address: account } = useAccount();
+  const { address, isConnected } = useAccount();
   const { loaded, executeRecaptcha } = useReCaptcha();
   // Redux
   const { updateUserData } = useBoundActions();
@@ -22,19 +22,14 @@ const ProfileInitData = () => {
     (state) => state.profile.triggerFetchClaimSummary,
   );
 
-  const handleGetWalletAddress = () => {
-    updateUserData({
-      walletAddress: account || "",
-    });
-  };
-
   const handleGetUserBalance = async () => {
     if (!loaded) return;
+    if (!isConnected) return;
 
     try {
       const captchaToken = await executeRecaptcha("get_user_balance");
       const { data } = await getUserRubyBalance({
-        walletAddress: account || "",
+        walletAddress: address || "",
         captchaToken: captchaToken,
       });
       if (data?.success) {
@@ -56,11 +51,12 @@ const ProfileInitData = () => {
 
   const handleGetClaimSummary = async () => {
     if (!loaded) return;
+    if (!isConnected) return;
 
     try {
       const captchaToken = await executeRecaptcha("get_claim_summary");
       const { data } = await getClaimSummary({
-        walletAddress: account || "",
+        walletAddress: address || "",
         captchaToken: captchaToken,
       });
       if (data?.success) {
@@ -83,19 +79,20 @@ const ProfileInitData = () => {
   };
 
   useEffect(() => {
-    handleGetWalletAddress();
-  }, [account]);
-
-  useEffect(() => {
-    if (!account) return;
+    if (!isConnected) {
+      updateUserData({
+        rubyAmount: 0,
+      });
+      return;
+    }
 
     handleGetUserBalance();
-  }, [account, loaded, triggerFetchUserBalance]);
+  }, [loaded, triggerFetchUserBalance, isConnected]);
   useEffect(() => {
-    if (!account) return;
+    if (!isConnected) return;
 
     handleGetClaimSummary();
-  }, [account, loaded, triggerFetchClaimSummary]);
+  }, [loaded, triggerFetchClaimSummary, isConnected]);
 
   return null;
 };

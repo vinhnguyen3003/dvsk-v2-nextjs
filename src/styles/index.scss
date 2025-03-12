@@ -66,3 +66,12 @@ input[type="number"]::-webkit-outer-spin-button {
     z-index: 1;
   }
 }
+
+.table-header {
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #2563eb;
+  white-space: nowrap;
+}

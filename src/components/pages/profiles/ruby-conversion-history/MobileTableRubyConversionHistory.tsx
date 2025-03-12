@@ -1,103 +1,80 @@
 "use client";
-import { useState, useMemo } from "react";
-import Image from "next/image";
-import {
-  DEFAULT_PAGE_SIZE_MOBILE,
-  GET_STATIC_IMAGE_URL,
-} from "@/constants/commons";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
 import MainPagination from "@/components/commons/Pagination";
-import CopyButton from "@/components/commons/CopyButton";
+import { Skeleton } from "@/components/ui/Skeleton";
+import {
+  DEFAULT_PAGE_SIZE,
+  DEFAULT_PAGE_SIZE_MOBILE,
+} from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import MobileTableRubyConversionHistoryContent from "./MobileTableRubyConversionHistoryContent";
 
-interface TableMobileProps {
-  currentItems: {
-    transactionCode: string;
-    network: number;
-    numberWVPC: number;
-    numberRuby: number;
-    status: string;
-    time: string;
-  }[];
-  itemsPerPage?: number;
-}
-
-const MobileTableRubyConversionHistory = ({
-  currentItems,
-  itemsPerPage = DEFAULT_PAGE_SIZE_MOBILE,
-}: TableMobileProps) => {
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const totalItems = useMemo(() => currentItems.length, [currentItems]);
-
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentDisplayedItems = currentItems.slice(
-    indexOfFirstItem,
-    indexOfLastItem,
+const MobileTableRubyConversionHistory = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  // Local state
+  const [currPage, setCurrPage] = useState<number>(1);
+  // Redux
+  const depositRubyHistoryRows = useAppSelector(
+    (state) => state.profile.depositRubyHistory.rows,
+  );
+  const depositRubyHistoryTotal = useAppSelector(
+    (state) => state.profile.depositRubyHistory.total,
+  );
+  const depositRubyHistoryLoading = useAppSelector(
+    (state) => state.profile.depositRubyHistoryLoading,
   );
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+  const handleChangePage = (value: number) => {
+    setCurrPage(value);
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE_MOBILE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
   };
+
+  useEffect(() => {
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+    }
+  }, [searchParams]);
 
   return (
     <div>
       <div className="mt-4 flex h-full flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
-        {currentItems.length === 0 ? (
-          <div className="text-center text-red-600">Không có dữ liệu</div>
-        ) : (
-          <>
-            {currentDisplayedItems.map((item) => (
-              <div
-                key={item.transactionCode}
-                className="rounded-lg border bg-white p-4"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-garamond font-semibold text-[#0D49AA]">
-                    Mã giao dịch
-                  </span>
-                  <span className="text-gray-700">{item.time}</span>
-                </div>
-                <div className="mt-1 flex items-center justify-start">
-                  <span>{item.transactionCode} &ensp;</span>
-                  <CopyButton value={item.transactionCode} />
-                </div>
-                <div className="mt-4 flex items-center justify-between font-garamond font-semibold">
-                  <span className="text-[#0D49AA]">Số lượng WVPC</span>
-                  <span className="text-[#0D49AA]">
-                    Số lượng &nbsp;
-                    <Image
-                      src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
-                      alt="ruby"
-                      width={10}
-                      height={10}
-                      className="inline"
+        {!depositRubyHistoryLoading ? (
+          <div>
+            {depositRubyHistoryRows.length > 0 ? (
+              <div>
+                {depositRubyHistoryRows.map((item, index) => (
+                  <div key={item.id}>
+                    {index !== 0 && (
+                      <div className="mb-6 mt-4 flex justify-center">
+                        <hr className="m-0 h-px w-[90%] border-b border-solid border-gray-200" />
+                      </div>
+                    )}
+                    <MobileTableRubyConversionHistoryContent
+                      key={item.id}
+                      {...item}
                     />
-                    <i className="fas fa-gem text-pink-500"></i>
-                  </span>
-                </div>
-                <div className="mt-1 flex items-center justify-between">
-                  <span className="text-gray-700">{item.numberWVPC}</span>
-                  <span className="text-gray-700">{item.numberRuby}</span>
-                </div>
-                <div className="mt-4 flex items-center justify-end">
-                  <span className="font-garamond font-semibold text-[#0D49AA]">
-                    Trạng thái
-                  </span>
-                </div>
-                <div className="mt-1 flex items-center justify-end">
-                  <span className="text-gray-700">{item.status}</span>
-                </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </>
+            ) : (
+              <div className="text-center text-red-600">Không có dữ liệu</div>
+            )}
+          </div>
+        ) : (
+          <Skeleton className="h-20 w-full rounded-xl bg-slate-100" />
         )}
       </div>
       <div className="mt-4 flex items-center justify-center">
         <MainPagination
-          currentPage={currentPage}
-          total={totalItems}
-          pageSize={itemsPerPage}
-          handlePageChange={handlePageChange}
+          currentPage={currPage}
+          total={depositRubyHistoryTotal}
+          handlePageChange={handleChangePage}
         />
       </div>
     </div>

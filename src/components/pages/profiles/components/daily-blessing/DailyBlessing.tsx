@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useAccount } from "wagmi";
 
 import SmallTitleTextBox from "@/components/commons/SmallTitleTextBox";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
@@ -11,10 +12,8 @@ import { formatCommaAndDotForBalance } from "@/utils/format";
 import DailyBlessingButton from "./features/DailyBlessingButton";
 
 const DailyBlessing = () => {
+  const { address } = useAccount();
   const { setWalletConnectProps } = useBoundActions();
-  const walletAddress = useAppSelector(
-    (state) => state.profile.userData.walletAddress,
-  );
   const claimedAmount = useAppSelector((state) => {
     const data = state.profile.userData.claimedAmount;
     return formatCommaAndDotForBalance(data);
@@ -24,8 +23,7 @@ const DailyBlessing = () => {
   );
 
   const handleOpenConnectWalletModal = () => {
-    if (!walletAddress)
-      setWalletConnectProps({ isOpenModalConnectWallet: true });
+    if (!address) setWalletConnectProps({ isOpenModalConnectWallet: true });
   };
 
   return (
@@ -83,7 +81,7 @@ const DailyBlessing = () => {
             >
               Xem lịch sử nhận
             </Link>
-            {walletAddress && (
+            {address && (
               <p className="profile-text-color inline-flex text-center text-sm font-semibold text-white md:text-base lg:text-lg">
                 Số dư Ruby nhận được:&nbsp;
                 {claimedAmount}/{maxClaimableAmount}&nbsp;

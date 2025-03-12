@@ -98,3 +98,4 @@ export const DEFAULT_INIT_TABLE_RESPONSE = {
   total: 0,
   offset: 0,
 };
+export const DEFAULT_NETWORK = "bsc";
