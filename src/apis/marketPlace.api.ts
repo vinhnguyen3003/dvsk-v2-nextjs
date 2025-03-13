@@ -48,16 +48,19 @@ export const applyReferralCode = async ({
   userId,
   token,
   referrerCode,
+  signature,
 }: {
   userId: string;
   token: string;
   referrerCode: string;
+  signature: string;
 }) => {
   const { data } = await restConnector().post(
     "/user-referrals",
     {
       userId,
       referrerCode,
+      signature,
     },
     genCaptchaHeader(token),
   );

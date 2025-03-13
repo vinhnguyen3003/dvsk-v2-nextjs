@@ -13,7 +13,7 @@ import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 
 const HistoryOfBlessingInitData = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
-  const { address, isConnected } = useAccount();
+  const { address } = useAccount();
   const searchParams = useSearchParams();
   const fromDate = searchParams.get("from");
   const toDate = searchParams.get("to");
@@ -23,10 +23,6 @@ const HistoryOfBlessingInitData = () => {
 
   const handleFetchBlessingHistory = async () => {
     if (!address) {
-      toast({
-        description: ERROR_MESSAGE[ERROR_CODE.WALLET_NOT_FOUND],
-        status: "error",
-      });
       setProfileProps({
         blessingHistory: DEFAULT_INIT_TABLE_RESPONSE,
       });
@@ -67,10 +63,8 @@ const HistoryOfBlessingInitData = () => {
 
   useEffect(() => {
     if (!loaded) return;
-    if (isConnected) {
-      handleFetchBlessingHistory();
-    }
-  }, [isConnected, loaded, fromDate, toDate, offset]);
+    handleFetchBlessingHistory();
+  }, [loaded, fromDate, toDate, offset, address]);
 
   return null;
 };

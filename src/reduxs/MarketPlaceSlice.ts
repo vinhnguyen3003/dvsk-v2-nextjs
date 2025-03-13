@@ -9,7 +9,7 @@ const initialState: IMarketPlaceState = {
   selectedCurrency: MarketPlaceCurrency.Usdt,
   currencyInputValue: "",
   wvpcPriceRate: 0,
-  refCodeInp: "",
+  refCode: "",
   myReferralInfo: undefined,
   myReferralReward: 0,
   myWalletBalance: 0,
