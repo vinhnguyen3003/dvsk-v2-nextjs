@@ -15,8 +15,8 @@ const HomeDevelopmentTeamsItem = ({ item }: { item: IProps }) => {
         <Image
           alt={item.name}
           src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${item.image}`}
-          width={600}
-          height={404}
+          width={300}
+          height={227}
           className="h-full w-full rounded-2xl object-contain"
         />
       </div>
