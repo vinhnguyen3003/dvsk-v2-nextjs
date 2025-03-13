@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo } from "react";
+import { useAccount } from "wagmi";
 
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
@@ -9,13 +10,18 @@ import { LEVEL_UP_REQUIREMENTS_WITH_BENEFITS } from "@/constants/profile";
 import { formatCommaAndDotForBalance } from "@/utils/format";
 
 const LevelCommissionDisplay = () => {
+  const { address } = useAccount();
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
   const { rubyAmount, rubyReceived } = useAppSelector(
     (state) => state.profile.userData,
   );
 
-  const rubyAmountFormatted = formatCommaAndDotForBalance(rubyAmount);
-  const rubyReceivedFormatted = formatCommaAndDotForBalance(rubyReceived);
+  const rubyAmountFormatted = address
+    ? formatCommaAndDotForBalance(rubyAmount)
+    : "0";
+  const rubyReceivedFormatted = address
+    ? formatCommaAndDotForBalance(rubyReceived)
+    : "0";
 
   const levelData = LEVEL_UP_REQUIREMENTS_WITH_BENEFITS.find(
     (item) => item.level === currentLevel,

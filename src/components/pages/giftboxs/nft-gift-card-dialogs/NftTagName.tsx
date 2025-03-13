@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Star } from "lucide-react";
+
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { CURRENT_CHARACTER_LIST } from "@/constants/character";
@@ -36,9 +36,9 @@ const NftTagName = () => {
           />
           <div className="my-3 flex gap-2">
             {new Array(nftData?.level).fill("").map((_, index) => (
-              <Star
-                className="h-4 w-4 fill-[#E5BA54] text-[#E5BA54] xl:h-8 xl:w-8"
+              <i
                 key={index}
+                className="icon-star text-2xl text-[#E5BA54] lg:text-4xl"
               />
             ))}
           </div>

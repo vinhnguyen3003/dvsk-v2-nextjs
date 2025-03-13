@@ -8,13 +8,17 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import MobileTableHistoryOfBlessingContent from "./MobileTableHistoryOfBlessingContent";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 
 const MobileTableHistoryOfBlessing = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
+
   // Local state
   const [currPage, setCurrPage] = useState<number>(1);
+
+  // Redux selectors
   const blessingHistory = useAppSelector(
     (state) => state.profile.blessingHistory,
   );
@@ -23,29 +27,51 @@ const MobileTableHistoryOfBlessing = () => {
   );
   const { rows, total } = blessingHistory;
 
+  // Handle pagination
   const handleChangePage = (value: number) => {
     setCurrPage(value);
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
-    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: true });
   };
 
+  // Sync page with URL params
   useEffect(() => {
     const offset = searchParams.get("offset");
     if (offset) {
       setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
     }
-  }, [currPage, searchParams]);
+  }, [searchParams]);
+
+  // Render history items
+  const renderHistoryItems = () => {
+    if (blessingHistoryLoading) {
+      return <Skeleton className="h-20 w-full rounded-xl bg-slate-100" />;
+    }
+
+    if (rows.length === 0) {
+      return <NoResultsDisplay />;
+    }
+
+    return (
+      <div>
+        {rows.map((item, index) => (
+          <div key={item.id}>
+            {index !== 0 && (
+              <div className="mb-6 mt-4 flex justify-center">
+                <hr className="m-0 h-px w-[90%] border-b border-solid border-gray-200" />
+              </div>
+            )}
+            <MobileTableHistoryOfBlessingContent {...item} />
+          </div>
+        ))}
+      </div>
+    );
+  };
 
   return (
     <div>
-      <div className="my-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
-        {blessingHistoryLoading ? (
-          <Skeleton className="h-20 w-full rounded-xl bg-slate-100" />
-        ) : (
-          <div>
-            <MobileTableHistoryOfBlessingContent historyList={rows} />
-          </div>
-        )}
+      <div className="my-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white shadow-xl shadow-[#FDD23933]">
+        {renderHistoryItems()}
       </div>
 
       <MainPagination

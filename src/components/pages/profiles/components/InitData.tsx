@@ -113,19 +113,9 @@ const ProfileInitData = () => {
   }, [loaded]);
 
   useEffect(() => {
-    handleFetchSystemConfig();
-  }, [loaded]);
-
-  useEffect(() => {
-    if (!address) {
-      updateUserData({
-        rubyAmount: 0,
-      });
-      return;
-    }
-
     handleGetUserBalance();
   }, [loaded, triggerFetchUserBalance, address]);
+
   useEffect(() => {
     if (!address) return;
 

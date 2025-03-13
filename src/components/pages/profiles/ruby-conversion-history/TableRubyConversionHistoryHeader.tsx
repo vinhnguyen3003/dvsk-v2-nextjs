@@ -5,12 +5,18 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const TableRubyConversionHistoryHeader = () => {
   return (
-    <TableHeader className="bg-blue-100">
+    <TableHeader className="bg-[#E7EBEB]">
       <TableRow>
-        <TableHead className="table-header">Mã giao dịch</TableHead>
-        <TableHead className="table-header">Mạng BSC</TableHead>
-        <TableHead className="table-header">Số lượng WVPC</TableHead>
-        <TableHead className="table-header">
+        <TableHead className="table-header text-[20px] text-[#0D49AA]">
+          Mã giao dịch
+        </TableHead>
+        <TableHead className="table-header text-[20px] text-[#0D49AA]">
+          Mạng BSC
+        </TableHead>
+        <TableHead className="table-header text-[20px] text-[#0D49AA]">
+          Số lượng WVPC
+        </TableHead>
+        <TableHead className="table-header text-[20px] text-[#0D49AA]">
           <span className="inline-flex items-center gap-1">
             Số lượng&ensp;
             <Image
@@ -21,9 +27,15 @@ const TableRubyConversionHistoryHeader = () => {
             />
           </span>
         </TableHead>
-        <TableHead className="table-header">Trạng thái</TableHead>
-        <TableHead className="table-header">Thời gian</TableHead>
-        <TableHead className="table-header">Xem chi tiết</TableHead>
+        <TableHead className="table-header text-[20px] text-[#0D49AA]">
+          Trạng thái
+        </TableHead>
+        <TableHead className="table-header text-[20px] text-[#0D49AA]">
+          Thời gian
+        </TableHead>
+        <TableHead className="table-header text-[20px] text-[#0D49AA]">
+          Xem chi tiết
+        </TableHead>
       </TableRow>
     </TableHeader>
   );
