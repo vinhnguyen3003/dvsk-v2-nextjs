@@ -79,10 +79,7 @@ const ProfileInitData = () => {
   };
 
   useEffect(() => {
-    if (!address) {
-      updateUserData({
-        rubyAmount: 0,
-      });
+    if (!isConnected) {
       return;
     }
 
