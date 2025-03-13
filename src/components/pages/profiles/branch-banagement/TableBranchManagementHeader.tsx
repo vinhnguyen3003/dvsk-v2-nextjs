@@ -3,17 +3,11 @@ import { TableHeader, TableRow, TableHead } from "@/components/ui/Table";
 
 const TableBranchManagementHeader = () => {
   return (
-    <TableHeader className="bg-blue-100">
+    <TableHeader className="bg-[#E7EBEB]">
       <TableRow>
-        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
-          Tầng
-        </TableHead>
-        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
-          Hoa hồng
-        </TableHead>
-        <TableHead className="p-4 text-center text-lg font-bold text-blue-600">
-          ID Cấp dưới
-        </TableHead>
+        <TableHead className="table-header">Tầng</TableHead>
+        <TableHead className="table-header">Hoa hồng</TableHead>
+        <TableHead className="table-header">ID Cấp dưới</TableHead>
       </TableRow>
     </TableHeader>
   );
