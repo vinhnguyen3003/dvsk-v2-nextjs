@@ -134,7 +134,7 @@ const UserReferralPanel = () => {
             placeholder="Nhập mã giới thiệu"
             className="h-10 w-full rounded-[4px] border-none px-2 text-base outline-none focus-visible:ring-0 lg:text-lg"
             onChange={handleInputChange}
-            value={referrerCode ? referrerCode : referrerInput}
+            value={referrerCode || referrerInput}
             disabled={!!referrerCode}
           />
           {!referrerCode ? (

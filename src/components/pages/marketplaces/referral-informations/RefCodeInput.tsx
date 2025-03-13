@@ -121,7 +121,7 @@ const RefCodeInput = () => {
       <div className="relative flex h-10 overflow-hidden rounded border border-solid border-[#BF0D0D]">
         <Input
           className="h-full w-2/3 border-none text-[#000500] shadow-none outline-none focus-visible:ring-0 md:text-xl"
-          value={refCode ? refCode : referralCodeInput}
+          value={refCode || referralCodeInput}
           onChange={handleChangeInput}
           readOnly={refCode?.length > 0}
         />
