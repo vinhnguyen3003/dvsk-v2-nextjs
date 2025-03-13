@@ -1,8 +1,9 @@
 "use client";
-import { leftCouplet, rightCouplet } from "@/constants/coulpet";
-import { utmThuPhapThienAn } from "@/constants/fonts";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import { leftCouplet, rightCouplet } from "@/constants/coulpet";
+import { utmThuPhapThienAn } from "@/constants/fonts";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const Couplet: React.FC = () => {
   const [isVisible, setIsVisible] = useState<boolean>(false);
@@ -24,7 +25,6 @@ const Couplet: React.FC = () => {
     <>
       {isVisible && (
         <div className="pointer-events-none fixed inset-0 z-[-1]">
-          {/* Vế trái */}
           <div className="fixed bottom-0 left-0 h-screen w-[calc(50%-960px)]">
             <Image
               src="/assets/caudoi-removebg-preview.png"
@@ -49,7 +49,7 @@ const Couplet: React.FC = () => {
 
           <div className="fixed bottom-0 left-[calc(50%+960px)] h-screen w-[calc(50%-960px)]">
             <Image
-              src="/assets/caudoi-removebg-preview.png"
+              src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
               alt="Couplet Right"
               width={0}
               height={0}
