@@ -5,7 +5,7 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const TableRubyConversionHistoryHeader = () => {
   return (
-    <TableHeader className="bg-blue-100">
+    <TableHeader className="bg-[#E7EBEB]">
       <TableRow>
         <TableHead className="table-header">Mã giao dịch</TableHead>
         <TableHead className="table-header">Mạng BSC</TableHead>
