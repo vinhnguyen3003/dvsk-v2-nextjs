@@ -13,7 +13,9 @@ const ProfileInfo = () => {
   const rubyAmount = useAppSelector(
     (state) => state.profile.userData.rubyAmount,
   );
-  const rubyAmountFormatted = formatCommaAndDotForBalance(rubyAmount);
+  const rubyAmountFormatted = address
+    ? formatCommaAndDotForBalance(rubyAmount)
+    : "0";
   const walletAddressFormatted = formatTrxId(address as string);
 
   return (

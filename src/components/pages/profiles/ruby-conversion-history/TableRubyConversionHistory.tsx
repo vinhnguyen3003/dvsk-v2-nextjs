@@ -11,6 +11,7 @@ import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import TableRubyConversionHistoryContent from "./TableRubyConversionHistoryContent";
 import TableRubyConversionHistoryHeader from "./TableRubyConversionHistoryHeader";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 
 const TableRubyConversionHistory = () => {
   const router = useRouter();
@@ -32,7 +33,7 @@ const TableRubyConversionHistory = () => {
   const handleChangePage = (value: number) => {
     setCurrPage(value);
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
-    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: true });
   };
 
   useEffect(() => {
@@ -48,7 +49,7 @@ const TableRubyConversionHistory = () => {
         <TableRubyConversionHistoryHeader />
         <TableBody>
           {depositRubyHistoryLoading ? (
-            <TableRowSkeleton className="h-20" />
+            <TableRowSkeleton className="h-40" />
           ) : (
             <>
               {depositRubyHistoryRows?.length ? (
@@ -56,7 +57,9 @@ const TableRubyConversionHistory = () => {
                   <TableRubyConversionHistoryContent key={item?.id} {...item} />
                 ))
               ) : (
-                <TableRowEmpty />
+                <TableRowEmpty cellClassName="p-0">
+                  <NoResultsDisplay />
+                </TableRowEmpty>
               )}
             </>
           )}
