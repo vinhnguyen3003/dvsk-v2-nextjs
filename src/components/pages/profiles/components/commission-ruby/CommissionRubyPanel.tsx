@@ -39,7 +39,7 @@ const CommissionRubyPanel = () => {
       )}
     >
       <SmallTitleTextBox>
-        <h3 className="profile-text-color z-10 text-sm font-bold uppercase sm:text-lg md:text-xl lg:text-[32px]">
+        <h3 className="profile-text-color z-10 text-sm font-bold uppercase sm:text-lg md:text-xl md:leading-10 lg:text-[32px]">
           Hoa hồng Ruby
         </h3>
       </SmallTitleTextBox>
