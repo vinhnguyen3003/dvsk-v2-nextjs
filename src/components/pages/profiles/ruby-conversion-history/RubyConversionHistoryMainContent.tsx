@@ -15,7 +15,7 @@ const RubyConversionHistoryMainContent = () => {
   );
 
   return (
-    <div className="relative z-10 px-4 py-[100px] md:px-6">
+    <div className="relative z-10 min-h-[120vh] px-4 py-[80px] xl:px-6">
       <BackToBtn path="/profile" />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ QUY ĐỔI RUBY</TitleTag>
