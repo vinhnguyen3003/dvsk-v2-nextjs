@@ -7,19 +7,19 @@ const TableRewardHistoryHeader = () => {
   return (
     <TableHeader className="bg-[#E7EBEB]">
       <TableRow>
-        <TableHead className="p-2 text-center text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
+        <TableHead className="p-2 text-center text-[20px] text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
           ID
         </TableHead>
-        <TableHead className="p-2 text-center text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
+        <TableHead className="p-2 text-center text-[20px] text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
           Tầng
         </TableHead>
-        <TableHead className="p-2 text-center text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
+        <TableHead className="p-2 text-center text-[20px] text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
           Hoa hồng
         </TableHead>
-        <TableHead className="p-2 text-center text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
+        <TableHead className="p-2 text-center text-[20px] text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
           Mã giao dịch
         </TableHead>
-        <TableHead className="p-2 text-center text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
+        <TableHead className="p-2 text-center text-[20px] text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg">
           <span className="inline-flex items-center gap-1">
             Số lượng
             <Image
