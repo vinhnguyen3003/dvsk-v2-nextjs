@@ -1,45 +1,11 @@
 "use client";
+import { leftCouplet, rightCouplet } from "@/constants/coulpet";
 import { utmThuPhapThienAn } from "@/constants/fonts";
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
-import { TableCell } from "../ui/Table";
+import React, { useEffect, useState } from "react";
 
 const Couplet: React.FC = () => {
   const [isVisible, setIsVisible] = useState<boolean>(false);
-
-  // Dữ liệu cho hai vế của câu đối
-  const leftCouplet = [
-    "Nam",
-    "quốc",
-    "sơn",
-    "hà",
-    "Nam",
-    "đế",
-    "cư",
-    "Tiệt",
-    "nhiên",
-    "định",
-    "phận",
-    "tại",
-    "thiên",
-    "thư",
-  ];
-  const rightCouplet = [
-    "Như",
-    "hà",
-    "nghịch",
-    "lỗ",
-    "lai",
-    "xâm",
-    "phạm",
-    "Nhữ",
-    "đẳng",
-    "hành",
-    "khan",
-    "thủ",
-    "bại",
-    "hư",
-  ];
 
   useEffect(() => {
     const checkScreenSize = () => {
@@ -81,7 +47,6 @@ const Couplet: React.FC = () => {
             </div>
           </div>
 
-          {/* Vế phải */}
           <div className="fixed bottom-0 left-[calc(50%+960px)] h-screen w-[calc(50%-960px)]">
             <Image
               src="/assets/caudoi-removebg-preview.png"
@@ -95,10 +60,10 @@ const Couplet: React.FC = () => {
             >
               <span>
                 {rightCouplet.map((word, index) => (
-                  <TableCell key={index}>
+                  <React.Fragment key={index}>
                     {word}
                     <br />
-                  </TableCell>
+                  </React.Fragment>
                 ))}
               </span>
             </div>
