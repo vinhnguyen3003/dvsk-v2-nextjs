@@ -11,9 +11,14 @@ import NftCharacter from "./NftCharacter";
 import AddNftBtn from "./AddNftBtn";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useAppSelector } from "@/hooks/store";
+import { CURRENT_CHARACTER_LIST } from "@/constants/character";
 
 const NftGiftCardDialog = () => {
   const { setGiftboxProps } = useBoundActions();
+  const nftDialogData = useAppSelector((state) => state.giftbox.nftDialogData);
+  const nftData = CURRENT_CHARACTER_LIST.find(
+    (character) => Number(character.id) === nftDialogData?.giftboxData.tokenId,
+  );
 
   const isShowNftDialog = useAppSelector(
     (state) => state.giftbox.isShowNftDialog,
@@ -26,7 +31,7 @@ const NftGiftCardDialog = () => {
   };
 
   return (
-    <Dialog open={isShowNftDialog} onOpenChange={handleOpenChange}>
+    <Dialog open={isShowNftDialog && !!nftData} onOpenChange={handleOpenChange}>
       <DialogTitle />
       <DialogContent
         showCloseButton={false}
