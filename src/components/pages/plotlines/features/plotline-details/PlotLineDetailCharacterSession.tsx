@@ -8,7 +8,7 @@ import { useRef } from "react";
 import TitleTag from "@/components/commons/TitleTag";
 import { PLOT_LINE_LIST } from "@/constants/plotline";
 import PlotLineDetailCharacterCard from "./PlotLineDetailCharacterCard";
-import { PHASE_2_CHARACTER_LIST } from "@/constants/character";
+import { CURRENT_CHARACTER_LIST } from "@/constants/character";
 
 const PlotLineDetailCharacterSession = () => {
   const params = useParams();
@@ -22,7 +22,7 @@ const PlotLineDetailCharacterSession = () => {
   if (!plotLineItem) return null;
   const { name } = plotLineItem;
 
-  const listCharacter = PHASE_2_CHARACTER_LIST.filter(
+  const listCharacter = CURRENT_CHARACTER_LIST.filter(
     (character) => character.castle?.name === params.id,
   );
 

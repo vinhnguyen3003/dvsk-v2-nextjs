@@ -4,13 +4,13 @@ import { useMediaQuery } from "react-responsive";
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 import { useAppSelector } from "@/hooks/store";
-import { PHASE_2_CHARACTER_LIST } from "@/constants/character";
+import { CURRENT_CHARACTER_LIST } from "@/constants/character";
 import { cn } from "@/utils";
 
 const NftGiftCardBackground = () => {
   const [mounted] = useCheckHydrationMismatch();
   const nftDialogData = useAppSelector((state) => state.giftbox.nftDialogData);
-  const nftData = PHASE_2_CHARACTER_LIST.find(
+  const nftData = CURRENT_CHARACTER_LIST.find(
     (character) => Number(character.id) === nftDialogData?.giftboxData.tokenId,
   );
 
