@@ -5,11 +5,11 @@ import Image from "next/image";
 
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
-import { PHASE_2_CHARACTER_LIST } from "@/constants/character";
+import { CURRENT_CHARACTER_LIST } from "@/constants/character";
 
 const NftTagName = () => {
   const nftDialogData = useAppSelector((state) => state.giftbox.nftDialogData);
-  const nftData = PHASE_2_CHARACTER_LIST.find(
+  const nftData = CURRENT_CHARACTER_LIST.find(
     (character) => Number(character.id) === nftDialogData?.giftboxData.tokenId,
   );
 
