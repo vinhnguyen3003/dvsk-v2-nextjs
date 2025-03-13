@@ -11,17 +11,17 @@ interface IProps {
 const HomeDevelopmentTeamsItem = ({ item }: { item: IProps }) => {
   return (
     <div className="rounded-2xl bg-whiteBase p-2 text-base font-medium text-black md:p-6 md:text-2xl">
-      <div className="mb-3 h-[121px] w-full rounded-2xl md:mb-8 md:h-[200px] md:w-full">
+      <div className="mb-3 h-auto w-full rounded-2xl md:mb-8 md:h-[200px] md:w-full">
         <Image
           alt={item.name}
           src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${item.image}`}
           width={300}
-          height={224}
+          height={227}
           className="h-full w-full rounded-2xl object-contain"
         />
       </div>
-      <p className="mb-2 md:mb-4">{item.name}</p>
-      <p>{item.role}</p>
+      <p className="text-center">{item.name}</p>
+      <p className="text-center">{item.role}</p>
     </div>
   );
 };
