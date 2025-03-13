@@ -9,7 +9,11 @@ import { applyReferralCode, getMyReferralInfo } from "@/apis/marketPlace.api";
 import CopyButton from "@/components/commons/CopyButton";
 import { Input } from "@/components/ui/Input";
 import { isProduction } from "@/constants/commons";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import {
+  ERROR_CODE,
+  ERROR_MESSAGE,
+  WEB3_ERROR_PATTERN,
+} from "@/constants/message";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
@@ -85,12 +89,22 @@ const RefCodeInput = () => {
             ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
-    } catch (error) {
+      /* eslint-disable */
+    } catch (error: any) {
       if (!isProduction) console.log(error);
-      toast({
-        status: "error",
-        description: "Nhập mã giới thiệu thất bại",
-      });
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          status: "error",
+          description: "Nhập mã giới thiệu thất bại",
+        });
+      }
     }
     setIsApplyLoading(false);
   };
@@ -107,7 +121,7 @@ const RefCodeInput = () => {
       <div className="relative flex h-10 overflow-hidden rounded border border-solid border-[#BF0D0D]">
         <Input
           className="h-full w-2/3 border-none text-[#000500] shadow-none outline-none focus-visible:ring-0 md:text-xl"
-          value={refCode ? refCode : referralCodeInput}
+          value={refCode || referralCodeInput}
           onChange={handleChangeInput}
           readOnly={refCode?.length > 0}
         />
