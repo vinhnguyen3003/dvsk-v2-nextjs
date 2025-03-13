@@ -36,9 +36,9 @@ const HistoryOfBlessingInitData = () => {
 
     try {
       setProfileProps({ blessingHistoryLoading: true });
-      const captchaToken = executeRecaptcha("get_daily_blessing_history");
+      const captchaToken = await executeRecaptcha("get_daily_blessing_history");
       const { data } = await getDailyBlessingHistory({
-        captchaToken: String(captchaToken),
+        captchaToken,
         fromDate: fromDate ? fromDate : undefined,
         toDate: toDate ? toDate : undefined,
         offset: offset ? Number(offset) : undefined,
