@@ -17,7 +17,7 @@ const HomePartnersItem = ({ item }: { item: IProps }) => {
           src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${item.image}`}
           width={300}
           height={224}
-          className="rounded-t-2xl object-contain md:h-[120px] md:w-[173px]"
+          className="h-full w-full rounded-t-2xl object-contain py-4 md:h-[120px] md:w-[173px] md:py-0"
         />
       </div>
       <div className="p-2 md:p-6">
