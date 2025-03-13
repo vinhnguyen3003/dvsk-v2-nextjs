@@ -5,7 +5,7 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const DownloadGameMobileGroupButton = () => {
   return (
-    <div className="mx-auto mt-14 w-[260px]">
+    <div className="mx-auto w-[260px]">
       <div className="flex items-center gap-4">
         <PatternButton className="h-fit flex-1 gap-2">
           <Image
