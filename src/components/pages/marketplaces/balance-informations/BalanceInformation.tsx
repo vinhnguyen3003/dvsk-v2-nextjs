@@ -9,6 +9,10 @@ import BalanceDisplay from "./BalanceDisplay";
 
 const BalanceInformation = () => {
   const { address } = useAccount();
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const selectedCurrency = useAppSelector(
     (state) => state.marketPlace.selectedCurrency,
@@ -22,7 +26,7 @@ const BalanceInformation = () => {
         </span>
         <CurrencyToggle />
       </div>
-      {address && <BalanceDisplay />}
+      {address && isConnectedWallet && <BalanceDisplay />}
     </div>
   );
 };

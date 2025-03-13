@@ -5,9 +5,14 @@ import Image from "next/image";
 import { useAccount } from "wagmi";
 import WalletAddressDisplay from "./WalletAddressDisplay";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
 
 const WalletInformation = () => {
   const { address } = useAccount();
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   return (
     <div className="flex flex-1 flex-col justify-between gap-6 rounded-lg border border-solid border-[#A2AFB1] bg-[#F4F4ED] p-4 md:gap-8">
@@ -23,7 +28,7 @@ const WalletInformation = () => {
           className="h-6 w-6"
         />
       </div>
-      {address && <WalletAddressDisplay />}
+      {address && isConnectedWallet && <WalletAddressDisplay />}
     </div>
   );
 };

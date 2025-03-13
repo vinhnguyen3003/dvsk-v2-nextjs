@@ -59,3 +59,7 @@ export const genApplyReferralSign = ({
 export const genDailyClaimSign = ({ userAddress }: { userAddress: string }) => {
   return `I want to claim daily reward for my address at ${userAddress.toLowerCase()} on ${getDateTimeFormat()}`;
 };
+
+export const genConnectionRequestSign = (userAddress: string) => {
+  return `I want to authorize request for my wallet address at ${userAddress.toLowerCase()}`;
+};

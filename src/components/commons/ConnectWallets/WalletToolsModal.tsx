@@ -1,4 +1,5 @@
 "use client";
+
 import Image from "next/image";
 import { useAccount, useDisconnect } from "wagmi";
 import { Wallet } from "lucide-react";
@@ -11,6 +12,7 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { formatTrxId } from "@/utils/format";
 import { toast } from "@/hooks/useToast";
 import { useHandleCopy } from "@/hooks/useHandleCopy";
+import { removeAuthCookies } from "@/utils/auth";
 
 const WalletToolsModal = () => {
   const { setWalletConnectProps } = useBoundActions();
@@ -23,6 +25,12 @@ const WalletToolsModal = () => {
   const handleDisconnect = async () => {
     try {
       disconnect();
+      removeAuthCookies();
+      setWalletConnectProps({
+        userSignature: "",
+        userWallet: "",
+      });
+
       toast({
         description: "Ngắt kết nối ví thành công!",
         status: "success",
