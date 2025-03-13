@@ -33,8 +33,10 @@ const TableRewardHistoryBody = ({
             </div>
           </TableCell>
           <TableCell className="p-4 text-lg">
-            <span>{item.TransactionCode} &ensp;</span>
-            <CopyButton value={item.TransactionCode} />
+            <span className="flex flex-row">
+              {item.TransactionCode} &ensp;
+              <CopyButton value={item.TransactionCode} />
+            </span>
           </TableCell>
           <TableCell className="p-4 text-lg">{item.amount}</TableCell>
           <TableCell className="p-4 text-lg">{item.type}</TableCell>
