@@ -4,23 +4,53 @@ import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect } from "react";
 import { useAccount } from "wagmi";
 
-import { getClaimSummary, getUserRubyBalance } from "@/apis/profile.api";
+import {
+  getClaimSummary,
+  getSystemConfig,
+  getUserRubyBalance,
+} from "@/apis/profile.api";
 import { isProduction } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 
 const ProfileInitData = () => {
   const { address, isConnected } = useAccount();
   const { loaded, executeRecaptcha } = useReCaptcha();
   // Redux
-  const { updateUserData } = useBoundActions();
+  const { updateUserData, setProfileProps } = useBoundActions();
   const triggerFetchUserBalance = useAppSelector(
     (state) => state.profile.triggerFetchUserBalance,
   );
   const triggerFetchClaimSummary = useAppSelector(
     (state) => state.profile.triggerFetchClaimSummary,
   );
+
+  const handleFetchSystemConfig = async () => {
+    if (!loaded) return;
+
+    try {
+      const captchaToken = await executeRecaptcha("get_system_config");
+      const { data } = await getSystemConfig({
+        captchaToken: captchaToken,
+      });
+      if (data?.success) {
+        setProfileProps({
+          systemConfig: data?.data,
+        });
+      } else {
+        toast({
+          description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
+          status: "error",
+        });
+      }
+    } catch (error) {
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
+  };
 
   const handleGetUserBalance = async () => {
     if (!loaded) return;
@@ -77,6 +107,10 @@ const ProfileInitData = () => {
       }
     }
   };
+
+  useEffect(() => {
+    handleFetchSystemConfig();
+  }, [loaded]);
 
   useEffect(() => {
     if (!isConnected) {

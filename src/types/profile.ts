@@ -18,6 +18,15 @@ export enum BLOCKCHAIN_NETWORK {
   VNC = "vnc",
 }
 
+export enum SYSTEM_CONFIG {
+  DEPOSIT = "deposit",
+}
+
+export interface DepositConfig {
+  depositEnabled: boolean;
+  wvpc2rubyRate: number;
+}
+
 export interface IProfileState {
   listNftOwn: Array<IProfileNftCard>;
   currentIndexChar: number;
@@ -43,6 +52,7 @@ export interface IProfileState {
   swapRubyLoading: boolean;
   depositRubyHistory: IDefaultTableResponse<IDepositRubyHistoryResponse>;
   depositRubyHistoryLoading: boolean;
+  systemConfig: Array<ISystemConfig>;
 }
 
 export interface IProfileStateForData {
@@ -70,6 +80,7 @@ export interface IProfileStateForData {
   swapRubyLoading?: boolean;
   depositRubyHistory?: IDefaultTableResponse<IDepositRubyHistoryResponse>;
   depositRubyHistoryLoading?: boolean;
+  systemConfig?: Array<ISystemConfig>;
 }
 
 export interface IProfileNftCard {
@@ -125,4 +136,11 @@ export interface IDepositRubyHistoryResponse {
   metadata: {
     exchangeRate: number;
   };
+}
+
+export interface ISystemConfig {
+  createdAt: string;
+  updatedAt: string;
+  name: SYSTEM_CONFIG;
+  metadata: DepositConfig;
 }
