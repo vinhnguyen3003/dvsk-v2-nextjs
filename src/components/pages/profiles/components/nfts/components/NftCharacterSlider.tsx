@@ -25,11 +25,13 @@ import { cn, convertVIEtaENG } from "@/utils";
 import nftAbi from "@/wagmi/abis/nftAbi.json";
 import { config } from "@/wagmi/config";
 import NftCharacterCard from "./NftCharacterCard";
+import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 
 export const ADDRESS_TOKEN = process.env
   .NEXT_PUBLIC_NFT_ADDRESS as `0x${string}`;
 
 const NftCharacterSlider = () => {
+  const [mounted] = useCheckHydrationMismatch();
   const { setProfileProps } = useBoundActions();
   const [originNftList, setOriginNftList] = useState<IProfileNftCard[]>([]);
   const listNftOwn = useAppSelector((state) => state.profile.listNftOwn);
@@ -195,6 +197,8 @@ const NftCharacterSlider = () => {
       });
     }
   }, [isSmallDesktop, api]);
+
+  if (!mounted) return null;
 
   return (
     <div className="relative w-full">

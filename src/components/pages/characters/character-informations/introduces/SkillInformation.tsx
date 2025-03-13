@@ -4,8 +4,10 @@ import { useMediaQuery } from "react-responsive";
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import { ISkillItem } from "@/types/character";
 import { cn } from "@/utils";
+import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 
 const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
+  const [mounted] = useCheckHydrationMismatch();
   const isSmallTablet = useMediaQuery({
     query: `(min-width: ${MEDIA_QUERY.TABLET}px)`,
   });
@@ -15,6 +17,8 @@ const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
     if (!isSmallTablet) return;
     setSelectedSkill(value);
   };
+
+  if (!mounted) return;
 
   return (
     <>
