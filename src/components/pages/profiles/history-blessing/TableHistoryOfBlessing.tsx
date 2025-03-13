@@ -50,7 +50,7 @@ const TableHistoryOfBlessing = () => {
               <TableRowSkeleton className="h-20" />
             ) : (
               <>
-                {rows?.length > 0 ? (
+                {rows?.length ? (
                   rows.map((item) => (
                     <TableHistoryOfBlessingContent key={item?.id} {...item} />
                   ))
