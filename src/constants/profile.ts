@@ -1,7 +1,6 @@
 import { STATUS_CODE } from "./message";
 
 export const WVPC_EXCHANGE_RATE = 1;
-export const RUBY_EXCHANGE_RATE = 4;
 
 export const LEVEL_UP_REQUIREMENTS_WITH_BENEFITS = [
   {
