@@ -96,13 +96,13 @@ const Store = () => {
 
   return (
     <div className="relative px-4 py-10 md:px-6 md:py-24">
-      <div className="flex justify-center">
+      <div className="mb-16 flex justify-center">
         <TitleTag>
           <span className="uppercase">Cửa hàng</span>
         </TitleTag>
       </div>
       {address && isConnectedWallet ? (
-        <div className="z-0 mt-6 flex h-full w-full flex-col gap-4 lg:container lg:mt-16 lg:gap-6">
+        <div className="z-0 flex h-full w-full flex-col gap-4 lg:container lg:gap-6">
           <Link
             href="/store/history"
             className="ml-auto text-base font-bold text-[#6B0E01] underline underline-offset-2 hover:opacity-80 lg:text-2xl"
