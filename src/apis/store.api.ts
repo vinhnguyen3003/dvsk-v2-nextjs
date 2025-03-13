@@ -78,3 +78,24 @@ export const getBuyPackagesHistory = async ({
 
   return data;
 };
+
+export const buyChest = async ({
+  captchaToken,
+  userAddress,
+  signature,
+}: {
+  captchaToken: string;
+  userAddress: string;
+  signature: string;
+}) => {
+  const { data } = await restConnector().post(
+    "/itemboxes/buy",
+    {
+      userAddress,
+      signature,
+    },
+    genCaptchaHeader(captchaToken),
+  );
+
+  return data;
+};

@@ -3,49 +3,22 @@
 import React, { useMemo } from "react";
 import { Loader2 } from "lucide-react";
 import { useAccount } from "wagmi";
-import Link from "next/link";
 import TitleTag from "@/components/commons/TitleTag";
 import StoreItemList from "./store-item-lists/StoreItemList";
 import { IStoreCardItem, PackageName } from "@/types/store";
 import { useAppSelector } from "@/hooks/store";
 import FeatureUnclockBox from "@/components/commons/FeatureUnclockBox";
+import StoreStatistic from "./features/StoreStatistic";
 
 const chestData = [
   {
     isChestCard: true,
     name: "chest",
-    label: "Rương 1",
-    price: 100,
+    label: "Rương vật phẩm",
+    price: 200,
     description:
       "Mở rương để nhận phần thưởng ngẫu nhiên, bao gồm ruby, VPC và NFTs",
     image: "chest-1.png",
-  },
-  {
-    isChestCard: true,
-    name: "chest",
-    label: "Rương 2",
-    price: 100,
-    description:
-      "Mở rương để nhận phần thưởng ngẫu nhiên, bao gồm ruby, VPC và NFTs",
-    image: "chest-2.png",
-  },
-  {
-    isChestCard: true,
-    name: "chest",
-    label: "Rương 3",
-    price: 100,
-    description:
-      "Mở rương để nhận phần thưởng ngẫu nhiên, bao gồm ruby, VPC và NFTs",
-    image: "chest-3.png",
-  },
-  {
-    isChestCard: true,
-    name: "chest",
-    label: "Rương 4",
-    price: 100,
-    description:
-      "Mở rương để nhận phần thưởng ngẫu nhiên, bao gồm ruby, VPC và NFTs",
-    image: "chest-4.png",
   },
 ] as Array<IStoreCardItem>;
 
@@ -102,13 +75,8 @@ const Store = () => {
         </TitleTag>
       </div>
       {address && isConnectedWallet ? (
-        <div className="z-0 flex h-full w-full flex-col gap-4 lg:container lg:gap-6">
-          <Link
-            href="/store/history"
-            className="ml-auto text-base font-bold text-[#6B0E01] underline underline-offset-2 hover:opacity-80 lg:text-2xl"
-          >
-            Xem lịch sử mua
-          </Link>
+        <div className="z-0 mt-6 flex h-full w-full flex-col gap-4 lg:container lg:mt-16 lg:gap-8">
+          <StoreStatistic />
           {fetchPackageListLoading ? (
             <div className="flex h-[100px] w-full items-center justify-center">
               <Loader2
@@ -117,9 +85,10 @@ const Store = () => {
               />
             </div>
           ) : (
-            <StoreItemList data={packageData} />
+            <StoreItemList
+              data={packageData.length ? [...packageData, ...chestData] : []}
+            />
           )}
-          <StoreItemList data={chestData} />
         </div>
       ) : (
         <FeatureUnclockBox title="Liên kết ví để mở khóa cửa hàng" />

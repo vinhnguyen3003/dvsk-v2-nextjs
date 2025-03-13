@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useAccount } from "wagmi";
 import { GET_STATIC_IMAGE_URL, isProduction } from "@/constants/commons";
-import { cn } from "@/utils";
+import { cn, generateUUID } from "@/utils";
 import {
   AcceptCurrency,
   IStoreCardItem,
@@ -11,12 +11,16 @@ import {
   PackageType,
 } from "@/types/store";
 import { Button } from "@/components/ui/Button";
-import { buyPackage } from "@/apis/store.api";
+import { buyChest, buyPackage } from "@/apis/store.api";
 import { toast } from "@/hooks/useToast";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import {
+  ERROR_CODE,
+  ERROR_MESSAGE,
+  WEB3_ERROR_PATTERN,
+} from "@/constants/message";
 import { signMessage } from "@wagmi/core";
 import { config } from "@/wagmi/config";
-import { genBuyPackageSign } from "@/utils/signature";
+import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
 import { useBoundActions } from "@/hooks/useBoundActions";
 
 const StoreItem = ({
@@ -32,7 +36,7 @@ const StoreItem = ({
 }: IStoreCardItem) => {
   const { address } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
-  const { setWalletConnectProps } = useBoundActions();
+  const { setWalletConnectProps, setProfileProps } = useBoundActions();
   const [loading, setLoading] = useState(false);
 
   const handleBuyPackage = async () => {
@@ -62,8 +66,11 @@ const StoreItem = ({
       });
       if (data?.success) {
         toast({
-          description: "Mua vật phẩm thành công",
+          description: "Mua thẻ vật phẩm thành công",
           status: "success",
+        });
+        setProfileProps({
+          triggerFetchUserBalance: generateUUID(),
         });
       } else {
         toast({
@@ -71,16 +78,91 @@ const StoreItem = ({
           description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
         });
       }
-    } catch (error) {
-      toast({
-        description: `${ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
-        status: "error",
-      });
+      /* eslint-disable */
+    } catch (error: any) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          description: `${ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          status: "error",
+        });
+      }
       if (!isProduction) {
         console.error(error);
       }
     }
     setLoading(false);
+  };
+
+  const handleBuyChest = async () => {
+    if (!address) {
+      setWalletConnectProps({ isOpenModalConnectWallet: true });
+      return;
+    }
+    setLoading(true);
+    try {
+      const signature = await signMessage(config, {
+        account: address,
+        message: genBuyChestSign({
+          userAddress: address as string,
+        }),
+      });
+
+      const token = await executeRecaptcha("buy_chest");
+
+      const data = await buyChest({
+        captchaToken: token,
+        signature,
+        userAddress: address,
+      });
+      if (data?.success) {
+        toast({
+          description: "Mua rương vật phẩm thành công",
+          status: "success",
+        });
+        setProfileProps({
+          triggerFetchUserBalance: generateUUID(),
+        });
+      } else {
+        toast({
+          status: "error",
+          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+        });
+      }
+      /* eslint-disable */
+    } catch (error: any) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          description: `${ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          status: "error",
+        });
+      }
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
+    setLoading(false);
+  };
+
+  const handleClickButton = () => {
+    if (isChestCard) {
+      handleBuyChest();
+    } else if (name === PackageName.MilitaryCard) {
+      handleBuyPackage();
+    }
   };
 
   return (
@@ -145,8 +227,8 @@ const StoreItem = ({
 
           <Button
             loading={loading}
-            onClick={handleBuyPackage}
-            disabled={isTraderCard || isChestCard}
+            onClick={handleClickButton}
+            disabled={isTraderCard || loading}
             className="relative h-10 w-full rounded-lg border border-solid border-[#E5BA54] bg-[#6B0E01] px-6 font-bold text-whiteBase shadow-[0_0_10px_0_#FDCB5A66] hover:opacity-80 md:h-[48px] md:w-fit lg:px-12"
           >
             <div className="absolute h-full w-full overflow-hidden shadow-[0_0_10px_0_#FDCB5A]">
