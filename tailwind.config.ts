@@ -17,7 +17,7 @@ export default {
     },
     extend: {
       fontSize: {
-        responsive: "calc(1rem + 1vw)",
+        responsive: "calc(10px + 1vw)",
       },
       lineHeight: {
         responsive: "calc(1rem + 2vw)",

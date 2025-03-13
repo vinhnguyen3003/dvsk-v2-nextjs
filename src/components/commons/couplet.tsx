@@ -27,14 +27,14 @@ const Couplet: React.FC = () => {
         <div className="pointer-events-none fixed inset-0 z-[-1]">
           <div className="fixed bottom-0 left-0 h-screen w-[calc(50%-960px)]">
             <Image
-              src="/assets/caudoi-removebg-preview.png"
+              src={`${GET_STATIC_IMAGE_URL}/assets/images/couplet.png`}
               alt="Couplet Left"
               width={0}
               height={0}
               className="h-screen w-full object-fill object-bottom"
             />
             <div
-              className={`${utmThuPhapThienAn.className} absolute inset-0 my-20 flex flex-col items-center justify-between text-responsive font-bold leading-responsive text-[#F6DFA9]`}
+              className={`${utmThuPhapThienAn.className} absolute inset-0 my-24 flex flex-col items-center justify-between text-[24px] leading-responsive text-[#F6DFA9]`}
             >
               {leftCouplet.map((word, index) => (
                 <React.Fragment key={index}>
@@ -49,14 +49,14 @@ const Couplet: React.FC = () => {
 
           <div className="fixed bottom-0 left-[calc(50%+960px)] h-screen w-[calc(50%-960px)]">
             <Image
-              src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
+              src={`${GET_STATIC_IMAGE_URL}/assets/images/couplet.png`}
               alt="Couplet Right"
               width={0}
               height={0}
               className="h-screen w-full object-fill object-bottom"
             />
             <div
-              className={`${utmThuPhapThienAn.className} absolute inset-0 my-20 flex flex-col items-center justify-between text-responsive font-bold leading-responsive text-[#F6DFA9]`}
+              className={`${utmThuPhapThienAn.className} absolute inset-0 my-24 flex flex-col items-center justify-between text-[24px] leading-responsive text-[#F6DFA9]`}
             >
               {rightCouplet.map((word, index) => (
                 <React.Fragment key={index}>
