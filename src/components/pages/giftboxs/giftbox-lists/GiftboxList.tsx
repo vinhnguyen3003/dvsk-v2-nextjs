@@ -10,8 +10,10 @@ import { cn } from "@/utils";
 import { toast } from "@/hooks/useToast";
 import { useMediaQuery } from "react-responsive";
 import ConnectWalletBtn from "../features/ConnectWalletBtn";
+import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 
 const GiftboxList = ({ isUsingForMobile }: { isUsingForMobile?: boolean }) => {
+  const [mounted] = useCheckHydrationMismatch();
   const isTablet = useMediaQuery({
     query: `(min-width: ${MEDIA_QUERY.TABLET}px)`,
   });
@@ -93,7 +95,11 @@ const GiftboxList = ({ isUsingForMobile }: { isUsingForMobile?: boolean }) => {
     }
   }, [giftboxData]);
 
-  if ((isUsingForMobile && isTablet) || (!isUsingForMobile && !isTablet))
+  if (
+    (isUsingForMobile && isTablet) ||
+    (!isUsingForMobile && !isTablet) ||
+    !mounted
+  )
     return null;
 
   return (

@@ -8,9 +8,11 @@ import { useAppSelector } from "@/hooks/store";
 import { MEDIA_QUERY } from "@/constants/commons";
 import MobileReferralHistoryItem from "./MobileReferralHistoryItem";
 import { Button } from "@/components/ui/Button";
+import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 
 const ReferralHistoryTableContent = () => {
   const { push } = useRouter();
+  const [mounted] = useCheckHydrationMismatch();
   const isMobile = useMediaQuery({
     query: `(max-width: ${MEDIA_QUERY.MOBILE}px)`,
   });
@@ -21,6 +23,8 @@ const ReferralHistoryTableContent = () => {
   const handleBackBtn = () => {
     push("/market-place");
   };
+
+  if (!mounted) return null;
 
   if (isMobile) {
     return (

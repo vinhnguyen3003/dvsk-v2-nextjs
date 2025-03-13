@@ -6,9 +6,11 @@ import { useMediaQuery } from "react-responsive";
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import HomeDesktopFlagStepItem from "./HomeDesktopFlagStepItem";
 import { cn } from "@/utils";
+import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 
 const HomeDesktopFlag = () => {
   const [toggleFlag, setToggleFlag] = useState(false);
+  const [mounted] = useCheckHydrationMismatch();
   const isLargeDesktop = useMediaQuery({
     query: `(min-width: ${MEDIA_QUERY.LARGE_SCREEN}px)`,
   });
@@ -23,6 +25,8 @@ const HomeDesktopFlag = () => {
   const handleToggleFlag = () => {
     setToggleFlag(!toggleFlag);
   };
+
+  if (!mounted) return null;
 
   return (
     <>
