@@ -114,3 +114,15 @@ export const getDailyClaimStatus = async ({
 
   return data;
 };
+
+export const getSystemConfig = async ({
+  captchaToken,
+}: {
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get("/system-configs", {
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};

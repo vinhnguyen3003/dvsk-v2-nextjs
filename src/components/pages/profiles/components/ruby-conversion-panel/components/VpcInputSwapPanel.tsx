@@ -1,17 +1,23 @@
 "use client";
 
 import { Input } from "@/components/ui/Input";
-import { RUBY_EXCHANGE_RATE } from "@/constants/profile";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { SYSTEM_CONFIG } from "@/types/profile";
 
 const VpcInputSwapPanel = () => {
   const { updateSwapToRuby } = useBoundActions();
   const vpcValue = useAppSelector((state) => state.profile.swapToRuby.vpc);
+  const depositRubyExchangeRate = useAppSelector((state) => {
+    const depositConfig = state.profile.systemConfig.find(
+      (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
+    );
+    return depositConfig?.metadata?.wvpc2rubyRate || 0;
+  });
 
   const handleChangeVpcValue = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = Number(event.target.value) ? Number(event.target.value) : 0;
-    const rubyExchange = value * RUBY_EXCHANGE_RATE;
+    const rubyExchange = value * depositRubyExchangeRate;
     updateSwapToRuby({ vpc: value, ruby: rubyExchange });
   };
 
