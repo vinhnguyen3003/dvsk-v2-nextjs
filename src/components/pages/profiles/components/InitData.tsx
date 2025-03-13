@@ -79,12 +79,9 @@ const ProfileInitData = () => {
   };
 
   useEffect(() => {
-    if (!isConnected) {
-      return;
-    }
-
     handleGetUserBalance();
   }, [loaded, triggerFetchUserBalance, address]);
+
   useEffect(() => {
     if (!address) return;
 
