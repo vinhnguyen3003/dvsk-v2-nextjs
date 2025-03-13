@@ -1,3 +1,5 @@
+import { PackageName } from "@/types/store";
+
 export const ERROR_CODE = {
   USER_NOT_FOUND: "user_not_found",
   INVALID_SIGNATURE: "invalid_signature",
@@ -103,4 +105,10 @@ export const STATUS_MESSAGES = {
   [STATUS_CODE.PURCHASED]: "Đã mua",
   [STATUS_CODE.PURCHASE_FAILED]: "Mua thất bại",
   [STATUS_CODE.OPEN_FAILED]: "Mở thất bại",
+};
+
+export const PACKAGE_NAME_LABELS: Record<PackageName, string> = {
+  [PackageName.MilitaryCard]: "Thẻ Quân Sự",
+  [PackageName.MerchantCard]: "Thẻ Thương Nhân",
+  [PackageName.Chest]: "Rương",
 };
