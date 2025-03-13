@@ -11,6 +11,7 @@ import { useAppSelector } from "@/hooks/store";
 import TableHistoryOfBlessingContent from "./TableHistoryOfBlessingContent";
 import TableHistoryOfBlessingHeader from "./TableHistoryOfBlessingHeader";
 import NoResultsDisplay from "../../commons/NoResultsDisplay";
+import TableRowEmpty from "@/components/commons/TableRowEmpty";
 
 const TableHistoryOfBlessing = () => {
   const router = useRouter();
@@ -30,7 +31,7 @@ const TableHistoryOfBlessing = () => {
   const handleChangePage = (value: number) => {
     setCurrPage(value);
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
-    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: true });
   };
 
   useEffect(() => {
@@ -43,24 +44,28 @@ const TableHistoryOfBlessing = () => {
   return (
     <>
       <div className="my-4 w-full">
-        {rows?.length ? (
-          <Table className="w-full border-collapse text-center text-base">
-            <TableHistoryOfBlessingHeader />
-            <TableBody className="bg-white">
-              {blessingHistoryLoading ? (
-                <TableRowSkeleton className="h-20" />
-              ) : (
-                <>
-                  {rows.map((item) => (
-                    <TableHistoryOfBlessingContent key={item?.id} {...item} />
-                  ))}
-                </>
-              )}
-            </TableBody>
-          </Table>
-        ) : (
-          <NoResultsDisplay />
-        )}
+        <Table className="w-full border-collapse text-center text-base">
+          <TableHistoryOfBlessingHeader />
+          <TableBody className="bg-white">
+            {rows?.length ? (
+              <>
+                {blessingHistoryLoading ? (
+                  <TableRowSkeleton className="h-20" />
+                ) : (
+                  <>
+                    {rows.map((item) => (
+                      <TableHistoryOfBlessingContent key={item?.id} {...item} />
+                    ))}
+                  </>
+                )}
+              </>
+            ) : (
+              <TableRowEmpty cellClassName="p-0">
+                <NoResultsDisplay />
+              </TableRowEmpty>
+            )}
+          </TableBody>
+        </Table>
       </div>
       <MainPagination
         currentPage={currPage}
