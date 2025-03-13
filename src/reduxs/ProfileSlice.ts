@@ -37,6 +37,7 @@ const initialState: IProfileState = {
   swapRubyLoading: false,
   depositRubyHistory: DEFAULT_INIT_TABLE_RESPONSE,
   depositRubyHistoryLoading: false,
+  systemConfig: [],
 };
 
 const slice = createSlice({
