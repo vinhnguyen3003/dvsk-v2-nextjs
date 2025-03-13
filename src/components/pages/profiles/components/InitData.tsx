@@ -26,6 +26,10 @@ const ProfileInitData = () => {
   const triggerFetchClaimSummary = useAppSelector(
     (state) => state.profile.triggerFetchClaimSummary,
   );
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const handleFetchSystemConfig = async () => {
     if (!loaded) return;
@@ -117,10 +121,10 @@ const ProfileInitData = () => {
   }, [loaded, triggerFetchUserBalance, address]);
 
   useEffect(() => {
-    if (!address) return;
+    if (!address || !isConnectedWallet) return;
 
     handleGetClaimSummary();
-  }, [loaded, triggerFetchClaimSummary, address]);
+  }, [loaded, triggerFetchClaimSummary, address, isConnectedWallet]);
 
   return null;
 };

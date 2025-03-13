@@ -27,6 +27,10 @@ const HandleDataLayout = () => {
   const selectedCurrency = useAppSelector(
     (state) => state.marketPlace.selectedCurrency,
   );
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const handleGetWvpcPriceRate = async () => {
     try {
@@ -106,18 +110,18 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!address || !chainId) return;
+    if (!address || !isConnectedWallet || !chainId) return;
 
     handleGetWalletBalance();
-  }, [address, chainId, selectedCurrency]);
+  }, [address, chainId, selectedCurrency, isConnectedWallet]);
 
   useEffect(() => {
-    if (!address || !loaded) return;
+    if (!address || !isConnectedWallet || !loaded) return;
 
     handleGetMyReferralInfo();
     handleGetMyReferralReward();
     handleGetGiftboxStatus();
-  }, [address, loaded]);
+  }, [address, loaded, isConnectedWallet]);
 
   useEffect(() => {
     handleGetWvpcPriceRate();

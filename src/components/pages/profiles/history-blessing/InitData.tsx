@@ -10,6 +10,7 @@ import { toast } from "@/hooks/useToast";
 import { DEFAULT_INIT_TABLE_RESPONSE, isProduction } from "@/constants/commons";
 import { getDailyBlessingHistory } from "@/apis/profile.api";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import { useAppSelector } from "@/hooks/store";
 
 const HistoryOfBlessingInitData = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -20,6 +21,10 @@ const HistoryOfBlessingInitData = () => {
   const offset = searchParams.get("offset");
   // Redux
   const { setProfileProps } = useBoundActions();
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const handleFetchBlessingHistory = async () => {
     if (!address) {
@@ -62,9 +67,10 @@ const HistoryOfBlessingInitData = () => {
   };
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || !isConnectedWallet) return;
+
     handleFetchBlessingHistory();
-  }, [loaded, fromDate, toDate, offset, address]);
+  }, [loaded, fromDate, toDate, offset, address, isConnectedWallet]);
 
   return null;
 };

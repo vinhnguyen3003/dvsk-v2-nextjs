@@ -4,11 +4,20 @@ import { useAccount } from "wagmi";
 
 import ConnectWalletButton from "./ConnectWalletButton";
 import DailyCheckInButton from "./DailyCheckInButton";
+import { useAppSelector } from "@/hooks/store";
 
 const DailyBlessingButton = () => {
-  const { address: account } = useAccount();
+  const { address } = useAccount();
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
-  return account ? <DailyCheckInButton /> : <ConnectWalletButton />;
+  return address && isConnectedWallet ? (
+    <DailyCheckInButton />
+  ) : (
+    <ConnectWalletButton />
+  );
 };
 
 export default DailyBlessingButton;

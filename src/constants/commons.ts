@@ -99,3 +99,4 @@ export const DEFAULT_INIT_TABLE_RESPONSE = {
   offset: 0,
 };
 export const DEFAULT_NETWORK = "bsc";
+export const EMPTY_DISPLAY_PATTERN = "---";

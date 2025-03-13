@@ -9,6 +9,8 @@ const initialState: IWalletConnectState = {
   isOpenModalConnectWallet: false,
   walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
   isOpenModalWalletTools: false,
+  userWallet: "",
+  userSignature: "",
 };
 
 const slice = createSlice({

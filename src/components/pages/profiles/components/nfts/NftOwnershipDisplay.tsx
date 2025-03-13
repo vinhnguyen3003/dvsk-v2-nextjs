@@ -11,16 +11,21 @@ import NftSearchInput from "./components/NftSearchInput";
 import StarFilterControls from "./components/StarFilterControls";
 import SmallTitleTextBox from "@/components/commons/SmallTitleTextBox";
 import NftCharacterOverview from "./components/NftCharacterOverview";
+import { useAppSelector } from "@/hooks/store";
 
 const NftOwnershipDisplay = () => {
   const { setWalletConnectProps } = useBoundActions();
   const { address } = useAccount();
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const handleWalletConnect = () => {
     setWalletConnectProps({ isOpenModalConnectWallet: true });
   };
 
-  if (!address) {
+  if (!address || !isConnectedWallet) {
     return (
       <div className="flex flex-col items-center justify-center gap-8 pb-20 pt-8">
         <p className="text-base font-semibold md:text-3xl">

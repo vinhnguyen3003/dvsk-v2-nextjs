@@ -2,11 +2,13 @@
 
 import React, { useMemo } from "react";
 import { Loader2 } from "lucide-react";
+import { useAccount } from "wagmi";
 import Link from "next/link";
 import TitleTag from "@/components/commons/TitleTag";
 import StoreItemList from "./store-item-lists/StoreItemList";
 import { IStoreCardItem, PackageName } from "@/types/store";
 import { useAppSelector } from "@/hooks/store";
+import FeatureUnclockBox from "@/components/commons/FeatureUnclockBox";
 
 const chestData = [
   {
@@ -65,6 +67,11 @@ const Store = () => {
   const fetchPackageListLoading = useAppSelector(
     (state) => state.store.fetchPackageListLoading,
   );
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
+  const { address } = useAccount();
 
   const packageData: IStoreCardItem[] = useMemo(() => {
     return (
@@ -94,25 +101,29 @@ const Store = () => {
           <span className="uppercase">Cửa hàng</span>
         </TitleTag>
       </div>
-      <div className="z-0 mt-6 flex h-full w-full flex-col gap-4 lg:container lg:mt-16 lg:gap-6">
-        <Link
-          href="/store/history"
-          className="ml-auto text-base font-bold text-[#6B0E01] underline underline-offset-2 hover:opacity-80 lg:text-2xl"
-        >
-          Xem lịch sử mua
-        </Link>
-        {fetchPackageListLoading ? (
-          <div className="flex h-[100px] w-full items-center justify-center">
-            <Loader2
-              className="h-8 w-8 animate-spin sm:h-14 sm:w-14"
-              color="#6B0E01"
-            />
-          </div>
-        ) : (
-          <StoreItemList data={packageData} />
-        )}
-        <StoreItemList data={chestData} />
-      </div>
+      {address && isConnectedWallet ? (
+        <div className="z-0 mt-6 flex h-full w-full flex-col gap-4 lg:container lg:mt-16 lg:gap-6">
+          <Link
+            href="/store/history"
+            className="ml-auto text-base font-bold text-[#6B0E01] underline underline-offset-2 hover:opacity-80 lg:text-2xl"
+          >
+            Xem lịch sử mua
+          </Link>
+          {fetchPackageListLoading ? (
+            <div className="flex h-[100px] w-full items-center justify-center">
+              <Loader2
+                className="h-8 w-8 animate-spin sm:h-14 sm:w-14"
+                color="#6B0E01"
+              />
+            </div>
+          ) : (
+            <StoreItemList data={packageData} />
+          )}
+          <StoreItemList data={chestData} />
+        </div>
+      ) : (
+        <FeatureUnclockBox title="Liên kết ví để mở khóa cửa hàng" />
+      )}
     </div>
   );
 };

@@ -5,8 +5,14 @@ import BackToBtn from "../../commons/BackToBtn";
 import DropdownInvitationHistory from "./DropdownInvitationHistory";
 import TableInvitationHistory from "./TableInvitationHistory";
 import MobileTableInvitationHistory from "./MobileTableInvitationHistory";
+import { useAppSelector } from "@/hooks/store";
+import FeatureUnclockBox from "@/components/commons/FeatureUnclockBox";
 
 const InvitationHistoryMainContent = () => {
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
   const allData = [
     {
       id: 1,
@@ -40,16 +46,20 @@ const InvitationHistoryMainContent = () => {
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ MỜI</TitleTag>
       </div>
-      <div className="container">
-        <DropdownInvitationHistory />
+      {isConnectedWallet ? (
+        <div className="container">
+          <DropdownInvitationHistory />
 
-        <div className="hidden sm:block">
-          <TableInvitationHistory data={allData} />
+          <div className="hidden sm:block">
+            <TableInvitationHistory data={allData} />
+          </div>
+          <div className="block sm:hidden">
+            <MobileTableInvitationHistory currentItems={allData} />
+          </div>
         </div>
-        <div className="block sm:hidden">
-          <MobileTableInvitationHistory currentItems={allData} />
-        </div>
-      </div>
+      ) : (
+        <FeatureUnclockBox title="Liên kết ví để mở khóa lịch sử mời" />
+      )}
     </div>
   );
 };

@@ -9,6 +9,7 @@ import WagmiProviders from "@/providers/WagmiProviders";
 import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsModal";
 import { Toaster } from "@/components/ui/Toaster";
 import Couplet from "@/components/commons/couplet";
+import HandleAuthLayout from "@/components/layouts/HandleAuthLayout";
 
 export const metadata: Metadata = {
   title: "Đại việt sử ký",
@@ -54,6 +55,7 @@ export default function RootLayout({
               <ChooseWalletModal />
               <Toaster />
               <WalletToolsModal />
+              <HandleAuthLayout />
             </ReduxProvider>
           </WagmiProviders>
         </ReCaptchaProvider>

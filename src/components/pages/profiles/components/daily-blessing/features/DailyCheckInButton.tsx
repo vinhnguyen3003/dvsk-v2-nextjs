@@ -21,6 +21,7 @@ import { generateUUID } from "@/utils";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { toast } from "@/hooks/useToast";
 import { isProduction } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
 
 const DailyCheckInButton = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -31,6 +32,10 @@ const DailyCheckInButton = () => {
     isClaimed: boolean;
     allowClaim: boolean;
   }>({ isClaimed: false, allowClaim: false });
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const renderTooltipText = useMemo(() => {
     if (!dailyBlessingStatus.allowClaim) {
@@ -121,10 +126,10 @@ const DailyCheckInButton = () => {
     }
   };
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || !isConnectedWallet) return;
 
     handleCheckClaimStatus();
-  }, [loaded, address]);
+  }, [loaded, address, isConnectedWallet]);
 
   return (
     <TooltipProvider delayDuration={500}>
