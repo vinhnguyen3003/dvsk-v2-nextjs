@@ -1,5 +1,5 @@
-import StoreInitData from "@/components/pages/profiles/store-history/InitData";
-import StoreHistoryMainContent from "@/components/pages/profiles/store-history/StoreHistoryMainContent";
+import StoreInitData from "@/components/pages/stores/store-history/InitData";
+import StoreHistoryMainContent from "@/components/pages/stores/store-history/StoreHistoryMainContent";
 import { Suspense } from "react";
 
 const StoreHistory = () => {
