@@ -6,6 +6,8 @@ import {
   TEMP_ACCESS_TOKEN,
   USER_SIGNATURE_KEY,
   USER_WALLET_KEY,
+  X_USER_SIGNATURE_HEADER_KEY,
+  X_USER_WALLET_HEADER_KEY,
 } from "@/constants/auth";
 import { removeAuthCookies } from "@/utils/auth";
 
@@ -17,8 +19,8 @@ const restConnector = (cookie?: string) => {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${cookie ? cookie : Cookie.get(ACCESS_TOKEN)}`,
-      "X-Trace-Wallet": Cookie.get(USER_WALLET_KEY),
-      "X-Trace-Signature": Cookie.get(USER_SIGNATURE_KEY),
+      [X_USER_WALLET_HEADER_KEY]: Cookie.get(USER_WALLET_KEY),
+      [X_USER_SIGNATURE_HEADER_KEY]: Cookie.get(USER_SIGNATURE_KEY),
     },
   });
 

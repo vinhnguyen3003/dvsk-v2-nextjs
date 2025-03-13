@@ -8,7 +8,7 @@ import TitleTag from "@/components/commons/TitleTag";
 import StoreItemList from "./store-item-lists/StoreItemList";
 import { IStoreCardItem, PackageName } from "@/types/store";
 import { useAppSelector } from "@/hooks/store";
-import ConnectWalletBox from "./features/ConnectWalletBox";
+import FeatureUnclockBox from "@/components/commons/FeatureUnclockBox";
 
 const chestData = [
   {
@@ -122,7 +122,7 @@ const Store = () => {
           <StoreItemList data={chestData} />
         </div>
       ) : (
-        <ConnectWalletBox />
+        <FeatureUnclockBox title="Liên kết ví để mở khóa cửa hàng" />
       )}
     </div>
   );

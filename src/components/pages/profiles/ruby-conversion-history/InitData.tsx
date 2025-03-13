@@ -10,6 +10,7 @@ import { DEFAULT_INIT_TABLE_RESPONSE, isProduction } from "@/constants/commons";
 import { toast } from "@/hooks/useToast";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { getDepositRubyHistory } from "@/apis/swapRuby.api";
+import { useAppSelector } from "@/hooks/store";
 
 const RubyConversionHistoryInitData = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -19,6 +20,10 @@ const RubyConversionHistoryInitData = () => {
   const { address, isConnecting } = useAccount();
   // Redux
   const { setProfileProps } = useBoundActions();
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const handleFetchDepositRubyHistory = async () => {
     if (!loaded) return;
@@ -64,10 +69,10 @@ const RubyConversionHistoryInitData = () => {
   };
 
   useEffect(() => {
-    if (isConnecting) return;
+    if (isConnecting || !isConnectedWallet) return;
 
     handleFetchDepositRubyHistory();
-  }, [loaded, address, fromDate, toDate, isConnecting]);
+  }, [loaded, address, fromDate, toDate, isConnecting, isConnectedWallet]);
 
   return null;
 };

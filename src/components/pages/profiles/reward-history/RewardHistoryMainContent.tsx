@@ -5,6 +5,8 @@ import BackToBtn from "../../commons/BackToBtn";
 import DropdownRewardHistory from "./DropdownRewardHistory";
 import TableRewardHistory from "./TableRewardHistory";
 import MobileTableRewardHistory from "./MobileTableRewardHistory";
+import { useAppSelector } from "@/hooks/store";
+import FeatureUnclockBox from "@/components/commons/FeatureUnclockBox";
 
 const allData = [
   {
@@ -109,21 +111,30 @@ const allData = [
 ];
 
 const RewardHistoryMainContent = () => {
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
+
   return (
     <div className="relative z-10 px-4 py-[100px] xl:px-6">
       <BackToBtn />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ NHẬN THƯỞNG</TitleTag>
       </div>
-      <div className="container">
-        <DropdownRewardHistory />
-        <div className="hidden sm:block">
-          <TableRewardHistory data={allData} />
+      {isConnectedWallet ? (
+        <div className="container">
+          <DropdownRewardHistory />
+          <div className="hidden sm:block">
+            <TableRewardHistory data={allData} />
+          </div>
+          <div className="block sm:hidden">
+            <MobileTableRewardHistory currentItems={allData} />
+          </div>
         </div>
-        <div className="block sm:hidden">
-          <MobileTableRewardHistory currentItems={allData} />
-        </div>
-      </div>
+      ) : (
+        <FeatureUnclockBox title="Liên kết ví để mở khóa lịch sử nhận thưởng" />
+      )}
     </div>
   );
 };

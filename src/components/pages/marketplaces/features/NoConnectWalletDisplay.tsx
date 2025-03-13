@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useAccount } from "wagmi";
-import ConnectWalletBox from "./ConnectWalletBox";
+import FeatureUnclockBox from "@/components/commons/FeatureUnclockBox";
 import { useAppSelector } from "@/hooks/store";
 
 const NoConnectWalletDisplay = () => {
@@ -16,7 +16,7 @@ const NoConnectWalletDisplay = () => {
 
   return (
     <div className="absolute left-0 top-0 z-[3] flex h-full w-full items-center justify-center bg-[#F4F4EDE5]">
-      <ConnectWalletBox />
+      <FeatureUnclockBox title="Liên kết ví để mở khoá các tính năng nhận quà" />
     </div>
   );
 };
