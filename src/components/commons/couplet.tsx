@@ -34,16 +34,16 @@ const Couplet: React.FC = () => {
               className="h-screen w-full object-fill object-bottom"
             />
             <div
-              className={`${utmThuPhapThienAn.className} absolute inset-0 flex flex-col items-center justify-center text-responsive font-bold leading-responsive text-[#F6DFA9]`}
+              className={`${utmThuPhapThienAn.className} absolute inset-0 my-20 flex flex-col items-center justify-between text-responsive font-bold leading-responsive text-[#F6DFA9]`}
             >
-              <span>
-                {leftCouplet.map((word, index) => (
-                  <React.Fragment key={index}>
+              {leftCouplet.map((word, index) => (
+                <React.Fragment key={index}>
+                  <span className="text-center">
                     {word}
                     <br />
-                  </React.Fragment>
-                ))}
-              </span>
+                  </span>
+                </React.Fragment>
+              ))}
             </div>
           </div>
 
@@ -56,16 +56,16 @@ const Couplet: React.FC = () => {
               className="h-screen w-full object-fill object-bottom"
             />
             <div
-              className={`${utmThuPhapThienAn.className} absolute inset-0 flex flex-col items-center justify-center text-responsive font-bold leading-responsive text-[#F6DFA9]`}
+              className={`${utmThuPhapThienAn.className} absolute inset-0 my-20 flex flex-col items-center justify-between text-responsive font-bold leading-responsive text-[#F6DFA9]`}
             >
-              <span>
-                {rightCouplet.map((word, index) => (
-                  <React.Fragment key={index}>
+              {rightCouplet.map((word, index) => (
+                <React.Fragment key={index}>
+                  <span className="text-center">
                     {word}
                     <br />
-                  </React.Fragment>
-                ))}
-              </span>
+                  </span>
+                </React.Fragment>
+              ))}
             </div>
           </div>
         </div>
