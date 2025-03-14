@@ -1,75 +1,52 @@
 "use client";
 
-import Image from "next/image";
-import { Button } from "@/components/ui/Button";
-import { DatePickerWithRange } from "@/components/ui/DatePickerRange";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/Select";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { useSearchParams } from "next/navigation";
+
+import { SelectFilter } from "@/components/pages/commons/SelectFilter";
 
 const DropdownRewardHistory = () => {
+  const searchParams = useSearchParams();
+  const floorValue = searchParams.get("floor") ?? undefined;
+  const commissionValue = searchParams.get("commission") ?? undefined;
+  const typeValue = searchParams.get("type") ?? undefined;
+
   return (
     <div className="flex w-full flex-col gap-4 lg:flex lg:flex-row lg:items-center lg:justify-start">
-      <div className="flex w-1/2 flex-row lg:w-auto">
-        <Button className="relative h-[48px] w-full rounded-2xl border border-solid border-[#E5BA54] bg-[#6B0E01] px-4 shadow-[0_0_10px_0_#FDCB5A66] lg:w-[190px] lg:px-6">
-          <div className="absolute h-full w-full overflow-hidden rounded-2xl shadow-[0_0_10px_0_#FDCB5A]">
-            <Image
-              src={`${GET_STATIC_IMAGE_URL}/assets/images/bg-button-receive-ruby.png`}
-              alt="button-bg"
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div className="inline-flex items-center justify-center gap-2">
-            <p className="profile-text-color text-base font-bold lg:text-xl">
-              Thưởng tân binh
-            </p>
-          </div>
-        </Button>
-        <DatePickerWithRange
-          className="ml-2 text-base lg:text-lg"
-          buttonClassName="h-[48px]"
-        />
-      </div>
       <div className="flex gap-2 lg:w-auto">
-        <Select>
-          <SelectTrigger className="h-[48px] w-1/5 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] lg:w-[104px]">
-            <SelectValue placeholder="Tầng" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="LevelF1">F1</SelectItem>
-            <SelectItem value="LevelF2">F2</SelectItem>
-            <SelectItem value="LevelF3">F3</SelectItem>
-            <SelectItem value="LevelF4">F4</SelectItem>
-            <SelectItem value="LevelF5">F5</SelectItem>
-            <SelectItem value="LevelF6">F6</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select>
-          <SelectTrigger className="h-[48px] w-1/4 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] lg:w-[149px]">
-            <SelectValue placeholder="Hoa Hồng" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="commission8%">8%</SelectItem>
-            <SelectItem value="commission5%">5%</SelectItem>
-            <SelectItem value="commission3%">3%</SelectItem>
-            <SelectItem value="commission1%">1%</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select>
-          <SelectTrigger className="h-[48px] w-1/4 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-[#082C66] sm:w-[100px]">
-            <SelectValue placeholder="Loại" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="typeCommission">Thưởng hoa hồng</SelectItem>
-            <SelectItem value="typeBuyChest">Mua Rương</SelectItem>
-          </SelectContent>
-        </Select>
+        <SelectFilter
+          label="Tầng"
+          // This is a dummy data, you can replace it with your own data
+          items={Array.from({ length: 5 }, (_, i) => ({
+            value: `levelF${i + 1}`,
+            label: `F${i + 1}`,
+          }))}
+          paramKey="floor"
+          value={floorValue}
+          className="h-[48px] w-1/5 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-base text-[#082C66] lg:w-[100px] lg:text-lg"
+        />
+        <SelectFilter
+          label="Hoa Hồng"
+          // This is a dummy data, you can replace it with your own data
+          items={[
+            { value: "8", label: "8%" },
+            { value: "5", label: "5%" },
+            { value: "3", label: "3%" },
+            { value: "1", label: "1%" },
+          ]}
+          paramKey="commission"
+          value={commissionValue}
+        />
+        <SelectFilter
+          label="Loại"
+          // This is a dummy data, you can replace it with your own data
+          items={[
+            { value: "typeCommission", label: "Thưởng hoa hồng" },
+            { value: "typeBuyChest", label: "Mua Rương" },
+          ]}
+          paramKey="type"
+          value={typeValue}
+          className="h-[48px] w-1/4 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-base text-[#082C66] lg:w-[170px] lg:text-lg"
+        />
       </div>
     </div>
   );

@@ -38,6 +38,8 @@ const initialState: IProfileState = {
   depositRubyHistory: DEFAULT_INIT_TABLE_RESPONSE,
   depositRubyHistoryLoading: false,
   systemConfig: [],
+  rewardHistory: DEFAULT_INIT_TABLE_RESPONSE,
+  rewardHistoryLoading: false,
 };
 
 const slice = createSlice({

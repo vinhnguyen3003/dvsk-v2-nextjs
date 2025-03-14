@@ -117,7 +117,10 @@ const LevelCommissionDisplay = () => {
         title="Lịch sử nhận thưởng"
         className={itemBgStyleByLevel}
       >
-        <Link href="#" className="text-lg font-bold underline">
+        <Link
+          href="/profile/reward-history"
+          className="text-lg font-bold underline"
+        >
           Xem chi tiết
         </Link>
       </LevelCommissionItem>

@@ -126,10 +126,10 @@ const RewardHistoryMainContent = () => {
         <div className="container">
           <DropdownRewardHistory />
           <div className="hidden sm:block">
-            <TableRewardHistory data={allData} />
+            <TableRewardHistory />
           </div>
           <div className="block sm:hidden">
-            <MobileTableRewardHistory currentItems={allData} />
+            <MobileTableRewardHistory />
           </div>
         </div>
       ) : (

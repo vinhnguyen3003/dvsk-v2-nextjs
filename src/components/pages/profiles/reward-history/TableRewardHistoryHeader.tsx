@@ -17,8 +17,8 @@ const TableRewardHistoryHeader = () => {
             <Image
               src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
               alt="icon"
-              width={10}
-              height={10}
+              width={12}
+              height={12}
             />
           </span>
         </TableHead>

@@ -53,6 +53,8 @@ export interface IProfileState {
   depositRubyHistory: IDefaultTableResponse<IDepositRubyHistoryResponse>;
   depositRubyHistoryLoading: boolean;
   systemConfig: Array<ISystemConfig>;
+  rewardHistory: IDefaultTableResponse<IRewardHistoryResponse>;
+  rewardHistoryLoading: boolean;
 }
 
 export interface IProfileStateForData {
@@ -81,6 +83,8 @@ export interface IProfileStateForData {
   depositRubyHistory?: IDefaultTableResponse<IDepositRubyHistoryResponse>;
   depositRubyHistoryLoading?: boolean;
   systemConfig?: Array<ISystemConfig>;
+  rewardHistory?: IDefaultTableResponse<IRewardHistoryResponse>;
+  rewardHistoryLoading?: boolean;
 }
 
 export interface IProfileNftCard {
@@ -143,4 +147,21 @@ export interface ISystemConfig {
   updatedAt: string;
   name: SYSTEM_CONFIG;
   metadata: DepositConfig;
+}
+
+export interface IRewardHistoryResponse {
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  id: number;
+  buyerId: string;
+  rewardUserId: string;
+  amount: number;
+  commissionLevel: number;
+  commissionPercentage: number;
+  refCode: string;
+  type: string;
+  currency: ACCEPTED_CURRENCY;
+  status: string;
+  metadata: unknown;
 }
