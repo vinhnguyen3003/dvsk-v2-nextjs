@@ -57,6 +57,8 @@ const ProfileInitData = () => {
   };
 
   const handleGetUserBalance = async () => {
+    if (!loaded) return;
+
     try {
       const captchaToken = await executeRecaptcha("get_user_balance");
       const { data } = await getUserRubyBalance({
@@ -115,7 +117,7 @@ const ProfileInitData = () => {
   }, [loaded, isConnectedWallet]);
 
   useEffect(() => {
-    if (!address || !isConnectedWallet) return;
+    if (!isConnectedWallet) return;
 
     handleGetUserBalance();
   }, [loaded, triggerFetchUserBalance, isConnectedWallet]);
