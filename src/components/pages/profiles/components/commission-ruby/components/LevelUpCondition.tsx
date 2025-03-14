@@ -4,7 +4,6 @@ import React, { useMemo } from "react";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { LEVEL_UP_REQUIREMENTS_WITH_BENEFITS } from "@/constants/profile";
 import { cn } from "@/utils";
-import { LevelUpBanner } from "./LevelUpBanner";
 import { useAppSelector } from "@/hooks/store";
 import RankBenefitsDisplay from "./RankBenefitsDisplay";
 
@@ -12,6 +11,9 @@ const LevelUpCondition: React.FC = () => {
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
   const { totalMember, externalBranchRevenueTotal, mainBranchRevenueTotal } =
     useAppSelector((state) => state.profile.referralData);
+  const level = LEVEL_UP_REQUIREMENTS_WITH_BENEFITS.find(
+    (item) => item.level === currentLevel,
+  );
 
   const nextLevel = LEVEL_UP_REQUIREMENTS_WITH_BENEFITS.find(
     (condition) => condition.level === currentLevel + 1,
@@ -44,7 +46,7 @@ const LevelUpCondition: React.FC = () => {
     <div className="flex h-full w-full flex-col items-center justify-center gap-6 2xl:flex-row">
       <div
         className={cn(
-          "flex w-full flex-1 flex-col items-center justify-center gap-6 lg:flex-row",
+          "flex w-1/2 flex-1 flex-col items-center justify-center gap-6",
           canLevelUp && "gap-4 lg:flex-col",
         )}
       >
@@ -98,7 +100,7 @@ const LevelUpCondition: React.FC = () => {
                 className={cn(
                   currentLevel > 1
                     ? "lg:px-8 lg:text-base"
-                    : "lg:text-xl xl:text-2xl",
+                    : "lg:text-xl xl:min-w-[214px] xl:text-2xl",
                   canLevelUp && "lg:h-[237px] lg:px-12",
                   currentLevel > 1 && canLevelUp && "lg:h-[68px] lg:px-8",
                 )}
@@ -107,12 +109,20 @@ const LevelUpCondition: React.FC = () => {
           )}
         </div>
       </div>
-      {canLevelUp && (
-        <LevelUpBanner
-          currentLevel={currentLevel}
-          nextLevelLabel={nextLevel?.label || ""}
+      <div className="relative flex w-full flex-1 flex-col items-center justify-center rounded-2xl py-10 lg:h-[420px] lg:w-[672px]">
+        <Image
+          src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/level-up-banner-${currentLevel}.svg`}
+          alt="level-up"
+          width={400}
+          height={400}
+          className="absolute z-[1] h-full w-full rounded-2xl object-cover"
         />
-      )}
+        <div className="z-[2] flex w-1/2 flex-col items-center justify-center gap-3 px-4 text-center md:px-12 lg:px-16">
+          <h3 className="font-bold text-[#EDCC7F] [text-shadow:0_0_10_0_#FFFFFF66] md:text-2xl lg:text-[32px]">
+            {level?.label}
+          </h3>
+        </div>
+      </div>
     </div>
   );
 };

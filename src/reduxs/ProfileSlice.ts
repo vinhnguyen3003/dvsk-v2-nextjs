@@ -13,7 +13,7 @@ const initialState: IProfileState = {
     vpc: 0,
     ruby: 0,
   },
-  currentLevel: 1,
+  currentLevel: 2,
   referralData: {
     totalMember: 0,
     mainBranchRevenueTotal: 0,
