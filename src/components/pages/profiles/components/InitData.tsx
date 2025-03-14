@@ -83,15 +83,9 @@ const ProfileInitData = () => {
   };
 
   useEffect(() => {
-    if (!address || !isConnectedWallet) {
-      updateUserData({
-        rubyAmount: 0,
-      });
-      return;
-    }
-
     handleGetUserBalance();
   }, [loaded, triggerFetchUserBalance, address, isConnectedWallet]);
+
   useEffect(() => {
     if (!address || !isConnectedWallet) return;
 
