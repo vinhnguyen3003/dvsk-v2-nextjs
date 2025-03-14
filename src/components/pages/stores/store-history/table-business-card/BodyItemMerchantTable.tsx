@@ -3,6 +3,7 @@ import { format } from "date-fns";
 import { IBuyPackagesHistoryResponse } from "@/types/store";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
 import { getStatusClass } from "@/constants/profile";
+import { STATUS_MESSAGES } from "@/constants/message";
 
 export const BodyItemMerchantTable = (data: IBuyPackagesHistoryResponse) => [
   {
@@ -12,7 +13,7 @@ export const BodyItemMerchantTable = (data: IBuyPackagesHistoryResponse) => [
   },
   {
     key: "status",
-    content: data.status,
+    content: STATUS_MESSAGES[data.status],
     className: cn("p-8 text-lg", getStatusClass(data.status)),
   },
   {

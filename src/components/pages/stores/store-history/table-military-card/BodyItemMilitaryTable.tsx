@@ -4,6 +4,7 @@ import { IBuyPackagesHistoryResponse } from "@/types/store";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
 import { formatCommaAndDotForBalance } from "@/utils/format";
 import { getStatusClass } from "@/constants/profile";
+import { STATUS_MESSAGES } from "@/constants/message";
 
 export const BodyItemMilitaryTable = (data: IBuyPackagesHistoryResponse) => {
   return [
@@ -19,7 +20,7 @@ export const BodyItemMilitaryTable = (data: IBuyPackagesHistoryResponse) => {
     },
     {
       key: "status",
-      content: data.status,
+      content: STATUS_MESSAGES[data.status],
       className: cn("p-8 text-lg", getStatusClass(data.status)),
     },
     {
