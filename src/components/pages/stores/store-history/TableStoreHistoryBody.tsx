@@ -21,7 +21,10 @@ const TableStoreHistoryBody = ({
         : BodyItemMilitaryTable(props);
 
   return (
-    <TableRow key={props.id} className="border-b hover:bg-blue-50">
+    <TableRow
+      key={props.id}
+      className="border-b bg-[#F4F4ED] hover:bg-slate-100"
+    >
       {tableItems.map(({ key, content, className }) => (
         <TableCell key={key} className={className}>
           {content}
