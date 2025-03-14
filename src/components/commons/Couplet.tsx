@@ -7,7 +7,7 @@ import { utmThuPhapThienAn } from "@/constants/fonts";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const Couplet: React.FC = () => {
-  const isVisible = useMediaQuery({ minWidth: 2049 });
+  const isVisible = useMediaQuery({ minWidth: 2249 });
 
   return (
     <>
@@ -22,7 +22,7 @@ const Couplet: React.FC = () => {
               className="h-screen w-full object-fill object-bottom"
             />
             <div
-              className={`${utmThuPhapThienAn.className} absolute inset-0 my-24 flex flex-col items-center justify-between text-[24px] leading-responsive text-[#F6DFA9]`}
+              className={`${utmThuPhapThienAn.className} absolute inset-0 my-24 flex flex-col items-center justify-between text-[calc(24px+0.7vw)] leading-responsive text-[#F6DFA9]`}
             >
               {leftCouplet.map((word, index) => (
                 <span key={index} className="text-center">
@@ -43,7 +43,7 @@ const Couplet: React.FC = () => {
               className="h-screen w-full object-fill object-bottom"
             />
             <div
-              className={`${utmThuPhapThienAn.className} absolute inset-0 my-24 flex flex-col items-center justify-between text-[24px] leading-responsive text-[#F6DFA9]`}
+              className={`${utmThuPhapThienAn.className} absolute inset-0 my-24 flex flex-col items-center justify-between text-[calc(24px+0.7vw)] leading-responsive text-[#F6DFA9]`}
             >
               {rightCouplet.map((word, index) => (
                 <span key={index} className="text-center">
