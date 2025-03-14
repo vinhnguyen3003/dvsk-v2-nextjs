@@ -12,6 +12,7 @@ const MobileTableHistoryOfBlessingContent = ({
 }: IDailyBlessingHistoryResponse) => {
   const timeFormatted = format(new Date(createdAt), DD_MM_YYYY_HH_MM);
   const amountFormatted = formatCommaAndDotForBalance(amount);
+
   return (
     <div className="p-6 pb-2 font-garamond font-semibold">
       <div className="flex items-center justify-between text-[#0D49AA]">

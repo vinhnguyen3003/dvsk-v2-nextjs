@@ -1,7 +1,6 @@
 import React from "react";
 
 import { TableCell, TableRow } from "../ui/Table";
-import { cn } from "@/utils";
 
 const TableRowEmpty = ({
   children = "Không có dữ liệu",
@@ -12,8 +11,8 @@ const TableRowEmpty = ({
   cellClassName?: string;
 }) => {
   return (
-    <TableRow className={cn(className)}>
-      <TableCell colSpan={colSpan} className={cn(cellClassName)}>
+    <TableRow className={className}>
+      <TableCell colSpan={colSpan} className={cellClassName}>
         {children}
       </TableCell>
     </TableRow>

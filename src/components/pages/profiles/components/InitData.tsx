@@ -58,7 +58,6 @@ const ProfileInitData = () => {
 
   const handleGetUserBalance = async () => {
     if (!loaded) return;
-    if (!address) return;
 
     try {
       const captchaToken = await executeRecaptcha("get_user_balance");
@@ -85,7 +84,6 @@ const ProfileInitData = () => {
 
   const handleGetClaimSummary = async () => {
     if (!loaded) return;
-    if (!address) return;
 
     try {
       const captchaToken = await executeRecaptcha("get_claim_summary");
@@ -117,6 +115,8 @@ const ProfileInitData = () => {
   }, [loaded]);
 
   useEffect(() => {
+    if (!address || !isConnectedWallet) return;
+
     handleGetUserBalance();
   }, [loaded, triggerFetchUserBalance, address, isConnectedWallet]);
 

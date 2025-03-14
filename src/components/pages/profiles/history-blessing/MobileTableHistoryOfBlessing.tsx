@@ -19,13 +19,11 @@ const MobileTableHistoryOfBlessing = () => {
   const [currPage, setCurrPage] = useState<number>(1);
 
   // Redux selectors
-  const blessingHistory = useAppSelector(
-    (state) => state.profile.blessingHistory,
-  );
+  const rows = useAppSelector((state) => state.profile.blessingHistory.rows);
+  const total = useAppSelector((state) => state.profile.blessingHistory.total);
   const blessingHistoryLoading = useAppSelector(
     (state) => state.profile.blessingHistoryLoading,
   );
-  const { rows, total } = blessingHistory;
 
   // Handle pagination
   const handleChangePage = (value: number) => {
