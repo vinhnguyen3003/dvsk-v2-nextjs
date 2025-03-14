@@ -126,3 +126,44 @@ export const getSystemConfig = async ({
 
   return data;
 };
+
+export const getRewardHistory = async ({
+  walletAddress,
+  floor,
+  commission,
+  type,
+  fromDate,
+  toDate,
+  offset,
+  limit = DEFAULT_PAGE_SIZE,
+  sort = DEFAULT_SORT,
+  captchaToken,
+}: {
+  walletAddress: string;
+  floor?: string;
+  commission?: string;
+  type?: string;
+  fromDate?: string;
+  toDate?: string;
+  limit?: number;
+  sort?: string;
+  offset?: number;
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get("/rewards/histories", {
+    params: {
+      walletAddress,
+      floor,
+      commission,
+      type,
+      fromDate,
+      toDate,
+      offset,
+      limit,
+      sort,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};

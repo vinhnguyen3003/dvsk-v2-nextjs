@@ -43,7 +43,7 @@ export const SelectFilter = ({
     <Select value={value} onValueChange={handleValueChange}>
       <SelectTrigger
         className={cn(
-          "h-[48px] w-1/4 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-base text-[#082C66] lg:w-[100px] lg:text-lg",
+          "h-[48px] w-1/3 flex-grow border-2 border-[#6B0E01] bg-[#F4F4ED] text-base text-[#082C66] lg:w-[100px] lg:text-lg",
           className,
         )}
       >
