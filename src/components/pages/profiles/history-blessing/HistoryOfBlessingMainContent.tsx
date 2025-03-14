@@ -7,6 +7,7 @@ import TableHistoryOfBlessing from "./TableHistoryOfBlessing";
 import MobileTableHistoryOfBlessing from "./MobileTableHistoryOfBlessing";
 import { useAppSelector } from "@/hooks/store";
 import FeatureUnclockBox from "@/components/commons/FeatureUnclockBox";
+import { cn } from "@/utils";
 
 const HistoryOfBlessingMainContent = () => {
   const isConnectedWallet = useAppSelector(
@@ -15,7 +16,12 @@ const HistoryOfBlessingMainContent = () => {
   );
 
   return (
-    <div className="relative z-10 min-h-[160vh] px-4 py-[80px] xl:px-6">
+    <div
+      className={cn(
+        "relative z-10 px-4 py-[80px] xl:px-6",
+        isConnectedWallet && "min-h-[1400px]",
+      )}
+    >
       <BackToBtn path="/profile" />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ CHÚC PHÚC</TitleTag>

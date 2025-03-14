@@ -2,10 +2,19 @@ import React from "react";
 
 import { TableCell, TableRow } from "../ui/Table";
 
-const TableRowEmpty = () => {
+const TableRowEmpty = ({
+  children = "Không có dữ liệu",
+  className,
+  colSpan = 12,
+  cellClassName,
+}: React.TdHTMLAttributes<HTMLTableCellElement> & {
+  cellClassName?: string;
+}) => {
   return (
-    <TableRow>
-      <TableCell colSpan={12}>Không tìm thấy dữ liệu</TableCell>
+    <TableRow className={className}>
+      <TableCell colSpan={colSpan} className={cellClassName}>
+        {children}
+      </TableCell>
     </TableRow>
   );
 };

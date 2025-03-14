@@ -4,13 +4,14 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import MainPagination from "@/components/commons/Pagination";
-import TableRowEmpty from "@/components/commons/TableRowEmpty";
 import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
 import { Table, TableBody } from "@/components/ui/Table";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import TableHistoryOfBlessingContent from "./TableHistoryOfBlessingContent";
 import TableHistoryOfBlessingHeader from "./TableHistoryOfBlessingHeader";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
+import TableRowEmpty from "@/components/commons/TableRowEmpty";
 
 const TableHistoryOfBlessing = () => {
   const router = useRouter();
@@ -30,7 +31,7 @@ const TableHistoryOfBlessing = () => {
   const handleChangePage = (value: number) => {
     setCurrPage(value);
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
-    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: true });
   };
 
   useEffect(() => {
@@ -46,18 +47,22 @@ const TableHistoryOfBlessing = () => {
         <Table className="w-full border-collapse text-center text-base">
           <TableHistoryOfBlessingHeader />
           <TableBody className="bg-white">
-            {blessingHistoryLoading ? (
-              <TableRowSkeleton className="h-20" />
-            ) : (
+            {rows?.length ? (
               <>
-                {rows?.length ? (
-                  rows.map((item) => (
-                    <TableHistoryOfBlessingContent key={item?.id} {...item} />
-                  ))
+                {blessingHistoryLoading ? (
+                  <TableRowSkeleton className="h-20" />
                 ) : (
-                  <TableRowEmpty />
+                  <>
+                    {rows.map((item) => (
+                      <TableHistoryOfBlessingContent key={item?.id} {...item} />
+                    ))}
+                  </>
                 )}
               </>
+            ) : (
+              <TableRowEmpty cellClassName="p-0">
+                <NoResultsDisplay />
+              </TableRowEmpty>
             )}
           </TableBody>
         </Table>
