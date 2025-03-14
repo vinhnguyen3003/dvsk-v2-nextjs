@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { IBuyPackagesHistoryResponse } from "@/types/store";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
 import { getStatusClass } from "@/constants/profile";
+import { STATUS_MESSAGES } from "@/constants/message";
 
 interface BuyPackageItemProps {
   item: IBuyPackagesHistoryResponse;
@@ -33,7 +34,10 @@ const StoreItemMobileMerchan = ({ item, index }: BuyPackageItemProps) => {
         <Label className="inline-flex items-center gap-1">Trạng thái</Label>
       </div>
       <div className="mt-1 flex items-center justify-end">
-        <Label className={getStatusClass(item.status)}>{item.status}</Label>
+        <Label className={getStatusClass(item.status)}>
+          {" "}
+          {STATUS_MESSAGES[item.status]}
+        </Label>
       </div>
     </div>
   );

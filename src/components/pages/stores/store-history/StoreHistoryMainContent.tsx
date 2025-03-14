@@ -16,7 +16,7 @@ const StoreHistoryMainContent = () => {
     (state) => state.store.buyPackageHistory,
   );
   const [selectedPackage, setSelectedPackage] = useState<PackageName>(
-    PackageName.MilitaryCard, // Giá trị mặc định
+    PackageName.MilitaryCard,
   );
 
   const handleFilterChange = (value: PackageName) => {
