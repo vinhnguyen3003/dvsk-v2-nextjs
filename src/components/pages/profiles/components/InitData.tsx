@@ -111,8 +111,10 @@ const ProfileInitData = () => {
   };
 
   useEffect(() => {
+    if (!address || !isConnectedWallet) return;
+
     handleFetchSystemConfig();
-  }, [loaded]);
+  }, [loaded, isConnectedWallet]);
 
   useEffect(() => {
     if (!address || !isConnectedWallet) return;

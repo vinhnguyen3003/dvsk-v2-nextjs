@@ -23,7 +23,7 @@ const VpcInputSwapPanel = () => {
 
   return (
     <div className="flex w-full flex-col justify-center gap-4 rounded-lg bg-[#E7EBEB] px-3 py-4">
-      <h3 className="text-xl font-bold text-[#A63B2C] lg:text-2xl">VPC</h3>
+      <h3 className="text-xl font-bold text-[#A63B2C] lg:text-2xl">WVPC</h3>
       <Input
         type="text"
         placeholder="0.0"
