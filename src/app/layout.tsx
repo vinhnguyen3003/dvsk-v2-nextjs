@@ -9,7 +9,7 @@ import WagmiProviders from "@/providers/WagmiProviders";
 import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsModal";
 import { Toaster } from "@/components/ui/Toaster";
 import HandleAuthLayout from "@/components/layouts/HandleAuthLayout";
-import Couplet from "@/components/commons/couplet";
+import Couplet from "@/components/commons/Couplet";
 
 export const metadata: Metadata = {
   title: "Đại việt sử ký",

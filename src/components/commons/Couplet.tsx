@@ -1,25 +1,13 @@
 "use client";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { useMediaQuery } from "react-responsive";
 import { leftCouplet, rightCouplet } from "@/constants/coulpet";
 import { utmThuPhapThienAn } from "@/constants/fonts";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const Couplet: React.FC = () => {
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsVisible(window.innerWidth > 2048);
-    };
-
-    checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-
-    return () => {
-      window.removeEventListener("resize", checkScreenSize);
-    };
-  }, []);
+  const isVisible = useMediaQuery({ minWidth: 2049 });
 
   return (
     <>
@@ -37,16 +25,15 @@ const Couplet: React.FC = () => {
               className={`${utmThuPhapThienAn.className} absolute inset-0 my-24 flex flex-col items-center justify-between text-[24px] leading-responsive text-[#F6DFA9]`}
             >
               {leftCouplet.map((word, index) => (
-                <React.Fragment key={index}>
-                  <span className="text-center">
-                    {word}
-                    <br />
-                  </span>
-                </React.Fragment>
+                <span key={index} className="text-center">
+                  {word}
+                  <br />
+                </span>
               ))}
             </div>
           </div>
 
+          {/* Couplet Right */}
           <div className="fixed bottom-0 left-[calc(50%+960px)] h-screen w-[calc(50%-960px)]">
             <Image
               src={`${GET_STATIC_IMAGE_URL}/assets/images/couplet.png`}
@@ -59,12 +46,10 @@ const Couplet: React.FC = () => {
               className={`${utmThuPhapThienAn.className} absolute inset-0 my-24 flex flex-col items-center justify-between text-[24px] leading-responsive text-[#F6DFA9]`}
             >
               {rightCouplet.map((word, index) => (
-                <React.Fragment key={index}>
-                  <span className="text-center">
-                    {word}
-                    <br />
-                  </span>
-                </React.Fragment>
+                <span key={index} className="text-center">
+                  {word}
+                  <br />
+                </span>
               ))}
             </div>
           </div>
