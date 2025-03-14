@@ -117,16 +117,16 @@ const ProfileInitData = () => {
   }, [loaded, isConnectedWallet]);
 
   useEffect(() => {
-    if (!address || !isConnectedWallet) return;
+    if (!isConnectedWallet) return;
 
     handleGetUserBalance();
-  }, [loaded, triggerFetchUserBalance, address, isConnectedWallet]);
+  }, [loaded, triggerFetchUserBalance, isConnectedWallet]);
 
   useEffect(() => {
-    if (!address || !isConnectedWallet) return;
+    if (!isConnectedWallet) return;
 
     handleGetClaimSummary();
-  }, [loaded, triggerFetchClaimSummary, address, isConnectedWallet]);
+  }, [loaded, triggerFetchClaimSummary, isConnectedWallet]);
 
   return null;
 };
