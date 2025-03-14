@@ -1,23 +1,29 @@
 "use client";
 
 import { Input } from "@/components/ui/Input";
-import { RUBY_EXCHANGE_RATE } from "@/constants/profile";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { SYSTEM_CONFIG } from "@/types/profile";
 
 const VpcInputSwapPanel = () => {
   const { updateSwapToRuby } = useBoundActions();
   const vpcValue = useAppSelector((state) => state.profile.swapToRuby.vpc);
+  const depositRubyExchangeRate = useAppSelector((state) => {
+    const depositConfig = state.profile.systemConfig.find(
+      (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
+    );
+    return depositConfig?.metadata?.wvpc2rubyRate || 0;
+  });
 
   const handleChangeVpcValue = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = Number(event.target.value) ? Number(event.target.value) : 0;
-    const rubyExchange = value * RUBY_EXCHANGE_RATE;
+    const rubyExchange = value * depositRubyExchangeRate;
     updateSwapToRuby({ vpc: value, ruby: rubyExchange });
   };
 
   return (
     <div className="flex w-full flex-col justify-center gap-4 rounded-lg bg-[#E7EBEB] px-3 py-4">
-      <h3 className="text-xl font-bold text-[#A63B2C] lg:text-2xl">VPC</h3>
+      <h3 className="text-xl font-bold text-[#A63B2C] lg:text-2xl">WVPC</h3>
       <Input
         type="text"
         placeholder="0.0"
