@@ -15,7 +15,7 @@ const HistoryOfBlessingMainContent = () => {
   );
 
   return (
-    <div className="relative z-10 min-h-[160vh] px-4 py-[80px] xl:px-6">
+    <div className="relative z-10 min-h-[1400px] px-4 py-[80px] xl:px-6">
       <BackToBtn path="/profile" />
       <div className="mb-16 flex items-center justify-center">
         <TitleTag>LỊCH SỬ CHÚC PHÚC</TitleTag>

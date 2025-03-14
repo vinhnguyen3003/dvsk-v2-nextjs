@@ -10,6 +10,7 @@ import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsMod
 import { Toaster } from "@/components/ui/Toaster";
 import Couplet from "@/components/commons/couplet";
 import HandleAuthLayout from "@/components/layouts/HandleAuthLayout";
+import Couplet from "@/components/commons/Couplet";
 
 export const metadata: Metadata = {
   title: "Đại việt sử ký",
