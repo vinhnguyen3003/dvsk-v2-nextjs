@@ -7,13 +7,11 @@ import { useAccount } from "wagmi";
 import SmallTitleTextBox from "@/components/commons/SmallTitleTextBox";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
-import { useBoundActions } from "@/hooks/useBoundActions";
 import { formatCommaAndDotForBalance } from "@/utils/format";
 import DailyBlessingButton from "./features/DailyBlessingButton";
 
 const DailyBlessing = () => {
   const { address } = useAccount();
-  const { setWalletConnectProps } = useBoundActions();
   const claimedAmount = useAppSelector((state) => {
     const data = state.profile.userData.claimedAmount;
     return formatCommaAndDotForBalance(data);
@@ -25,10 +23,6 @@ const DailyBlessing = () => {
     (state) =>
       state.walletConnect.userWallet && state.walletConnect.userSignature,
   );
-
-  const handleOpenConnectWalletModal = () => {
-    if (!address) setWalletConnectProps({ isOpenModalConnectWallet: true });
-  };
 
   return (
     <section className="relative mt-7 h-[800px] w-full overflow-hidden rounded-lg md:mt-12 lg:h-[530px]">
@@ -80,7 +74,6 @@ const DailyBlessing = () => {
             <DailyBlessingButton />
             <Link
               href="/profile/history-blessing"
-              onClick={handleOpenConnectWalletModal}
               className="text-base font-semibold text-[#E5BA54] underline md:text-lg lg:text-2xl"
             >
               Xem lịch sử nhận

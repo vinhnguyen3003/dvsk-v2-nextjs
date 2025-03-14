@@ -1,27 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo } from "react";
-import { useAccount } from "wagmi";
 
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import {
+  EMPTY_DISPLAY_PATTERN,
+  GET_STATIC_IMAGE_URL,
+} from "@/constants/commons";
+import { LEVEL_UP_REQUIREMENTS_WITH_BENEFITS } from "@/constants/profile";
 import { useAppSelector } from "@/hooks/store";
 import { cn } from "@/utils";
-import { LEVEL_UP_REQUIREMENTS_WITH_BENEFITS } from "@/constants/profile";
 import { formatCommaAndDotForBalance } from "@/utils/format";
 
 const LevelCommissionDisplay = () => {
-  const { address } = useAccount();
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
   const { rubyAmount, rubyReceived } = useAppSelector(
     (state) => state.profile.userData,
   );
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
-  const rubyAmountFormatted = address
+  const rubyAmountFormatted = isConnectedWallet
     ? formatCommaAndDotForBalance(rubyAmount)
-    : "0";
-  const rubyReceivedFormatted = address
+    : EMPTY_DISPLAY_PATTERN;
+  const rubyReceivedFormatted = isConnectedWallet
     ? formatCommaAndDotForBalance(rubyReceived)
-    : "0";
+    : EMPTY_DISPLAY_PATTERN;
 
   const levelData = LEVEL_UP_REQUIREMENTS_WITH_BENEFITS.find(
     (item) => item.level === currentLevel,
