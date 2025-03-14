@@ -16,6 +16,12 @@ export default {
       oswald: "var(--font-oswald)",
     },
     extend: {
+      fontSize: {
+        responsive: "calc(10px + 1vw)",
+      },
+      lineHeight: {
+        responsive: "calc(1rem + 2vw)",
+      },
       backgroundImage: () => ({
         "gradient-radial-to-tr":
           "radial-gradient(115% 90% at 0% 100%, var(--tw-gradient-stops))",
