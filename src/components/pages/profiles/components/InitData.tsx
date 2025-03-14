@@ -118,7 +118,7 @@ const ProfileInitData = () => {
 
   useEffect(() => {
     handleGetUserBalance();
-  }, [loaded, triggerFetchUserBalance, address]);
+  }, [loaded, triggerFetchUserBalance, address, isConnectedWallet]);
 
   useEffect(() => {
     if (!address || !isConnectedWallet) return;
