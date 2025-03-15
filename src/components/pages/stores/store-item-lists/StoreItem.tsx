@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useAccount } from "wagmi";
 import { GET_STATIC_IMAGE_URL, isProduction } from "@/constants/commons";
-import { cn } from "@/utils";
+import { cn, generateUUID } from "@/utils";
 import {
   AcceptCurrency,
   IStoreCardItem,
@@ -11,12 +11,16 @@ import {
   PackageType,
 } from "@/types/store";
 import { Button } from "@/components/ui/Button";
-import { buyPackage } from "@/apis/store.api";
+import { buyChest, buyPackage } from "@/apis/store.api";
 import { toast } from "@/hooks/useToast";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import {
+  ERROR_CODE,
+  ERROR_MESSAGE,
+  WEB3_ERROR_PATTERN,
+} from "@/constants/message";
 import { signMessage } from "@wagmi/core";
 import { config } from "@/wagmi/config";
-import { genBuyPackageSign } from "@/utils/signature";
+import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
 import { useBoundActions } from "@/hooks/useBoundActions";
 
 const StoreItem = ({
@@ -28,11 +32,12 @@ const StoreItem = ({
   description,
   currentRuby = 0,
   image,
+  imageBg,
   imageGradientClassName,
 }: IStoreCardItem) => {
   const { address } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
-  const { setWalletConnectProps } = useBoundActions();
+  const { setWalletConnectProps, setProfileProps } = useBoundActions();
   const [loading, setLoading] = useState(false);
 
   const handleBuyPackage = async () => {
@@ -62,8 +67,11 @@ const StoreItem = ({
       });
       if (data?.success) {
         toast({
-          description: "Mua vật phẩm thành công",
+          description: "Mua thẻ vật phẩm thành công",
           status: "success",
+        });
+        setProfileProps({
+          triggerFetchUserBalance: generateUUID(),
         });
       } else {
         toast({
@@ -71,11 +79,21 @@ const StoreItem = ({
           description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
         });
       }
-    } catch (error) {
-      toast({
-        description: `${ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
-        status: "error",
-      });
+      /* eslint-disable */
+    } catch (error: any) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          description: `${ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          status: "error",
+        });
+      }
       if (!isProduction) {
         console.error(error);
       }
@@ -83,46 +101,98 @@ const StoreItem = ({
     setLoading(false);
   };
 
+  const handleBuyChest = async () => {
+    if (!address) {
+      setWalletConnectProps({ isOpenModalConnectWallet: true });
+      return;
+    }
+    setLoading(true);
+    try {
+      const signature = await signMessage(config, {
+        account: address,
+        message: genBuyChestSign({
+          userAddress: address as string,
+        }),
+      });
+
+      const token = await executeRecaptcha("buy_chest");
+
+      const data = await buyChest({
+        captchaToken: token,
+        signature,
+        userAddress: address,
+      });
+      if (data?.success) {
+        toast({
+          description: "Mua rương vật phẩm thành công",
+          status: "success",
+        });
+        setProfileProps({
+          triggerFetchUserBalance: generateUUID(),
+        });
+      } else {
+        toast({
+          status: "error",
+          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+        });
+      }
+      /* eslint-disable */
+    } catch (error: any) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          description: `${ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          status: "error",
+        });
+      }
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
+    setLoading(false);
+  };
+
+  const handleClickButton = () => {
+    if (isChestCard) {
+      handleBuyChest();
+    } else if (name === PackageName.MilitaryCard) {
+      handleBuyPackage();
+    }
+  };
+
   return (
-    <div className="relative flex h-[324px] w-full flex-col rounded-lg bg-white p-4 shadow-xl sm:h-[400px] sm:w-[300px] md:w-full lg:h-[500px] lg:w-[320px] 2xl:h-[608px] 2xl:w-[368px]">
-      <figure className="relative h-full w-full rounded-2xl">
-        {isChestCard ? (
-          <div>
-            <Image
-              src={`${GET_STATIC_IMAGE_URL}/assets/images/game-market/chest-bg.png`}
-              alt="card"
-              fill
-              className="rounded-md object-cover blur-[3px]"
-            />
-            <Image
-              src={`${GET_STATIC_IMAGE_URL}/assets/images/game-market/${image}`}
-              alt="card"
-              fill
-              className="z-10 object-contain"
-            />
-          </div>
-        ) : (
-          <>
-            <Image
-              src={`${GET_STATIC_IMAGE_URL}/assets/images/game-market/${image}`}
-              alt="card"
-              fill
-              className="rounded-md object-cover object-top"
-            />
-            <div
-              className={cn(
-                "absolute z-10 h-full w-full rounded-md",
-                imageGradientClassName,
-              )}
-            />
-          </>
-        )}
+    <div className="relative flex h-[340px] w-full flex-col rounded-lg bg-white p-4 shadow-xl sm:h-[400px] sm:w-[300px] md:h-[500px] md:w-full lg:w-[320px] 2xl:h-[608px] 2xl:w-[368px]">
+      <figure className="relative flex h-full w-full items-center justify-center overflow-hidden rounded p-5">
+        <Image
+          src={`${GET_STATIC_IMAGE_URL}/assets/images/game-market/${imageBg}`}
+          alt="card"
+          fill
+          className="z[1] absolute inset-0 object-cover"
+        />
+        <Image
+          src={`${GET_STATIC_IMAGE_URL}/assets/images/game-market/${image}`}
+          alt="card"
+          fill
+          className="z-[3] m-auto h-auto !w-[120px] object-contain md:!w-[300px]"
+        />
+        <div
+          className={cn(
+            "absolute inset-0 z-[2] bg-gradient-to-b",
+            imageGradientClassName,
+          )}
+        />
       </figure>
       <div className="relative z-[1] flex flex-col gap-2 pt-2 sm:!gap-3 sm:!pt-4">
         <div className="text-sm font-bold capitalize text-[#000500] lg:!text-xl">
           {label}
         </div>
-        <div className="no-scrollbar line-clamp-2 h-14 overflow-y-auto text-xs text-[#000500] sm:!line-clamp-none lg:!h-24 lg:!text-sm">
+        <div className="no-scrollbar line-clamp-2 h-11 overflow-y-auto text-xs text-[#000500] sm:!line-clamp-none lg:!h-16 lg:!text-sm">
           <span>{description}</span>
         </div>
         <div className="flex flex-col items-start justify-between gap-1 md:flex-row md:items-center">
@@ -145,8 +215,8 @@ const StoreItem = ({
 
           <Button
             loading={loading}
-            onClick={handleBuyPackage}
-            disabled={isTraderCard || isChestCard}
+            onClick={handleClickButton}
+            disabled={isTraderCard || loading}
             className="relative h-10 w-full rounded-lg border border-solid border-[#E5BA54] bg-[#6B0E01] px-6 font-bold text-whiteBase shadow-[0_0_10px_0_#FDCB5A66] hover:opacity-80 md:h-[48px] md:w-fit lg:px-12"
           >
             <div className="absolute h-full w-full overflow-hidden shadow-[0_0_10px_0_#FDCB5A]">

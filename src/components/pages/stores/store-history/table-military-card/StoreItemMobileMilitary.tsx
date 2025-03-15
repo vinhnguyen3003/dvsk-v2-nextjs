@@ -8,6 +8,7 @@ import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { formatCommaAndDotForBalance } from "@/utils/format";
 import { getStatusClass } from "@/constants/profile";
+import { STATUS_MESSAGES } from "@/constants/message";
 
 interface BuyPackageItemProps {
   item: IBuyPackagesHistoryResponse;
@@ -47,7 +48,9 @@ const StoreItemMilitary = ({ item, index }: BuyPackageItemProps) => {
       </div>
       <div className="mt-1 flex items-center justify-between">
         <Label>{priceFormatted}</Label>
-        <Label className={getStatusClass(item.status)}>{item.status}</Label>
+        <Label className={getStatusClass(item.status)}>
+          {STATUS_MESSAGES[item.status]}
+        </Label>
       </div>
     </div>
   );

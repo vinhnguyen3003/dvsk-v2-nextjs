@@ -46,7 +46,7 @@ const MobileTableBuyPackagesHistory = ({
       params.delete("offset");
     }
 
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    router.push(`${pathname}?${params.toString()}`);
   }, [currentPage, limit, pathname, router, searchParams]);
 
   const handlePageChange = (page: number) => {
