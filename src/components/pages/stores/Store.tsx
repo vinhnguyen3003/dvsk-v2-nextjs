@@ -19,19 +19,20 @@ const chestData = [
     description:
       "Mở rương để nhận phần thưởng ngẫu nhiên, bao gồm ruby, VPC và NFTs",
     image: "chest-1.png",
+    imageBg: "chest-bg.png",
+    imageGradientClassName: "from-[#F6DFA980] to-[#D39400]",
   },
 ] as Array<IStoreCardItem>;
 
 const packageDescriptions = {
   [PackageName.MerchantCard as string]: {
     label: "Thẻ thương nhân",
-    description:
-      "Khi nhận thẻ bài thương nhân, thành viên sẽ mở túi và gặp NPC chúc phúc, nhận 200 RUBY một lần duy nhất. Quyền lợi này sẽ được nhận ngẫu nhiên trong nhiều ngày.",
+    description: "Nhận 200 Ruby một lần duy nhất,ngẫu nhiên trong nhiều ngày.",
   },
   [PackageName.MilitaryCard as string]: {
     label: "Thẻ quân hưởng",
     description:
-      "Hãy mua thẻ để tiếp tục nhận ruby với hạn mức lên tới 700 ruby, tùy theo số lượng NFT bạn có.",
+      "Mua thẻ để nhận ruby, hạn mức tối đa 700, tùy theo NFT bạn có.",
   },
 };
 
@@ -56,10 +57,14 @@ const Store = () => {
             item.name === PackageName.MilitaryCard
               ? "army-card.png"
               : "trader-card.png",
+          imageBg:
+            item.name === PackageName.MilitaryCard
+              ? "army-card-bg.png"
+              : "trader-card-bg.png",
           imageGradientClassName:
             item.name === PackageName.MilitaryCard
-              ? "bg-gradient-to-b from-[#E6949A33] via-[#E6949A33] to-[#771017]"
-              : "bg-gradient-to-b from-[#88251700] via-[#88251700] to-[#2B0600]",
+              ? "from-[#6B7F8280] to-[#15191A]"
+              : "from-[#6B0E0180] to-[#150300]",
           isTraderCard: item.name === PackageName.MerchantCard,
           ...packageDescriptions[item.name],
         };
@@ -69,7 +74,7 @@ const Store = () => {
 
   return (
     <div className="relative px-4 py-10 md:px-6 md:py-24">
-      <div className="mb-16 flex justify-center">
+      <div className="mb-10 flex justify-center lg:mb-16">
         <TitleTag>
           <span className="uppercase">Cửa hàng</span>
         </TitleTag>

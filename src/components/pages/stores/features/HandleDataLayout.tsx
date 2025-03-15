@@ -84,10 +84,10 @@ const HandleDataLayout = () => {
   }, [loaded, address, isConnectedWallet]);
 
   useEffect(() => {
-    if (!loaded || !address) return;
+    if (!loaded || !address || !isConnectedWallet) return;
 
     handleGetUserBalance();
-  }, [loaded, address, triggerFetchUserBalance]);
+  }, [loaded, address, triggerFetchUserBalance, isConnectedWallet]);
 
   return null;
 };
