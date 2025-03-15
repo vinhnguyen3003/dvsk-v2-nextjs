@@ -63,6 +63,7 @@ export interface IStoreCardItem extends Partial<IPackage> {
   isTraderCard?: boolean;
   currentRuby?: number;
   image?: string;
+  imageBg?: string;
   description?: string;
   label?: string;
   imageGradientClassName?: string;
