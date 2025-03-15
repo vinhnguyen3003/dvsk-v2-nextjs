@@ -1,10 +1,10 @@
 import { useMemo } from "react";
+import { format } from "date-fns";
 import CopyButton from "@/components/commons/CopyButton";
 import { TableCell, TableRow } from "@/components/ui/Table";
 import { DD_MM_YYY_HH_MM } from "@/constants/datetime";
 import { IInvitationHistoryResponse } from "@/types/profile";
 import { formatTrxId } from "@/utils/format";
-import { format } from "date-fns";
 
 const TableInvitationHistoryContent = ({
   userId,

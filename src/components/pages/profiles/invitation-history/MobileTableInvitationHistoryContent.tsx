@@ -1,11 +1,11 @@
 "use client";
 
+import { format } from "date-fns";
+import React, { memo } from "react";
 import CopyButton from "@/components/commons/CopyButton";
 import { DD_MM_YYY_HH_MM } from "@/constants/datetime";
 import { IInvitationHistoryResponse } from "@/types/profile";
 import { formatTrxId } from "@/utils/format";
-import { format } from "date-fns";
-import React, { memo } from "react";
 
 interface MobileTableInvitationHistoryContentProps
   extends IInvitationHistoryResponse {

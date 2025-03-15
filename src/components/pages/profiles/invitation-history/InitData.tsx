@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
+import { useAccount } from "wagmi";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useSearchParams } from "next/navigation";
-import { useAccount } from "wagmi";
-
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { DEFAULT_INIT_TABLE_RESPONSE, isProduction } from "@/constants/commons";
 import { toast } from "@/hooks/useToast";
