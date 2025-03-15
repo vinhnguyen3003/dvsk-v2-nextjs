@@ -20,6 +20,7 @@ interface SelectFilterProps {
   paramKey: string;
   value?: string;
   className?: string;
+  itemsClassName?: string;
 }
 
 export const SelectFilter = ({
@@ -28,6 +29,7 @@ export const SelectFilter = ({
   paramKey,
   value,
   className,
+  itemsClassName,
 }: SelectFilterProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -51,7 +53,11 @@ export const SelectFilter = ({
       </SelectTrigger>
       <SelectContent className="bg-[#F4F4ED] text-[#082C66]">
         {items.map((item) => (
-          <SelectItem key={item.value} value={item.value}>
+          <SelectItem
+            key={item.value}
+            value={item.value}
+            className={itemsClassName}
+          >
             {item.label}
           </SelectItem>
         ))}
