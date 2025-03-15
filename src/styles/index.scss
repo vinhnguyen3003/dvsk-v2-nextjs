@@ -75,3 +75,7 @@ input[type="number"]::-webkit-outer-spin-button {
   color: #2563eb;
   white-space: nowrap;
 }
+
+.main-content-min-height {
+  @apply min-h-[calc(100vh-64px)] md:min-h-[calc(100vh-80px)];
+}

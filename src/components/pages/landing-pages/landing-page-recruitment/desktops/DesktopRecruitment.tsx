@@ -30,7 +30,7 @@ const DesktopRecruitment = () => {
         width={800}
         height={1080}
         className={cn(
-          "absolute bottom-0 left-0 z-[3] h-auto w-1/3 max-w-[700px] transition-transform duration-500 ease-in-out",
+          "absolute -left-[1%] bottom-0 z-[3] h-auto w-[35%] max-w-[700px] transition-transform duration-500 ease-in-out",
           (recruitmentInfoViewType === RecruitmentInfoViewType.Right ||
             !isIntersecting) &&
             "-translate-x-24",
@@ -45,7 +45,7 @@ const DesktopRecruitment = () => {
         width={800}
         height={1080}
         className={cn(
-          "absolute bottom-0 right-0 z-[3] h-auto w-1/3 max-w-[700px] transition-transform duration-500 ease-in-out",
+          "absolute -right-[1%] bottom-0 z-[3] h-auto w-1/3 max-w-[700px] transition-transform duration-500 ease-in-out",
           (recruitmentInfoViewType === RecruitmentInfoViewType.Left ||
             !isIntersecting) &&
             "translate-x-24",
