@@ -1,54 +1,71 @@
 "use client";
-import { useEffect, useState, useMemo } from "react";
-import { Table } from "@/components/ui/Table";
-import TableRewardHistoryHeader from "./TableRewardHistoryHeader";
-import TableRewardHistoryBody from "./TableRewardHistoryBody";
+
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
 import MainPagination from "@/components/commons/Pagination";
+import TableRowEmpty from "@/components/commons/TableRowEmpty";
+import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
+import { Table, TableBody } from "@/components/ui/Table";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import TableRewardHistoryContent from "./TableRewardHistoryContent";
+import TableRewardHistoryHeader from "./TableRewardHistoryHeader";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 
-interface TableRewardHistoryProps {
-  data: {
-    id: number;
-    level: string;
-    commission: string;
-    TransactionCode: string;
-    amount: number;
-    type: string;
-    time: string;
-  }[];
-  itemsPerPage?: number;
-}
+const TableRewardHistory = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  // Local state
+  const [currPage, setCurrPage] = useState<number>(1);
+  // Redux
+  const rows = useAppSelector((state) => state.profile.rewardHistory.rows);
+  const total = useAppSelector((state) => state.profile.rewardHistory.total);
+  const depositRubyHistoryLoading = useAppSelector(
+    (state) => state.profile.rewardHistoryLoading,
+  );
 
-const TableRewardHistory = ({
-  data,
-  itemsPerPage = DEFAULT_PAGE_SIZE,
-}: TableRewardHistoryProps) => {
-  const [currentItems, setCurrentItems] = useState(data.slice(0, itemsPerPage));
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalItems = useMemo(() => data.length, [data]);
+  const handleChangePage = (value: number) => {
+    setCurrPage(value);
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+  };
 
   useEffect(() => {
-    const offset = (currentPage - 1) * itemsPerPage;
-    const endOffset = offset + itemsPerPage;
-    setCurrentItems(data.slice(offset, endOffset));
-  }, [currentPage, itemsPerPage, data]);
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+    }
+  }, [searchParams]);
 
   return (
     <div>
       <Table className="mt-4 h-auto w-full border-collapse text-center text-base xl:h-full xl:w-full">
         <TableRewardHistoryHeader />
-        <TableRewardHistoryBody currentItems={currentItems} />
+        <TableBody className="bg-[#F4F4ED]">
+          {depositRubyHistoryLoading ? (
+            <TableRowSkeleton className="h-20" />
+          ) : (
+            <>
+              {rows?.length ? (
+                rows?.map((item) => (
+                  <TableRewardHistoryContent key={item.id} {...item} />
+                ))
+              ) : (
+                <TableRowEmpty cellClassName="p-0">
+                  <NoResultsDisplay />
+                </TableRowEmpty>
+              )}
+            </>
+          )}
+        </TableBody>
       </Table>
       <div className="mt-4 flex justify-center">
         <MainPagination
-          currentPage={currentPage}
-          total={totalItems}
-          pageSize={itemsPerPage}
-          handlePageChange={handlePageChange}
+          currentPage={currPage}
+          total={total}
+          handlePageChange={handleChangePage}
         />
       </div>
     </div>

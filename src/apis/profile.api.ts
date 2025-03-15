@@ -126,3 +126,44 @@ export const getSystemConfig = async ({
 
   return data;
 };
+
+export const getRewardHistory = async ({
+  walletAddress,
+  commissionLevel,
+  type,
+  status,
+  fromDate,
+  toDate,
+  offset,
+  limit = DEFAULT_PAGE_SIZE,
+  sort = DEFAULT_SORT,
+  captchaToken,
+}: {
+  walletAddress: string;
+  commissionLevel?: number;
+  type?: string;
+  status?: string;
+  fromDate?: string;
+  toDate?: string;
+  limit?: number;
+  sort?: string;
+  offset?: number;
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get("/commission-payout-histories", {
+    params: {
+      walletAddress,
+      commissionLevel,
+      type,
+      status,
+      fromDate,
+      toDate,
+      offset,
+      limit,
+      sort,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};
