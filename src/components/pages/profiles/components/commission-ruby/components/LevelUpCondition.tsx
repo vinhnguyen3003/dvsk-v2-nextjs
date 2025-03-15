@@ -35,14 +35,6 @@ const LevelUpCondition: React.FC = () => {
     nextLevel,
   ]);
 
-  // if (currentLevel === 5) {
-  //   return (
-  //     <div className="flex h-full w-full flex-col items-center justify-center gap-6 2xl:flex-row">
-  //       <RankBenefitsDisplay canLevelUp={canLevelUp} />
-  //     </div>
-  //   );
-  // }
-
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-6 xl:flex-row">
       <div
