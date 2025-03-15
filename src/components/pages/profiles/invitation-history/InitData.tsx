@@ -42,12 +42,16 @@ const InvitationHistoryInitData = () => {
     try {
       setProfileProps({ invitationHistoryLoading: true });
       const captchaToken = await executeRecaptcha("get_invitation_history");
-      const { data } = await getInvitationHistory({
+      const response = await getInvitationHistory({
         captchaToken,
         fromDate: fromDate || undefined,
         toDate: toDate || undefined,
       });
+
+      const data = response.data;
       if (data?.success) {
+        console.log("thành công"); // Ghi log trước
+
         setProfileProps({
           invitationHistory: data?.data,
         });
@@ -64,8 +68,12 @@ const InvitationHistoryInitData = () => {
         status: "error",
         description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
       });
+      setProfileProps({
+        invitationHistory: DEFAULT_INIT_TABLE_RESPONSE,
+      });
+    } finally {
+      setProfileProps({ invitationHistoryLoading: false });
     }
-    setProfileProps({ invitationHistoryLoading: false });
   };
 
   useEffect(() => {
@@ -73,6 +81,7 @@ const InvitationHistoryInitData = () => {
 
     handleFetchInvitationHistory();
   }, [loaded, address, fromDate, toDate, isConnecting, isConnectedWallet]);
+
   return null;
 };
 

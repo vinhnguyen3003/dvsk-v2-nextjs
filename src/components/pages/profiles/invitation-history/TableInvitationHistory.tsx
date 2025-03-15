@@ -28,18 +28,21 @@ const TableInvitationHistory = () => {
     (state) => state.profile.invitationHistoryLoading,
   );
 
+  useEffect(() => {
+    const offset = searchParams.get("offset");
+    const parsedOffset = Number(offset) || 0;
+    const newPage = Math.max(
+      1,
+      Math.floor(parsedOffset / DEFAULT_PAGE_SIZE) + 1,
+    );
+    setCurrPage(newPage);
+  }, [searchParams]);
+
   const handleChangePage = (value: number) => {
     setCurrPage(value);
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
     router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
   };
-
-  useEffect(() => {
-    const offset = searchParams.get("offset");
-    if (offset) {
-      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
-    }
-  }, [searchParams]);
 
   return (
     <div className="h-auto w-full">

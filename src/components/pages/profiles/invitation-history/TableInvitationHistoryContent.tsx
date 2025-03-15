@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import CopyButton from "@/components/commons/CopyButton";
 import { TableCell, TableRow } from "@/components/ui/Table";
 import { DD_MM_YYY_HH_MM } from "@/constants/datetime";
@@ -9,15 +10,20 @@ const TableInvitationHistoryContent = ({
   userId,
   createdAt,
 }: IInvitationHistoryResponse) => {
-  const time = format(new Date(createdAt), DD_MM_YYY_HH_MM);
-  const userIdFormatted = formatTrxId(userId);
+  // Dùng useMemo để tránh tính toán lại không cần thiết
+  const time = useMemo(
+    () => format(new Date(createdAt), DD_MM_YYY_HH_MM),
+    [createdAt],
+  );
+  const userIdFormatted = useMemo(() => formatTrxId(userId), [userId]);
 
   return (
     <TableRow key={userId} className="border-b hover:bg-blue-50">
-      <TableCell className="p-4 text-lg">
-        <span>{userIdFormatted} &ensp;</span>
+      <TableCell className="flex items-center justify-center gap-2 p-4 text-lg">
+        <span>{userIdFormatted}</span>
         <CopyButton value={userId} />
       </TableCell>
+
       <TableCell className="p-4 text-lg">{time}</TableCell>
     </TableRow>
   );

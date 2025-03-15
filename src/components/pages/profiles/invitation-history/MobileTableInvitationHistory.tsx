@@ -1,8 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-
+import { useEffect, useState, useMemo } from "react";
 import MainPagination from "@/components/commons/Pagination";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
@@ -14,8 +13,8 @@ const MobileTableInvitationHistory = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
-  // Local state
   const [currPage, setCurrPage] = useState<number>(1);
+
   const rows = useAppSelector((state) => state.profile.invitationHistory.rows);
   const total = useAppSelector(
     (state) => state.profile.invitationHistory.total,
@@ -30,7 +29,7 @@ const MobileTableInvitationHistory = () => {
     router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
   };
 
-  const renderHistoryItems = () => {
+  const renderHistoryItems = useMemo(() => {
     if (invitationHistoryLoading) {
       return <Skeleton className="h-20 w-full rounded-xl bg-slate-100" />;
     }
@@ -44,8 +43,8 @@ const MobileTableInvitationHistory = () => {
         {rows.map((item, index) => (
           <div key={item.userId}>
             {index !== 0 && (
-              <div className="mb-6 mt-4 flex justify-center">
-                <hr className="m-0 h-px w-[90%] bg-gray-200" />
+              <div className="my-4 flex justify-center">
+                <hr className="w-full max-w-[90%] border-t border-gray-200" />
               </div>
             )}
             <MobileTableInvitationHistoryContent {...item} />
@@ -53,27 +52,28 @@ const MobileTableInvitationHistory = () => {
         ))}
       </div>
     );
-  };
+  }, [rows, invitationHistoryLoading]);
 
   useEffect(() => {
-    const offset = searchParams.get("offset");
-    if (offset) {
-      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
-    }
+    const offset = Number(searchParams.get("offset")) || 0;
+    const newPage = Math.max(1, Math.floor(offset / DEFAULT_PAGE_SIZE) + 1);
+    setCurrPage(newPage);
   }, [searchParams]);
 
   return (
     <div>
-      <div className="mt-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
-        {renderHistoryItems()}
+      <div className="mt-4 flex flex-col rounded-xl border-2 border-[#A2AFB1] bg-white p-4 shadow-lg">
+        {renderHistoryItems}
       </div>
-      <div className="mt-4 flex items-center justify-center">
-        <MainPagination
-          currentPage={currPage}
-          total={total}
-          handlePageChange={handleChangePage}
-        />
-      </div>
+      {total > DEFAULT_PAGE_SIZE && (
+        <div className="mt-4 flex items-center justify-center">
+          <MainPagination
+            currentPage={currPage}
+            total={total}
+            handlePageChange={handleChangePage}
+          />
+        </div>
+      )}
     </div>
   );
 };
