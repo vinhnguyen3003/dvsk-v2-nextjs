@@ -65,6 +65,8 @@ export interface IProfileState {
   systemConfig: Array<ISystemConfig>;
   rewardHistory: IDefaultTableResponse<IRewardHistoryResponse>;
   rewardHistoryLoading: boolean;
+  invitationHistory: IDefaultTableResponse<IInvitationHistoryResponse>;
+  invitationHistoryLoading: boolean;
 }
 
 export interface IProfileStateForData {
@@ -95,6 +97,8 @@ export interface IProfileStateForData {
   systemConfig?: Array<ISystemConfig>;
   rewardHistory?: IDefaultTableResponse<IRewardHistoryResponse>;
   rewardHistoryLoading?: boolean;
+  invitationHistory?: IDefaultTableResponse<IInvitationHistoryResponse>;
+  invitationHistoryLoading?: boolean;
 }
 
 export interface IProfileNftCard {
@@ -174,4 +178,9 @@ export interface IRewardHistoryResponse {
   currency: ACCEPTED_CURRENCY;
   status: string;
   metadata: unknown;
+}
+
+export interface IInvitationHistoryResponse {
+  userId: string;
+  createdAt: string;
 }
