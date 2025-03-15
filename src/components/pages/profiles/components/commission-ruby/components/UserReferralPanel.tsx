@@ -14,6 +14,7 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { cn } from "@/utils";
 import { genApplyReferralSign } from "@/utils/signature";
+import { useAppSelector } from "@/hooks/store";
 
 const UserReferralPanel = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -26,6 +27,10 @@ const UserReferralPanel = () => {
   const [referrerInput, setReferrerInput] = useState<string>("");
   // Redux
   const { setWalletConnectProps } = useBoundActions();
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const inputValue = event.target.value;
@@ -98,10 +103,10 @@ const UserReferralPanel = () => {
   };
 
   useEffect(() => {
-    if (address && loaded) {
+    if (address && loaded && isConnectedWallet) {
       fetchMyReferral();
     }
-  }, [address, loaded]);
+  }, [address, loaded, isConnectedWallet]);
 
   return (
     <div className="flex w-full flex-[2_1_0] flex-col items-center justify-center gap-4 rounded-2xl bg-white p-6 lg:flex-row">
