@@ -4,8 +4,7 @@ import { GET_STATIC_IMAGE_URL } from "./commons";
 export const PLOT_LINE_LIST = [
   {
     id: CastleName.TayQuangThanh,
-    logo: `${GET_STATIC_IMAGE_URL}/assets/images/stories/tay-quang-logo.png`,
-    logoDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/tay-quang-detail-logo.png`,
+    logo: `${GET_STATIC_IMAGE_URL}/assets/images/castles/tay-quang-thanh.svg`,
     name: "Tây Quang",
     background: `${GET_STATIC_IMAGE_URL}/assets/images/stories/tay-quang-bg-sm.png`,
     backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/tay-quang-bg-lg.png`,
@@ -21,8 +20,7 @@ export const PLOT_LINE_LIST = [
   },
   {
     id: CastleName.ThanLongThanh,
-    logo: `${GET_STATIC_IMAGE_URL}/assets/images/stories/than-long-logo.png`,
-    logoDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/than-long-detail-logo.png`,
+    logo: `${GET_STATIC_IMAGE_URL}/assets/images/castles/than-long-thanh.svg`,
     name: "Thần Long",
     background: `${GET_STATIC_IMAGE_URL}/assets/images/stories/than-long-bg-sm.png`,
     backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/than-long-bg-lg.png`,
@@ -36,8 +34,7 @@ export const PLOT_LINE_LIST = [
   },
   {
     id: CastleName.LeHoaThanh,
-    logo: `${GET_STATIC_IMAGE_URL}/assets/images/stories/le-hoa-logo.png`,
-    logoDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/le-hoa-detail-logo.png`,
+    logo: `${GET_STATIC_IMAGE_URL}/assets/images/castles/le-hoa-thanh.svg`,
     name: "Lê Hoa",
     background: `${GET_STATIC_IMAGE_URL}/assets/images/stories/le-hoa-bg-sm.png`,
     backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/le-hoa-bg-lg.png`,
@@ -55,8 +52,7 @@ export const PLOT_LINE_LIST = [
   },
   {
     id: CastleName.HoaPhuongThanh,
-    logo: `${GET_STATIC_IMAGE_URL}/assets/images/stories/hoa-phuong-logo.png`,
-    logoDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/hoa-phuong-detail-logo.png`,
+    logo: `${GET_STATIC_IMAGE_URL}/assets/images/castles/hoa-phuong-thanh.svg`,
     name: "Hỏa Phượng",
     background: `${GET_STATIC_IMAGE_URL}/assets/images/stories/hoa-phuong-bg-sm.png`,
     backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/hoa-phuong-bg-lg.png`,
