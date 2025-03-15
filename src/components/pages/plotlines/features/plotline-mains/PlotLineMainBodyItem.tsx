@@ -29,7 +29,7 @@ const PlotLineMainBodyItem = ({
       onClick={handleDirectTo}
       className="group relative flex h-[200px] w-full cursor-pointer items-center justify-center border border-solid border-[#566668] lg:h-64 lg:w-[490px] xl:w-[580px] 2xl:w-[788px]"
     >
-      <div className="relative z-10 mb-10 h-20 w-20 transition-all duration-700 group-hover:opacity-0 lg:h-[108px] lg:w-[108px]">
+      <div className="relative z-10 mb-10 h-20 w-20 transition-all duration-700 group-hover:opacity-0 lg:h-[135px] lg:w-[135px]">
         <Image src={logo} alt="plotline-item" fill className="object-contain" />
       </div>
       <div className="absolute z-0 h-full w-full">

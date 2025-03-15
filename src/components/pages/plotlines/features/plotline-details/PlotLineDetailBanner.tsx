@@ -11,12 +11,12 @@ const PlotLineDetailBanner = () => {
 
   const plotLineItem = PLOT_LINE_LIST.find((item) => item.id === params.id);
   if (!plotLineItem) return null;
-  const { logoDetail, name, backgroundDetail } = plotLineItem;
+  const { logo, name, backgroundDetail } = plotLineItem;
 
   return (
     <div className="relative flex h-[50vh] w-full flex-col items-center justify-between border-[1px_solid_#566668] lg:h-screen">
-      <div className="relative z-10 mt-auto h-[128px] w-[128px] lg:h-[350px] lg:w-[350px]">
-        <Image src={logoDetail} alt="plotline-item" fill objectFit="contain" />
+      <div className="relative z-10 mt-auto h-[128px] w-[128px] lg:h-[500px] lg:w-[500px]">
+        <Image src={logo} alt="plotline-item" fill objectFit="contain" />
       </div>
       <div className="absolute z-0 h-full w-full">
         <Image
