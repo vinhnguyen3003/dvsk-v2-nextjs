@@ -167,3 +167,34 @@ export const getRewardHistory = async ({
 
   return data;
 };
+export const getInvitationHistory = async ({
+  status,
+  fromDate,
+  toDate,
+  offset,
+  limit = DEFAULT_PAGE_SIZE,
+  sort = DEFAULT_SORT,
+  captchaToken,
+}: {
+  status?: string;
+  fromDate?: string;
+  toDate?: string;
+  limit?: number;
+  sort?: string;
+  offset?: number;
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get("/user-referrals/direct", {
+    params: {
+      status,
+      limit,
+      offset,
+      sort,
+      fromDate,
+      toDate,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};
