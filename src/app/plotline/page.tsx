@@ -4,7 +4,7 @@ import PlotLineMainBody from "@/components/pages/plotlines/PlotLineMainBody";
 
 const PlotLinePage = () => {
   return (
-    <div className="relative h-full min-h-screen w-full">
+    <div className="main-content-min-height relative h-full w-full">
       <PlotLineMainBackground />
       <div className="flex h-full w-full flex-col items-center justify-around gap-12 px-4 py-10 md:py-24 lg:gap-32">
         <TitleTag>CỐT TRUYỆN</TitleTag>

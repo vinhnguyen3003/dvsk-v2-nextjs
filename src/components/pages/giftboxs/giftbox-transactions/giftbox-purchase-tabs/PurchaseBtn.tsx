@@ -141,6 +141,7 @@ const PurchaseBtn = () => {
         description: "Đang tiến hành thanh toán, vui lòng chờ",
         isHideCloseToast: true,
         status: "info",
+        duration: Infinity,
       });
       const parseToken = parseCurrencyToEToken(selectedCurrency);
 

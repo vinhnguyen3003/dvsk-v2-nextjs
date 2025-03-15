@@ -24,7 +24,7 @@ const StoreHistoryMainContent = () => {
   };
 
   return (
-    <div className="relative z-10 min-h-[1400px] px-4 py-[80px] xl:px-6">
+    <div className="main-content-min-height relative z-10 px-4 py-[80px] xl:px-6">
       <div className="relative mb-16 flex items-center justify-center">
         <BackToBtn path="/store" />
         <TitleTag>LỊCH SỬ CỬA HÀNG</TitleTag>

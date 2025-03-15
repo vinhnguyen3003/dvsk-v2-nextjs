@@ -14,6 +14,7 @@ import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import LandingPageSidebarMenuList from "./LandingPageSidebarMenuList";
 import LandingPageSidebarMenuHeader from "./LandingPageSidebarMenuHeader";
+import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 
 const LandingPageSidebarMenu = () => {
   const { setHeaderProps } = useBoundActions();
@@ -21,17 +22,17 @@ const LandingPageSidebarMenu = () => {
   const isTablet = useMediaQuery({
     query: `(min-width: ${MEDIA_QUERY.TABLET}px)`,
   });
+  const [mounted] = useCheckHydrationMismatch();
 
   const handleChangeDrawer = (status: boolean) => {
     setHeaderProps({ isOpenSidebarMenu: status });
   };
-
-  if (isTablet) return null;
+  if (isTablet || !mounted) return null;
 
   return (
     <Drawer direction="right" open={isOpen} onOpenChange={handleChangeDrawer}>
       <DrawerTrigger asChild>
-        <span className="inline-flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full bg-[#6B0E01] hover:opacity-85">
+        <span className="inline-flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full bg-[#6B0E01] hover:opacity-85 md:hidden">
           <Menu className="h-7 w-7 text-[#DED38B]" />
         </span>
       </DrawerTrigger>
