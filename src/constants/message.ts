@@ -93,6 +93,8 @@ export const STATUS_CODE = {
   PURCHASED: "purchased",
   PURCHASE_FAILED: "purchase_failed",
   OPEN_FAILED: "open_failed",
+  PAID: "paid",
+  NOT_PAID: "not_paid",
 };
 
 export const STATUS_MESSAGES = {
@@ -105,6 +107,8 @@ export const STATUS_MESSAGES = {
   [STATUS_CODE.PURCHASED]: "Đã mua",
   [STATUS_CODE.PURCHASE_FAILED]: "Mua thất bại",
   [STATUS_CODE.OPEN_FAILED]: "Mở thất bại",
+  [STATUS_CODE.PAID]: "Đã thanh toán",
+  [STATUS_CODE.NOT_PAID]: "Chưa thanh toán",
 };
 
 export const PACKAGE_NAME_LABELS: Record<PackageName, string> = {

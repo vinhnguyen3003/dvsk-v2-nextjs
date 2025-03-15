@@ -1,3 +1,4 @@
+import { COMMISSION_REWARD_TYPE } from "@/types/profile";
 import { STATUS_CODE } from "./message";
 
 export const WVPC_EXCHANGE_RATE = 1;
@@ -62,8 +63,13 @@ export const getStatusClass = (status: string) => {
       return "text-red-600";
     case STATUS_CODE.PENDING:
     case STATUS_CODE.SCHEDULED:
-      return "text-blue-600";
+      return "text-[#082C66]";
     default:
       return "";
   }
 };
+
+export const rewardTypeOptions = [
+  { value: COMMISSION_REWARD_TYPE.ROOKIE, label: "Thưởng tân binh" },
+  { value: COMMISSION_REWARD_TYPE.LEADER, label: "Thưởng lãnh dạo" },
+];

@@ -7,22 +7,22 @@ const TableRewardHistoryHeader = () => {
   return (
     <TableHeader className="bg-[#E7EBEB]">
       <TableRow>
-        <TableHead className="table-header">ID</TableHead>
+        <TableHead className="table-header">Người trả</TableHead>
         <TableHead className="table-header">Tầng</TableHead>
         <TableHead className="table-header">Hoa hồng</TableHead>
-        <TableHead className="table-header">Mã giao dịch</TableHead>
         <TableHead className="table-header">
           <span className="inline-flex items-center gap-1">
             Số lượng
             <Image
               src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
               alt="icon"
-              width={10}
-              height={10}
+              width={12}
+              height={12}
             />
           </span>
         </TableHead>
         <TableHead className="table-header">Loại</TableHead>
+        <TableHead className="table-header">Trạng thái</TableHead>
         <TableHead className="table-header">Thời gian</TableHead>
       </TableRow>
     </TableHeader>
