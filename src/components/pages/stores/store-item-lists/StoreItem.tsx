@@ -76,7 +76,8 @@ const StoreItem = ({
       } else {
         toast({
           status: "error",
-          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          description:
+            ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
       /* eslint-disable */
@@ -90,7 +91,7 @@ const StoreItem = ({
         });
       } else {
         toast({
-          description: `${ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
           status: "error",
         });
       }
@@ -133,7 +134,8 @@ const StoreItem = ({
       } else {
         toast({
           status: "error",
-          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          description:
+            ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
       /* eslint-disable */
@@ -147,7 +149,7 @@ const StoreItem = ({
         });
       } else {
         toast({
-          description: `${ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
           status: "error",
         });
       }

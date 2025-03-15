@@ -108,7 +108,8 @@ const PurchaseBtn = () => {
       } else {
         toast({
           status: "error",
-          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          description:
+            ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
       /* eslint-disable */
@@ -197,7 +198,7 @@ const PurchaseBtn = () => {
         } else {
           toast({
             status: "error",
-            description: `${ERROR_MESSAGE[data.code || ERROR_CODE.TRY_AGAIN]}`,
+            description: ERROR_MESSAGE[data.code || ERROR_CODE.TRY_AGAIN],
           });
         }
       }

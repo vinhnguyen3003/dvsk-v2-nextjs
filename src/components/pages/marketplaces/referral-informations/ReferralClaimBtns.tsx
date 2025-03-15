@@ -49,7 +49,8 @@ const ReferralClaimBtns = () => {
       } else {
         toast({
           status: "error",
-          description: `${ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN]}`,
+          description:
+            ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
     } catch (error) {
