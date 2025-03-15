@@ -57,6 +57,7 @@ const ConnectWalletModalContent = () => {
 
     setWalletConnectProps({
       isOpenModalConnectWallet: false,
+      isOpenModalWalletTools: false,
       userSignature: signature,
       userWallet: address,
     });
