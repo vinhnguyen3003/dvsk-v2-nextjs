@@ -46,6 +46,8 @@ const initialState: IProfileState = {
   invitationHistory: DEFAULT_INIT_TABLE_RESPONSE,
   invitationHistoryLoading: false,
   scrolledElement: "",
+  branchManagement: DEFAULT_INIT_TABLE_RESPONSE,
+  branchManagementLoading: false,
 };
 
 const slice = createSlice({
