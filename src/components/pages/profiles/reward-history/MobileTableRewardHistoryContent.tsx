@@ -8,6 +8,7 @@ import { IRewardHistoryResponse } from "@/types/profile";
 import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
 import { cn } from "@/utils";
 import CopyButton from "@/components/commons/CopyButton";
+import { DD_MM_YYYY_HH_MM } from "@/constants/datetime";
 
 const MobileTableRewardHistoryContent = ({
   id,
@@ -20,7 +21,7 @@ const MobileTableRewardHistoryContent = ({
   createdAt,
 }: IRewardHistoryResponse) => {
   const amountFormatted = formatCommaAndDotForBalance(amount);
-  const timeFormatted = format(new Date(createdAt), "dd/MM/yyyy HH:mm:ss");
+  const timeFormatted = format(new Date(createdAt), DD_MM_YYYY_HH_MM);
   const renderType = rewardTypeOptions.find(
     (item) => item.value === type,
   )?.label;
