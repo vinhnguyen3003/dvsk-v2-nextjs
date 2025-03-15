@@ -39,6 +39,7 @@ const DropdownRewardHistory = () => {
         paramKey="floor"
         value={floorValue}
         className="lg:max-w-[120px]"
+        itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
       />
       <SelectFilter
         label="Loại"
@@ -46,6 +47,7 @@ const DropdownRewardHistory = () => {
         paramKey="type"
         value={typeValue}
         className="lg:max-w-[170px]"
+        itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
       />
       <SelectFilter
         label="Trạng thái"
@@ -53,6 +55,7 @@ const DropdownRewardHistory = () => {
         paramKey="status"
         value={statusValue}
         className="lg:max-w-[170px]"
+        itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
       />
     </div>
   );
