@@ -49,8 +49,6 @@ const InvitationHistoryInitData = () => {
 
       const data = response.data;
       if (data?.success) {
-        console.log("thành công"); // Ghi log trước
-
         setProfileProps({
           invitationHistory: data?.data,
         });

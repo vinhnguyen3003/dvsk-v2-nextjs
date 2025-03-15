@@ -167,7 +167,6 @@ export const getRewardHistory = async ({
 
   return data;
 };
-// profile.api.tsx
 export const getInvitationHistory = async ({
   status,
   fromDate,
