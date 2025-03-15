@@ -11,6 +11,7 @@ import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import TableRewardHistoryContent from "./TableRewardHistoryContent";
 import TableRewardHistoryHeader from "./TableRewardHistoryHeader";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 
 const TableRewardHistory = () => {
   const router = useRouter();
@@ -52,7 +53,9 @@ const TableRewardHistory = () => {
                   <TableRewardHistoryContent key={item.id} {...item} />
                 ))
               ) : (
-                <TableRowEmpty />
+                <TableRowEmpty cellClassName="p-0">
+                  <NoResultsDisplay />
+                </TableRowEmpty>
               )}
             </>
           )}

@@ -44,7 +44,7 @@ const MobileTableRubyConversionHistory = () => {
   // Render history items
   const renderHistoryItems = () => {
     if (depositRubyHistoryLoading) {
-      return <Skeleton className="h-20 w-full rounded-xl bg-slate-100" />;
+      return <Skeleton className="h-20 w-full rounded-xl bg-[#F4F4ED]" />;
     }
 
     if (rows.length === 0) {

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { SelectFilter } from "@/components/pages/commons/SelectFilter";
 import { STATUS_CODE, STATUS_MESSAGES } from "@/constants/message";
 import { rewardTypeOptions } from "@/constants/profile";
+import { COMMISSION_LEVEL } from "@/types/profile";
 
 const DropdownRewardHistory = () => {
   const searchParams = useSearchParams();
@@ -21,15 +22,20 @@ const DropdownRewardHistory = () => {
       label: STATUS_MESSAGES[STATUS_CODE.NOT_PAID],
     },
   ];
+  const floorOptions = Object.values(COMMISSION_LEVEL)
+    .filter((level) => typeof level === "number")
+    .map((level) => {
+      return {
+        value: String(level),
+        label: `F${level}`,
+      };
+    });
 
   return (
     <div className="flex w-full flex-wrap gap-1 lg:items-center lg:justify-start">
       <SelectFilter
         label="Tầng"
-        items={Array.from({ length: 5 }, (_, i) => ({
-          value: `levelF${i + 1}`,
-          label: `F${i + 1}`,
-        }))}
+        items={floorOptions}
         paramKey="floor"
         value={floorValue}
         className="lg:max-w-[120px]"
@@ -43,11 +49,10 @@ const DropdownRewardHistory = () => {
       />
       <SelectFilter
         label="Trạng thái"
-        // This is a dummy data, you can replace it with your own data
         items={rewardStatusOptions}
         paramKey="status"
         value={statusValue}
-        className="lg:max-w-[120px]"
+        className="lg:max-w-[170px]"
       />
     </div>
   );

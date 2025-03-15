@@ -8,21 +8,20 @@ import { useAccount } from "wagmi";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { DEFAULT_INIT_TABLE_RESPONSE, isProduction } from "@/constants/commons";
-// import { getRewardHistory } from "@/apis/profile.api";
+import { getRewardHistory } from "@/apis/profile.api";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
-import { fakeData } from "@/constants/profile";
 import { useAppSelector } from "@/hooks/store";
 
 const RewardHistoryInitData = () => {
-  const { loaded } = useReCaptcha();
+  const { loaded, executeRecaptcha } = useReCaptcha();
   const { address } = useAccount();
   const searchParams = useSearchParams();
-  const fromDate = searchParams.get("from");
-  const toDate = searchParams.get("to");
-  const offset = searchParams.get("offset");
-  // const floor = searchParams.get("floor");
-  // const commission = searchParams.get("commission");
-  // const type = searchParams.get("type");
+  const fromDate = searchParams.get("from") || undefined;
+  const toDate = searchParams.get("to") || undefined;
+  const offset = Number(searchParams.get("offset")) || undefined;
+  const commissionLevel = Number(searchParams.get("floor")) || undefined;
+  const type = searchParams.get("type") || undefined;
+  const status = searchParams.get("status") || undefined;
   // Redux
   const { setProfileProps } = useBoundActions();
   const isConnectedWallet = useAppSelector(
@@ -40,27 +39,27 @@ const RewardHistoryInitData = () => {
 
     try {
       setProfileProps({ rewardHistoryLoading: true });
-      // const captchaToken = await executeRecaptcha("get_reward_history");
-      // const { data } = await getRewardHistory({
-      //   captchaToken: captchaToken,
-      //   fromDate: fromDate ? fromDate : undefined,
-      //   toDate: toDate ? toDate : undefined,
-      //   offset: offset ? Number(offset) : undefined,
-      //   walletAddress: address,
-      //   floor: floor ? floor : undefined,
-      //   commission: commission ? commission : undefined,
-      //   type: type ? type : undefined,
-      // });
-      const data = fakeData;
+      const captchaToken = await executeRecaptcha("get_reward_history");
+      const { data } = await getRewardHistory({
+        captchaToken: captchaToken,
+        fromDate: fromDate,
+        toDate: toDate,
+        offset: offset,
+        walletAddress: address,
+        commissionLevel,
+        type: type,
+        status: status,
+      });
+
       if (data?.success) {
         setProfileProps({
           rewardHistory: data?.data,
         });
       } else {
-        // toast({
-        //   description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
-        //   status: "error",
-        // });
+        toast({
+          description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
+          status: "error",
+        });
       }
     } catch (error) {
       toast({
@@ -75,9 +74,19 @@ const RewardHistoryInitData = () => {
   };
 
   useEffect(() => {
-    // if (!loaded) return;
+    if (!loaded) return;
+
     handleFetchRewardHistory();
-  }, [loaded, fromDate, toDate, offset, address, isConnectedWallet]);
+  }, [
+    loaded,
+    fromDate,
+    toDate,
+    offset,
+    address,
+    isConnectedWallet,
+    commissionLevel,
+    type,
+  ]);
 
   return null;
 };

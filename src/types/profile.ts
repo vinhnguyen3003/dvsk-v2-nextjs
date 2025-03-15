@@ -17,9 +17,19 @@ export enum BLOCKCHAIN_NETWORK {
   BSC = "bsc",
   VNC = "vnc",
 }
-
 export enum SYSTEM_CONFIG {
   DEPOSIT = "deposit",
+}
+export enum COMMISSION_LEVEL {
+  LEVEL_1 = 1,
+  LEVEL_2 = 2,
+  LEVEL_3 = 3,
+  LEVEL_4 = 4,
+  LEVEL_5 = 5,
+}
+export enum COMMISSION_REWARD_TYPE {
+  ROOKIE = "rookie",
+  LEADER = "leader",
 }
 
 export interface DepositConfig {

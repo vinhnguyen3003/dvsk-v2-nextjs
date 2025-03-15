@@ -23,6 +23,7 @@ const TableRewardHistoryBody = ({
   const renderType = rewardTypeOptions.find(
     (item) => item.value === type,
   )?.label;
+  const commissionPercentageFormatted = `${commissionPercentage * 100}%`;
 
   return (
     <TableRow key={id} className="border-b hover:bg-blue-50">
@@ -37,7 +38,7 @@ const TableRewardHistoryBody = ({
       </TableCell>
       <TableCell className="p-4 text-center">
         <div className="inline-block rounded border-2 border-solid border-[#C61B27] bg-[#FBE5E6] px-3 text-lg text-[#D1434D]">
-          {commissionPercentage}%
+          {commissionPercentageFormatted}
         </div>
       </TableCell>
       <TableCell className="p-4 text-lg">{amountFormatted}</TableCell>

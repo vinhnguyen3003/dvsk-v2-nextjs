@@ -129,9 +129,9 @@ export const getSystemConfig = async ({
 
 export const getRewardHistory = async ({
   walletAddress,
-  floor,
-  commission,
+  commissionLevel,
   type,
+  status,
   fromDate,
   toDate,
   offset,
@@ -140,9 +140,9 @@ export const getRewardHistory = async ({
   captchaToken,
 }: {
   walletAddress: string;
-  floor?: string;
-  commission?: string;
+  commissionLevel?: number;
   type?: string;
+  status?: string;
   fromDate?: string;
   toDate?: string;
   limit?: number;
@@ -150,12 +150,12 @@ export const getRewardHistory = async ({
   offset?: number;
   captchaToken: string;
 }) => {
-  const data = await restConnector().get("/rewards/histories", {
+  const data = await restConnector().get("/commission-payout-histories", {
     params: {
       walletAddress,
-      floor,
-      commission,
+      commissionLevel,
       type,
+      status,
       fromDate,
       toDate,
       offset,
