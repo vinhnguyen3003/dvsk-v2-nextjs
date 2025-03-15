@@ -50,7 +50,7 @@ const ReferralOverview = () => {
         <UserReferralPanel />
         <div className="flex w-full flex-1 flex-col justify-center gap-6 rounded-2xl bg-white p-6 text-xl font-bold">
           <h3 className="text-[#A63B2C]">Lịch sử mời</h3>
-          <Link href="#" className="underline">
+          <Link href="/profile/invitation-history" className="underline">
             Xem chi tiết
           </Link>
         </div>

@@ -1,51 +1,73 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
-import { Table } from "@/components/ui/Table";
-import TableInvitationHistoryHeader from "./TableInvitationHistoryHeader";
-import TableInvitationHistoryBody from "./TableInvitationHistoryBody";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
 import MainPagination from "@/components/commons/Pagination";
+import TableRowEmpty from "@/components/commons/TableRowEmpty";
+import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
+import { Table, TableBody } from "@/components/ui/Table";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import TableInvitationHistoryContent from "./TableInvitationHistoryContent";
+import TableInvitationHistoryHeader from "./TableInvitationHistoryHeader";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 
-interface TableProps {
-  data: { id: number; username: string; inviteeId: string; time: string }[];
-  itemsPerPage?: number;
-}
+const TableInvitationHistory = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  // Local state
+  const [currPage, setCurrPage] = useState<number>(1);
+  // Redux
+  const rows = useAppSelector((state) => state.profile.invitationHistory.rows);
+  const total = useAppSelector(
+    (state) => state.profile.invitationHistory.total,
+  );
+  const invitationHistoryLoading = useAppSelector(
+    (state) => state.profile.invitationHistoryLoading,
+  );
 
-const TableInvitationHistory = ({
-  data,
-  itemsPerPage = DEFAULT_PAGE_SIZE,
-}: TableProps) => {
-  const [currentItems, setCurrentItems] = useState<
-    { id: number; username: string; inviteeId: string; time: string }[]
-  >([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize] = useState(itemsPerPage);
-
-  const totalItems = useMemo(() => data.length, [data]);
+  const handleChangePage = (value: number) => {
+    setCurrPage(value);
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+  };
 
   useEffect(() => {
-    const offset = (currentPage - 1) * pageSize;
-    const paginatedItems = data.slice(offset, offset + pageSize);
-    setCurrentItems(paginatedItems);
-  }, [currentPage, data, pageSize]);
-
-  const handlePageChange = (newPage: number) => {
-    setCurrentPage(newPage);
-  };
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+    }
+  }, [searchParams]);
 
   return (
     <div className="h-auto w-full">
       <Table className="mt-4 w-full border-collapse text-center text-base">
         <TableInvitationHistoryHeader />
-        <TableInvitationHistoryBody currentItems={currentItems} />
+        <TableBody className="bg-[#F4F4ED]">
+          {invitationHistoryLoading ? (
+            <TableRowSkeleton className="h-20" />
+          ) : (
+            <>
+              {rows?.length ? (
+                rows?.map((item) => (
+                  <TableInvitationHistoryContent key={item.userId} {...item} />
+                ))
+              ) : (
+                <TableRowEmpty cellClassName="p-0">
+                  <NoResultsDisplay />
+                </TableRowEmpty>
+              )}
+            </>
+          )}
+        </TableBody>
       </Table>
 
       <MainPagination
-        currentPage={currentPage}
-        total={totalItems}
-        pageSize={pageSize}
-        handlePageChange={handlePageChange}
+        currentPage={currPage}
+        total={total}
+        handlePageChange={handleChangePage}
       />
     </div>
   );

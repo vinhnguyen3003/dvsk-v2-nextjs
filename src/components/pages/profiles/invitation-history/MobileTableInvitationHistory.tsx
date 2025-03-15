@@ -1,72 +1,77 @@
 "use client";
-import { useMemo, useState } from "react";
+
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
 import MainPagination from "@/components/commons/Pagination";
-import { DEFAULT_PAGE_SIZE_MOBILE } from "@/constants/commons";
-import CopyButton from "@/components/commons/CopyButton";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import MobileTableInvitationHistoryContent from "./MobileTableInvitationHistoryContent";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 
-interface TableMobileProps {
-  currentItems: {
-    id: number;
-    username: string;
-    inviteeId: string;
-    time: string;
-  }[];
-  itemsPerPage?: number;
-}
-
-const MobileTableInvitationHistory = ({
-  currentItems,
-  itemsPerPage = DEFAULT_PAGE_SIZE_MOBILE,
-}: TableMobileProps) => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalItems = useMemo(() => currentItems.length, [currentItems]);
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentDisplayedItems = currentItems.slice(
-    indexOfFirstItem,
-    indexOfLastItem,
+const MobileTableInvitationHistory = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  // Local state
+  const [currPage, setCurrPage] = useState<number>(1);
+  const rows = useAppSelector((state) => state.profile.invitationHistory.rows);
+  const total = useAppSelector(
+    (state) => state.profile.invitationHistory.total,
+  );
+  const invitationHistoryLoading = useAppSelector(
+    (state) => state.profile.invitationHistoryLoading,
   );
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+  const handleChangePage = (value: number) => {
+    setCurrPage(value);
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
   };
+
+  const renderHistoryItems = () => {
+    if (invitationHistoryLoading) {
+      return <Skeleton className="h-20 w-full rounded-xl bg-slate-100" />;
+    }
+
+    if (rows.length === 0) {
+      return <NoResultsDisplay />;
+    }
+
+    return (
+      <div>
+        {rows.map((item, index) => (
+          <div key={item.userId}>
+            {index !== 0 && (
+              <div className="mb-6 mt-4 flex justify-center">
+                <hr className="m-0 h-px w-[90%] bg-gray-200" />
+              </div>
+            )}
+            <MobileTableInvitationHistoryContent {...item} />
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  useEffect(() => {
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+    }
+  }, [searchParams]);
 
   return (
     <div>
       <div className="mt-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
-        {currentItems.length === 0 ? (
-          <div className="text-center text-red-600">Không có dữ liệu</div>
-        ) : (
-          <>
-            {currentDisplayedItems.map((item, index) => (
-              <div key={item.id} className="font-garamond font-semibold">
-                {index !== 0 && (
-                  <div className="flex justify-center py-4">
-                    <hr className="w-[90%] border border-[#A2AFB1]" />
-                  </div>
-                )}
-                <div className="flex items-center justify-between text-[#0D49AA]">
-                  <span>ID cấp dưới</span>
-                  <span>Thời gian</span>
-                </div>
-                <div className="mt-1 flex items-center justify-between">
-                  <div className="flex items-center">
-                    <span>{item.inviteeId} &ensp;</span>
-                    <CopyButton value={item.inviteeId} />
-                  </div>
-                  <span>{item.time}</span>
-                </div>
-              </div>
-            ))}
-          </>
-        )}
+        {renderHistoryItems()}
       </div>
       <div className="mt-4 flex items-center justify-center">
         <MainPagination
-          currentPage={currentPage}
-          total={totalItems}
-          pageSize={itemsPerPage}
-          handlePageChange={handlePageChange}
+          currentPage={currPage}
+          total={total}
+          handlePageChange={handleChangePage}
         />
       </div>
     </div>

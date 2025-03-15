@@ -40,6 +40,8 @@ const initialState: IProfileState = {
   systemConfig: [],
   rewardHistory: DEFAULT_INIT_TABLE_RESPONSE,
   rewardHistoryLoading: false,
+  invitationHistory: DEFAULT_INIT_TABLE_RESPONSE,
+  invitationHistoryLoading: false,
 };
 
 const slice = createSlice({
