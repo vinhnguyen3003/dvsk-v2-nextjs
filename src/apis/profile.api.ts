@@ -198,3 +198,32 @@ export const getInvitationHistory = async ({
 
   return data;
 };
+
+export const getBranchManagement = async ({
+  walletAddress,
+  searchValue,
+  captchaToken,
+  limit = DEFAULT_PAGE_SIZE,
+  sort = DEFAULT_SORT,
+  offset,
+}: {
+  walletAddress: string;
+  searchValue?: string;
+  captchaToken: string;
+  limit?: number;
+  sort?: string;
+  offset?: number;
+}) => {
+  const data = await restConnector().get("/branch-management", {
+    params: {
+      walletAddress,
+      search: searchValue,
+      limit,
+      sort,
+      offset,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};

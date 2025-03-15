@@ -1,81 +1,76 @@
 "use client";
-import Image from "next/image";
-import { useState, useMemo } from "react";
+
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
 import MainPagination from "@/components/commons/Pagination";
-import {
-  DEFAULT_PAGE_SIZE_MOBILE,
-  GET_STATIC_IMAGE_URL,
-} from "@/constants/commons";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import MobileTableBranchManagementContent from "./MobileTableBranchManagementContent";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 
-interface TableMobileProps {
-  currentItems: {
-    id: number;
-    level: string;
-    commission: number;
-    inviteeId: string;
-  }[];
-  itemsPerPage?: number;
-}
-
-const MobileTableBranchManagement = ({
-  currentItems,
-  itemsPerPage = DEFAULT_PAGE_SIZE_MOBILE,
-}: TableMobileProps) => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalItems = useMemo(() => currentItems.length, [currentItems]);
-
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentDisplayedItems = useMemo(
-    () => currentItems.slice(indexOfFirstItem, indexOfLastItem),
-    [currentItems, indexOfFirstItem, indexOfLastItem],
+const MobileTableBranchManagement = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  // Local state
+  const [currPage, setCurrPage] = useState<number>(1);
+  const rows = useAppSelector((state) => state.profile.branchManagement.rows);
+  const total = useAppSelector((state) => state.profile.branchManagement.total);
+  const branchManagementLoading = useAppSelector(
+    (state) => state.profile.branchManagementLoading,
   );
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+  const handleChangePage = (value: number) => {
+    setCurrPage(value);
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
   };
+
+  // Render items
+  const renderItems = () => {
+    if (branchManagementLoading) {
+      return <Skeleton className="h-20 w-full rounded-xl bg-[#F4F4ED]" />;
+    }
+
+    if (rows.length === 0) {
+      return <NoResultsDisplay />;
+    }
+
+    return (
+      <div>
+        {rows.map((item, index) => (
+          <div key={item.id}>
+            {index !== 0 && (
+              <div className="mb-6 mt-4 flex justify-center">
+                <hr className="m-0 h-px w-[90%] bg-gray-200" />
+              </div>
+            )}
+            <MobileTableBranchManagementContent {...item} />
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  useEffect(() => {
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+    }
+  }, [searchParams]);
 
   return (
     <div>
-      <div className="mt-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
-        {currentItems.length === 0 ? (
-          <div className="text-center text-red-600">Không có dữ liệu</div>
-        ) : (
-          <>
-            {currentDisplayedItems.map((item) => (
-              <div key={item.id} className="my-6 font-garamond font-semibold">
-                <div className="flex items-center justify-between">
-                  <div className="flex w-full items-center gap-3 text-[#0D49AA]">
-                    <span className="flex h-[37px] w-[50px] items-center justify-center rounded-lg border-2 border-solid border-[#68B684] bg-[#E1F0E6] text-[#68B684]">
-                      {item.level}
-                    </span>
-                    <span>ID cấp dưới</span>
-                    <span className="ml-auto inline-flex items-center gap-1">
-                      Hoa Hồng
-                      <Image
-                        src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
-                        alt="icon"
-                        width={16}
-                        height={16}
-                      />
-                    </span>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center justify-between">
-                  <span>{item.inviteeId}</span>
-                  <span>{item.commission}</span>
-                </div>
-              </div>
-            ))}
-          </>
-        )}
+      <div className="mt-4 flex h-full flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
+        {renderItems()}
       </div>
       <div className="mt-4 flex items-center justify-center">
         <MainPagination
-          currentPage={currentPage}
-          total={totalItems}
-          pageSize={itemsPerPage}
-          handlePageChange={handlePageChange}
+          currentPage={currPage}
+          total={total}
+          handlePageChange={handleChangePage}
         />
       </div>
     </div>
