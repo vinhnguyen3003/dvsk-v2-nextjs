@@ -56,7 +56,7 @@ const ReferralOverview = () => {
         </div>
         <div className="flex w-full flex-1 flex-col justify-center gap-6 rounded-2xl bg-white p-6 text-xl font-bold">
           <h3 className="text-[#A63B2C]">Quản lí nhánh</h3>
-          <Link href="#" className="underline">
+          <Link href="/profile/branch-management" className="underline">
             Xem chi tiết
           </Link>
         </div>

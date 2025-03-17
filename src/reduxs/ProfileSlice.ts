@@ -42,6 +42,15 @@ const initialState: IProfileState = {
   rewardHistoryLoading: false,
   invitationHistory: DEFAULT_INIT_TABLE_RESPONSE,
   invitationHistoryLoading: false,
+  branchManagement: {
+    f1BranchData: [],
+    totalBranchesCount: 0,
+    totalSpent: 0,
+    vipLevel: 0,
+    totalBranchSpent: 0,
+    userId: "",
+  },
+  branchManagementLoading: false,
 };
 
 const slice = createSlice({

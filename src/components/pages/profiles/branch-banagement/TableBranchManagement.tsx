@@ -1,51 +1,86 @@
 "use client";
-import { Table } from "@/components/ui/Table";
-import { useEffect, useState, useMemo } from "react";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
+
 import MainPagination from "@/components/commons/Pagination";
+import TableRowEmpty from "@/components/commons/TableRowEmpty";
+import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
+import { Table, TableBody } from "@/components/ui/Table";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import TableBranchManagementContent from "./TableBranchManagementContent";
 import TableBranchManagementHeader from "./TableBranchManagementHeader";
-import TableBranchManagementBody from "./TableBranchManagementBody";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 
-interface TableRewardHistoryProps {
-  data: {
-    id: number;
-    level: string;
-    commission: number;
-    inviteeId: string;
-  }[];
-  itemsPerPage?: number;
-}
+const TableBranchManagement = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  // Local state
+  const [currPage, setCurrPage] = useState<number>(1);
+  // Redux
+  const f1BranchData = useAppSelector(
+    (state) => state.profile.branchManagement.f1BranchData,
+  );
+  const total = useAppSelector(
+    (state) => state.profile.branchManagement.f1BranchData.length,
+  );
+  const branchManagementLoading = useAppSelector(
+    (state) => state.profile.branchManagementLoading,
+  );
 
-const TableBranchManagement = ({
-  data,
-  itemsPerPage = DEFAULT_PAGE_SIZE,
-}: TableRewardHistoryProps) => {
-  const [currentItems, setCurrentItems] = useState(data.slice(0, itemsPerPage));
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalItems = useMemo(() => data.length, [data]);
+  const rows = useMemo(() => {
+    return f1BranchData.slice(
+      (currPage - 1) * DEFAULT_PAGE_SIZE,
+      currPage * DEFAULT_PAGE_SIZE,
+    );
+  }, [f1BranchData, currPage]);
+
+  const handleChangePage = useCallback(
+    (value: number) => {
+      setCurrPage(value);
+      const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+      const params = new URLSearchParams(searchParams.toString());
+
+      params.set("offset", newOffset.toString());
+
+      router.push(`?${params.toString()}`, { scroll: false });
+    },
+    [searchParams, router],
+  );
 
   useEffect(() => {
-    const offset = (currentPage - 1) * itemsPerPage;
-    const endOffset = offset + itemsPerPage;
-    setCurrentItems(data.slice(offset, endOffset));
-  }, [currentPage, itemsPerPage, data]);
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
+    const offset = searchParams.get("offset");
+    setCurrPage(offset ? Number(offset) / DEFAULT_PAGE_SIZE + 1 : 1);
+  }, [searchParams]);
 
   return (
     <div>
       <Table className="mt-4 h-auto w-full border-collapse text-center text-base">
         <TableBranchManagementHeader />
-        <TableBranchManagementBody currentItems={currentItems} />
+        <TableBody className="bg-[#F4F4ED]">
+          {branchManagementLoading ? (
+            <TableRowSkeleton className="h-20" />
+          ) : (
+            <>
+              {rows?.length ? (
+                rows?.map((item) => (
+                  <TableBranchManagementContent key={item.userId} {...item} />
+                ))
+              ) : (
+                <TableRowEmpty cellClassName="p-0">
+                  <NoResultsDisplay />
+                </TableRowEmpty>
+              )}
+            </>
+          )}
+        </TableBody>
       </Table>
       <div className="mt-4 flex justify-center">
         <MainPagination
-          currentPage={currentPage}
-          total={totalItems}
-          pageSize={itemsPerPage}
-          handlePageChange={handlePageChange}
+          currentPage={currPage}
+          total={total}
+          handlePageChange={handleChangePage}
         />
       </div>
     </div>

@@ -67,6 +67,8 @@ export interface IProfileState {
   rewardHistoryLoading: boolean;
   invitationHistory: IDefaultTableResponse<IInvitationHistoryResponse>;
   invitationHistoryLoading: boolean;
+  branchManagement: IBranchManagementResponse;
+  branchManagementLoading: boolean;
 }
 
 export interface IProfileStateForData {
@@ -99,6 +101,8 @@ export interface IProfileStateForData {
   rewardHistoryLoading?: boolean;
   invitationHistory?: IDefaultTableResponse<IInvitationHistoryResponse>;
   invitationHistoryLoading?: boolean;
+  branchManagement?: IBranchManagementResponse;
+  branchManagementLoading?: boolean;
 }
 
 export interface IProfileNftCard {
@@ -121,6 +125,14 @@ export interface IUserData {
   rubyReceived: number;
   maxClaimableAmount: number;
   claimedAmount: number;
+}
+
+export interface IBranchData {
+  userId: string;
+  totalBranchesCount: number;
+  totalSpent: number;
+  totalBranchSpent: number;
+  vipLevel: number;
 }
 
 export interface IDailyBlessingHistoryResponse {
@@ -183,4 +195,13 @@ export interface IRewardHistoryResponse {
 export interface IInvitationHistoryResponse {
   userId: string;
   createdAt: string;
+}
+
+export interface IBranchManagementResponse {
+  userId: string;
+  totalBranchesCount: number;
+  totalSpent: number;
+  totalBranchSpent: number;
+  vipLevel: number;
+  f1BranchData: Array<IBranchData>;
 }
