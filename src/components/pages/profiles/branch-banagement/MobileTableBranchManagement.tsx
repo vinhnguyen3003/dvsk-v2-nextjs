@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import MainPagination from "@/components/commons/Pagination";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -13,20 +13,43 @@ import NoResultsDisplay from "../../commons/NoResultsDisplay";
 const MobileTableBranchManagement = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const pathname = usePathname();
   // Local state
   const [currPage, setCurrPage] = useState<number>(1);
-  const rows = useAppSelector((state) => state.profile.branchManagement.rows);
-  const total = useAppSelector((state) => state.profile.branchManagement.total);
+  // Redux
+  const f1BranchData = useAppSelector(
+    (state) => state.profile.branchManagement.f1BranchData,
+  );
+  const total = useAppSelector(
+    (state) => state.profile.branchManagement.f1BranchData.length,
+  );
   const branchManagementLoading = useAppSelector(
     (state) => state.profile.branchManagementLoading,
   );
 
-  const handleChangePage = (value: number) => {
-    setCurrPage(value);
-    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
-    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
-  };
+  const rows = useMemo(() => {
+    return f1BranchData.slice(
+      (currPage - 1) * DEFAULT_PAGE_SIZE,
+      currPage * DEFAULT_PAGE_SIZE,
+    );
+  }, [f1BranchData, currPage]);
+
+  const handleChangePage = useCallback(
+    (value: number) => {
+      setCurrPage(value);
+      const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+      const params = new URLSearchParams(searchParams.toString());
+
+      params.set("offset", newOffset.toString());
+
+      router.push(`?${params.toString()}`, { scroll: false });
+    },
+    [searchParams, router],
+  );
+
+  useEffect(() => {
+    const offset = searchParams.get("offset");
+    setCurrPage(offset ? Number(offset) / DEFAULT_PAGE_SIZE + 1 : 1);
+  }, [searchParams]);
 
   // Render items
   const renderItems = () => {
@@ -34,14 +57,14 @@ const MobileTableBranchManagement = () => {
       return <Skeleton className="h-20 w-full rounded-xl bg-[#F4F4ED]" />;
     }
 
-    if (rows.length === 0) {
+    if (rows?.length === 0) {
       return <NoResultsDisplay />;
     }
 
     return (
       <div>
-        {rows.map((item, index) => (
-          <div key={item.id}>
+        {rows?.map((item, index) => (
+          <div key={item.userId}>
             {index !== 0 && (
               <div className="mb-6 mt-4 flex justify-center">
                 <hr className="m-0 h-px w-[90%] bg-gray-200" />
@@ -53,13 +76,6 @@ const MobileTableBranchManagement = () => {
       </div>
     );
   };
-
-  useEffect(() => {
-    const offset = searchParams.get("offset");
-    if (offset) {
-      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
-    }
-  }, [searchParams]);
 
   return (
     <div>
