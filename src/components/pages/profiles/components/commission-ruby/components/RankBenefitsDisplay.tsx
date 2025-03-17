@@ -20,12 +20,14 @@ const RankBenefitsDisplay = ({ canLevelUp }: { canLevelUp: boolean }) => {
         return "border-[#0D49AA]";
       case 4:
         return "border-[#9F31CB]";
+      case 5:
+        return "border-[#6B0E01]";
     }
   }, [currentLevel]);
 
   if (currentLevel === 5) {
     return (
-      <div className="relative flex h-full w-full flex-col items-center justify-center gap-6 rounded-2xl border border-solid border-[#6B0E01] p-6">
+      <div className="relative flex h-full w-full flex-col items-center justify-center gap-6 rounded-2xl border border-solid border-[#6B0E01] p-6 md:h-[200px] lg:h-[300px] 2xl:h-[340px] 2xl:w-[720px]">
         <div className="absolute h-full w-full overflow-hidden rounded-2xl">
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/highest-level-banner.png`}
@@ -50,8 +52,8 @@ const RankBenefitsDisplay = ({ canLevelUp }: { canLevelUp: boolean }) => {
   return (
     <div
       className={cn(
-        "flex h-full w-full flex-col items-center justify-center gap-6 rounded-2xl border border-solid bg-[#F4F4ED] p-6",
-        canLevelUp && "gap-4 px-6 py-4",
+        "flex h-full w-full flex-col items-center justify-center gap-6 rounded-2xl border border-solid bg-[#F4F4ED] p-4",
+        canLevelUp && "gap-2 px-6 py-2",
         borderStyleByLevel,
       )}
     >
@@ -76,7 +78,7 @@ const RankBenefitsDisplay = ({ canLevelUp }: { canLevelUp: boolean }) => {
         </div>
         <p
           className={cn(
-            "z-10 px-4 py-4 text-center font-extrabold text-white md:px-10 md:py-5 lg:px-16 lg:py-7 lg:text-2xl",
+            "z-10 px-4 py-4 text-center font-extrabold text-white md:px-10 md:py-5 lg:px-16 lg:py-2 lg:text-2xl",
             canLevelUp && "lg:px-4 lg:py-3 lg:text-xl",
           )}
         >
