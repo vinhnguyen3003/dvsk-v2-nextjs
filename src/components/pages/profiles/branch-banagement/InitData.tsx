@@ -5,72 +5,165 @@ import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { useAccount } from "wagmi";
 
-import { useBoundActions } from "@/hooks/useBoundActions";
-import { toast } from "@/hooks/useToast";
-import { DEFAULT_INIT_TABLE_RESPONSE, isProduction } from "@/constants/commons";
+import { isProduction } from "@/constants/commons";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { useAppSelector } from "@/hooks/store";
+import { useBoundActions } from "@/hooks/useBoundActions";
+import { toast } from "@/hooks/useToast";
 
 // Dumb data
 const data = {
+  success: true,
   data: {
-    rows: [
+    userId: "0x6b45641fb0a5c21c5e1a25c06304db1d5f",
+    totalBranchesCount: 5,
+    totalSpent: 0,
+    totalBranchSpent: 0,
+    vipLevel: 0,
+    f1BranchData: [
       {
-        createdAt: "2024-04-15T13:25:39.893Z",
-        updatedAt: "2024-05-21T07:32:16.615Z",
-        deletedAt: null,
-        id: 7236,
-        userId: "0x6b45641fb0a5c21c5e1a25c06304db1d5f",
-        commissionLevel: 3,
-        rubyAmount: 845.5607957013131,
-        referralId: "0x1f78472a2f016b09811c6e8fbcf6b7f5f0",
+        userId: "0x1f78472a2f016b09811c6e8fbcf6b7f5f0",
+        totalBranchesCount: 5,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
       },
       {
-        createdAt: "2024-11-22T18:10:14.777Z",
-        updatedAt: "2024-09-09T10:46:09.344Z",
-        deletedAt: null,
-        id: 1954,
-        userId: "0x4ad206c75ac0156d8f682d1a22051d47cc",
-        commissionLevel: 2,
-        rubyAmount: 315.6677398269848,
-        referralId: "0x4f5a07f4e0fa40529f9f681cb6f2d6d586",
+        userId: "0x4f5a07f4e0fa40529f9f681cb6f2d6d586",
+        totalBranchesCount: 3,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
       },
       {
-        createdAt: "2024-10-12T17:47:31.131Z",
-        updatedAt: "2024-01-10T11:31:49.738Z",
-        deletedAt: null,
-        id: 4598,
-        userId: "0x2b9807cb9a625d389562fa37ba290e6ef4",
-        commissionLevel: 1,
-        rubyAmount: 159.41782744174265,
-        referralId: "0x8a274b462228e90d3a24e732c7137c4d8",
+        userId: "0x8a274b462228e90d3a24e732c7137c4d8",
+        totalBranchesCount: 2,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
       },
       {
-        createdAt: "2024-09-10T10:30:19.547Z",
-        updatedAt: "2025-01-02T08:39:32.028Z",
-        deletedAt: null,
-        id: 6781,
-        userId: "0x89b023a7a532d3f88a5e1e6704c42fc1d4",
-        commissionLevel: 4,
-        rubyAmount: 935.0125625683653,
-        referralId: "0x51a8f84909b02f545ff7090d56b4da706",
+        userId: "0x51a8f84909b02f545ff7090d56b4da706",
+        totalBranchesCount: 8,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
       },
       {
-        createdAt: "2025-02-15T10:18:34.728Z",
-        updatedAt: "2024-12-28T19:10:45.633Z",
-        deletedAt: null,
-        id: 1024,
-        userId: "0x19ab2123e59b9a3e97f29f885b16f1f423",
-        commissionLevel: 5,
-        rubyAmount: 876.7022519398756,
-        referralId: "0x7a88eada00776b9e6a4052076a2b09b9ff",
+        userId: "0x7a88eada00776b9e6a4052076a2b09b9ff",
+        totalBranchesCount: 12,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x2f78472a2f016b09811c6e8fbcf6b7f5f1",
+        totalBranchesCount: 5,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x5f5a07f4e0fa40529f9f681cb6f2d6d587",
+        totalBranchesCount: 3,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x9a274b462228e90d3a24e732c7137c4d9",
+        totalBranchesCount: 2,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x61a8f84909b02f545ff7090d56b4da707",
+        totalBranchesCount: 8,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x8a88eada00776b9e6a4052076a2b09b9ff",
+        totalBranchesCount: 12,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      // 10 additional entries with unique userIds
+      {
+        userId: "0x2a78472a2f016b09811c6e8fbcf6b7f5f2",
+        totalBranchesCount: 5,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x6f5a07f4e0fa40529f9f681cb6f2d6d588",
+        totalBranchesCount: 3,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x7b274b462228e90d3a24e732c7137c4d1",
+        totalBranchesCount: 2,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x8e1a8f84909b02f545ff7090d56b4da708",
+        totalBranchesCount: 8,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x1f8a88eada00776b9e6a4052076a2b09b9",
+        totalBranchesCount: 12,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x123f78472a2f016b09811c6e8fbcf6b7f3",
+        totalBranchesCount: 5,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x45f5a07f4e0fa40529f9f681cb6f2d6d599",
+        totalBranchesCount: 3,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x67a274b462228e90d3a24e732c7137c4d3",
+        totalBranchesCount: 2,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x99a8f84909b02f545ff7090d56b4da709",
+        totalBranchesCount: 8,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
+      },
+      {
+        userId: "0x0a88eada00776b9e6a4052076a2b09b9aa",
+        totalBranchesCount: 12,
+        totalSpent: 0,
+        totalBranchSpent: 0,
+        vipLevel: 0,
       },
     ],
-    total: 50,
-    offset: 0,
-    limit: 5,
   },
-  success: true,
 };
 
 const BranchManagementInitData = () => {
@@ -78,7 +171,8 @@ const BranchManagementInitData = () => {
   const { address } = useAccount();
   const searchParams = useSearchParams();
   const offset = Number(searchParams.get("offset")) || undefined;
-  const _searchValue = searchParams.get("search") || undefined;
+  const searchValue = searchParams.get("search") || undefined;
+  const currentBranch = searchParams.get("current") || "";
   // Redux
   const { setProfileProps } = useBoundActions();
   const isConnectedWallet = useAppSelector(
@@ -89,7 +183,14 @@ const BranchManagementInitData = () => {
   const handleFetchBranchManagement = async () => {
     if (!address || !isConnectedWallet) {
       setProfileProps({
-        branchManagement: DEFAULT_INIT_TABLE_RESPONSE,
+        branchManagement: {
+          f1BranchData: [],
+          totalBranchesCount: 0,
+          totalSpent: 0,
+          vipLevel: 0,
+          totalBranchSpent: 0,
+          userId: "",
+        },
       });
       return;
     }
@@ -99,7 +200,7 @@ const BranchManagementInitData = () => {
       const _captchaToken = await executeRecaptcha("get_branch_management");
       // const { data } = await getBranchManagement({
       //   captchaToken: captchaToken,
-      //   walletAddress: address,
+      //   walletAddress: currentBranch || address,
       //   searchValue,
       //   offset,
       // });
@@ -130,7 +231,7 @@ const BranchManagementInitData = () => {
     if (!loaded) return;
 
     handleFetchBranchManagement();
-  }, [loaded, offset, address, isConnectedWallet]);
+  }, [loaded, offset, address, isConnectedWallet, currentBranch, searchValue]);
 
   return null;
 };

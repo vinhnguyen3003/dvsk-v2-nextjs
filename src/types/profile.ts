@@ -71,7 +71,7 @@ export interface IProfileState {
   invitationHistory: IDefaultTableResponse<IInvitationHistoryResponse>;
   invitationHistoryLoading: boolean;
   scrolledElement: string;
-  branchManagement: IDefaultTableResponse<IBranchManagementResponse>;
+  branchManagement: IBranchManagementResponse;
   branchManagementLoading: boolean;
 }
 
@@ -108,7 +108,7 @@ export interface IProfileStateForData {
   invitationHistory?: IDefaultTableResponse<IInvitationHistoryResponse>;
   invitationHistoryLoading?: boolean;
   scrolledElement?: string;
-  branchManagement?: IDefaultTableResponse<IBranchManagementResponse>;
+  branchManagement?: IBranchManagementResponse;
   branchManagementLoading?: boolean;
 }
 
@@ -134,6 +134,14 @@ export interface IUserData {
   maxClaimableAmount: number;
   claimedAmount: number;
   spentAmount: number;
+}
+
+export interface IBranchData {
+  userId: string;
+  totalBranchesCount: number;
+  totalSpent: number;
+  totalBranchSpent: number;
+  vipLevel: number;
 }
 
 export interface IDailyBlessingHistoryResponse {
@@ -199,12 +207,10 @@ export interface IInvitationHistoryResponse {
 }
 
 export interface IBranchManagementResponse {
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: string | null;
-  id: number;
   userId: string;
-  commissionLevel: number;
-  rubyAmount: number;
-  referralId: string;
+  totalBranchesCount: number;
+  totalSpent: number;
+  totalBranchSpent: number;
+  vipLevel: number;
+  f1BranchData: Array<IBranchData>;
 }
