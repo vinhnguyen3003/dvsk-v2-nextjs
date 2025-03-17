@@ -35,8 +35,18 @@ const DropdownBranchManagement = () => {
             <SelectValue placeholder="Nhánh Dogbiker" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="Dogbiker">Nhánh Dogbiker</SelectItem>
-            <SelectItem value="branch2">Chi nhánh 2</SelectItem>
+            <SelectItem
+              value="Dogbiker"
+              className="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
+            >
+              Nhánh Dogbiker
+            </SelectItem>
+            <SelectItem
+              value="branch2"
+              className="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
+            >
+              Chi nhánh 2
+            </SelectItem>
           </SelectContent>
         </Select>
         <Select>
@@ -44,8 +54,18 @@ const DropdownBranchManagement = () => {
             <SelectValue placeholder="Nhánh Dogbiker" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="Dogbiker">Nhánh Dogbiker</SelectItem>
-            <SelectItem value="branch2">Chi nhánh 2</SelectItem>
+            <SelectItem
+              value="Dogbiker"
+              className="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
+            >
+              Nhánh Dogbiker
+            </SelectItem>
+            <SelectItem
+              value="branch2"
+              className="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
+            >
+              Chi nhánh 2
+            </SelectItem>
           </SelectContent>
         </Select>
       </div>

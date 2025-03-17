@@ -32,7 +32,7 @@ const FilterByName = ({ className, onValueChange }: FilterByNameProps) => {
         onValueChange={handleChangeFilterByName}
         defaultValue={PackageName.MilitaryCard}
       >
-        <SelectTrigger className="w-full justify-start bg-white text-left font-normal">
+        <SelectTrigger className="w-full justify-start border-2 border-[#6B0E01] bg-white text-left font-normal text-[#082C66]">
           <SelectValue placeholder="Chọn gói" />
         </SelectTrigger>
         <SelectContent className="bg-[#F4F4ED] text-[#082C66]">
