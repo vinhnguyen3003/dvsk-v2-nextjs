@@ -1,21 +1,18 @@
-import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
-import { IStoreState, IStoreStateForData } from "@/types/store";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+import { DEFAULT_INIT_TABLE_RESPONSE } from "@/constants/commons";
+import { IStoreState, IStoreStateForData } from "@/types/store";
 
 const initialState: IStoreState = {
   isOpenComingSoonModal: false,
   packageList: [],
   fetchPackageListLoading: false,
-  buyPackageHistory: {
-    rows: [],
-    total: 0,
-    offset: 0,
-    limit: DEFAULT_PAGE_SIZE,
-  },
+  buyPackageHistory: DEFAULT_INIT_TABLE_RESPONSE,
   filterBy: {
     name: "",
     status: "",
   },
+  allowBuyMilitaryPackages: false,
 };
 
 const slice = createSlice({

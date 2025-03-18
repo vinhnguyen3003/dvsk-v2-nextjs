@@ -99,3 +99,11 @@ export const buyChest = async ({
 
   return data;
 };
+
+export const getAllowBuyMilitaryPackages = async (token: string) => {
+  const { data } = await restConnector().get("/packages/allow-buy-military", {
+    ...genCaptchaHeader(token),
+  });
+
+  return data;
+};
