@@ -15,6 +15,7 @@ const MobileTableBranchManagement = () => {
   const searchParams = useSearchParams();
   // Local state
   const [currPage, setCurrPage] = useState<number>(1);
+
   // Redux
   const f1BranchData = useAppSelector(
     (state) => state.profile.branchManagement.f1BranchData,
@@ -37,16 +38,18 @@ const MobileTableBranchManagement = () => {
     (value: number) => {
       setCurrPage(value);
       const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
-      const params = new URLSearchParams(searchParams.toString());
+      // Update URL immediately
+      const params = new URLSearchParams(window.location.search);
 
       params.set("offset", newOffset.toString());
 
-      router.push(`?${params.toString()}`, { scroll: false });
+      router.replace(`?${params.toString()}`, { scroll: false });
     },
     [searchParams, router],
   );
 
   useEffect(() => {
+    if (!searchParams) return;
     const offset = searchParams.get("offset");
     setCurrPage(offset ? Number(offset) / DEFAULT_PAGE_SIZE + 1 : 1);
   }, [searchParams]);

@@ -171,13 +171,15 @@ const BranchManagementInitData = () => {
   const { address } = useAccount();
   const searchParams = useSearchParams();
   const offset = Number(searchParams.get("offset")) || undefined;
-  const searchValue = searchParams.get("search") || undefined;
   const currentBranch = searchParams.get("current") || "";
   // Redux
   const { setProfileProps } = useBoundActions();
   const isConnectedWallet = useAppSelector(
     (state) =>
       state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
+  const searchBranch = useAppSelector(
+    (state) => state.profile.branchManagementSearchKeyword,
   );
 
   const handleFetchBranchManagement = async () => {
@@ -201,7 +203,7 @@ const BranchManagementInitData = () => {
       // const { data } = await getBranchManagement({
       //   captchaToken: captchaToken,
       //   walletAddress: currentBranch || address,
-      //   searchValue,
+      //   searchValue:searchBranch,
       //   offset,
       // });
 
@@ -231,7 +233,7 @@ const BranchManagementInitData = () => {
     if (!loaded) return;
 
     handleFetchBranchManagement();
-  }, [loaded, offset, address, isConnectedWallet, currentBranch, searchValue]);
+  }, [loaded, offset, address, isConnectedWallet, currentBranch, searchBranch]);
 
   return null;
 };
