@@ -69,6 +69,7 @@ export interface IProfileState {
   invitationHistoryLoading: boolean;
   branchManagement: IBranchManagementResponse;
   branchManagementLoading: boolean;
+  branchManagementSearchKeyword: string;
 }
 
 export interface IProfileStateForData {
@@ -103,6 +104,7 @@ export interface IProfileStateForData {
   invitationHistoryLoading?: boolean;
   branchManagement?: IBranchManagementResponse;
   branchManagementLoading?: boolean;
+  branchManagementSearchKeyword?: string;
 }
 
 export interface IProfileNftCard {

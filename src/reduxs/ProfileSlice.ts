@@ -51,6 +51,7 @@ const initialState: IProfileState = {
     userId: "",
   },
   branchManagementLoading: false,
+  branchManagementSearchKeyword: "",
 };
 
 const slice = createSlice({
