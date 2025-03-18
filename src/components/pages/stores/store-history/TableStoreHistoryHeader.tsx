@@ -5,6 +5,7 @@ import { TableHeader, TableRow, TableHead } from "@/components/ui/Table";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import HeaderItemMilitaryTable from "./table-military-card/HeaderItemMilitaryTable";
 import HeaderItemMerchantTable from "./table-business-card/HeaderItemMerchantTable";
+import HeaderItemChestTable from "./table-chest/HeaderItemChestTable";
 import { PackageName } from "@/types/store";
 
 interface TableStoreHistoryHeaderProps {
@@ -19,7 +20,9 @@ const TableStoreHistoryHeader = ({
       ? HeaderItemMilitaryTable
       : packageName === PackageName.MerchantCard
         ? HeaderItemMerchantTable
-        : HeaderItemMilitaryTable;
+        : packageName === PackageName.Chest
+          ? HeaderItemChestTable
+          : HeaderItemMilitaryTable;
 
   return (
     <TableHeader className="bg-[#E7EBEB]">

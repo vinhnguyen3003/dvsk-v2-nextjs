@@ -5,13 +5,19 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import MainPagination from "@/components/commons/Pagination";
 import { Table, TableBody } from "@/components/ui/Table";
 import { IDefaultTableResponse } from "@/types/common";
-import { IBuyPackagesHistoryResponse, PackageName } from "@/types/store";
+import {
+  IBuyPackagesHistoryResponse,
+  PackageName,
+  IChestPurchaseHistoryResponse,
+} from "@/types/store";
 import TableStoreHistoryHeader from "./TableStoreHistoryHeader";
 import TableRowEmpty from "@/components/pages/commons/TableRowEmpty";
 import TableStoreHistoryBody from "./TableStoreHistoryBody";
 
 interface TableStoreHistoryProps
-  extends IDefaultTableResponse<IBuyPackagesHistoryResponse> {
+  extends IDefaultTableResponse<
+    IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse
+  > {
   packageName: PackageName;
 }
 
@@ -23,7 +29,7 @@ const TableStoreHistory = ({
   packageName,
 }: TableStoreHistoryProps) => {
   const [currentItems, setCurrentItems] = useState<
-    IBuyPackagesHistoryResponse[]
+    (IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse)[]
   >([]);
   const [currentPage, setCurrentPage] = useState(1);
   const searchParams = useSearchParams();
@@ -66,7 +72,9 @@ const TableStoreHistory = ({
               <TableStoreHistoryBody
                 key={item.id}
                 packageName={packageName}
-                {...item}
+                {...(item as
+                  | IBuyPackagesHistoryResponse
+                  | IChestPurchaseHistoryResponse)}
               />
             ))
           ) : (

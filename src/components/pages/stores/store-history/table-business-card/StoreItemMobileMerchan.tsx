@@ -23,19 +23,12 @@ const StoreItemMobileMerchan = ({ item, index }: BuyPackageItemProps) => {
         </div>
       )}
       <div className="mt-2 flex items-center justify-between text-[#0D49AA]">
-        <Label>Vật phẩm</Label>
         <Label>Thời gian</Label>
+        <Label>Thẻ thương nhân</Label>
       </div>
       <div className="mt-1 flex items-center justify-between">
         <Label>{timeFormatted}</Label>
-        <Label>Thẻ thương nhân</Label>
-      </div>
-      <div className="mt-1 flex items-center justify-end text-[#0D49AA]">
-        <Label className="inline-flex items-center gap-1">Trạng thái</Label>
-      </div>
-      <div className="mt-1 flex items-center justify-end">
         <Label className={getStatusClass(item.status)}>
-          {" "}
           {STATUS_MESSAGES[item.status]}
         </Label>
       </div>

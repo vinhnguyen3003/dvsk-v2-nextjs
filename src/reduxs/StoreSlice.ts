@@ -12,6 +12,12 @@ const initialState: IStoreState = {
     offset: 0,
     limit: DEFAULT_PAGE_SIZE,
   },
+  chestPurchaseHistory: {
+    rows: [],
+    total: 0,
+    offset: 0,
+    limit: DEFAULT_PAGE_SIZE,
+  },
   filterBy: {
     name: "",
     status: "",

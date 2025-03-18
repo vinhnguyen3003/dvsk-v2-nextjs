@@ -7,11 +7,6 @@ import { STATUS_MESSAGES } from "@/constants/message";
 
 export const BodyItemMerchantTable = (data: IBuyPackagesHistoryResponse) => [
   {
-    key: "name",
-    content: "Thẻ thương nhân",
-    className: "p-4 text-lg",
-  },
-  {
     key: "status",
     content: STATUS_MESSAGES[data.status],
     className: cn("p-8 text-lg", getStatusClass(data.status)),
