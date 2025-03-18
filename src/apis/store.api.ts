@@ -99,3 +99,24 @@ export const buyChest = async ({
 
   return data;
 };
+
+export const claimTraderCard = async ({
+  captchaToken,
+  userAddress,
+  signature,
+}: {
+  captchaToken: string;
+  userAddress: string;
+  signature: string;
+}) => {
+  const { data } = await restConnector().post(
+    "",
+    {
+      userAddress,
+      signature,
+    },
+    genCaptchaHeader(captchaToken),
+  );
+
+  return data;
+};

@@ -11,7 +11,7 @@ import {
   PackageType,
 } from "@/types/store";
 import { Button } from "@/components/ui/Button";
-import { buyChest, buyPackage } from "@/apis/store.api";
+import { buyChest, buyPackage, claimTraderCard } from "@/apis/store.api";
 import { toast } from "@/hooks/useToast";
 import {
   ERROR_CODE,
@@ -20,7 +20,11 @@ import {
 } from "@/constants/message";
 import { signMessage } from "@wagmi/core";
 import { config } from "@/wagmi/config";
-import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
+import {
+  genBuyChestSign,
+  genBuyPackageSign,
+  genClaimTraderCardSign,
+} from "@/utils/signature";
 import { useBoundActions } from "@/hooks/useBoundActions";
 
 const StoreItem = ({
@@ -41,10 +45,6 @@ const StoreItem = ({
   const [loading, setLoading] = useState(false);
 
   const handleBuyPackage = async () => {
-    if (!address) {
-      setWalletConnectProps({ isOpenModalConnectWallet: true });
-      return;
-    }
     setLoading(true);
     try {
       const signature = await signMessage(config, {
@@ -103,10 +103,6 @@ const StoreItem = ({
   };
 
   const handleBuyChest = async () => {
-    if (!address) {
-      setWalletConnectProps({ isOpenModalConnectWallet: true });
-      return;
-    }
     setLoading(true);
     try {
       const signature = await signMessage(config, {
@@ -121,7 +117,7 @@ const StoreItem = ({
       const data = await buyChest({
         captchaToken: token,
         signature,
-        userAddress: address,
+        userAddress: address || "",
       });
       if (data?.success) {
         toast({
@@ -160,11 +156,72 @@ const StoreItem = ({
     setLoading(false);
   };
 
+  const handleClaimTraderCard = async () => {
+    setLoading(true);
+    try {
+      const signature = await signMessage(config, {
+        account: address,
+        message: genClaimTraderCardSign({
+          userAddress: address as string,
+        }),
+      });
+
+      const token = await executeRecaptcha("claim_trader_card");
+
+      const data = await claimTraderCard({
+        captchaToken: token,
+        signature,
+        userAddress: address || "",
+      });
+      if (data?.success) {
+        toast({
+          description: "Nhận thẻ thương nhân thành công",
+          status: "success",
+        });
+        setProfileProps({
+          triggerFetchUserBalance: generateUUID(),
+        });
+      } else {
+        toast({
+          status: "error",
+          description:
+            ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
+        });
+      }
+      /* eslint-disable */
+    } catch (error: any) {
+      if (
+        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
+      ) {
+        toast({
+          description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else {
+        toast({
+          description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
+          status: "error",
+        });
+      }
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
+    setLoading(false);
+  };
+
   const handleClickButton = () => {
+    if (!address) {
+      setWalletConnectProps({ isOpenModalConnectWallet: true });
+      return;
+    }
+
     if (isChestCard) {
       handleBuyChest();
     } else if (name === PackageName.MilitaryCard) {
       handleBuyPackage();
+    } else if (isTraderCard) {
+      handleClaimTraderCard();
     }
   };
 
@@ -218,7 +275,7 @@ const StoreItem = ({
           <Button
             loading={loading}
             onClick={handleClickButton}
-            disabled={isTraderCard || loading}
+            disabled={loading}
             className="relative h-10 w-full rounded-lg border border-solid border-[#E5BA54] bg-[#6B0E01] px-6 font-bold text-whiteBase shadow-[0_0_10px_0_#FDCB5A66] hover:opacity-80 md:h-[48px] md:w-fit lg:px-12"
           >
             <div className="absolute h-full w-full overflow-hidden shadow-[0_0_10px_0_#FDCB5A]">
