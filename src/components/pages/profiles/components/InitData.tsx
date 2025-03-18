@@ -8,14 +8,17 @@ import { useAccount } from "wagmi";
 import {
   getClaimSummary,
   getSystemConfig,
+  getUserCommissionData,
   getUserRubyBalance,
 } from "@/apis/profile.api";
 import { isProduction } from "@/constants/commons";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import { updateUserCommissionData } from "@/reduxs/ProfileSlice";
+import { convertVipLevelResToCurrLevel } from "@/utils/profile";
 
 const ProfileInitData = () => {
   const { address } = useAccount();
@@ -102,6 +105,33 @@ const ProfileInitData = () => {
     }
   };
 
+  const handleGetUserCommissionData = async () => {
+    if (!loaded) return;
+
+    try {
+      const captchaToken = await executeRecaptcha("get_user_commission_data");
+      const { data } = await getUserCommissionData({
+        walletAddress: address || "",
+        captchaToken: captchaToken,
+      });
+      if (data?.success && data?.data) {
+        updateUserCommissionData(data.data);
+        setProfileProps({
+          currentLevel: convertVipLevelResToCurrLevel(data.data.vipLevel),
+        });
+      } else {
+        toast({
+          description: "Không thể lấy thông tin hoa hồng",
+          status: "error",
+        });
+      }
+    } catch (error) {
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
+  };
+
   const handleGetClaimSummary = async () => {
     if (!loaded) return;
 
@@ -137,6 +167,7 @@ const ProfileInitData = () => {
   useEffect(() => {
     if (!isConnectedWallet || !address) return;
 
+    handleGetUserCommissionData();
     handleFetchSystemConfig();
   }, [loaded, isConnectedWallet, address]);
 
