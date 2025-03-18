@@ -27,6 +27,7 @@ import {
   toggleComingSoonModal,
   updateSearchKeyword,
   updateSwapToRuby,
+  updateUserCommissionData,
   updateUserData,
 } from "@/reduxs/ProfileSlice";
 import {
@@ -70,6 +71,8 @@ export const useBoundActions = () => {
       resetSwapToRuby,
       toggleComingSoonModal,
       updateUserData,
+      updateUserCommissionData,
+
       //Landing Page
       setLandingPageProps,
       clearLandingPageProps,
