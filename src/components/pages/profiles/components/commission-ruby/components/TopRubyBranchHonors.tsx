@@ -1,52 +1,34 @@
-import CopyButton from "@/components/commons/CopyButton";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import React, { useMemo } from "react";
+import Image from "next/image";
+import {
+  EMPTY_DISPLAY_PATTERN,
+  GET_STATIC_IMAGE_URL,
+} from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { cn } from "@/utils";
-import Image from "next/image";
-import React, { useMemo } from "react";
-
-// Dumb data
-const data = [
-  {
-    playerName: "Người chơi 1",
-    totalRuby: 100,
-  },
-  {
-    playerName: "Người chơi 2",
-
-    totalRuby: 200,
-  },
-  {
-    playerName: "Người chơi 3",
-    totalRuby: 300,
-  },
-  {
-    playerName: "Người chơi 4",
-    totalRuby: 400,
-  },
-  {
-    playerName: "Người chơi 5",
-    totalRuby: 500,
-  },
-];
+import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
+import CopyButton from "@/components/commons/CopyButton";
 
 const TopRubyBranchHonors = () => {
-  return (
+  const { f1LeaderBoard } = useAppSelector(
+    (state) => state.profile.commissionData,
+  );
+  return f1LeaderBoard.length ? (
     <div className="mt-4 flex w-full flex-col items-center justify-center gap-6 lg:gap-8">
       <h3 className="text-center text-lg font-bold text-[#A63B2C] lg:text-[32px]">
         Tôn Vinh 5 Chiến Tướng Hào Phóng Nhất Trong Nhóm Của Bạn
       </h3>
-      <ul className="flex w-full flex-col gap-6 lg:flex-row">
-        {data.map((item, index) => (
+      <ul className="flex w-full flex-col gap-6 lg:flex-row lg:justify-center">
+        {f1LeaderBoard.map((item, index) => (
           <RubyBranchHonorItem
             key={index}
-            playerName={item.playerName}
-            totalRuby={item.totalRuby}
+            playerName={item.userId}
+            totalRuby={item.totalSpent}
           />
         ))}
       </ul>
     </div>
-  );
+  ) : null;
 };
 
 export default TopRubyBranchHonors;
@@ -59,6 +41,14 @@ const RubyBranchHonorItem = ({
   totalRuby: number;
 }) => {
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
+
+  const formattedPlayerName = playerName
+    ? formatTrxId(playerName)
+    : EMPTY_DISPLAY_PATTERN;
+
+  const formattedTotalRuby = totalRuby
+    ? formatCommaAndDotForBalance(totalRuby)
+    : EMPTY_DISPLAY_PATTERN;
 
   const bgStyleByLevel = useMemo(() => {
     switch (currentLevel) {
@@ -80,7 +70,7 @@ const RubyBranchHonorItem = ({
   return (
     <li
       className={cn(
-        "relative flex w-full items-center justify-center rounded-lg px-4 py-6",
+        "relative flex w-full items-center justify-center rounded-lg px-4 py-6 lg:max-w-[300px]",
         bgStyleByLevel,
       )}
     >
@@ -95,12 +85,12 @@ const RubyBranchHonorItem = ({
 
       <div className="z-10 flex flex-col items-center justify-center text-center text-base font-extrabold text-[#F4F4ED]">
         <div className="flex gap-2">
-          {playerName}
+          {formattedPlayerName}
           <CopyButton value={playerName} className="text-[#F4F4ED]" />
         </div>
         <div className="flex items-center justify-center gap-2">
           <p className="profile-text-colo font-garamond text-xl font-medium">
-            {totalRuby}
+            {formattedTotalRuby}
           </p>
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}

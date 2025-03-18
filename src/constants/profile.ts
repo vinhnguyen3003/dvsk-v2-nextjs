@@ -7,7 +7,7 @@ export const LEVEL_UP_REQUIREMENTS_WITH_BENEFITS = [
   {
     id: "1",
     level: 1,
-    label: "Tân binh",
+    label: "Tân Binh",
     benefitDescription: "",
     totalMemberF1: 5,
     totalRubyInMainBranch: 0,
@@ -16,7 +16,7 @@ export const LEVEL_UP_REQUIREMENTS_WITH_BENEFITS = [
   {
     id: "2",
     level: 2,
-    label: "Tri phủ",
+    label: "Tri Phủ",
     benefitDescription: "Nhận 3% tiền mua từ các thành viên Fn",
     totalMemberF1: 5,
     totalRubyInMainBranch: 15000,
@@ -25,7 +25,7 @@ export const LEVEL_UP_REQUIREMENTS_WITH_BENEFITS = [
   {
     id: "3",
     level: 3,
-    label: "Phủ doãn",
+    label: "Phủ Doãn",
     benefitDescription: "Nhận 5% tiền mua từ các thành viên Fn",
     totalMemberF1: 5,
     totalRubyInMainBranch: 50000,
@@ -34,7 +34,7 @@ export const LEVEL_UP_REQUIREMENTS_WITH_BENEFITS = [
   {
     id: "4",
     level: 4,
-    label: "Tri huyện",
+    label: "Tri Huyện",
     benefitDescription: "Nhận 7% tiền mua từ các thành viên Fn",
     totalMemberF1: 5,
     totalRubyInMainBranch: 150000,
@@ -43,7 +43,7 @@ export const LEVEL_UP_REQUIREMENTS_WITH_BENEFITS = [
   {
     id: "5",
     level: 5,
-    label: "Tổng đốc",
+    label: "Tổng Đốc",
     benefitDescription: "Nhận 10% tiền mua từ các thành viên Fn",
     totalMemberF1: 5,
     totalRubyInMainBranch: 1000000,

@@ -1,7 +1,11 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 import { CharacterPhaseType, StarFilterType } from "@/types/character";
-import { IProfileState, IProfileStateForData } from "@/types/profile";
+import {
+  ICommissionData,
+  IProfileState,
+  IProfileStateForData,
+} from "@/types/profile";
 import { DEFAULT_INIT_TABLE_RESPONSE } from "@/constants/commons";
 
 const initialState: IProfileState = {
@@ -14,11 +18,13 @@ const initialState: IProfileState = {
     vpc: 0,
     ruby: 0,
   },
-  currentLevel: 1,
-  referralData: {
-    totalMember: 0,
-    mainBranchRevenueTotal: 0,
-    externalBranchRevenueTotal: 0,
+  currentLevel: 3,
+  commissionData: {
+    totalCommissionAmount: 0,
+    f1Count: 0,
+    f1LeaderBoard: [],
+    leaderBranchSales: 0,
+    otherBranchSales: 0,
   },
   isOpenComingSoonModal: false,
   userData: {
@@ -26,7 +32,6 @@ const initialState: IProfileState = {
     idGame: "",
     level: "",
     rubyAmount: 0,
-    rubyReceived: 0,
     maxClaimableAmount: 0,
     claimedAmount: 0,
     spentAmount: 0,
@@ -97,6 +102,15 @@ const slice = createSlice({
         ...action.payload,
       };
     },
+    updateUserCommissionData(
+      state,
+      action: PayloadAction<Partial<ICommissionData>>,
+    ) {
+      state.commissionData = {
+        ...state.commissionData,
+        ...action.payload,
+      };
+    },
   },
 });
 
@@ -108,6 +122,7 @@ export const {
   resetSwapToRuby,
   toggleComingSoonModal,
   updateUserData,
+  updateUserCommissionData,
 } = slice.actions;
 
 export default slice.reducer;

@@ -13,8 +13,9 @@ import { formatCommaAndDotForBalance } from "@/utils/format";
 
 const LevelCommissionDisplay = () => {
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
-  const { rubyAmount, rubyReceived } = useAppSelector(
-    (state) => state.profile.userData,
+  const { rubyAmount } = useAppSelector((state) => state.profile.userData);
+  const { totalCommissionAmount } = useAppSelector(
+    (state) => state.profile.commissionData,
   );
   const isConnectedWallet = useAppSelector(
     (state) =>
@@ -25,7 +26,7 @@ const LevelCommissionDisplay = () => {
     ? formatCommaAndDotForBalance(rubyAmount)
     : EMPTY_DISPLAY_PATTERN;
   const rubyReceivedFormatted = isConnectedWallet
-    ? formatCommaAndDotForBalance(rubyReceived)
+    ? formatCommaAndDotForBalance(totalCommissionAmount)
     : EMPTY_DISPLAY_PATTERN;
 
   const levelData = LEVEL_UP_REQUIREMENTS_WITH_BENEFITS.find(
