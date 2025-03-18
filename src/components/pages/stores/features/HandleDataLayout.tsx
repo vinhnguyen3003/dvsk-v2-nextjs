@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useAccount } from "wagmi";
-import { getPackageList } from "@/apis/store.api";
+import { getAllowBuyMilitaryPackages, getPackageList } from "@/apis/store.api";
 import { isProduction } from "@/constants/commons";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
@@ -21,6 +21,29 @@ const HandleDataLayout = () => {
   const triggerFetchUserBalance = useAppSelector(
     (state) => state.profile.triggerFetchUserBalance,
   );
+
+  const handleGetAllowBuyMilitaryPackages = async () => {
+    try {
+      const captchaToken = await executeRecaptcha(
+        "get_allow_buy_military_packages",
+      );
+      const data = await getAllowBuyMilitaryPackages(captchaToken);
+      if (data?.success) {
+        setStoreProps({
+          allowBuyMilitaryPackages: data?.data.allowBuyMilitary,
+        });
+      } else {
+        toast({
+          description: "Không thể lấy thông tin mua gói quân hưởng",
+          status: "error",
+        });
+      }
+    } catch (error) {
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
+  };
 
   const handleFetchPackageList = async () => {
     setStoreProps({
@@ -81,6 +104,7 @@ const HandleDataLayout = () => {
     if (!loaded || !isConnectedWallet) return;
 
     handleFetchPackageList();
+    handleGetAllowBuyMilitaryPackages();
   }, [loaded, address, isConnectedWallet]);
 
   useEffect(() => {

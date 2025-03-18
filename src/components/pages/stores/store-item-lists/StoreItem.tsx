@@ -1,7 +1,9 @@
-import React, { useState } from "react";
-import Image from "next/image";
+import { signMessage } from "@wagmi/core";
 import { useReCaptcha } from "next-recaptcha-v3";
+import Image from "next/image";
+import React, { useState } from "react";
 import { useAccount } from "wagmi";
+
 import { GET_STATIC_IMAGE_URL, isProduction } from "@/constants/commons";
 import { cn, generateUUID } from "@/utils";
 import {
@@ -18,10 +20,10 @@ import {
   ERROR_MESSAGE,
   WEB3_ERROR_PATTERN,
 } from "@/constants/message";
-import { signMessage } from "@wagmi/core";
 import { config } from "@/wagmi/config";
 import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { useAppSelector } from "@/hooks/store";
 
 const StoreItem = ({
   isChestCard = false,
@@ -37,14 +39,26 @@ const StoreItem = ({
 }: IStoreCardItem) => {
   const { address } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
-  const { setWalletConnectProps, setProfileProps } = useBoundActions();
   const [loading, setLoading] = useState(false);
+  // Redux
+  const { setWalletConnectProps, setProfileProps } = useBoundActions();
+  const allowBuyMilitaryPackages = useAppSelector(
+    (state) => state.store.allowBuyMilitaryPackages,
+  );
 
   const handleBuyPackage = async () => {
     if (!address) {
       setWalletConnectProps({ isOpenModalConnectWallet: true });
       return;
     }
+    if (name === PackageName.MilitaryCard && !allowBuyMilitaryPackages) {
+      toast({
+        description: "Bạn không thể mua thẻ quân hưởng",
+        status: "error",
+      });
+      return;
+    }
+
     setLoading(true);
     try {
       const signature = await signMessage(config, {

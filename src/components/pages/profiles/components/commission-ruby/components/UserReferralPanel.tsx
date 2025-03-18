@@ -8,7 +8,7 @@ import { applyReferralCode, getMyReferralInfo } from "@/apis/marketPlace.api";
 import CopyButton from "@/components/commons/CopyButton";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { isProduction } from "@/constants/commons";
+import { DEFAULT_PARTNER, isProduction } from "@/constants/commons";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
@@ -25,6 +25,9 @@ const UserReferralPanel = () => {
   const [myReferral, setMyReferral] = useState<string>("");
   const [referrerCode, setReferrerCode] = useState<string>("");
   const [referrerInput, setReferrerInput] = useState<string>("");
+  const [isOriginPartner, setIsOriginPartner] = useState<boolean | undefined>(
+    undefined,
+  );
   // Redux
   const { setWalletConnectProps } = useBoundActions();
   const isConnectedWallet = useAppSelector(
@@ -47,6 +50,7 @@ const UserReferralPanel = () => {
       if (response?.success) {
         setMyReferral(response?.data.code);
         setReferrerCode(response?.data.referrerCode);
+        setIsOriginPartner(response?.data.origin === DEFAULT_PARTNER);
       }
     } catch (error) {
       console.log(error);
@@ -127,38 +131,40 @@ const UserReferralPanel = () => {
           />
         </div>
       </div>
-      <div className="w-full space-y-2">
-        <h3 className="text-base font-medium">Nhập mã giới thiệu</h3>
-        <div
-          className={cn(
-            "relative flex h-fit w-full items-center justify-center rounded-[4px] border border-solid border-[#BF0D0D]",
-            !referrerCode && "border-r-0",
-          )}
-        >
-          <Input
-            placeholder="Nhập mã giới thiệu"
-            className="h-10 w-full rounded-[4px] border-none px-2 text-base outline-none focus-visible:ring-0 lg:text-lg"
-            onChange={handleInputChange}
-            value={referrerCode || referrerInput}
-            disabled={!!referrerCode}
-          />
-          {!referrerCode ? (
-            <Button
-              variant="primary"
-              onClick={applyReferrerCode}
-              disabled={isLoading}
-              className="h-10 w-fit whitespace-nowrap !rounded-[4px] bg-[#BF0D0D] px-4 py-[9px] text-sm enabled:hover:scale-100"
-            >
-              Xác nhận
-            </Button>
-          ) : (
-            <CopyButton
-              className="absolute right-2 top-3 lg:!top-1/2 lg:!-translate-y-1/2"
-              value={referrerCode}
+      {!isOriginPartner && (
+        <div className="w-full space-y-2">
+          <h3 className="text-base font-medium">Nhập mã giới thiệu</h3>
+          <div
+            className={cn(
+              "relative flex h-fit w-full items-center justify-center rounded-[4px] border border-solid border-[#BF0D0D]",
+              !referrerCode && "border-r-0",
+            )}
+          >
+            <Input
+              placeholder="Nhập mã giới thiệu"
+              className="h-10 w-full rounded-[4px] border-none px-2 text-base outline-none focus-visible:ring-0 lg:text-lg"
+              onChange={handleInputChange}
+              value={referrerCode || referrerInput}
+              disabled={!!referrerCode}
             />
-          )}
+            {!referrerCode ? (
+              <Button
+                variant="primary"
+                onClick={applyReferrerCode}
+                disabled={isLoading}
+                className="h-10 w-fit whitespace-nowrap !rounded-[4px] bg-[#BF0D0D] px-4 py-[9px] text-sm enabled:hover:scale-100"
+              >
+                Xác nhận
+              </Button>
+            ) : (
+              <CopyButton
+                className="absolute right-2 top-3 lg:!top-1/2 lg:!-translate-y-1/2"
+                value={referrerCode}
+              />
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
