@@ -1,16 +1,15 @@
 "use client";
 
-import { Search } from "lucide-react";
 import Image from "next/image";
-import { useAccount } from "wagmi";
 import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
+import { useAccount } from "wagmi";
 
 import CopyButton from "@/components/commons/CopyButton";
-import { Input } from "@/components/ui/Input";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
+import SearchBranch from "./SearchBranch";
 
 const DropdownBranchManagement = () => {
   const { address } = useAccount();
@@ -62,11 +61,7 @@ const DropdownBranchManagement = () => {
           />
         </div>
       </div>
-      <Input
-        placeholder="Tìm kiếm"
-        className="h-12 w-full rounded border border-solid border-[#6B0E01] bg-whiteBase placeholder:text-lg placeholder:text-[#082C66] md:text-lg"
-        startIcon={Search}
-      />
+      <SearchBranch />
     </div>
   );
 };

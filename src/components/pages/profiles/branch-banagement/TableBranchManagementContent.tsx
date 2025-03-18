@@ -15,7 +15,9 @@ const TableBranchManagementContent = ({
   const { address } = useAccount();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const upperBranch = searchParams.get("upper")?.split(",") || [];
+  const upperBranch = searchParams.get("upper")
+    ? searchParams.get("upper")!.split(",").filter(Boolean)
+    : [];
   const currentBranch = searchParams.get("current") || "";
 
   const totalBranchSpentFormatted =
@@ -23,24 +25,30 @@ const TableBranchManagementContent = ({
   const userIdFormatted = formatTrxId(userId);
 
   const floor = useMemo(() => {
-    if (!upperBranch?.length) return 0;
-    if (upperBranch.length === 1 && upperBranch[0] === "") return 0;
     return upperBranch.length;
   }, [upperBranch]);
 
   const handleViewDownFloor = () => {
-    const newUpperBranch = [...upperBranch, currentBranch || address];
-    const params = new URLSearchParams(searchParams.toString());
+    // Update URL immediately
+    const params = new URLSearchParams(window.location.search);
+
+    const newUpperBranch = [...upperBranch];
+    if (currentBranch) {
+      newUpperBranch.push(currentBranch);
+    } else if (address) {
+      newUpperBranch.push(address);
+    }
 
     if (newUpperBranch.length > 0) {
       params.set("upper", newUpperBranch.join(","));
     } else {
       params.delete("upper");
     }
+
     params.set("current", userId);
     params.set("offset", "0");
 
-    router.push(`?${params.toString()}`, { scroll: false });
+    router.replace(`?${params.toString()}`, { scroll: false });
   };
 
   return (

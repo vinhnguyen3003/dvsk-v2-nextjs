@@ -73,6 +73,7 @@ export interface IProfileState {
   scrolledElement: string;
   branchManagement: IBranchManagementResponse;
   branchManagementLoading: boolean;
+  branchManagementSearchKeyword: string;
 }
 
 export interface IProfileStateForData {
@@ -110,6 +111,7 @@ export interface IProfileStateForData {
   scrolledElement?: string;
   branchManagement?: IBranchManagementResponse;
   branchManagementLoading?: boolean;
+  branchManagementSearchKeyword?: string;
 }
 
 export interface IProfileNftCard {
