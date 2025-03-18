@@ -15,7 +15,7 @@ export interface IBuyPackagesHistoryResponse {
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;
-  id: number;
+  id: string;
   userId: string;
   name: string;
   type: string;
@@ -23,12 +23,14 @@ export interface IBuyPackagesHistoryResponse {
   currency: string;
   status: string;
   metadata: IBuyPackageMetadata;
+  amount: number;
 }
 export interface IStoreState {
   isOpenComingSoonModal: boolean;
   packageList: IPackage[];
   fetchPackageListLoading: boolean;
   buyPackageHistory: IDefaultTableResponse<IBuyPackagesHistoryResponse>;
+  chestPurchaseHistory: IDefaultTableResponse<IChestPurchaseHistoryResponse>; // Add this line
   filterBy: {
     name: string;
     status: string;
@@ -40,6 +42,7 @@ export interface IStoreStateForData {
   packageList?: IPackage[];
   fetchPackageListLoading?: boolean;
   buyPackageHistory?: IDefaultTableResponse<IBuyPackagesHistoryResponse>;
+  chestPurchaseHistory?: IDefaultTableResponse<IChestPurchaseHistoryResponse>;
   filterBy?: {
     name: string;
     status: string;
@@ -89,4 +92,20 @@ export enum PACKAGE_PURCHASE_STATUS {
   SUCCESS = "purchased",
   PURCHASE_FAILED = "purchased_failed",
   PENDING = "pending",
+}
+
+export interface IChestPurchaseHistoryResponse {
+  id: string;
+  captchaToken: string;
+  userAddress: string;
+  status: string;
+  openStatus: string;
+  packageName: PackageName; // Thêm dòng này
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  name: string;
+  userId: string;
+  refCode: string;
+  currency: string;
 }

@@ -3,14 +3,18 @@
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useAccount } from "wagmi";
 import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
-import { getBuyPackagesHistory } from "@/apis/store.api";
+import {
+  getBuyPackagesHistory,
+  getChestPurchaseHistory,
+} from "@/apis/store.api";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { isProduction } from "@/constants/commons";
+import { PackageName } from "@/types/store";
 
 const StoreInitData = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -24,8 +28,18 @@ const StoreInitData = () => {
   const filterByName = useAppSelector((state) => state.store.filterBy.name);
   const filterByStatus = useAppSelector((state) => state.store.filterBy.status);
 
-  const handleFetchBuyPackageHistory = async () => {
-    if (!loaded) return;
+  const fetchType = useMemo(() => {
+    if (filterByName === PackageName.Chest) {
+      return "chestPurchases";
+    } else {
+      return "buyPackages";
+    }
+  }, [filterByName]);
+
+  const handleFetchData = async () => {
+    if (!loaded || !executeRecaptcha) {
+      return;
+    }
 
     if (!address) {
       toast({
@@ -34,53 +48,89 @@ const StoreInitData = () => {
       });
       setStoreProps({
         buyPackageHistory: { rows: [], total: 0, limit: 10, offset: 0 },
+        chestPurchaseHistory: { rows: [], total: 0, limit: 10, offset: 0 },
       });
       return;
     }
 
-    setStoreProps({
-      buyPackageHistory: {
-        rows: [],
-        total: 0,
-        limit: 10,
-        offset: Number(offset) || 0,
-      },
-    });
+    const safeOffset = offset ? Number(offset) : 0;
+    if (isNaN(safeOffset)) {
+      return;
+    }
 
     try {
       const captchaToken = await executeRecaptcha("buy_packages_history");
-      const data = await getBuyPackagesHistory({
+      if (!captchaToken) {
+        throw new Error("Không lấy được captchaToken");
+      }
+
+      const baseParams = {
         captchaToken,
-        walletAddress: address,
-        name: filterByName || undefined,
-        status: filterByStatus || undefined,
-        offset: offset ? Number(offset) : 0,
+        offset: safeOffset,
         fromDate: fromDate || undefined,
         toDate: toDate || undefined,
-      });
+      };
 
-      if (data?.success) {
-        setStoreProps({
-          buyPackageHistory: data.data,
-        });
-      } else {
-        toast({
-          description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
-          status: "error",
-        });
+      if (fetchType === "buyPackages") {
+        const params = {
+          ...baseParams,
+          walletAddress: address,
+          name: filterByName || undefined,
+          status: filterByStatus || undefined,
+        };
+
+        const buyPackageData = await getBuyPackagesHistory(params);
+
+        if (buyPackageData?.success) {
+          setStoreProps({ buyPackageHistory: buyPackageData.data });
+        } else {
+          throw new Error(
+            buyPackageData?.message || "Lỗi từ getBuyPackagesHistory",
+          );
+        }
+      } else if (fetchType === "chestPurchases") {
+        const params = {
+          ...baseParams,
+          userAddress: address,
+          status: filterByStatus || undefined,
+        };
+
+        const chestPurchaseData = await getChestPurchaseHistory(params);
+
+        if (chestPurchaseData?.success) {
+          setStoreProps({ chestPurchaseHistory: chestPurchaseData.data });
+        } else {
+          throw new Error(
+            chestPurchaseData?.message || "Lỗi từ getChestPurchaseHistory",
+          );
+        }
       }
     } catch (error) {
       toast({
         description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         status: "error",
       });
-      if (!isProduction) console.error("Chi tiết lỗi:", error);
+      if (!isProduction) {
+        console.error("Chi tiết lỗi trong môi trường dev:", error);
+      }
     }
   };
 
   useEffect(() => {
-    handleFetchBuyPackageHistory();
-  }, [loaded, address, filterByName, filterByStatus, offset, fromDate, toDate]);
+    if (!loaded || !address) {
+      return;
+    }
+    handleFetchData();
+  }, [
+    loaded,
+    address,
+    filterByName,
+    filterByStatus,
+    offset,
+    fromDate,
+    toDate,
+    fetchType,
+  ]);
 
   return null;
 };

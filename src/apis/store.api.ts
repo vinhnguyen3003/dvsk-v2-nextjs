@@ -116,3 +116,41 @@ export const getUserPurchaseSummary = async ({
 
   return data;
 };
+
+export const getChestPurchaseHistory = async ({
+  captchaToken,
+  userAddress,
+  openStatus,
+  status,
+  fromDate,
+  toDate,
+  limit = DEFAULT_PAGE_SIZE,
+  offset,
+  sort = DEFAULT_SORT,
+}: {
+  captchaToken: string;
+  userAddress: string;
+  openStatus?: string;
+  status?: string;
+  fromDate?: string;
+  toDate?: string;
+  limit?: number;
+  offset?: number;
+  sort?: string;
+}) => {
+  const { data } = await restConnector().get("/itemboxes/purchase-histories", {
+    params: {
+      userAddress,
+      openStatus,
+      status,
+      fromDate,
+      toDate,
+      limit,
+      offset,
+      sort,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};

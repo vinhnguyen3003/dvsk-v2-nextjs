@@ -1,24 +1,35 @@
 "use client";
 
 import { TableCell, TableRow } from "@/components/ui/Table";
-import { IBuyPackagesHistoryResponse, PackageName } from "@/types/store";
+import {
+  IBuyPackagesHistoryResponse,
+  PackageName,
+  IChestPurchaseHistoryResponse,
+} from "@/types/store";
 import { BodyItemMilitaryTable } from "./table-military-card/BodyItemMilitaryTable";
 import { BodyItemMerchantTable } from "./table-business-card/BodyItemMerchantTable";
+import { BodyItemChestTable } from "./table-chest/BodyItemChestTable";
 
-interface TableStoreHistoryBodyProps extends IBuyPackagesHistoryResponse {
-  packageName: PackageName; // Nhận packageName từ parent component
+interface TableStoreHistoryBodyProps {
+  packageName: PackageName;
+  [key: string]: any;
 }
 
 const TableStoreHistoryBody = ({
   packageName,
   ...props
 }: TableStoreHistoryBodyProps) => {
-  const tableItems =
-    packageName === PackageName.MilitaryCard
-      ? BodyItemMilitaryTable(props)
-      : packageName === PackageName.MerchantCard
-        ? BodyItemMerchantTable(props)
-        : BodyItemMilitaryTable(props);
+  let tableItems;
+
+  if (packageName === PackageName.MilitaryCard) {
+    tableItems = BodyItemMilitaryTable(props as IBuyPackagesHistoryResponse);
+  } else if (packageName === PackageName.MerchantCard) {
+    tableItems = BodyItemMerchantTable(props as IBuyPackagesHistoryResponse);
+  } else if (packageName === PackageName.Chest) {
+    tableItems = BodyItemChestTable(props as IChestPurchaseHistoryResponse);
+  } else {
+    tableItems = BodyItemMilitaryTable(props as IBuyPackagesHistoryResponse); // Default to MilitaryCard
+  }
 
   return (
     <TableRow
