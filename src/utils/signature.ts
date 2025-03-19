@@ -40,14 +40,6 @@ export const genBuyChestSign = ({ userAddress }: { userAddress: string }) => {
   return `I want to buy itembox for my address at ${userAddress.toLowerCase()}`;
 };
 
-export const genClaimTraderCardSign = ({
-  userAddress,
-}: {
-  userAddress: string;
-}) => {
-  return `I want to buy itembox for my address at ${userAddress.toLowerCase()}`;
-};
-
 export const genDepositCryptoSign = ({
   userAddress,
   txHash,

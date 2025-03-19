@@ -11,7 +11,7 @@ import {
   PackageType,
 } from "@/types/store";
 import { Button } from "@/components/ui/Button";
-import { buyChest, buyPackage, claimTraderCard } from "@/apis/store.api";
+import { buyChest, buyPackage } from "@/apis/store.api";
 import { toast } from "@/hooks/useToast";
 import {
   ERROR_CODE,
@@ -20,11 +20,7 @@ import {
 } from "@/constants/message";
 import { signMessage } from "@wagmi/core";
 import { config } from "@/wagmi/config";
-import {
-  genBuyChestSign,
-  genBuyPackageSign,
-  genClaimTraderCardSign,
-} from "@/utils/signature";
+import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
 import { useBoundActions } from "@/hooks/useBoundActions";
 
 const StoreItem = ({
@@ -67,7 +63,7 @@ const StoreItem = ({
       });
       if (data?.success) {
         toast({
-          description: "Mua thẻ vật phẩm thành công",
+          description: `${isTraderCard ? "Nhận" : "Mua"} thẻ vật phẩm thành công`,
           status: "success",
         });
         setProfileProps({
@@ -156,60 +152,6 @@ const StoreItem = ({
     setLoading(false);
   };
 
-  const handleClaimTraderCard = async () => {
-    setLoading(true);
-    try {
-      const signature = await signMessage(config, {
-        account: address,
-        message: genClaimTraderCardSign({
-          userAddress: address as string,
-        }),
-      });
-
-      const token = await executeRecaptcha("claim_trader_card");
-
-      const data = await claimTraderCard({
-        captchaToken: token,
-        signature,
-        userAddress: address || "",
-      });
-      if (data?.success) {
-        toast({
-          description: "Nhận thẻ thương nhân thành công",
-          status: "success",
-        });
-        setProfileProps({
-          triggerFetchUserBalance: generateUUID(),
-        });
-      } else {
-        toast({
-          status: "error",
-          description:
-            ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
-        });
-      }
-      /* eslint-disable */
-    } catch (error: any) {
-      if (
-        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
-      ) {
-        toast({
-          description: "Bạn đã từ chối yêu cầu.",
-          status: "error",
-        });
-      } else {
-        toast({
-          description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
-          status: "error",
-        });
-      }
-      if (!isProduction) {
-        console.error(error);
-      }
-    }
-    setLoading(false);
-  };
-
   const handleClickButton = () => {
     if (!address) {
       setWalletConnectProps({ isOpenModalConnectWallet: true });
@@ -218,10 +160,8 @@ const StoreItem = ({
 
     if (isChestCard) {
       handleBuyChest();
-    } else if (name === PackageName.MilitaryCard) {
+    } else if (name === PackageName.MilitaryCard || isTraderCard) {
       handleBuyPackage();
-    } else if (isTraderCard) {
-      handleClaimTraderCard();
     }
   };
 

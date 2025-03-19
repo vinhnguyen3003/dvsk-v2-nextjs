@@ -36,6 +36,7 @@ export const ERROR_CODE = {
   INTERNAL_SERVER_ERROR: "internal_server_error",
   FEATURE_DISABLED: "feature_disabled",
   WALLET_NOT_FOUND: "wallet_not_found",
+  UNABLE_TO_GET_MERCHANT_CARD: "unable_to_get_merchant_card",
 };
 
 export const ERROR_MESSAGE = {
@@ -75,6 +76,7 @@ export const ERROR_MESSAGE = {
   [ERROR_CODE.INTERNAL_SERVER_ERROR]: "Lỗi máy chủ nội bộ",
   [ERROR_CODE.FEATURE_DISABLED]: "Tính năng bị vô hiệu hóa",
   [ERROR_CODE.WALLET_NOT_FOUND]: "Không tìm thấy ví",
+  [ERROR_CODE.UNABLE_TO_GET_MERCHANT_CARD]: "Không thể nhận thẻ thương nhân",
 };
 
 export const WEB3_ERROR_PATTERN = {
