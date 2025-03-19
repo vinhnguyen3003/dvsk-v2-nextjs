@@ -8,6 +8,7 @@ import TableStoreHistory from "./TableStoreHistory";
 import MobileTableStoreHistory from "./MobileTableStoreHistory";
 import { PackageName } from "@/types/store";
 import DropdownStoreHistory from "./features/DropdownStoreHistory";
+import { isProduction } from "@/constants/commons";
 
 const StoreHistoryMainContent = () => {
   const buyPackagesHistory = useAppSelector(
@@ -33,6 +34,9 @@ const StoreHistoryMainContent = () => {
           (item) => item.openStatus === filterBy.openStatus,
         );
       }
+      if (!isProduction) {
+        console.log("Chi tiết lỗi trong môi trường dev.");
+      }
       return {
         ...chestPurchaseHistory,
         rows: filteredRows,
@@ -40,14 +44,16 @@ const StoreHistoryMainContent = () => {
       };
     }
     if (filterBy.status) {
+      const filteredBuyPackage = buyPackagesHistory.rows.filter(
+        (item) => item.status === filterBy.status,
+      );
+      if (!isProduction) {
+        console.log("Chi tiết lỗi trong môi trường dev.");
+      }
       return {
         ...buyPackagesHistory,
-        rows: buyPackagesHistory.rows.filter(
-          (item) => item.status === filterBy.status,
-        ),
-        total: buyPackagesHistory.rows.filter(
-          (item) => item.status === filterBy.status,
-        ).length,
+        rows: filteredBuyPackage,
+        total: filteredBuyPackage.length,
       };
     }
     return buyPackagesHistory;
