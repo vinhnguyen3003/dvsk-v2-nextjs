@@ -17,14 +17,14 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
-import { updateUserCommissionData } from "@/reduxs/ProfileSlice";
 import { convertVipLevelResToCurrLevel } from "@/utils/profile";
 
 const ProfileInitData = () => {
   const { address } = useAccount();
   const { loaded, executeRecaptcha } = useReCaptcha();
   // Redux
-  const { updateUserData, setProfileProps } = useBoundActions();
+  const { updateUserData, setProfileProps, updateUserCommissionData } =
+    useBoundActions();
   const triggerFetchUserBalance = useAppSelector(
     (state) => state.profile.triggerFetchUserBalance,
   );
@@ -56,7 +56,6 @@ const ProfileInitData = () => {
 
   const handleFetchSystemConfig = async () => {
     if (!loaded) return;
-
     try {
       const captchaToken = await executeRecaptcha("get_system_config");
       const { data } = await getSystemConfig({
@@ -107,6 +106,9 @@ const ProfileInitData = () => {
 
   const handleGetUserCommissionData = async () => {
     if (!loaded) return;
+    setProfileProps({
+      commissionDataLoading: true,
+    });
 
     try {
       const captchaToken = await executeRecaptcha("get_user_commission_data");
@@ -130,6 +132,9 @@ const ProfileInitData = () => {
         console.error(error);
       }
     }
+    setProfileProps({
+      commissionDataLoading: false,
+    });
   };
 
   const handleGetClaimSummary = async () => {

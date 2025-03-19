@@ -30,7 +30,7 @@ export const getUserCommissionData = async ({
   walletAddress: string;
   captchaToken: string;
 }) => {
-  const data = await restConnector().get("/commission/breakdown", {
+  const data = await restConnector().get("/commissions/breakdown", {
     params: {
       walletAddress,
     },
