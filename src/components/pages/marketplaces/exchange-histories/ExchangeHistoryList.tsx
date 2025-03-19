@@ -14,6 +14,7 @@ const ExchangeHistoryList = () => {
   const { address } = useAccount();
   const [historyList, setHistoryList] = useState<Array<IGiftboxItem>>([]);
   const [total, setTotal] = useState(0);
+  console.log("🚀 ~ ExchangeHistoryList ~ total:", total);
   const [currPage, setCurrPage] = useState<number>(1);
   const [isLoading, setIsLoading] = useState(false);
   const isConnectedWallet = useAppSelector(
@@ -33,7 +34,7 @@ const ExchangeHistoryList = () => {
       });
       if (response.success) {
         setHistoryList(response.data.rows);
-        setTotal(response.data.totalCount);
+        setTotal(response.data.total);
       }
     } catch (error) {
       if (!isProduction) console.log(error);
