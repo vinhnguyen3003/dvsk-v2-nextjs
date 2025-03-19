@@ -8,9 +8,13 @@ import { useEffect } from "react";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
-import { getBuyPackagesHistory } from "@/apis/store.api";
+import {
+  getBuyPackagesHistory,
+  getChestPurchaseHistory,
+} from "@/apis/store.api";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { isProduction } from "@/constants/commons";
+import { PackageName } from "@/types/store";
 
 const StoreInitData = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -24,62 +28,101 @@ const StoreInitData = () => {
   const filterByName = useAppSelector((state) => state.store.filterBy.name);
   const filterByStatus = useAppSelector((state) => state.store.filterBy.status);
 
-  const handleFetchBuyPackageHistory = async () => {
-    if (!loaded) return;
+  const safeOffset = offset ? Number(offset) : 0;
 
-    if (!address) {
-      toast({
-        description: ERROR_MESSAGE[ERROR_CODE.WALLET_NOT_FOUND],
-        status: "error",
-      });
-      setStoreProps({
-        buyPackageHistory: { rows: [], total: 0, limit: 10, offset: 0 },
-      });
-      return;
-    }
-
-    setStoreProps({
-      buyPackageHistory: {
-        rows: [],
-        total: 0,
-        limit: 10,
-        offset: Number(offset) || 0,
-      },
-    });
+  const fetchBuyPackageHistory = async () => {
+    if (!loaded || !address) return;
+    if (isNaN(safeOffset)) return;
 
     try {
       const captchaToken = await executeRecaptcha("buy_packages_history");
-      const data = await getBuyPackagesHistory({
+      if (!captchaToken) throw new Error("Không lấy được captchaToken");
+
+      const params = {
         captchaToken,
+        offset: safeOffset,
+        fromDate: fromDate || undefined,
+        toDate: toDate || undefined,
         walletAddress: address,
         name: filterByName || undefined,
         status: filterByStatus || undefined,
-        offset: offset ? Number(offset) : 0,
-        fromDate: fromDate || undefined,
-        toDate: toDate || undefined,
-      });
+      };
 
-      if (data?.success) {
-        setStoreProps({
-          buyPackageHistory: data.data,
-        });
+      const buyPackageData = await getBuyPackagesHistory(params);
+
+      if (buyPackageData?.success) {
+        setStoreProps({ buyPackageHistory: buyPackageData.data });
       } else {
-        toast({
-          description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
-          status: "error",
-        });
+        throw new Error(
+          buyPackageData?.message || "Lỗi từ getBuyPackagesHistory",
+        );
       }
     } catch (error) {
       toast({
         description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         status: "error",
       });
-      if (!isProduction) console.error("Chi tiết lỗi:", error);
+      if (!isProduction) {
+        console.error("Chi tiết lỗi trong môi trường dev:", error);
+      }
+    }
+  };
+
+  const fetchBuyChestHistory = async () => {
+    if (!loaded || !address) return;
+    if (isNaN(safeOffset)) return;
+
+    try {
+      const captchaToken = await executeRecaptcha("buy_packages_history");
+      if (!captchaToken) throw new Error("Không lấy được captchaToken");
+
+      const params = {
+        captchaToken,
+        offset: safeOffset,
+        fromDate: fromDate || undefined,
+        toDate: toDate || undefined,
+        userAddress: address,
+        status: filterByStatus || undefined,
+      };
+
+      const chestPurchaseData = await getChestPurchaseHistory(params);
+
+      if (chestPurchaseData?.success) {
+        setStoreProps({ chestPurchaseHistory: chestPurchaseData.data });
+      } else {
+        throw new Error(
+          chestPurchaseData?.message || "Lỗi từ getChestPurchaseHistory",
+        );
+      }
+    } catch (error) {
+      toast({
+        description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
+        status: "error",
+      });
+      if (!isProduction) {
+        console.error("Chi tiết lỗi trong môi trường dev:", error);
+      }
     }
   };
 
   useEffect(() => {
-    handleFetchBuyPackageHistory();
+    if (!loaded || !address) {
+      setStoreProps({
+        buyPackageHistory: { rows: [], total: 0, limit: 10, offset: 0 },
+        chestPurchaseHistory: { rows: [], total: 0, limit: 10, offset: 0 },
+      });
+      toast({
+        description: ERROR_MESSAGE[ERROR_CODE.WALLET_NOT_FOUND],
+        status: "error",
+      });
+      return;
+    }
+
+    if (filterByName === PackageName.Chest) {
+      fetchBuyChestHistory();
+    } else {
+      fetchBuyPackageHistory();
+    }
   }, [loaded, address, filterByName, filterByStatus, offset, fromDate, toDate]);
 
   return null;

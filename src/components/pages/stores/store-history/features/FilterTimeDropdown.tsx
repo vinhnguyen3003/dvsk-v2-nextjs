@@ -4,7 +4,7 @@ import { cn } from "@/utils";
 const FilterTimeDropdown = ({ className }: { className?: string }) => {
   return (
     <div className={cn(className)}>
-      <DatePickerWithRange />
+      <DatePickerWithRange buttonClassName="h-[40px]" />
     </div>
   );
 };
