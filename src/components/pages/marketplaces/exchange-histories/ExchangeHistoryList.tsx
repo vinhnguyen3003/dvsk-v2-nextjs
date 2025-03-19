@@ -32,7 +32,7 @@ const ExchangeHistoryList = () => {
         offset: (currPage - 1) * DEFAULT_PAGE_SIZE,
       });
       if (response.success) {
-        setHistoryList(response.data.items);
+        setHistoryList(response.data.rows);
         setTotal(response.data.totalCount);
       }
     } catch (error) {

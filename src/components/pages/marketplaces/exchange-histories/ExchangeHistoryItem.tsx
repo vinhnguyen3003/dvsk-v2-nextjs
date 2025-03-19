@@ -1,13 +1,11 @@
-import React from "react";
-import Link from "next/link";
-import { ChevronsRight } from "lucide-react";
 import dayjs from "dayjs";
-import { Button } from "@/components/ui/Button";
-import { IGiftboxItem } from "@/types/giftbox";
+import { ChevronsRight } from "lucide-react";
+import Link from "next/link";
+
 import { GET_STATIC_SCAN_URL } from "@/constants/commons";
-import AddNFTButton from "./AddNFTButton";
 import { DD_MM_YYY_HH_MM } from "@/constants/datetime";
-import { cn } from "@/utils";
+import { IGiftboxItem } from "@/types/giftbox";
+import AddNFTButton from "./AddNFTButton";
 
 const ExchangeHistoryItem = ({ data }: { data: IGiftboxItem }) => {
   const formatedCreatedAt =
@@ -30,18 +28,15 @@ const ExchangeHistoryItem = ({ data }: { data: IGiftboxItem }) => {
       <div className="flex-1 text-right text-sm text-[#000500] md:text-center md:text-xl">
         {formatedCreatedAt}
       </div>
-      <div
-        className={cn(
-          data?.txHash ? "justify-center" : "justify-end",
-          "mt-1 flex w-full gap-2 md:mt-0 md:flex-1",
-        )}
-      >
+      <div className="mt-1 flex w-full justify-end gap-2 md:mt-0 md:flex-1">
         {data?.txHash && <AddNFTButton tokenId={data?.giftboxData.tokenId} />}
-        <Link href={`${GET_STATIC_SCAN_URL}/${data.txHash}`} target="_blank">
-          <Button variant="outline" size="auto" className="w-fit">
-            Xem chi tiết
-            <ChevronsRight width={24} height={24} />
-          </Button>
+        <Link
+          href={`${GET_STATIC_SCAN_URL}/${data.txHash}`}
+          target="_blank"
+          className="inline-flex h-9 w-fit items-center justify-center gap-2 whitespace-nowrap rounded-md border border-solid border-[#BF0D0D] bg-[#FFB8AE33] px-4 text-base font-bold text-[#BF0D0D] hover:opacity-80 md:h-10 md:px-6 md:text-lg lg:h-12 lg:px-8"
+        >
+          Xem chi tiết
+          <ChevronsRight width={24} height={24} />
         </Link>
       </div>
     </div>
