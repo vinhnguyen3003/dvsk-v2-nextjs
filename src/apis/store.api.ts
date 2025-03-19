@@ -89,7 +89,7 @@ export const buyChest = async ({
   signature: string;
 }) => {
   const { data } = await restConnector().post(
-    "/itemboxes/buy",
+    "/item-boxes/buy",
     {
       userAddress,
       signature,
@@ -121,7 +121,7 @@ export const getChestPurchaseHistory = async ({
   offset?: number;
   sort?: string;
 }) => {
-  const { data } = await restConnector().get("/itemboxes/purchase-histories", {
+  const { data } = await restConnector().get("/item-boxes/purchase-histories", {
     params: {
       userAddress,
       openStatus,
