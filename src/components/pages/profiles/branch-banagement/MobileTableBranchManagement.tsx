@@ -18,21 +18,29 @@ const MobileTableBranchManagement = () => {
 
   // Redux
   const f1BranchData = useAppSelector(
-    (state) => state.profile.branchManagement.f1BranchData,
+    (state) => state.profile.branchManagement.f1BranchData || [],
   );
   const total = useAppSelector(
-    (state) => state.profile.branchManagement.f1BranchData.length,
+    (state) => state.profile.branchManagement.f1BranchData?.length || 0,
   );
   const branchManagementLoading = useAppSelector(
     (state) => state.profile.branchManagementLoading,
   );
+  const searchBranch = useAppSelector(
+    (state) => state.profile.branchManagementSearchKeyword,
+  );
 
   const rows = useMemo(() => {
+    if (searchBranch) {
+      return f1BranchData.filter((item) =>
+        item.userId.toLowerCase().includes(searchBranch.toLowerCase()),
+      );
+    }
     return f1BranchData.slice(
       (currPage - 1) * DEFAULT_PAGE_SIZE,
       currPage * DEFAULT_PAGE_SIZE,
     );
-  }, [f1BranchData, currPage]);
+  }, [f1BranchData, currPage, searchBranch]);
 
   const handleChangePage = useCallback(
     (value: number) => {

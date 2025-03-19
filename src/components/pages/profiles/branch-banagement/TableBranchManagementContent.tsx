@@ -64,7 +64,7 @@ const TableBranchManagementContent = ({
         onClick={handleViewDownFloor}
         className="inline-block cursor-pointer p-4 text-lg underline hover:text-[#0d49aa]"
       >
-        View
+        Xem
       </TableCell>
     </TableRow>
   );
