@@ -3,25 +3,32 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { IDefaultTableResponse } from "@/types/common";
-import { IBuyPackagesHistoryResponse, PackageName } from "@/types/store";
+import {
+  IBuyPackagesHistoryResponse,
+  IChestPurchaseHistoryResponse,
+  PackageName,
+} from "@/types/store";
 import MainPagination from "@/components/commons/Pagination";
 import StoreItemMilitary from "./table-military-card/StoreItemMobileMilitary";
 import StoreItemMobileMerchan from "./table-business-card/StoreItemMobileMerchan";
+import StoreItemMobileChest from "./table-chest/StoreItemMobileChest";
 
-interface MobileTableBuyPackagesHistoryProps
-  extends IDefaultTableResponse<IBuyPackagesHistoryResponse> {
+interface MobileTableStoreHistoryProps
+  extends IDefaultTableResponse<
+    IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse
+  > {
   packageName: PackageName;
 }
 
-const MobileTableBuyPackagesHistory = ({
+const MobileTableStoreHistory = ({
   rows,
   limit,
   total,
   offset,
   packageName,
-}: MobileTableBuyPackagesHistoryProps) => {
+}: MobileTableStoreHistoryProps) => {
   const [currentItems, setCurrentItems] = useState<
-    IBuyPackagesHistoryResponse[]
+    (IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse)[]
   >([]);
   const [currentPage, setCurrentPage] = useState(1);
   const searchParams = useSearchParams();
@@ -53,24 +60,47 @@ const MobileTableBuyPackagesHistory = ({
     setCurrentPage(page);
   };
 
-  const filteredItems = currentItems.filter(
-    (item) => item.name === packageName,
-  );
+  const getItemComponent = (
+    item: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse,
+    index: number,
+  ) => {
+    switch (packageName) {
+      case PackageName.MilitaryCard:
+        return (
+          <StoreItemMilitary
+            key={item.id}
+            item={item as IBuyPackagesHistoryResponse}
+            index={index}
+          />
+        );
+      case PackageName.MerchantCard:
+        return (
+          <StoreItemMobileMerchan
+            key={item.id}
+            item={item as IBuyPackagesHistoryResponse}
+            index={index}
+          />
+        );
+      case PackageName.Chest:
+        return (
+          <StoreItemMobileChest
+            key={item.id}
+            item={item as IChestPurchaseHistoryResponse}
+            index={index}
+          />
+        );
+      default:
+        return null;
+    }
+  };
 
   return (
     <div>
       <div className="mt-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
-        {filteredItems?.length === 0 ? (
+        {currentItems?.length === 0 ? (
           <div className="text-center text-red-600">Chờ cập nhật</div>
         ) : (
-          filteredItems?.map((item, index) => {
-            const ItemComponent =
-              packageName === PackageName.MilitaryCard
-                ? StoreItemMilitary
-                : StoreItemMobileMerchan;
-
-            return <ItemComponent key={item.id} item={item} index={index} />;
-          })
+          currentItems?.map((item, index) => getItemComponent(item, index))
         )}
       </div>
 
@@ -86,4 +116,4 @@ const MobileTableBuyPackagesHistory = ({
   );
 };
 
-export default MobileTableBuyPackagesHistory;
+export default MobileTableStoreHistory;

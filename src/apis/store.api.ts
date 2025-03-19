@@ -62,7 +62,7 @@ export const getBuyPackagesHistory = async ({
   sort?: string;
   offset?: number;
 }) => {
-  const { data } = await restConnector().get("/purchase-packages/histories", {
+  const { data } = await restConnector().get("/packages/purchase-histories", {
     params: {
       walletAddress,
       status,
@@ -89,7 +89,7 @@ export const buyChest = async ({
   signature: string;
 }) => {
   const { data } = await restConnector().post(
-    "/itemboxes/buy",
+    "/item-boxes/buy",
     {
       userAddress,
       signature,
@@ -103,6 +103,43 @@ export const buyChest = async ({
 export const getAllowBuyMilitaryPackages = async (token: string) => {
   const { data } = await restConnector().get("/packages/allow-buy-military", {
     ...genCaptchaHeader(token),
+  });
+
+  return data;
+};
+export const getChestPurchaseHistory = async ({
+  captchaToken,
+  userAddress,
+  openStatus,
+  status,
+  fromDate,
+  toDate,
+  limit = DEFAULT_PAGE_SIZE,
+  offset,
+  sort = DEFAULT_SORT,
+}: {
+  captchaToken: string;
+  userAddress: string;
+  openStatus?: string;
+  status?: string;
+  fromDate?: string;
+  toDate?: string;
+  limit?: number;
+  offset?: number;
+  sort?: string;
+}) => {
+  const { data } = await restConnector().get("/item-boxes/purchase-histories", {
+    params: {
+      userAddress,
+      openStatus,
+      status,
+      fromDate,
+      toDate,
+      limit,
+      offset,
+      sort,
+    },
+    ...genCaptchaHeader(captchaToken),
   });
 
   return data;

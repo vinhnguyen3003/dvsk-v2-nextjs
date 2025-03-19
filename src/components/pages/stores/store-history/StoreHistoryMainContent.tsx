@@ -1,20 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "../../commons/BackToBtn";
-import FilterTimeDropdown from "./features/FilterTimeDropdown";
-import FilterByStatus from "./features/FilterByStatus";
-import FilterByName from "./features/FilterByName";
 import { useAppSelector } from "@/hooks/store";
 import TableStoreHistory from "./TableStoreHistory";
 import MobileTableStoreHistory from "./MobileTableStoreHistory";
 import { PackageName } from "@/types/store";
+import DropdownStoreHistory from "./features/DropdownStoreHistory";
+import { isProduction } from "@/constants/commons";
 
 const StoreHistoryMainContent = () => {
   const buyPackagesHistory = useAppSelector(
     (state) => state.store.buyPackageHistory,
   );
+  const chestPurchaseHistory = useAppSelector(
+    (state) => state.store.chestPurchaseHistory,
+  );
+  const filterBy = useAppSelector((state) => state.store.filterBy);
   const [selectedPackage, setSelectedPackage] = useState<PackageName>(
     PackageName.MilitaryCard,
   );
@@ -22,6 +25,45 @@ const StoreHistoryMainContent = () => {
   const handleFilterChange = (value: PackageName) => {
     setSelectedPackage(value);
   };
+
+  const selectedHistory = useMemo(() => {
+    if (selectedPackage === PackageName.Chest) {
+      let filteredRows = chestPurchaseHistory.rows;
+      if (filterBy.openStatus) {
+        filteredRows = chestPurchaseHistory.rows.filter(
+          (item) => item.openStatus === filterBy.openStatus,
+        );
+      }
+      if (!isProduction) {
+        console.log("Chi tiết lỗi trong môi trường dev.");
+      }
+      return {
+        ...chestPurchaseHistory,
+        rows: filteredRows,
+        total: filteredRows.length,
+      };
+    }
+    if (filterBy.status) {
+      const filteredBuyPackage = buyPackagesHistory.rows.filter(
+        (item) => item.status === filterBy.status,
+      );
+      if (!isProduction) {
+        console.log("Chi tiết lỗi trong môi trường dev.");
+      }
+      return {
+        ...buyPackagesHistory,
+        rows: filteredBuyPackage,
+        total: filteredBuyPackage.length,
+      };
+    }
+    return buyPackagesHistory;
+  }, [
+    selectedPackage,
+    buyPackagesHistory,
+    chestPurchaseHistory,
+    filterBy.status,
+    filterBy.openStatus,
+  ]);
 
   return (
     <div className="main-content-min-height relative z-10 px-4 py-[80px] xl:px-6">
@@ -31,20 +73,21 @@ const StoreHistoryMainContent = () => {
       </div>
 
       <div className="container">
-        <div className="mb-4 flex flex-col gap-2 md:!flex-row md:!gap-4">
-          <FilterTimeDropdown className="md:!w-fit" />
-          <FilterByStatus />
-          <FilterByName onValueChange={handleFilterChange} />{" "}
+        <div className="mb-4">
+          <DropdownStoreHistory
+            selectedPackage={selectedPackage}
+            onPackageChange={handleFilterChange}
+          />
         </div>
         <div className="hidden sm:block">
           <TableStoreHistory
-            {...buyPackagesHistory}
+            {...selectedHistory}
             packageName={selectedPackage}
           />
         </div>
         <div className="block sm:hidden">
           <MobileTableStoreHistory
-            {...buyPackagesHistory}
+            {...selectedHistory}
             packageName={selectedPackage}
           />
         </div>

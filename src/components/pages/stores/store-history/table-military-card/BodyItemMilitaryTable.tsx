@@ -9,13 +9,8 @@ import { STATUS_MESSAGES } from "@/constants/message";
 export const BodyItemMilitaryTable = (data: IBuyPackagesHistoryResponse) => {
   return [
     {
-      key: "name",
-      content: "Thẻ quân hưởng",
-      className: "p-4 text-lg",
-    },
-    {
       key: "price",
-      content: formatCommaAndDotForBalance(data.metadata.price),
+      content: formatCommaAndDotForBalance(data.amount),
       className: "p-4 text-lg",
     },
     {
