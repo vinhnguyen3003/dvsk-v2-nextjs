@@ -27,7 +27,7 @@ export const buyPackage = async ({
   currency: AcceptCurrency;
 }) => {
   const { data } = await restConnector().post(
-    "/purchase-packages/buy",
+    "/packages/buy",
     {
       walletAddress,
       signature,
