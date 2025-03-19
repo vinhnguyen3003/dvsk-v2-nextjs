@@ -23,7 +23,7 @@ const MobileTableBranchManagementContent = ({
 
   const totalBranchSpentFormatted =
     formatCommaAndDotForBalance(totalBranchSpent);
-  const userIdFormatted = formatTrxId(userId);
+  const userIdFormatted = formatTrxId(userId, 4);
 
   const floor = useMemo(() => {
     if (!upperBranch?.length) return 0;
@@ -72,8 +72,8 @@ const MobileTableBranchManagementContent = ({
             <Image
               src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
               alt="icon"
-              width={14}
-              height={14}
+              width={12}
+              height={12}
             />
           </div>
           <span className="text-sm">{totalBranchSpentFormatted}</span>
