@@ -29,13 +29,37 @@ const HandleDataLayout = () => {
         "get_allow_buy_military_packages",
       );
       const data = await getAllowBuyMilitaryPackages(captchaToken);
+
       if (data?.success) {
         setStoreProps({
-          allowBuyMilitaryPackages: data?.data.allowBuyMilitary,
+          allowBuyMilitaryPackages: data?.data.allowMilitaryCard,
         });
       } else {
         toast({
           description: "Không thể lấy thông tin mua gói quân hưởng",
+          status: "error",
+        });
+      }
+    } catch (error) {
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
+  };
+  const handleGetAllowBuyMerchantPackages = async () => {
+    try {
+      const captchaToken = await executeRecaptcha(
+        "get_allow_buy_merchant_packages",
+      );
+      const data = await getAllowBuyMilitaryPackages(captchaToken);
+
+      if (data?.success) {
+        setStoreProps({
+          allowMerchantPackages: data?.data.allowMerchantCard,
+        });
+      } else {
+        toast({
+          description: "Không thể lấy thông tin mua gói thương gia",
           status: "error",
         });
       }
@@ -121,6 +145,7 @@ const HandleDataLayout = () => {
     handleGetUserPurchaseSummary();
     handleFetchPackageList();
     handleGetAllowBuyMilitaryPackages();
+    handleGetAllowBuyMerchantPackages();
   }, [loaded, address, isConnectedWallet]);
 
   useEffect(() => {

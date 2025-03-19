@@ -11,6 +11,7 @@ const initialState: IStoreState = {
   chestPurchaseHistory: DEFAULT_INIT_TABLE_RESPONSE,
   fetchPurchaseHistoryLoading: false,
   allowBuyMilitaryPackages: false,
+  allowMerchantPackages: false,
 };
 
 const slice = createSlice({

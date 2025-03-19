@@ -43,9 +43,11 @@ const StoreItem = ({
   const { address } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
   const [loading, setLoading] = useState(false);
-  // Redux
   const { setWalletConnectProps, setProfileProps } = useBoundActions();
   const allowBuyMilitaryPackages = useAppSelector(
+    (state) => state.store.allowBuyMilitaryPackages,
+  );
+  const allowMerchantPackages = useAppSelector(
     (state) => state.store.allowBuyMilitaryPackages,
   );
   const spentAmount = useAppSelector(
@@ -104,7 +106,6 @@ const StoreItem = ({
             ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
-      /* eslint-disable */
     } catch (error: any) {
       if (
         error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
@@ -125,7 +126,11 @@ const StoreItem = ({
     }
     setLoading(false);
   };
+  console.log(
+    "Button disabled:",
 
+    name === PackageName.MerchantCard && !allowMerchantPackages,
+  );
   const handleBuyChest = async () => {
     setLoading(true);
     try {
@@ -158,7 +163,6 @@ const StoreItem = ({
             ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
-      /* eslint-disable */
     } catch (error: any) {
       if (
         error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
@@ -243,7 +247,11 @@ const StoreItem = ({
           <Button
             loading={loading}
             onClick={handleClickButton}
-            disabled={loading}
+            disabled={
+              (name === PackageName.MerchantCard && !allowMerchantPackages) ||
+              loading ||
+              (name === PackageName.MilitaryCard && !allowBuyMilitaryPackages)
+            }
             className="relative h-10 w-full rounded-lg border border-solid border-[#E5BA54] bg-[#6B0E01] px-6 font-bold text-whiteBase shadow-[0_0_10px_0_#FDCB5A66] hover:opacity-80 md:h-[48px] md:w-fit lg:px-12"
           >
             <div className="absolute h-full w-full overflow-hidden shadow-[0_0_10px_0_#FDCB5A]">
