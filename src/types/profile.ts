@@ -50,6 +50,7 @@ export interface IProfileState {
   };
   currentLevel: number;
   commissionData: ICommissionData;
+  commissionDataLoading: boolean;
   isOpenComingSoonModal: boolean;
   userData: IUserData;
   triggerFetchUserBalance: string;
@@ -80,6 +81,7 @@ export interface IProfileStateForData {
   };
   currentLevel?: number;
   commissionData?: ICommissionData;
+  commissionDataLoading?: boolean;
   isOpenComingSoonModal?: boolean;
   userData?: IUserData;
   triggerFetchUserBalance?: string;
