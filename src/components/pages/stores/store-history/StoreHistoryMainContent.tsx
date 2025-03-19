@@ -3,14 +3,11 @@
 import { useState, useMemo } from "react";
 import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "../../commons/BackToBtn";
-import FilterTimeDropdown from "./features/FilterTimeDropdown";
-import FilterByStatus from "./features/FilterByStatus";
-import FilterByName from "./features/FilterByName";
-import FilterByStatusChest from "./features/FilterByStatusChest";
 import { useAppSelector } from "@/hooks/store";
 import TableStoreHistory from "./TableStoreHistory";
 import MobileTableStoreHistory from "./MobileTableStoreHistory";
 import { PackageName } from "@/types/store";
+import DropdownStoreHistory from "./features/DropdownStoreHistory";
 
 const StoreHistoryMainContent = () => {
   const buyPackagesHistory = useAppSelector(
@@ -60,16 +57,11 @@ const StoreHistoryMainContent = () => {
       </div>
 
       <div className="container">
-        <div className="mb-4 flex flex-col gap-2 md:!flex-row md:!gap-4">
-          <FilterTimeDropdown className="md:!w-fit" />
-          <div className="flex w-full flex-row justify-between">
-            <FilterByStatus className="w-1/2" />
-            <FilterByName
-              onValueChange={handleFilterChange}
-              className="ml-4 w-1/2"
-            />
-          </div>
-          {selectedPackage === PackageName.Chest && <FilterByStatusChest />}
+        <div className="mb-4">
+          <DropdownStoreHistory
+            selectedPackage={selectedPackage}
+            onPackageChange={handleFilterChange}
+          />
         </div>
         <div className="hidden sm:block">
           <TableStoreHistory

@@ -37,6 +37,9 @@ const TableStoreHistory = ({
   const pathname = usePathname();
   const totalItems = useMemo(() => total, [total]);
 
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
   useEffect(() => {
     setCurrentPage(offset ? Math.floor(offset / limit) + 1 : 1);
   }, [offset, limit]);
@@ -57,10 +60,6 @@ const TableStoreHistory = ({
 
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
   }, [currentPage, limit, pathname, router, searchParams]);
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
 
   return (
     <div>

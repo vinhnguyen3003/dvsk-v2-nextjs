@@ -21,14 +21,19 @@ const TableStoreHistoryBody = ({
 }: TableStoreHistoryBodyProps) => {
   let tableItems;
 
-  if (packageName === PackageName.MilitaryCard) {
-    tableItems = BodyItemMilitaryTable(props as IBuyPackagesHistoryResponse);
-  } else if (packageName === PackageName.MerchantCard) {
-    tableItems = BodyItemMerchantTable(props as IBuyPackagesHistoryResponse);
-  } else if (packageName === PackageName.Chest) {
-    tableItems = BodyItemChestTable(props as IChestPurchaseHistoryResponse);
-  } else {
-    tableItems = BodyItemMilitaryTable(props as IBuyPackagesHistoryResponse); // Default to MilitaryCard
+  switch (packageName) {
+    case PackageName.MilitaryCard:
+      tableItems = BodyItemMilitaryTable(props as IBuyPackagesHistoryResponse);
+      break;
+    case PackageName.MerchantCard:
+      tableItems = BodyItemMerchantTable(props as IBuyPackagesHistoryResponse);
+      break;
+    case PackageName.Chest:
+      tableItems = BodyItemChestTable(props as IChestPurchaseHistoryResponse);
+      break;
+    default:
+      tableItems = BodyItemMilitaryTable(props as IBuyPackagesHistoryResponse); // Default to MilitaryCard
+      break;
   }
 
   return (
