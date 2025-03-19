@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { format } from "date-fns";
 import CopyButton from "@/components/commons/CopyButton";
 import { TableCell, TableRow } from "@/components/ui/Table";
-import { DD_MM_YYY_HH_MM } from "@/constants/datetime";
+import { DD_MM_YYYY_HH_MM } from "@/constants/datetime";
 import { IInvitationHistoryResponse } from "@/types/profile";
 import { formatTrxId } from "@/utils/format";
 
@@ -12,7 +12,7 @@ const TableInvitationHistoryContent = ({
 }: IInvitationHistoryResponse) => {
   // Dùng useMemo để tránh tính toán lại không cần thiết
   const time = useMemo(
-    () => format(new Date(createdAt), DD_MM_YYY_HH_MM),
+    () => format(new Date(createdAt), DD_MM_YYYY_HH_MM),
     [createdAt],
   );
   const userIdFormatted = useMemo(() => formatTrxId(userId), [userId]);

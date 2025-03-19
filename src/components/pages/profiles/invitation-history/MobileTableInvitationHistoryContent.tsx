@@ -3,7 +3,7 @@
 import { format } from "date-fns";
 import React, { memo } from "react";
 import CopyButton from "@/components/commons/CopyButton";
-import { DD_MM_YYY_HH_MM } from "@/constants/datetime";
+import { DD_MM_YYYY_HH_MM } from "@/constants/datetime";
 import { IInvitationHistoryResponse } from "@/types/profile";
 import { formatTrxId } from "@/utils/format";
 
@@ -21,7 +21,7 @@ const MobileTableInvitationHistoryContent = memo(
     labelTime = "Thời gian",
   }: MobileTableInvitationHistoryContentProps) => {
     const userIdFormatted = formatTrxId(userId);
-    const timeFormatted = format(new Date(createdAt), DD_MM_YYY_HH_MM);
+    const timeFormatted = format(new Date(createdAt), DD_MM_YYYY_HH_MM);
 
     return (
       <div className="space-y-2">
