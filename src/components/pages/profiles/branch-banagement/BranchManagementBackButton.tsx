@@ -47,7 +47,7 @@ const BranchManagementBackButton = () => {
 
   return (
     <div
-      className="absolute left-0 top-12 z-20 flex cursor-pointer items-center gap-1 pl-4 pt-4 hover:opacity-80 md:!left-12"
+      className="absolute left-0 z-20 flex cursor-pointer items-center gap-1 pl-4 pt-4 hover:opacity-80 max-[640px]:top-12 md:!left-12"
       onClick={handleBack}
     >
       <MousePointer2 className="h-6 w-6 rotate-[-45deg] fill-[#D39400] text-[#D39400] md:!h-9 md:!w-9" />
