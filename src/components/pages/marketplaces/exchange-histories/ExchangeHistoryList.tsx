@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useAccount } from "wagmi";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { Loader2 } from "lucide-react";
+
 import ExchangeHistoryItem from "./ExchangeHistoryItem";
 import { getGiftboxHistory } from "@/apis/giftbox.api";
 import { IGiftboxItem } from "@/types/giftbox";
@@ -14,7 +15,6 @@ const ExchangeHistoryList = () => {
   const { address } = useAccount();
   const [historyList, setHistoryList] = useState<Array<IGiftboxItem>>([]);
   const [total, setTotal] = useState(0);
-  console.log("🚀 ~ ExchangeHistoryList ~ total:", total);
   const [currPage, setCurrPage] = useState<number>(1);
   const [isLoading, setIsLoading] = useState(false);
   const isConnectedWallet = useAppSelector(
