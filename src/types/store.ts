@@ -34,6 +34,7 @@ export interface IStoreState {
   filterBy: {
     name: string;
     status: string;
+    openStatus: string;
   };
 }
 
@@ -46,6 +47,7 @@ export interface IStoreStateForData {
   filterBy?: {
     name: string;
     status: string;
+    openStatus: string;
   };
 }
 

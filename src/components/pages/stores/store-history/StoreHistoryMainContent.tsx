@@ -28,17 +28,27 @@ const StoreHistoryMainContent = () => {
   const selectedHistory = useMemo(() => {
     if (selectedPackage === PackageName.Chest) {
       let filteredRows = chestPurchaseHistory.rows;
-      if (filterBy.status) {
+      if (filterBy.openStatus) {
+        // Cập nhật điều kiện lọc
         filteredRows = chestPurchaseHistory.rows.filter(
-          (item) => item.openStatus === filterBy.status,
+          (item) => item.openStatus === filterBy.openStatus,
         );
-      } else {
-        console.log("No filter applied, using all rows:", filteredRows);
       }
       return {
         ...chestPurchaseHistory,
         rows: filteredRows,
         total: filteredRows.length,
+      };
+    }
+    if (filterBy.status) {
+      return {
+        ...buyPackagesHistory,
+        rows: buyPackagesHistory.rows.filter(
+          (item) => item.status === filterBy.status,
+        ),
+        total: buyPackagesHistory.rows.filter(
+          (item) => item.status === filterBy.status,
+        ).length,
       };
     }
     return buyPackagesHistory;
@@ -47,6 +57,7 @@ const StoreHistoryMainContent = () => {
     buyPackagesHistory,
     chestPurchaseHistory,
     filterBy.status,
+    filterBy.openStatus,
   ]);
 
   return (
