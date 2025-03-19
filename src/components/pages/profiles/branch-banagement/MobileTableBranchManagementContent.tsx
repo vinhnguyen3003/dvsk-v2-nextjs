@@ -17,7 +17,7 @@ const MobileTableBranchManagementContent = ({
   const router = useRouter();
   const searchParams = useSearchParams();
   const upperBranch = searchParams.get("upper")
-    ? searchParams.get("upper")!.split(",").filter(Boolean)
+    ? searchParams.get("upper")?.split(",").filter(Boolean) || []
     : [];
   const currentBranch = searchParams.get("current") || "";
 
