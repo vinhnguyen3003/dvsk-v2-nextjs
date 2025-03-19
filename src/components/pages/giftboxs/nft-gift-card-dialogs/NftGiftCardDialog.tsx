@@ -11,12 +11,12 @@ import NftCharacter from "./NftCharacter";
 import AddNftBtn from "./AddNftBtn";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useAppSelector } from "@/hooks/store";
-import { CURRENT_CHARACTER_LIST } from "@/constants/character";
+import { NFT_CHARACTER_LIST } from "@/constants/character";
 
 const NftGiftCardDialog = () => {
   const { setGiftboxProps } = useBoundActions();
   const nftDialogData = useAppSelector((state) => state.giftbox.nftDialogData);
-  const nftData = CURRENT_CHARACTER_LIST.find(
+  const nftData = NFT_CHARACTER_LIST.find(
     (character) => Number(character.id) === nftDialogData?.giftboxData.tokenId,
   );
 
@@ -63,7 +63,7 @@ const NftGiftCardDialog = () => {
             alt="close-icon"
             width={24}
             height={24}
-            className="h-6 w-6 object-fill object-center md:h-8 md:w-8"
+            className="h-8 w-8 object-fill object-center md:h-10 md:w-10"
           />
         </div>
       </DialogContent>
