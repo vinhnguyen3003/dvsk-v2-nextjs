@@ -101,7 +101,7 @@ export const buyChest = async ({
 };
 
 export const getAllowBuyMilitaryPackages = async (token: string) => {
-  const { data } = await restConnector().get("/packages/allow-buy-military", {
+  const { data } = await restConnector().get("/packages/eligibility-card", {
     ...genCaptchaHeader(token),
   });
 

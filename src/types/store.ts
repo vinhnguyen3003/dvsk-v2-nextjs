@@ -34,6 +34,7 @@ export interface IStoreState {
     status: string;
   };
   allowBuyMilitaryPackages: boolean;
+  allowMerchantPackages: boolean;
 }
 
 export interface IStoreStateForData {
@@ -46,6 +47,7 @@ export interface IStoreStateForData {
     status: string;
   };
   allowBuyMilitaryPackages?: boolean;
+  allowMerchantPackages?: boolean;
 }
 
 export interface IPackage {
