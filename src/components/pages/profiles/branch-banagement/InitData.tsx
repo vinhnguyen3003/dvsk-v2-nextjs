@@ -26,20 +26,6 @@ const BranchManagementInitData = () => {
   );
 
   const handleFetchBranchManagement = async () => {
-    if (!address || !isConnectedWallet) {
-      setProfileProps({
-        branchManagement: {
-          f1BranchData: [],
-          totalBranchesCount: 0,
-          totalSpent: 0,
-          vipLevel: 0,
-          totalBranchSpent: 0,
-          userId: "",
-        },
-      });
-      return;
-    }
-
     try {
       setProfileProps({ branchManagementLoading: true });
       const captchaToken = await executeRecaptcha("get_branch_management");
@@ -57,7 +43,6 @@ const BranchManagementInitData = () => {
           description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
           status: "error",
         });
-        // router.replace(`/profile/branch-management?current=${address}`);
         setProfileProps({
           branchManagement: {
             f1BranchData: [],
@@ -83,6 +68,19 @@ const BranchManagementInitData = () => {
 
   useEffect(() => {
     if (!loaded) return;
+    if (!address || !isConnectedWallet) {
+      setProfileProps({
+        branchManagement: {
+          f1BranchData: [],
+          totalBranchesCount: 0,
+          totalSpent: 0,
+          vipLevel: 0,
+          totalBranchSpent: 0,
+          userId: "",
+        },
+      });
+      return;
+    }
 
     handleFetchBranchManagement();
   }, [loaded, offset, address, isConnectedWallet, currentBranch]);

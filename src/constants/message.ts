@@ -54,7 +54,7 @@ export const ERROR_MESSAGE = {
   [ERROR_CODE.ALREADY_BOUGHT]: "Hộp quà đã được mua",
   [ERROR_CODE.TRY_AGAIN]: "Có lỗi xảy ra, vui lòng thử lại",
   [ERROR_CODE.INSUFFICIENT_FUNDS]: "Số dư không đủ",
-  [ERROR_CODE.NOT_FOUND]: "Không tìm thấy người dùng",
+  [ERROR_CODE.NOT_FOUND]: "Không tìm thấy",
   [ERROR_CODE.NOT_TX_OWNER]: "Không phải chủ sở hữu giao dịch",
   [ERROR_CODE.CONFIRMATION_TOO_LOW]: "Số xác nhận quá thấp",
   [ERROR_CODE.INVALID_CURRENCY]: "Tiền tệ không hợp lệ",
