@@ -201,29 +201,17 @@ export const getInvitationHistory = async ({
 
 export const getBranchManagement = async ({
   walletAddress,
-  searchValue,
   captchaToken,
-  limit = DEFAULT_PAGE_SIZE,
-  sort = DEFAULT_SORT,
-  offset,
 }: {
   walletAddress: string;
-  searchValue?: string;
   captchaToken: string;
-  limit?: number;
-  sort?: string;
-  offset?: number;
 }) => {
-  const data = await restConnector().get("/branch-management", {
-    params: {
-      walletAddress,
-      search: searchValue,
-      limit,
-      sort,
-      offset,
+  const data = await restConnector().get(
+    `/commissions/branch/${walletAddress}`,
+    {
+      ...genCaptchaHeader(captchaToken),
     },
-    ...genCaptchaHeader(captchaToken),
-  });
+  );
 
   return data;
 };
