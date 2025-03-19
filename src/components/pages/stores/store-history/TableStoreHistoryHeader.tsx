@@ -15,14 +15,22 @@ interface TableStoreHistoryHeaderProps {
 const TableStoreHistoryHeader = ({
   packageName,
 }: TableStoreHistoryHeaderProps) => {
-  const headerItems =
-    packageName === PackageName.MilitaryCard
-      ? HeaderItemMilitaryTable
-      : packageName === PackageName.MerchantCard
-        ? HeaderItemMerchantTable
-        : packageName === PackageName.Chest
-          ? HeaderItemChestTable
-          : HeaderItemMilitaryTable;
+  let headerItems;
+
+  switch (packageName) {
+    case PackageName.MilitaryCard:
+      headerItems = HeaderItemMilitaryTable;
+      break;
+    case PackageName.MerchantCard:
+      headerItems = HeaderItemMerchantTable;
+      break;
+    case PackageName.Chest:
+      headerItems = HeaderItemChestTable;
+      break;
+    default:
+      headerItems = HeaderItemMilitaryTable; // Default to MilitaryCard
+      break;
+  }
 
   return (
     <TableHeader className="bg-[#E7EBEB]">
