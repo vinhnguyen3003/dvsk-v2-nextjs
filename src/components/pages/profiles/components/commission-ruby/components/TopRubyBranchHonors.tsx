@@ -13,13 +13,21 @@ const TopRubyBranchHonors = () => {
   const { f1LeaderBoard } = useAppSelector(
     (state) => state.profile.commissionData,
   );
+
+  const convertedF1LeaderBoard = useMemo(() => {
+    return f1LeaderBoard
+      .filter((item) => item.totalSpent)
+      .sort((a, b) => (a.totalSpent < b.totalSpent ? 1 : -1))
+      .slice(0, 5);
+  }, [f1LeaderBoard]);
+
   return f1LeaderBoard.length ? (
     <div className="mt-4 flex w-full flex-col items-center justify-center gap-6 lg:gap-8">
       <h3 className="text-center text-lg font-bold text-[#A63B2C] lg:text-[32px]">
         Tôn Vinh 5 Chiến Tướng Hào Phóng Nhất Trong Nhóm Của Bạn
       </h3>
       <ul className="flex w-full flex-col gap-6 lg:flex-row lg:justify-center">
-        {f1LeaderBoard.map((item, index) => (
+        {convertedF1LeaderBoard.map((item, index) => (
           <RubyBranchHonorItem
             key={index}
             playerName={item.userId}

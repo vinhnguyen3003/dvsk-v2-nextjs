@@ -151,7 +151,7 @@ const LevelUpConditionItem = ({
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
   const formattedCurrentValue = currentValue
     ? formatCommaAndDotForBalance(currentValue)
-    : EMPTY_DISPLAY_PATTERN;
+    : "0";
   const formattedTotalValue = totalValue
     ? formatCommaAndDotForBalance(totalValue)
     : EMPTY_DISPLAY_PATTERN;
@@ -172,7 +172,7 @@ const LevelUpConditionItem = ({
   return (
     <div
       className={cn(
-        "relative flex w-full flex-1 items-center justify-center rounded-2xl bg-gradient-radial-to-middle px-4 py-6 xl:h-[92px] xl:px-20 xl:py-10",
+        "relative flex w-full flex-1 items-center justify-center rounded-2xl bg-gradient-radial-to-middle px-4 py-6 xl:h-[92px] xl:px-8 xl:py-4",
         styleByLevel,
         className,
       )}

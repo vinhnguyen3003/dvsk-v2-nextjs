@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { Loader2 } from "lucide-react";
 
 import SmallTitleTextBox from "@/components/commons/SmallTitleTextBox";
 import { useAppSelector } from "@/hooks/store";
@@ -12,6 +13,13 @@ import TopRubyBranchHonors from "./components/TopRubyBranchHonors";
 
 const CommissionRubyPanel = () => {
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
+  const commissionDataLoading = useAppSelector(
+    (state) => state.profile.commissionDataLoading,
+  );
+  const isConnectedWallet = useAppSelector(
+    (state) =>
+      state.walletConnect.userWallet && state.walletConnect.userSignature,
+  );
 
   const styleByLevel = useMemo(() => {
     switch (currentLevel) {
@@ -31,6 +39,8 @@ const CommissionRubyPanel = () => {
     }
   }, [currentLevel]);
 
+  if (!isConnectedWallet) return null;
+
   return (
     <section
       className={cn(
@@ -43,10 +53,21 @@ const CommissionRubyPanel = () => {
           Hoa hồng Ruby
         </h3>
       </SmallTitleTextBox>
-      <LevelCommissionDisplay />
-      <ReferralOverview />
-      <LevelUpCondition />
-      <TopRubyBranchHonors />
+      {commissionDataLoading ? (
+        <div className="flex h-[300px] w-full items-center justify-center md:h-[400px]">
+          <Loader2
+            className="h-8 w-8 animate-spin sm:h-14 sm:w-14"
+            color="#6B0E01"
+          />
+        </div>
+      ) : (
+        <>
+          <LevelCommissionDisplay />
+          <ReferralOverview />
+          <LevelUpCondition />
+          <TopRubyBranchHonors />
+        </>
+      )}
     </section>
   );
 };

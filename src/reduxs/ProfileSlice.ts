@@ -18,7 +18,7 @@ const initialState: IProfileState = {
     vpc: 0,
     ruby: 0,
   },
-  currentLevel: 3,
+  currentLevel: 1,
   commissionData: {
     totalCommissionAmount: 0,
     f1Count: 0,
@@ -26,6 +26,7 @@ const initialState: IProfileState = {
     leaderBranchSales: 0,
     otherBranchSales: 0,
   },
+  commissionDataLoading: true,
   isOpenComingSoonModal: false,
   userData: {
     username: "",
