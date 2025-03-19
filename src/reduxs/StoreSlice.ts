@@ -21,6 +21,7 @@ const initialState: IStoreState = {
   filterBy: {
     name: "",
     status: "",
+    openStatus: "",
   },
 };
 
@@ -37,7 +38,11 @@ const slice = createSlice({
     },
     storeSetFilterBy(
       state,
-      action: PayloadAction<{ name?: string; status?: string }>,
+      action: PayloadAction<{
+        name?: string;
+        status?: string;
+        openStatus?: string;
+      }>,
     ) {
       state.filterBy = { ...state.filterBy, ...action.payload };
     },

@@ -17,7 +17,7 @@ const FilterByStatusChest = ({ className }: { className?: string }) => {
   const { storeSetFilterBy } = useBoundActions();
 
   const handleChangeFilterByStatus = (value: string) => {
-    storeSetFilterBy({ status: value });
+    storeSetFilterBy({ openStatus: value }); // Cập nhật trường statusChest
   };
 
   return (
