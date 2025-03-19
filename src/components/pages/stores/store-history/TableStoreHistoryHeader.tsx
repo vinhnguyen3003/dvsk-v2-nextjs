@@ -28,7 +28,7 @@ const TableStoreHistoryHeader = ({
       headerItems = HeaderItemChestTable;
       break;
     default:
-      headerItems = HeaderItemMilitaryTable; // Default to MilitaryCard
+      headerItems = HeaderItemMilitaryTable;
       break;
   }
 

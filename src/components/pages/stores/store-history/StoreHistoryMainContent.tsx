@@ -29,7 +29,6 @@ const StoreHistoryMainContent = () => {
     if (selectedPackage === PackageName.Chest) {
       let filteredRows = chestPurchaseHistory.rows;
       if (filterBy.openStatus) {
-        // Cập nhật điều kiện lọc
         filteredRows = chestPurchaseHistory.rows.filter(
           (item) => item.openStatus === filterBy.openStatus,
         );
