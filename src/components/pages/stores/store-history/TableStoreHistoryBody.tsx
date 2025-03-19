@@ -32,7 +32,7 @@ const TableStoreHistoryBody = ({
       tableItems = BodyItemChestTable(props as IChestPurchaseHistoryResponse);
       break;
     default:
-      tableItems = BodyItemMilitaryTable(props as IBuyPackagesHistoryResponse); // Default to MilitaryCard
+      tableItems = BodyItemMilitaryTable(props as IBuyPackagesHistoryResponse);
       break;
   }
 
