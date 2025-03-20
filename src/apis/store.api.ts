@@ -27,7 +27,7 @@ export const buyPackage = async ({
   currency: AcceptCurrency;
 }) => {
   const { data } = await restConnector().post(
-    "/purchase-packages/buy",
+    "/packages/buy",
     {
       walletAddress,
       signature,
@@ -101,7 +101,7 @@ export const buyChest = async ({
 };
 
 export const getAllowBuyMilitaryPackages = async (token: string) => {
-  const { data } = await restConnector().get("/packages/allow-buy-military", {
+  const { data } = await restConnector().get("/packages/eligibility-card", {
     ...genCaptchaHeader(token),
   });
 
