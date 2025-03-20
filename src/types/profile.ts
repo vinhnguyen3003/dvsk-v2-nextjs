@@ -56,6 +56,7 @@ export interface IProfileState {
   userData: IUserData;
   triggerFetchUserBalance: string;
   triggerFetchClaimSummary: string;
+  triggerFetchPurchaseSummary: string;
   blessingHistory: IDefaultTableResponse<IDailyBlessingHistoryResponse>;
   blessingHistoryLoading: boolean;
   verifyTxHash: string;
@@ -91,6 +92,7 @@ export interface IProfileStateForData {
   userData?: IUserData;
   triggerFetchUserBalance?: string;
   triggerFetchClaimSummary?: string;
+  triggerFetchPurchaseSummary?: string;
   blessingHistory?: IDefaultTableResponse<IDailyBlessingHistoryResponse>;
   blessingHistoryLoading?: boolean;
   verifyTxHash?: string;

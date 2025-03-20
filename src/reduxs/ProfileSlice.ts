@@ -32,6 +32,7 @@ const initialState: IProfileState = {
   },
   triggerFetchUserBalance: "",
   triggerFetchClaimSummary: "",
+  triggerFetchPurchaseSummary: "",
   blessingHistory: DEFAULT_INIT_TABLE_RESPONSE,
   blessingHistoryLoading: false,
   verifyTxHash: "",

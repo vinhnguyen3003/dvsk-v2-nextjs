@@ -94,6 +94,11 @@ const StoreItem = ({
         setProfileProps({
           triggerFetchUserBalance: generateUUID(),
         });
+        if (!isTraderCard) {
+          setProfileProps({
+            triggerFetchPurchaseSummary: generateUUID(),
+          });
+        }
       } else {
         toast({
           status: "error",
@@ -146,6 +151,7 @@ const StoreItem = ({
         });
         setProfileProps({
           triggerFetchUserBalance: generateUUID(),
+          triggerFetchPurchaseSummary: generateUUID(),
         });
       } else {
         toast({
