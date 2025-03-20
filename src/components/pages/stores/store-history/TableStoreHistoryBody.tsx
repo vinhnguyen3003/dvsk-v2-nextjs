@@ -10,9 +10,7 @@ import {
   PackageName,
 } from "@/types/store";
 import NoResultsDisplay from "../../commons/NoResultsDisplay";
-import { BodyItemMerchantTable } from "./table-business-card/BodyItemMerchantTable";
-import { BodyItemChestTable } from "./table-chest/BodyItemChestTable";
-import { BodyItemMilitaryTable } from "./table-military-card/BodyItemMilitaryTable";
+import { genTableBodyData } from "@/utils/store";
 
 interface TableStoreHistoryBodyProps {
   packageName: PackageName;
@@ -26,11 +24,11 @@ const TableStoreHistoryBody = ({
   const tableItems = useMemo(() => {
     switch (packageName) {
       case PackageName.MilitaryCard:
-        return BodyItemMilitaryTable(data as IBuyPackagesHistoryResponse);
+        return genTableBodyData(PackageName.MilitaryCard, data);
       case PackageName.MerchantCard:
-        return BodyItemMerchantTable(data as IBuyPackagesHistoryResponse);
+        return genTableBodyData(PackageName.MerchantCard, data);
       case PackageName.Chest:
-        return BodyItemChestTable(data as IChestPurchaseHistoryResponse);
+        return genTableBodyData(PackageName.Chest, data);
       default:
         return null;
     }

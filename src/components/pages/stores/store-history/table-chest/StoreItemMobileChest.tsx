@@ -12,19 +12,13 @@ import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
 
 interface ChestPurchaseItemProps {
   item: IChestPurchaseHistoryResponse;
-  index: number;
 }
 
-const StoreItemMobileChest = ({ item, index }: ChestPurchaseItemProps) => {
+const StoreItemMobileChest = ({ item }: ChestPurchaseItemProps) => {
   const timeFormatted = format(new Date(item.createdAt), DD_MM_YYYY_HH_MM);
 
   return (
     <div className="font-semibold">
-      {index !== 0 && (
-        <div className="flex justify-center py-4">
-          <hr className="w-[90%] border-b border-solid border-[#879799]" />
-        </div>
-      )}
       <div className="flex items-center justify-between text-[#0D49AA]">
         <Label>Thời gian</Label>
       </div>
