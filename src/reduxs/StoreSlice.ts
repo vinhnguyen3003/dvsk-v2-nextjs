@@ -15,6 +15,7 @@ const initialState: IStoreState = {
     openStatus: "",
   },
   allowBuyMilitaryPackages: false,
+  allowMerchantPackages: false,
 };
 
 const slice = createSlice({
