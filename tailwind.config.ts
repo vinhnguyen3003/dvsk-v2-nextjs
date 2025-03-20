@@ -16,6 +16,9 @@ export default {
       oswald: "var(--font-oswald)",
     },
     extend: {
+      screens: {
+        "3xl": "1921px",
+      },
       fontSize: {
         responsive: "calc(10px + 1vw)",
       },
