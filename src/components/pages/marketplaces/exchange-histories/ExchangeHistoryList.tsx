@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useAccount } from "wagmi";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { Loader2 } from "lucide-react";
+
 import ExchangeHistoryItem from "./ExchangeHistoryItem";
 import { getGiftboxHistory } from "@/apis/giftbox.api";
 import { IGiftboxItem } from "@/types/giftbox";
@@ -32,8 +33,8 @@ const ExchangeHistoryList = () => {
         offset: (currPage - 1) * DEFAULT_PAGE_SIZE,
       });
       if (response.success) {
-        setHistoryList(response.data.items);
-        setTotal(response.data.totalCount);
+        setHistoryList(response.data.rows);
+        setTotal(response.data.total);
       }
     } catch (error) {
       if (!isProduction) console.log(error);
