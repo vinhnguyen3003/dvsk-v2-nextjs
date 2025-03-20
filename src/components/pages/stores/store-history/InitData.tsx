@@ -40,10 +40,10 @@ const StoreInitData = () => {
       const params = {
         captchaToken,
         offset,
-        fromDate: fromDate || undefined,
-        toDate: toDate || undefined,
+        fromDate,
+        toDate,
         walletAddress: address || "",
-        name: packageName || undefined,
+        name: packageName,
         status,
       };
 

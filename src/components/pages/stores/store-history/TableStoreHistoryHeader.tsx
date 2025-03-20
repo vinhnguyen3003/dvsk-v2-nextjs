@@ -5,22 +5,20 @@ import { useMemo } from "react";
 
 import { TableHeader, TableRow, TableHead } from "@/components/ui/Table";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import HeaderItemMilitaryTable from "./table-military-card/HeaderItemMilitaryTable";
-import HeaderItemMerchantTable from "./table-business-card/HeaderItemMerchantTable";
-import HeaderItemChestTable from "./table-chest/HeaderItemChestTable";
 import { PackageName } from "@/types/store";
+import { genTableHeaderData } from "@/utils/store";
 
 const TableStoreHistoryHeader = ({ packageName }: { packageName: string }) => {
   const headerItems = useMemo(() => {
     switch (packageName) {
       case PackageName.MilitaryCard:
-        return HeaderItemMilitaryTable;
+        return genTableHeaderData(PackageName.MilitaryCard);
       case PackageName.MerchantCard:
-        return HeaderItemMerchantTable;
+        return genTableHeaderData(PackageName.MerchantCard);
       case PackageName.Chest:
-        return HeaderItemChestTable;
+        return genTableHeaderData(PackageName.Chest);
       default:
-        return HeaderItemMilitaryTable;
+        return [];
     }
   }, [packageName]);
 

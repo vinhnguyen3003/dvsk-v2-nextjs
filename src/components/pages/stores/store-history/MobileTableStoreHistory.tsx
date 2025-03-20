@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import MainPagination from "@/components/commons/Pagination";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import {
@@ -11,6 +12,7 @@ import {
   IChestPurchaseHistoryResponse,
   PackageName,
 } from "@/types/store";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 import StoreItemMobileMerchant from "./table-business-card/StoreItemMobileMerchant";
 import StoreItemMobileChest from "./table-chest/StoreItemMobileChest";
 import StoreItemMilitary from "./table-military-card/StoreItemMobileMilitary";
@@ -35,6 +37,9 @@ const MobileTableStoreHistory = () => {
     }
     return state.store.buyPackageHistory.total;
   });
+  const fetchPurchaseHistoryLoading = useAppSelector(
+    (state) => state.store.fetchPurchaseHistoryLoading,
+  );
 
   const handleChangePage = (value: number) => {
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
@@ -43,17 +48,13 @@ const MobileTableStoreHistory = () => {
   };
 
   const getItemComponent = useCallback(
-    (
-      item: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse,
-      index: number,
-    ) => {
+    (item: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse) => {
       switch (packageName) {
         case PackageName.MilitaryCard:
           return (
             <StoreItemMilitary
               key={item.id}
               item={item as IBuyPackagesHistoryResponse}
-              index={index}
             />
           );
         case PackageName.MerchantCard:
@@ -61,7 +62,6 @@ const MobileTableStoreHistory = () => {
             <StoreItemMobileMerchant
               key={item.id}
               item={item as IBuyPackagesHistoryResponse}
-              index={index}
             />
           );
         case PackageName.Chest:
@@ -69,7 +69,6 @@ const MobileTableStoreHistory = () => {
             <StoreItemMobileChest
               key={item.id}
               item={item as IChestPurchaseHistoryResponse}
-              index={index}
             />
           );
         default:
@@ -78,6 +77,31 @@ const MobileTableStoreHistory = () => {
     },
     [packageName],
   );
+
+  const renderHistoryItems = () => {
+    if (fetchPurchaseHistoryLoading) {
+      return <Skeleton className="h-20 w-full rounded-xl bg-[#F4F4ED]" />;
+    }
+
+    if (rows.length === 0) {
+      return <NoResultsDisplay />;
+    }
+
+    return (
+      <div>
+        {rows.map((item, index) => (
+          <div key={item.id}>
+            {index !== 0 && (
+              <div className="mb-6 mt-4 flex justify-center">
+                <hr className="m-0 h-px w-[90%] bg-gray-200" />
+              </div>
+            )}
+            {getItemComponent(item)}
+          </div>
+        ))}
+      </div>
+    );
+  };
 
   useEffect(() => {
     const offset = searchParams.get("offset");
@@ -89,11 +113,7 @@ const MobileTableStoreHistory = () => {
   return (
     <div>
       <div className="mt-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
-        {rows?.length === 0 ? (
-          <div className="text-center text-red-600">Chờ cập nhật</div>
-        ) : (
-          rows?.map((item, index) => getItemComponent(item, index))
-        )}
+        {renderHistoryItems()}
       </div>
 
       <div className="mt-4 flex items-center justify-center">
