@@ -3,7 +3,7 @@
 import { signMessage } from "@wagmi/core";
 import { useReCaptcha } from "next-recaptcha-v3";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useAccount } from "wagmi";
 
 import { buyChest, buyPackage } from "@/apis/store.api";
@@ -14,7 +14,6 @@ import {
   ERROR_MESSAGE,
   WEB3_ERROR_PATTERN,
 } from "@/constants/message";
-import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import {
@@ -24,8 +23,9 @@ import {
   PackageType,
 } from "@/types/store";
 import { cn, generateUUID } from "@/utils";
-import { formatCommaAndDotForBalance } from "@/utils/format";
 import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
+import { useAppSelector } from "@/hooks/store";
+import { formatCommaAndDotForBalance } from "@/utils/format";
 import { config } from "@/wagmi/config";
 
 const StoreItem = ({
