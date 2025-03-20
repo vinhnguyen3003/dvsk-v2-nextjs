@@ -14,7 +14,7 @@ export interface ICharacterStateForData {
 
 export interface ICharacterItem {
   id: string;
-  phase: CharacterPhaseType;
+  phase?: CharacterPhaseType;
   name: string;
   level: number;
   biography: string;

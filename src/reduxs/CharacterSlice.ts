@@ -7,6 +7,7 @@ import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
 export const initCharacterInfo = {
   id: "",
+  phase: undefined,
   name: "",
   level: 0,
   biography: "",
