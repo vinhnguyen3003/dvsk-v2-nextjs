@@ -1,92 +1,87 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
 import MainPagination from "@/components/commons/Pagination";
 import { Table, TableBody } from "@/components/ui/Table";
-import { IDefaultTableResponse } from "@/types/common";
-import {
-  IBuyPackagesHistoryResponse,
-  PackageName,
-  IChestPurchaseHistoryResponse,
-} from "@/types/store";
-import TableStoreHistoryHeader from "./TableStoreHistoryHeader";
-import TableRowEmpty from "@/components/pages/commons/TableRowEmpty";
+import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import { PackageName } from "@/types/store";
 import TableStoreHistoryBody from "./TableStoreHistoryBody";
+import TableStoreHistoryHeader from "./TableStoreHistoryHeader";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
+import TableRowEmpty from "@/components/commons/TableRowEmpty";
+import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
 
-interface TableStoreHistoryProps
-  extends IDefaultTableResponse<
-    IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse
-  > {
-  packageName: PackageName;
-}
-
-const TableStoreHistory = ({
-  rows,
-  limit,
-  total,
-  offset,
-  packageName,
-}: TableStoreHistoryProps) => {
-  const [currentItems, setCurrentItems] = useState<
-    (IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse)[]
-  >([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const searchParams = useSearchParams();
+const TableStoreHistory = () => {
   const router = useRouter();
   const pathname = usePathname();
-  const totalItems = useMemo(() => total, [total]);
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-  useEffect(() => {
-    setCurrentPage(offset ? Math.floor(offset / limit) + 1 : 1);
-  }, [offset, limit]);
-
-  useEffect(() => {
-    setCurrentItems(rows?.length > 0 ? rows : []);
-  }, [rows]);
-
-  useEffect(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    const newOffset = (currentPage - 1) * limit;
-
-    if (newOffset > 0) {
-      params.set("offset", newOffset.toString());
-    } else {
-      params.delete("offset");
+  const searchParams = useSearchParams();
+  const packageName = searchParams.get("package") || PackageName.MilitaryCard;
+  // Local state
+  const [currPage, setCurrPage] = useState<number>(1);
+  // Redux
+  const rows = useAppSelector((state) => {
+    if (packageName === PackageName.Chest) {
+      return state.store.chestPurchaseHistory.rows;
     }
+    return state.store.buyPackageHistory.rows;
+  });
+  const total = useAppSelector((state) => {
+    if (packageName === PackageName.Chest) {
+      return state.store.chestPurchaseHistory.total;
+    }
+    return state.store.buyPackageHistory.total;
+  });
+  const fetchPurchaseHistoryLoading = useAppSelector(
+    (state) => state.store.fetchPurchaseHistoryLoading,
+  );
 
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
-  }, [currentPage, limit, pathname, router, searchParams]);
+  const handleChangePage = (value: number) => {
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    setCurrPage(value);
+  };
+
+  useEffect(() => {
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+    }
+  }, [searchParams]);
 
   return (
     <div>
       <Table className="mt-4 w-full border-collapse text-center text-base">
         <TableStoreHistoryHeader packageName={packageName} />
         <TableBody className="bg-white">
-          {currentItems?.length > 0 ? (
-            currentItems.map((item) => (
-              <TableStoreHistoryBody
-                key={item.id}
-                packageName={packageName}
-                {...(item as
-                  | IBuyPackagesHistoryResponse
-                  | IChestPurchaseHistoryResponse)}
-              />
-            ))
+          {fetchPurchaseHistoryLoading ? (
+            <TableRowSkeleton className="h-20" />
           ) : (
-            <TableRowEmpty />
+            <>
+              {rows?.length > 0 ? (
+                rows.map((item) => (
+                  <TableStoreHistoryBody
+                    key={item.id}
+                    packageName={packageName as PackageName}
+                    data={item}
+                  />
+                ))
+              ) : (
+                <TableRowEmpty cellClassName="m-0 p-0">
+                  <NoResultsDisplay />
+                </TableRowEmpty>
+              )}
+            </>
           )}
         </TableBody>
       </Table>
       <div className="mt-4 flex justify-center">
         <MainPagination
-          currentPage={currentPage}
-          total={totalItems}
-          pageSize={limit}
-          handlePageChange={handlePageChange}
+          currentPage={currPage}
+          total={total}
+          handlePageChange={handleChangePage}
         />
       </div>
     </div>

@@ -21,6 +21,7 @@ interface SelectFilterProps {
   value?: string;
   className?: string;
   itemsClassName?: string;
+  isDeleteAllOldParams?: boolean;
 }
 
 export const SelectFilter = ({
@@ -30,6 +31,7 @@ export const SelectFilter = ({
   value,
   className,
   itemsClassName,
+  isDeleteAllOldParams,
 }: SelectFilterProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -37,6 +39,14 @@ export const SelectFilter = ({
 
   const handleValueChange = (newValue: string) => {
     const params = new URLSearchParams(searchParams.toString());
+    if (isDeleteAllOldParams) {
+      const keys = Array.from(params.keys());
+      keys.forEach((key) => {
+        if (key !== paramKey) {
+          params.delete(key);
+        }
+      });
+    }
     params.set(paramKey, newValue);
     router.push(`${pathname}?${params.toString()}`);
   };

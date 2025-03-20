@@ -1,47 +1,55 @@
 "use client";
 
+import { useMemo } from "react";
+
+import TableRowEmpty from "@/components/commons/TableRowEmpty";
 import { TableCell, TableRow } from "@/components/ui/Table";
 import {
   IBuyPackagesHistoryResponse,
-  PackageName,
   IChestPurchaseHistoryResponse,
+  PackageName,
 } from "@/types/store";
-import { BodyItemMilitaryTable } from "./table-military-card/BodyItemMilitaryTable";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 import { BodyItemMerchantTable } from "./table-business-card/BodyItemMerchantTable";
 import { BodyItemChestTable } from "./table-chest/BodyItemChestTable";
+import { BodyItemMilitaryTable } from "./table-military-card/BodyItemMilitaryTable";
 
 interface TableStoreHistoryBodyProps {
   packageName: PackageName;
-  [key: string]: any;
+  data: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse;
 }
 
 const TableStoreHistoryBody = ({
   packageName,
-  ...props
+  data,
 }: TableStoreHistoryBodyProps) => {
-  let tableItems;
+  const tableItems = useMemo(() => {
+    switch (packageName) {
+      case PackageName.MilitaryCard:
+        return BodyItemMilitaryTable(data as IBuyPackagesHistoryResponse);
+      case PackageName.MerchantCard:
+        return BodyItemMerchantTable(data as IBuyPackagesHistoryResponse);
+      case PackageName.Chest:
+        return BodyItemChestTable(data as IChestPurchaseHistoryResponse);
+      default:
+        return null;
+    }
+  }, [packageName, data]);
 
-  switch (packageName) {
-    case PackageName.MilitaryCard:
-      tableItems = BodyItemMilitaryTable(props as IBuyPackagesHistoryResponse);
-      break;
-    case PackageName.MerchantCard:
-      tableItems = BodyItemMerchantTable(props as IBuyPackagesHistoryResponse);
-      break;
-    case PackageName.Chest:
-      tableItems = BodyItemChestTable(props as IChestPurchaseHistoryResponse);
-      break;
-    default:
-      tableItems = BodyItemMilitaryTable(props as IBuyPackagesHistoryResponse);
-      break;
+  if (!tableItems) {
+    return (
+      <TableRowEmpty>
+        <NoResultsDisplay />
+      </TableRowEmpty>
+    );
   }
 
   return (
     <TableRow
-      key={props.id}
+      key={data.id}
       className="border-b bg-[#F4F4ED] hover:bg-slate-100"
     >
-      {tableItems.map(({ key, content, className }) => (
+      {tableItems?.map(({ key, content, className }) => (
         <TableCell key={key} className={className}>
           {content}
         </TableCell>
