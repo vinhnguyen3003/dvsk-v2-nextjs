@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-import { StarFilterType } from "@/types/character";
+import { CharacterPhaseType, StarFilterType } from "@/types/character";
 import { IProfileState, IProfileStateForData } from "@/types/profile";
 import { DEFAULT_INIT_TABLE_RESPONSE } from "@/constants/commons";
 
@@ -8,6 +8,7 @@ const initialState: IProfileState = {
   listNftOwn: [],
   currentIndexChar: 0,
   starFilterValue: StarFilterType.All,
+  phaseFilterValue: CharacterPhaseType.Phase2,
   searchKeyword: "",
   swapToRuby: {
     vpc: 0,

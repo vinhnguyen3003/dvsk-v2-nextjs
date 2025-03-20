@@ -14,6 +14,7 @@ export interface ICharacterStateForData {
 
 export interface ICharacterItem {
   id: string;
+  phase: CharacterPhaseType;
   name: string;
   level: number;
   biography: string;
@@ -45,6 +46,11 @@ export enum StarFilterType {
   Four = "4",
   Three = "3",
   Two = "2",
+}
+
+export enum CharacterPhaseType {
+  Phase1 = "phase-1",
+  Phase2 = "phase-2",
 }
 
 export enum CastleName {

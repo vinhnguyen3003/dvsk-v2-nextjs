@@ -2,6 +2,7 @@ import {
   ICastleItem,
   ILegionItem,
   ISkillItem,
+  CharacterPhaseType,
   StarFilterType,
 } from "./character";
 import { IDefaultTableResponse } from "./common";
@@ -41,6 +42,7 @@ export interface IProfileState {
   listNftOwn: Array<IProfileNftCard>;
   currentIndexChar: number;
   starFilterValue: StarFilterType;
+  phaseFilterValue: CharacterPhaseType;
   searchKeyword: string;
   swapToRuby: {
     vpc: number;
@@ -73,6 +75,7 @@ export interface IProfileStateForData {
   listNftOwn?: Array<IProfileNftCard>;
   currentIndexChar?: number;
   starFilterValue?: StarFilterType;
+  phaseFilterValue?: CharacterPhaseType;
   searchKeyword?: string;
   swapToRuby?: {
     vpc: number;
@@ -103,6 +106,7 @@ export interface IProfileStateForData {
 
 export interface IProfileNftCard {
   id: string;
+  phase: CharacterPhaseType;
   name: string;
   level: number;
   biography: string;

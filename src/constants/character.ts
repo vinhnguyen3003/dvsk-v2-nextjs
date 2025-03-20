@@ -1,22 +1,38 @@
 /* eslint-disable max-lines */
-import { CastleName, StarFilterType } from "@/types/character";
+import {
+  CastleName,
+  CharacterPhaseType,
+  StarFilterType,
+} from "@/types/character";
 
 export const StarFilterList = [
   {
     name: "Tất cả",
     value: StarFilterType.All,
+    isHiddenIcon: true,
   },
   {
-    name: "5 sao",
+    name: "5",
     value: StarFilterType.Five,
   },
   {
-    name: "4 sao",
+    name: "4",
     value: StarFilterType.Four,
   },
   {
-    name: "3 sao",
+    name: "3",
     value: StarFilterType.Three,
+  },
+];
+
+export const TypeFilterList = [
+  {
+    name: "2024",
+    value: CharacterPhaseType.Phase1,
+  },
+  {
+    name: "2025",
+    value: CharacterPhaseType.Phase2,
   },
 ];
 
@@ -105,6 +121,7 @@ export const LEGION_DATA = {
 export const PHASE_1_CHARACTER_LIST = [
   {
     id: "1",
+    phase: CharacterPhaseType.Phase1,
     name: "Trần Quốc Toản",
     level: 3,
     biography: "Chiêu Văn Vương",
@@ -116,6 +133,7 @@ export const PHASE_1_CHARACTER_LIST = [
   },
   {
     id: "2",
+    phase: CharacterPhaseType.Phase1,
     name: "Trần Khánh Dư",
     level: 4,
     biography: "Nhân Huệ Vương Thiên Tử Nghĩa Nam",
@@ -127,6 +145,7 @@ export const PHASE_1_CHARACTER_LIST = [
   },
   {
     id: "3",
+    phase: CharacterPhaseType.Phase1,
     name: "Công Chúa An Tư",
     level: 4,
     biography: "Thánh Tông Quí Muội",
@@ -138,6 +157,7 @@ export const PHASE_1_CHARACTER_LIST = [
   },
   {
     id: "4",
+    phase: CharacterPhaseType.Phase1,
     name: "Phạm Ngũ Lão",
     level: 4,
     biography: "Vị tướng vĩ đại nhất trong lịch sử quân sự phong kiến Việt Nam",
@@ -149,6 +169,7 @@ export const PHASE_1_CHARACTER_LIST = [
   },
   {
     id: "5",
+    phase: CharacterPhaseType.Phase1,
     name: "Trần Thị Dung",
     level: 3,
     biography: "Linh Từ Quốc Mẫu",
@@ -163,6 +184,7 @@ export const PHASE_1_CHARACTER_LIST = [
 export const PHASE_2_CHARACTER_LIST = [
   {
     id: "6",
+    phase: CharacterPhaseType.Phase2,
     name: "Ngô Lực",
     level: 5,
     biography:
@@ -204,6 +226,7 @@ export const PHASE_2_CHARACTER_LIST = [
   },
   {
     id: "7",
+    phase: CharacterPhaseType.Phase2,
     name: "Trần Nghĩa Lộ",
     level: 5,
     biography:
@@ -246,6 +269,7 @@ export const PHASE_2_CHARACTER_LIST = [
   },
   {
     id: "8",
+    phase: CharacterPhaseType.Phase2,
     name: "Trần Ngọc Lan",
     level: 5,
     biography:
@@ -287,6 +311,7 @@ export const PHASE_2_CHARACTER_LIST = [
   },
   {
     id: "9",
+    phase: CharacterPhaseType.Phase2,
     name: "Lê Hoàng Dung",
     level: 5,
     biography:
@@ -329,6 +354,7 @@ export const PHASE_2_CHARACTER_LIST = [
   },
   {
     id: "10",
+    phase: CharacterPhaseType.Phase2,
     name: "Lê Hoàng Sĩ",
     level: 5,
     biography:
@@ -372,6 +398,7 @@ export const PHASE_2_CHARACTER_LIST = [
   },
   {
     id: "11",
+    phase: CharacterPhaseType.Phase2,
     name: "Trần Linh Chi",
     level: 4,
     biography:
@@ -413,6 +440,7 @@ export const PHASE_2_CHARACTER_LIST = [
   },
   {
     id: "12",
+    phase: CharacterPhaseType.Phase2,
     name: "Hồ Quý Nhân",
     level: 4,
     biography:
@@ -455,6 +483,7 @@ export const PHASE_2_CHARACTER_LIST = [
   },
   {
     id: "13",
+    phase: CharacterPhaseType.Phase2,
     name: "Lê Quang Khải",
     level: 4,
     biography:
@@ -497,6 +526,7 @@ export const PHASE_2_CHARACTER_LIST = [
   },
   {
     id: "14",
+    phase: CharacterPhaseType.Phase2,
     name: "Lý Minh Uy",
     level: 4,
     biography:
@@ -540,6 +570,7 @@ export const PHASE_2_CHARACTER_LIST = [
   },
   {
     id: "15",
+    phase: CharacterPhaseType.Phase2,
     name: "Lý An Tư",
     level: 4,
     biography:
@@ -583,6 +614,7 @@ export const PHASE_2_CHARACTER_LIST = [
   },
   {
     id: "16",
+    phase: CharacterPhaseType.Phase2,
     name: "Lý Phượng",
     level: 3,
     biography:

@@ -12,6 +12,7 @@ import StarFilterControls from "./components/StarFilterControls";
 import SmallTitleTextBox from "@/components/commons/SmallTitleTextBox";
 import NftCharacterOverview from "./components/NftCharacterOverview";
 import { useAppSelector } from "@/hooks/store";
+import PhaseFilterControls from "./components/PhaseFilterControls";
 
 const NftOwnershipDisplay = () => {
   const { setWalletConnectProps } = useBoundActions();
@@ -59,7 +60,10 @@ const NftOwnershipDisplay = () => {
           </h3>
         </SmallTitleTextBox>
         <NftSearchInput />
-        <StarFilterControls />
+        <div className="flex flex-col gap-4 md:flex-row lg:gap-10">
+          <StarFilterControls />
+          <PhaseFilterControls />
+        </div>
       </div>
 
       <NftCharacterSlider />

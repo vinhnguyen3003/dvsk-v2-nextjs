@@ -22,7 +22,7 @@ const StarFilterControls = () => {
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-      <span className="hidden whitespace-nowrap text-lg italic text-[#6B0E01] sm:block lg:text-2xl">
+      <span className="hidden whitespace-nowrap text-lg font-semibold text-[#6B0E01] sm:block lg:text-2xl">
         Sức mạnh
       </span>
       <div className="flex w-full flex-wrap gap-3 sm:w-fit sm:flex-nowrap">
@@ -32,13 +32,19 @@ const StarFilterControls = () => {
             variant={starFilterValue === item.value ? "primary" : "outline"}
             size="auto"
             className={cn(
-              "flex-1 sm:flex-none",
+              "flex-1 rounded-lg !px-5 sm:flex-none",
               starFilterValue !== item.value &&
-                "border-[#6B7F82] bg-[#F4F4ED] text-[#6B7F82]",
+                "gap-0 border-[#BEC7C8] bg-[#E7EBEB] text-[#879799]",
             )}
             onClick={() => handleChangeStarFilter(item.value)}
           >
-            {item.name}
+            <span className="text-base lg:text-2xl">{item.name}</span>
+            <i
+              className={cn(
+                "text-base lg:text-2xl",
+                !item.isHiddenIcon && "icon-star",
+              )}
+            />
           </Button>
         ))}
       </div>
