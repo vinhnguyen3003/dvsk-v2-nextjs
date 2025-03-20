@@ -43,7 +43,8 @@ const StoreItem = ({
   const { address } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
   const [loading, setLoading] = useState(false);
-  const { setWalletConnectProps, setProfileProps } = useBoundActions();
+  const { setWalletConnectProps, setProfileProps, setStoreProps } =
+    useBoundActions();
   const allowBuyMilitaryPackages = useAppSelector(
     (state) => state.store.allowBuyMilitaryPackages,
   );
@@ -98,6 +99,9 @@ const StoreItem = ({
         });
         setProfileProps({
           triggerFetchUserBalance: generateUUID(),
+        });
+        setStoreProps({
+          triggerFetchPurchaseAllowInfo: generateUUID(),
         });
         if (!isTraderCard) {
           setProfileProps({
@@ -157,6 +161,9 @@ const StoreItem = ({
         setProfileProps({
           triggerFetchUserBalance: generateUUID(),
           triggerFetchPurchaseSummary: generateUUID(),
+        });
+        setStoreProps({
+          triggerFetchPurchaseAllowInfo: generateUUID(),
         });
       } else {
         toast({
