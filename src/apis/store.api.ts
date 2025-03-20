@@ -107,6 +107,45 @@ export const getAllowBuyMilitaryPackages = async (token: string) => {
 
   return data;
 };
+
+export const claimTraderCard = async ({
+  captchaToken,
+  userAddress,
+  signature,
+}: {
+  captchaToken: string;
+  userAddress: string;
+  signature: string;
+}) => {
+  const { data } = await restConnector().post(
+    "",
+    {
+      userAddress,
+      signature,
+    },
+    genCaptchaHeader(captchaToken),
+  );
+
+  return data;
+};
+
+export const getUserPurchaseSummary = async ({
+  walletAddress,
+  captchaToken,
+}: {
+  walletAddress: string;
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get("item-boxes/purchase-summary", {
+    params: {
+      walletAddress,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};
+
 export const getChestPurchaseHistory = async ({
   captchaToken,
   userAddress,
@@ -138,22 +177,6 @@ export const getChestPurchaseHistory = async ({
       limit,
       offset,
       sort,
-    },
-    ...genCaptchaHeader(captchaToken),
-  });
-  return data;
-};
-
-export const getUserPurchaseSummary = async ({
-  walletAddress,
-  captchaToken,
-}: {
-  walletAddress: string;
-  captchaToken: string;
-}) => {
-  const data = await restConnector().get("item-boxes/purchase-summary", {
-    params: {
-      walletAddress,
     },
     ...genCaptchaHeader(captchaToken),
   });
