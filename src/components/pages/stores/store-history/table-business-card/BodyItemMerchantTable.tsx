@@ -1,9 +1,10 @@
-import { cn } from "@/utils";
 import { format } from "date-fns";
-import { IBuyPackagesHistoryResponse } from "@/types/store";
-import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
-import { getStatusClass } from "@/constants/profile";
+
 import { STATUS_MESSAGES } from "@/constants/message";
+import { getStatusClass } from "@/constants/profile";
+import { IBuyPackagesHistoryResponse } from "@/types/store";
+import { cn } from "@/utils";
+import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
 
 export const BodyItemMerchantTable = (data: IBuyPackagesHistoryResponse) => [
   {

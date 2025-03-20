@@ -24,9 +24,9 @@ const MobileTableInvitationHistory = () => {
   );
 
   const handleChangePage = (value: number) => {
-    setCurrPage(value);
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
     router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    setCurrPage(value);
   };
 
   const renderHistoryItems = useMemo(() => {

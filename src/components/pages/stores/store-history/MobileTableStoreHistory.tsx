@@ -1,115 +1,106 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useSearchParams, usePathname, useRouter } from "next/navigation";
-import { IDefaultTableResponse } from "@/types/common";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+
+import MainPagination from "@/components/commons/Pagination";
+import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
 import {
   IBuyPackagesHistoryResponse,
   IChestPurchaseHistoryResponse,
   PackageName,
 } from "@/types/store";
-import MainPagination from "@/components/commons/Pagination";
-import StoreItemMilitary from "./table-military-card/StoreItemMobileMilitary";
-import StoreItemMobileMerchan from "./table-business-card/StoreItemMobileMerchan";
+import StoreItemMobileMerchant from "./table-business-card/StoreItemMobileMerchant";
 import StoreItemMobileChest from "./table-chest/StoreItemMobileChest";
+import StoreItemMilitary from "./table-military-card/StoreItemMobileMilitary";
 
-interface MobileTableStoreHistoryProps
-  extends IDefaultTableResponse<
-    IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse
-  > {
-  packageName: PackageName;
-}
-
-const MobileTableStoreHistory = ({
-  rows,
-  limit,
-  total,
-  offset,
-  packageName,
-}: MobileTableStoreHistoryProps) => {
-  const [currentItems, setCurrentItems] = useState<
-    (IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse)[]
-  >([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const searchParams = useSearchParams();
+const MobileTableStoreHistory = () => {
   const router = useRouter();
   const pathname = usePathname();
-
-  useEffect(() => {
-    setCurrentPage(offset ? Math.floor(offset / limit) + 1 : 1);
-  }, [offset, limit]);
-
-  useEffect(() => {
-    setCurrentItems(rows?.length > 0 ? rows : []);
-  }, [rows]);
-
-  useEffect(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    const newOffset = (currentPage - 1) * limit;
-
-    if (newOffset > 0) {
-      params.set("offset", newOffset.toString());
-    } else {
-      params.delete("offset");
+  const searchParams = useSearchParams();
+  const packageName = searchParams.get("package") || PackageName.MilitaryCard;
+  // Local state
+  const [currPage, setCurrPage] = useState<number>(1);
+  // Redux
+  const rows = useAppSelector((state) => {
+    if (packageName === PackageName.Chest) {
+      return state.store.chestPurchaseHistory.rows;
     }
+    return state.store.buyPackageHistory.rows;
+  });
+  const total = useAppSelector((state) => {
+    if (packageName === PackageName.Chest) {
+      return state.store.chestPurchaseHistory.total;
+    }
+    return state.store.buyPackageHistory.total;
+  });
 
-    router.push(`${pathname}?${params.toString()}`);
-  }, [currentPage, limit, pathname, router, searchParams]);
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+  const handleChangePage = (value: number) => {
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    setCurrPage(value);
   };
 
-  const getItemComponent = (
-    item: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse,
-    index: number,
-  ) => {
-    switch (packageName) {
-      case PackageName.MilitaryCard:
-        return (
-          <StoreItemMilitary
-            key={item.id}
-            item={item as IBuyPackagesHistoryResponse}
-            index={index}
-          />
-        );
-      case PackageName.MerchantCard:
-        return (
-          <StoreItemMobileMerchan
-            key={item.id}
-            item={item as IBuyPackagesHistoryResponse}
-            index={index}
-          />
-        );
-      case PackageName.Chest:
-        return (
-          <StoreItemMobileChest
-            key={item.id}
-            item={item as IChestPurchaseHistoryResponse}
-            index={index}
-          />
-        );
-      default:
-        return null;
+  const getItemComponent = useCallback(
+    (
+      item: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse,
+      index: number,
+    ) => {
+      switch (packageName) {
+        case PackageName.MilitaryCard:
+          return (
+            <StoreItemMilitary
+              key={item.id}
+              item={item as IBuyPackagesHistoryResponse}
+              index={index}
+            />
+          );
+        case PackageName.MerchantCard:
+          return (
+            <StoreItemMobileMerchant
+              key={item.id}
+              item={item as IBuyPackagesHistoryResponse}
+              index={index}
+            />
+          );
+        case PackageName.Chest:
+          return (
+            <StoreItemMobileChest
+              key={item.id}
+              item={item as IChestPurchaseHistoryResponse}
+              index={index}
+            />
+          );
+        default:
+          return null;
+      }
+    },
+    [packageName],
+  );
+
+  useEffect(() => {
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
     }
-  };
+  }, [searchParams]);
 
   return (
     <div>
       <div className="mt-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
-        {currentItems?.length === 0 ? (
+        {rows?.length === 0 ? (
           <div className="text-center text-red-600">Chờ cập nhật</div>
         ) : (
-          currentItems?.map((item, index) => getItemComponent(item, index))
+          rows?.map((item, index) => getItemComponent(item, index))
         )}
       </div>
 
       <div className="mt-4 flex items-center justify-center">
         <MainPagination
-          currentPage={currentPage}
+          currentPage={currPage}
           total={total}
-          pageSize={limit}
-          handlePageChange={handlePageChange}
+          handlePageChange={handleChangePage}
         />
       </div>
     </div>

@@ -1,26 +1,31 @@
 import { format } from "date-fns";
-import { cn } from "@/utils";
+
+import { STATUS_MESSAGES } from "@/constants/message";
+import { getStatusClass } from "@/constants/profile";
 import { IBuyPackagesHistoryResponse } from "@/types/store";
+import { cn } from "@/utils";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
 import { formatCommaAndDotForBalance } from "@/utils/format";
-import { getStatusClass } from "@/constants/profile";
-import { STATUS_MESSAGES } from "@/constants/message";
 
-export const BodyItemMilitaryTable = (data: IBuyPackagesHistoryResponse) => {
+export const BodyItemMilitaryTable = ({
+  amount,
+  status,
+  createdAt,
+}: IBuyPackagesHistoryResponse) => {
   return [
     {
       key: "price",
-      content: formatCommaAndDotForBalance(data.amount),
+      content: formatCommaAndDotForBalance(amount),
       className: "p-4 text-lg",
     },
     {
       key: "status",
-      content: STATUS_MESSAGES[data.status],
-      className: cn("p-8 text-lg", getStatusClass(data.status)),
+      content: STATUS_MESSAGES[status],
+      className: cn("p-8 text-lg", getStatusClass(status)),
     },
     {
       key: "createdAt",
-      content: format(new Date(data.createdAt), DD_MM_YYYY_HH_MM),
+      content: format(new Date(createdAt), DD_MM_YYYY_HH_MM),
       className: "p-4 text-lg",
     },
   ];

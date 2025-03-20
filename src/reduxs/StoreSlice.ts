@@ -9,11 +9,7 @@ const initialState: IStoreState = {
   fetchPackageListLoading: false,
   buyPackageHistory: DEFAULT_INIT_TABLE_RESPONSE,
   chestPurchaseHistory: DEFAULT_INIT_TABLE_RESPONSE,
-  filterBy: {
-    name: "",
-    status: "",
-    openStatus: "",
-  },
+  fetchPurchaseHistoryLoading: false,
   allowBuyMilitaryPackages: false,
   allowMerchantPackages: false,
 };
@@ -29,20 +25,9 @@ const slice = createSlice({
     clearStoreProps() {
       return initialState;
     },
-    storeSetFilterBy(
-      state,
-      action: PayloadAction<{
-        name?: string;
-        status?: string;
-        openStatus?: string;
-      }>,
-    ) {
-      state.filterBy = { ...state.filterBy, ...action.payload };
-    },
   },
 });
 
-export const { setStoreProps, clearStoreProps, storeSetFilterBy } =
-  slice.actions;
+export const { setStoreProps, clearStoreProps } = slice.actions;
 
 export default slice.reducer;
