@@ -1,30 +1,32 @@
+"use client";
+
 import { signMessage } from "@wagmi/core";
 import { useReCaptcha } from "next-recaptcha-v3";
 import Image from "next/image";
-import React, { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useAccount } from "wagmi";
 
+import { buyChest, buyPackage } from "@/apis/store.api";
+import { Button } from "@/components/ui/Button";
 import { GET_STATIC_IMAGE_URL, isProduction } from "@/constants/commons";
-import { cn, generateUUID } from "@/utils";
+import {
+  ERROR_CODE,
+  ERROR_MESSAGE,
+  WEB3_ERROR_PATTERN,
+} from "@/constants/message";
+import { useAppSelector } from "@/hooks/store";
+import { useBoundActions } from "@/hooks/useBoundActions";
+import { toast } from "@/hooks/useToast";
 import {
   AcceptCurrency,
   IStoreCardItem,
   PackageName,
   PackageType,
 } from "@/types/store";
-import { Button } from "@/components/ui/Button";
-import { buyChest, buyPackage } from "@/apis/store.api";
-import { toast } from "@/hooks/useToast";
-import {
-  ERROR_CODE,
-  ERROR_MESSAGE,
-  WEB3_ERROR_PATTERN,
-} from "@/constants/message";
-import { config } from "@/wagmi/config";
-import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
-import { useBoundActions } from "@/hooks/useBoundActions";
-import { useAppSelector } from "@/hooks/store";
+import { cn, generateUUID } from "@/utils";
 import { formatCommaAndDotForBalance } from "@/utils/format";
+import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
+import { config } from "@/wagmi/config";
 
 const StoreItem = ({
   isChestCard = false,
