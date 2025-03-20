@@ -10,6 +10,8 @@ const initialState: IStoreState = {
   buyPackageHistory: DEFAULT_INIT_TABLE_RESPONSE,
   chestPurchaseHistory: DEFAULT_INIT_TABLE_RESPONSE,
   fetchPurchaseHistoryLoading: false,
+  allowBuyMilitaryPackages: false,
+  allowMerchantPackages: false,
 };
 
 const slice = createSlice({

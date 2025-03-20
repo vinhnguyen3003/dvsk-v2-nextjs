@@ -1,32 +1,33 @@
 "use client";
 
+import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import { signMessage } from "@wagmi/core";
 import { useReCaptcha } from "next-recaptcha-v3";
-import Image from "next/image";
-import React, { useMemo, useState } from "react";
 import { useAccount } from "wagmi";
 
-import { buyChest, buyPackage } from "@/apis/store.api";
-import { Button } from "@/components/ui/Button";
 import { GET_STATIC_IMAGE_URL, isProduction } from "@/constants/commons";
-import {
-  ERROR_CODE,
-  ERROR_MESSAGE,
-  WEB3_ERROR_PATTERN,
-} from "@/constants/message";
+
 import { useBoundActions } from "@/hooks/useBoundActions";
-import { toast } from "@/hooks/useToast";
 import {
   AcceptCurrency,
   IStoreCardItem,
   PackageName,
   PackageType,
 } from "@/types/store";
-import { cn, generateUUID } from "@/utils";
+import { Button } from "@/components/ui/Button";
+import { buyChest, buyPackage } from "@/apis/store.api";
+import { toast } from "@/hooks/useToast";
+import {
+  ERROR_CODE,
+  ERROR_MESSAGE,
+  WEB3_ERROR_PATTERN,
+} from "@/constants/message";
 import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
 import { useAppSelector } from "@/hooks/store";
 import { formatCommaAndDotForBalance } from "@/utils/format";
 import { config } from "@/wagmi/config";
+import { cn, generateUUID } from "@/utils";
 
 const StoreItem = ({
   isChestCard = false,
@@ -41,8 +42,14 @@ const StoreItem = ({
 }: IStoreCardItem) => {
   const { address } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
-  const { setWalletConnectProps, setProfileProps } = useBoundActions();
   const [loading, setLoading] = useState(false);
+  const { setWalletConnectProps, setProfileProps } = useBoundActions();
+  const allowBuyMilitaryPackages = useAppSelector(
+    (state) => state.store.allowBuyMilitaryPackages,
+  );
+  const allowMerchantPackages = useAppSelector(
+    (state) => state.store.allowMerchantPackages,
+  );
   const spentAmount = useAppSelector(
     (state) => state.profile.userData.spentAmount,
   );
@@ -52,6 +59,18 @@ const StoreItem = ({
   }, [spentAmount]);
 
   const handleBuyPackage = async () => {
+    if (!address) {
+      setWalletConnectProps({ isOpenModalConnectWallet: true });
+      return;
+    }
+    if (name === PackageName.MilitaryCard && !allowBuyMilitaryPackages) {
+      toast({
+        description: "Bạn không thể mua thẻ quân hưởng",
+        status: "error",
+      });
+      return;
+    }
+
     setLoading(true);
     try {
       const signature = await signMessage(config, {
@@ -108,7 +127,6 @@ const StoreItem = ({
     }
     setLoading(false);
   };
-
   const handleBuyChest = async () => {
     setLoading(true);
     try {
@@ -226,7 +244,11 @@ const StoreItem = ({
           <Button
             loading={loading}
             onClick={handleClickButton}
-            disabled={loading}
+            disabled={
+              (name === PackageName.MerchantCard && !allowMerchantPackages) ||
+              loading ||
+              (name === PackageName.MilitaryCard && !allowBuyMilitaryPackages)
+            }
             className="relative h-10 w-full rounded-lg border border-solid border-[#E5BA54] bg-[#6B0E01] px-6 font-bold text-whiteBase shadow-[0_0_10px_0_#FDCB5A66] hover:opacity-80 md:h-[48px] md:w-fit lg:px-12"
           >
             <div className="absolute h-full w-full overflow-hidden shadow-[0_0_10px_0_#FDCB5A]">

@@ -33,6 +33,8 @@ export interface IStoreState {
   buyPackageHistory: IDefaultTableResponse<IBuyPackagesHistoryResponse>;
   chestPurchaseHistory: IDefaultTableResponse<IChestPurchaseHistoryResponse>; // Add this line
   fetchPurchaseHistoryLoading: boolean;
+  allowBuyMilitaryPackages: boolean;
+  allowMerchantPackages: boolean;
 }
 
 export interface IStoreStateForData {
@@ -42,6 +44,8 @@ export interface IStoreStateForData {
   buyPackageHistory?: IDefaultTableResponse<IBuyPackagesHistoryResponse>;
   chestPurchaseHistory?: IDefaultTableResponse<IChestPurchaseHistoryResponse>;
   fetchPurchaseHistoryLoading?: boolean;
+  allowBuyMilitaryPackages?: boolean;
+  allowMerchantPackages?: boolean;
 }
 
 export interface IPackage {
