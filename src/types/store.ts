@@ -35,6 +35,7 @@ export interface IStoreState {
   fetchPurchaseHistoryLoading: boolean;
   allowBuyMilitaryPackages: boolean;
   allowMerchantPackages: boolean;
+  triggerFetchPurchaseAllowInfo: string;
 }
 
 export interface IStoreStateForData {
@@ -46,6 +47,7 @@ export interface IStoreStateForData {
   fetchPurchaseHistoryLoading?: boolean;
   allowBuyMilitaryPackages?: boolean;
   allowMerchantPackages?: boolean;
+  triggerFetchPurchaseAllowInfo?: string;
 }
 
 export interface IPackage {
