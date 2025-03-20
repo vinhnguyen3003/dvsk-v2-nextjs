@@ -1,10 +1,17 @@
 import restConnector from "@/connectors/AxiosRestConnector";
 import { genCaptchaHeader } from "@/utils/captcha";
 
-export const getMyReferralInfo = async (userId: string, token: string) => {
-  const { data } = await restConnector().get("/user-referrals/view", {
+export const getMyReferralInfo = async (
+  address: string,
+  token: string,
+  signature?: string,
+) => {
+  const { data } = await restConnector({
+    userWallet: address,
+    userSignature: signature,
+  }).get("/user-referrals/view", {
     params: {
-      userId,
+      userId: address,
     },
     ...genCaptchaHeader(token),
   });

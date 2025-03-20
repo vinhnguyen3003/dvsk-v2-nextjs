@@ -4,6 +4,7 @@ import Cookie from "js-cookie";
 import { useDisconnect } from "wagmi";
 import { injected, walletConnect } from "wagmi/connectors";
 import { signMessage } from "@wagmi/core";
+import { useReCaptcha } from "next-recaptcha-v3";
 
 import { Button } from "@/components/ui/Button";
 import { isProduction } from "@/constants/commons";
@@ -16,6 +17,7 @@ import { cn } from "@/utils";
 import { config } from "@/wagmi/config";
 import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
 import { genConnectionRequestSign } from "@/utils/signature";
+import { getMyReferralInfo } from "@/apis/marketPlace.api";
 
 const connector = walletConnect({
   projectId: process.env.NEXT_PUBLIC_WAllETCONNECT_PROJECT_ID || "",
@@ -24,11 +26,58 @@ const connector = walletConnect({
 const injectedConnector = injected();
 
 const ConnectWalletModalContent = () => {
+  const { executeRecaptcha, loaded } = useReCaptcha();
   const { setWalletConnectProps } = useBoundActions();
   const walletSelected = useAppSelector(
     (state) => state.walletConnect.walletSelected,
   );
   const { disconnect } = useDisconnect();
+
+  const handleConnectFail = () => {
+    toast({
+      description: "Kết nối ví thất bại, vui lòng thử lại.",
+      status: "error",
+    });
+    disconnect();
+    setWalletConnectProps({
+      userSignature: "",
+      userWallet: "",
+    });
+  };
+
+  const handleGetMyReferralInfo = async (
+    address: string,
+    signature: string,
+  ) => {
+    if (!loaded) return;
+
+    const token = await executeRecaptcha("get_my_referral_info");
+    const data = await getMyReferralInfo(address, token, signature);
+
+    if (data.success) {
+      Cookie.set(USER_WALLET_KEY, address, {
+        expires: 365,
+      });
+      Cookie.set(USER_SIGNATURE_KEY, signature, {
+        expires: 365,
+      });
+
+      setWalletConnectProps({
+        isOpenModalConnectWallet: false,
+        isOpenModalWalletTools: false,
+        userSignature: signature,
+        userWallet: address,
+      });
+      toast({
+        description: "Kết nối ví thành công!",
+        status: "success",
+        duration: 2000,
+      });
+      return;
+    }
+
+    handleConnectFail();
+  };
 
   const handleSignConnectionMessage = async (address: string) => {
     const signature = await signMessage(config, {
@@ -36,36 +85,11 @@ const ConnectWalletModalContent = () => {
       message: genConnectionRequestSign(address),
     });
     if (!signature) {
-      toast({
-        description: "Kết nối ví thất bại, vui lòng thử lại.",
-        status: "error",
-      });
-      disconnect();
-      setWalletConnectProps({
-        userSignature: "",
-        userWallet: "",
-      });
+      handleConnectFail();
       return;
     }
 
-    Cookie.set(USER_WALLET_KEY, address, {
-      expires: 365,
-    });
-    Cookie.set(USER_SIGNATURE_KEY, signature, {
-      expires: 365,
-    });
-
-    setWalletConnectProps({
-      isOpenModalConnectWallet: false,
-      isOpenModalWalletTools: false,
-      userSignature: signature,
-      userWallet: address,
-    });
-    toast({
-      description: "Kết nối ví thành công!",
-      status: "success",
-      duration: 2000,
-    });
+    await handleGetMyReferralInfo(address, signature);
   };
 
   /* eslint-disable */
