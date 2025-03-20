@@ -183,11 +183,3 @@ export const getChestPurchaseHistory = async ({
 
   return data;
 };
-
-export const getAllowBuyMilitaryPackages = async (token: string) => {
-  const { data } = await restConnector().get("/packages/eligibility-card", {
-    ...genCaptchaHeader(token),
-  });
-
-  return data;
-};
