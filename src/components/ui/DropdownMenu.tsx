@@ -6,8 +6,9 @@ import { Check, ChevronRight, Circle } from "lucide-react";
 
 import { cn } from "@/utils";
 
-const DropdownMenu = DropdownMenuPrimitive.Root;
-
+const DropdownMenu = (props: DropdownMenuPrimitive.DropdownMenuProps) => {
+  return <DropdownMenuPrimitive.Root modal={false} {...props} />;
+};
 const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
 
 const DropdownMenuGroup = DropdownMenuPrimitive.Group;
