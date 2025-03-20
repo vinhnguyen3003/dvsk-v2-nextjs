@@ -22,6 +22,14 @@ const HandleDataLayout = () => {
   const triggerFetchUserBalance = useAppSelector(
     (state) => state.profile.triggerFetchUserBalance,
   );
+  const triggerFetchPurchaseSummary = useAppSelector(
+    (state) => state.profile.triggerFetchPurchaseSummary,
+  );
+  const triggerFetchPurchaseAllowInfo = useAppSelector(
+    (state) => state.store.triggerFetchPurchaseAllowInfo,
+  );
+
+  const isPreventFetchData = !loaded || !address || !isConnectedWallet;
 
   const handleGetAllowBuyMilitaryPackages = async () => {
     try {
@@ -117,15 +125,25 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!loaded || !address || !isConnectedWallet) return;
+    if (isPreventFetchData) return;
 
-    handleGetUserPurchaseSummary();
     handleFetchPackageList();
-    handleGetAllowBuyMilitaryPackages();
   }, [loaded, address, isConnectedWallet]);
 
   useEffect(() => {
-    if (!loaded || !address || !isConnectedWallet) return;
+    if (isPreventFetchData) return;
+
+    handleGetAllowBuyMilitaryPackages();
+  }, [loaded, address, isConnectedWallet, triggerFetchPurchaseAllowInfo]);
+
+  useEffect(() => {
+    if (isPreventFetchData) return;
+
+    handleGetUserPurchaseSummary();
+  }, [loaded, address, isConnectedWallet, triggerFetchPurchaseSummary]);
+
+  useEffect(() => {
+    if (isPreventFetchData) return;
 
     handleGetUserBalance();
   }, [loaded, address, triggerFetchUserBalance, isConnectedWallet]);

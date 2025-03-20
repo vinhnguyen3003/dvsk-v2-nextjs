@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { MousePointer2 } from "lucide-react";
 import { cn } from "@/utils";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { checkExceptionMenuPathname } from "@/utils/url";
 
 const MobileSidebarMenuItem = ({
   data,
@@ -19,7 +20,9 @@ const MobileSidebarMenuItem = ({
   const router = useRouter();
   const pathname = usePathname();
 
-  const isActive = pathname?.startsWith(data.link);
+  const isActive =
+    pathname?.startsWith(data.link) ||
+    checkExceptionMenuPathname(pathname, data.link);
 
   const handleCloseDrawer = () => {
     setHeaderProps({ isOpenSidebarMenu: false });

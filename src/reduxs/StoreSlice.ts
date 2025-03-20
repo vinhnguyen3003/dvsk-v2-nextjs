@@ -12,6 +12,7 @@ const initialState: IStoreState = {
   fetchPurchaseHistoryLoading: false,
   allowBuyMilitaryPackages: false,
   allowMerchantPackages: false,
+  triggerFetchPurchaseAllowInfo: "",
 };
 
 const slice = createSlice({

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/utils";
+import { checkExceptionMenuPathname } from "@/utils/url";
 
 const DesktopHeaderNavbarItem = ({
   data,
@@ -15,6 +16,9 @@ const DesktopHeaderNavbarItem = ({
   };
 }) => {
   const pathname = usePathname();
+  const isActive =
+    pathname?.startsWith(data.link) ||
+    checkExceptionMenuPathname(pathname, data.link);
 
   return (
     <li>
@@ -22,7 +26,7 @@ const DesktopHeaderNavbarItem = ({
         href={data.link}
         className={cn(
           "whitespace-nowrap py-2 text-base font-medium text-grayBase lg:text-xl",
-          pathname?.startsWith(data.link)
+          isActive
             ? "inline-block bg-gradient-to-r from-[#E5BA54] to-[#F6DFA9] bg-clip-text font-bold text-transparent"
             : "transition-all hover:text-[#D39400]",
         )}
