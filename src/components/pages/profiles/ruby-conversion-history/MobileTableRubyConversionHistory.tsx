@@ -28,9 +28,9 @@ const MobileTableRubyConversionHistory = () => {
 
   // Handle pagination
   const handleChangePage = (value: number) => {
-    setCurrPage(value);
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE_MOBILE;
     router.push(`${pathname}?offset=${newOffset}`, { scroll: true });
+    setCurrPage(value);
   };
 
   // Sync page with URL params

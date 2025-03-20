@@ -1,38 +1,38 @@
 import { IDefaultTableResponse } from "./common";
 
-export interface IBuyPackageMetadata {
-  id: string;
-  name: string;
-  type: string;
-  price: number;
-  currency: string;
-  metadata: unknown;
-  createdAt: string;
-  deletedAt: string | null;
-  updatedAt: string;
+export enum PackageType {
+  Card = "card",
 }
-export interface IBuyPackagesHistoryResponse {
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: string | null;
-  id: number;
-  userId: string;
-  name: string;
-  type: string;
-  refCode: string;
-  currency: string;
-  status: string;
-  metadata: IBuyPackageMetadata;
+
+export enum AcceptCurrency {
+  Usdt = "USDT",
+  Wvpc = "WVPC",
+  Vpl = "VPL",
+  Ruby = "RUBY",
 }
+
+export enum PackageName {
+  MilitaryCard = "military_card",
+  MerchantCard = "merchant_card",
+  Chest = "chest",
+}
+export enum PACKAGE_PURCHASE_STATUS {
+  SUCCESS = "purchased",
+  PURCHASE_FAILED = "purchased_failed",
+  PENDING = "pending",
+}
+export enum ITEM_BOX_OPEN_STATUS {
+  NOT_OPENED = "not_opened",
+  OPENED = "opened",
+}
+
 export interface IStoreState {
   isOpenComingSoonModal: boolean;
   packageList: IPackage[];
   fetchPackageListLoading: boolean;
   buyPackageHistory: IDefaultTableResponse<IBuyPackagesHistoryResponse>;
-  filterBy: {
-    name: string;
-    status: string;
-  };
+  chestPurchaseHistory: IDefaultTableResponse<IChestPurchaseHistoryResponse>; // Add this line
+  fetchPurchaseHistoryLoading: boolean;
 }
 
 export interface IStoreStateForData {
@@ -40,10 +40,8 @@ export interface IStoreStateForData {
   packageList?: IPackage[];
   fetchPackageListLoading?: boolean;
   buyPackageHistory?: IDefaultTableResponse<IBuyPackagesHistoryResponse>;
-  filterBy?: {
-    name: string;
-    status: string;
-  };
+  chestPurchaseHistory?: IDefaultTableResponse<IChestPurchaseHistoryResponse>;
+  fetchPurchaseHistoryLoading?: boolean;
 }
 
 export interface IPackage {
@@ -69,24 +67,45 @@ export interface IStoreCardItem extends Partial<IPackage> {
   imageGradientClassName?: string;
 }
 
-export enum PackageType {
-  Card = "card",
+export interface IChestPurchaseHistoryResponse {
+  id: string;
+  captchaToken: string;
+  userAddress: string;
+  status: string;
+  openStatus: string;
+  packageName: PackageName;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  name: string;
+  userId: string;
+  refCode: string;
+  currency: string;
 }
 
-export enum AcceptCurrency {
-  Usdt = "USDT",
-  Wvpc = "WVPC",
-  Vpl = "VPL",
-  Ruby = "RUBY",
+export interface IBuyPackageMetadata {
+  id: string;
+  name: string;
+  type: string;
+  price: number;
+  currency: string;
+  metadata: unknown;
+  createdAt: string;
+  deletedAt: string | null;
+  updatedAt: string;
 }
 
-export enum PackageName {
-  MilitaryCard = "military_card",
-  MerchantCard = "merchant_card",
-  Chest = "chest",
-}
-export enum PACKAGE_PURCHASE_STATUS {
-  SUCCESS = "purchased",
-  PURCHASE_FAILED = "purchased_failed",
-  PENDING = "pending",
+export interface IBuyPackagesHistoryResponse {
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  id: string;
+  userId: string;
+  name: string;
+  type: string;
+  refCode: string;
+  currency: string;
+  status: string;
+  metadata: IBuyPackageMetadata;
+  amount: number;
 }

@@ -33,11 +33,7 @@ import {
   clearLandingPageProps,
   setLandingPageProps,
 } from "@/reduxs/LandingPageSlice";
-import {
-  clearStoreProps,
-  setStoreProps,
-  storeSetFilterBy,
-} from "@/reduxs/StoreSlice";
+import { clearStoreProps, setStoreProps } from "@/reduxs/StoreSlice";
 import { clearHomeProps, setHomeProps } from "@/reduxs/HomeSlice";
 
 export const useBoundActions = () => {
@@ -74,15 +70,12 @@ export const useBoundActions = () => {
       resetSwapToRuby,
       toggleComingSoonModal,
       updateUserData,
-
       //Landing Page
       setLandingPageProps,
       clearLandingPageProps,
-
       //Store
       setStoreProps,
       clearStoreProps,
-      storeSetFilterBy,
       //Home
       setHomeProps,
       clearHomeProps,

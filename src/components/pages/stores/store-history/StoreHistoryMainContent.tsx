@@ -1,28 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import TitleTag from "@/components/commons/TitleTag";
 import BackToBtn from "../../commons/BackToBtn";
-import FilterTimeDropdown from "./features/FilterTimeDropdown";
-import FilterByStatus from "./features/FilterByStatus";
-import FilterByName from "./features/FilterByName";
-import { useAppSelector } from "@/hooks/store";
-import TableStoreHistory from "./TableStoreHistory";
+import DropdownStoreHistory from "./features/DropdownStoreHistory";
 import MobileTableStoreHistory from "./MobileTableStoreHistory";
-import { PackageName } from "@/types/store";
+import TableStoreHistory from "./TableStoreHistory";
 
 const StoreHistoryMainContent = () => {
-  const buyPackagesHistory = useAppSelector(
-    (state) => state.store.buyPackageHistory,
-  );
-  const [selectedPackage, setSelectedPackage] = useState<PackageName>(
-    PackageName.MilitaryCard,
-  );
-
-  const handleFilterChange = (value: PackageName) => {
-    setSelectedPackage(value);
-  };
-
   return (
     <div className="main-content-min-height relative z-10 px-4 py-[80px] xl:px-6">
       <div className="relative mb-16 flex items-center justify-center">
@@ -31,22 +15,14 @@ const StoreHistoryMainContent = () => {
       </div>
 
       <div className="container">
-        <div className="mb-4 flex flex-col gap-2 md:!flex-row md:!gap-4">
-          <FilterTimeDropdown className="md:!w-fit" />
-          <FilterByStatus />
-          <FilterByName onValueChange={handleFilterChange} />{" "}
+        <div className="mb-4">
+          <DropdownStoreHistory />
         </div>
         <div className="hidden sm:block">
-          <TableStoreHistory
-            {...buyPackagesHistory}
-            packageName={selectedPackage}
-          />
+          <TableStoreHistory />
         </div>
         <div className="block sm:hidden">
-          <MobileTableStoreHistory
-            {...buyPackagesHistory}
-            packageName={selectedPackage}
-          />
+          <MobileTableStoreHistory />
         </div>
       </div>
     </div>

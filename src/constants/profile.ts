@@ -64,6 +64,8 @@ export const getStatusClass = (status: string) => {
     case STATUS_CODE.PENDING:
     case STATUS_CODE.SCHEDULED:
       return "text-[#082C66]";
+    case STATUS_CODE.NOT_OPENED:
+      return "text-[#6B7F82]";
     default:
       return "";
   }

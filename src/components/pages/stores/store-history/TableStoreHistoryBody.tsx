@@ -1,31 +1,53 @@
 "use client";
 
-import { TableCell, TableRow } from "@/components/ui/Table";
-import { IBuyPackagesHistoryResponse, PackageName } from "@/types/store";
-import { BodyItemMilitaryTable } from "./table-military-card/BodyItemMilitaryTable";
-import { BodyItemMerchantTable } from "./table-business-card/BodyItemMerchantTable";
+import { useMemo } from "react";
 
-interface TableStoreHistoryBodyProps extends IBuyPackagesHistoryResponse {
-  packageName: PackageName; // Nhận packageName từ parent component
+import TableRowEmpty from "@/components/commons/TableRowEmpty";
+import { TableCell, TableRow } from "@/components/ui/Table";
+import {
+  IBuyPackagesHistoryResponse,
+  IChestPurchaseHistoryResponse,
+  PackageName,
+} from "@/types/store";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
+import { genTableBodyData } from "@/utils/store";
+
+interface TableStoreHistoryBodyProps {
+  packageName: PackageName;
+  data: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse;
 }
 
 const TableStoreHistoryBody = ({
   packageName,
-  ...props
+  data,
 }: TableStoreHistoryBodyProps) => {
-  const tableItems =
-    packageName === PackageName.MilitaryCard
-      ? BodyItemMilitaryTable(props)
-      : packageName === PackageName.MerchantCard
-        ? BodyItemMerchantTable(props)
-        : BodyItemMilitaryTable(props);
+  const tableItems = useMemo(() => {
+    switch (packageName) {
+      case PackageName.MilitaryCard:
+        return genTableBodyData(PackageName.MilitaryCard, data);
+      case PackageName.MerchantCard:
+        return genTableBodyData(PackageName.MerchantCard, data);
+      case PackageName.Chest:
+        return genTableBodyData(PackageName.Chest, data);
+      default:
+        return null;
+    }
+  }, [packageName, data]);
+
+  if (!tableItems) {
+    return (
+      <TableRowEmpty>
+        <NoResultsDisplay />
+      </TableRowEmpty>
+    );
+  }
 
   return (
     <TableRow
-      key={props.id}
+      key={data.id}
       className="border-b bg-[#F4F4ED] hover:bg-slate-100"
     >
-      {tableItems.map(({ key, content, className }) => (
+      {tableItems?.map(({ key, content, className }) => (
         <TableCell key={key} className={className}>
           {content}
         </TableCell>

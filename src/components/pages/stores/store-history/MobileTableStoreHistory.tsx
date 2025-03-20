@@ -1,89 +1,130 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useSearchParams, usePathname, useRouter } from "next/navigation";
-import { IDefaultTableResponse } from "@/types/common";
-import { IBuyPackagesHistoryResponse, PackageName } from "@/types/store";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+
 import MainPagination from "@/components/commons/Pagination";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
+import { useAppSelector } from "@/hooks/store";
+import {
+  IBuyPackagesHistoryResponse,
+  IChestPurchaseHistoryResponse,
+  PackageName,
+} from "@/types/store";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
+import StoreItemMobileMerchant from "./table-business-card/StoreItemMobileMerchant";
+import StoreItemMobileChest from "./table-chest/StoreItemMobileChest";
 import StoreItemMilitary from "./table-military-card/StoreItemMobileMilitary";
-import StoreItemMobileMerchan from "./table-business-card/StoreItemMobileMerchan";
 
-interface MobileTableBuyPackagesHistoryProps
-  extends IDefaultTableResponse<IBuyPackagesHistoryResponse> {
-  packageName: PackageName;
-}
-
-const MobileTableBuyPackagesHistory = ({
-  rows,
-  limit,
-  total,
-  offset,
-  packageName,
-}: MobileTableBuyPackagesHistoryProps) => {
-  const [currentItems, setCurrentItems] = useState<
-    IBuyPackagesHistoryResponse[]
-  >([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const searchParams = useSearchParams();
+const MobileTableStoreHistory = () => {
   const router = useRouter();
   const pathname = usePathname();
-
-  useEffect(() => {
-    setCurrentPage(offset ? Math.floor(offset / limit) + 1 : 1);
-  }, [offset, limit]);
-
-  useEffect(() => {
-    setCurrentItems(rows?.length > 0 ? rows : []);
-  }, [rows]);
-
-  useEffect(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    const newOffset = (currentPage - 1) * limit;
-
-    if (newOffset > 0) {
-      params.set("offset", newOffset.toString());
-    } else {
-      params.delete("offset");
+  const searchParams = useSearchParams();
+  const packageName = searchParams.get("package") || PackageName.MilitaryCard;
+  // Local state
+  const [currPage, setCurrPage] = useState<number>(1);
+  // Redux
+  const rows = useAppSelector((state) => {
+    if (packageName === PackageName.Chest) {
+      return state.store.chestPurchaseHistory.rows;
     }
+    return state.store.buyPackageHistory.rows;
+  });
+  const total = useAppSelector((state) => {
+    if (packageName === PackageName.Chest) {
+      return state.store.chestPurchaseHistory.total;
+    }
+    return state.store.buyPackageHistory.total;
+  });
+  const fetchPurchaseHistoryLoading = useAppSelector(
+    (state) => state.store.fetchPurchaseHistoryLoading,
+  );
 
-    router.push(`${pathname}?${params.toString()}`);
-  }, [currentPage, limit, pathname, router, searchParams]);
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+  const handleChangePage = (value: number) => {
+    const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
+    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    setCurrPage(value);
   };
 
-  const filteredItems = currentItems.filter(
-    (item) => item.name === packageName,
+  const getItemComponent = useCallback(
+    (item: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse) => {
+      switch (packageName) {
+        case PackageName.MilitaryCard:
+          return (
+            <StoreItemMilitary
+              key={item.id}
+              item={item as IBuyPackagesHistoryResponse}
+            />
+          );
+        case PackageName.MerchantCard:
+          return (
+            <StoreItemMobileMerchant
+              key={item.id}
+              item={item as IBuyPackagesHistoryResponse}
+            />
+          );
+        case PackageName.Chest:
+          return (
+            <StoreItemMobileChest
+              key={item.id}
+              item={item as IChestPurchaseHistoryResponse}
+            />
+          );
+        default:
+          return null;
+      }
+    },
+    [packageName],
   );
+
+  const renderHistoryItems = () => {
+    if (fetchPurchaseHistoryLoading) {
+      return <Skeleton className="h-20 w-full rounded-xl bg-[#F4F4ED]" />;
+    }
+
+    if (rows.length === 0) {
+      return <NoResultsDisplay />;
+    }
+
+    return (
+      <div>
+        {rows.map((item, index) => (
+          <div key={item.id}>
+            {index !== 0 && (
+              <div className="mb-6 mt-4 flex justify-center">
+                <hr className="m-0 h-px w-[90%] bg-gray-200" />
+              </div>
+            )}
+            {getItemComponent(item)}
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  useEffect(() => {
+    const offset = searchParams.get("offset");
+    if (offset) {
+      setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+    }
+  }, [searchParams]);
 
   return (
     <div>
       <div className="mt-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
-        {filteredItems?.length === 0 ? (
-          <div className="text-center text-red-600">Chờ cập nhật</div>
-        ) : (
-          filteredItems?.map((item, index) => {
-            const ItemComponent =
-              packageName === PackageName.MilitaryCard
-                ? StoreItemMilitary
-                : StoreItemMobileMerchan;
-
-            return <ItemComponent key={item.id} item={item} index={index} />;
-          })
-        )}
+        {renderHistoryItems()}
       </div>
 
       <div className="mt-4 flex items-center justify-center">
         <MainPagination
-          currentPage={currentPage}
+          currentPage={currPage}
           total={total}
-          pageSize={limit}
-          handlePageChange={handlePageChange}
+          handlePageChange={handleChangePage}
         />
       </div>
     </div>
   );
 };
 
-export default MobileTableBuyPackagesHistory;
+export default MobileTableStoreHistory;

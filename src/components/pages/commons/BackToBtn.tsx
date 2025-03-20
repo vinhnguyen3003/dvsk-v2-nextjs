@@ -25,7 +25,7 @@ const BackToBtn = ({
   return (
     <div
       className={cn(
-        "absolute left-0 z-20 hidden cursor-pointer items-center gap-1 pl-4 pt-4 hover:opacity-80 md:!left-12 lg:flex",
+        "absolute left-0 z-20 flex cursor-pointer items-center gap-1 pl-4 pt-4 hover:opacity-80 md:!left-12",
         className,
       )}
       onClick={handleBack}
