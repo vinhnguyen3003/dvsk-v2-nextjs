@@ -41,6 +41,9 @@ const NftCharacterSlider = () => {
   const starFilterValue = useAppSelector(
     (state) => state.profile.starFilterValue,
   );
+  const phaseFilterValue = useAppSelector(
+    (state) => state.profile.phaseFilterValue,
+  );
   const searchKeyword = useAppSelector((state) => state.profile.searchKeyword);
   const { address } = useAccount();
   const nextButtonRef = useRef<HTMLButtonElement>(null);
@@ -154,6 +157,7 @@ const NftCharacterSlider = () => {
     const parseSearchKeyword = convertVIEtaENG(
       searchKeyword.toLocaleLowerCase(),
     );
+
     const newNftList = originNftList?.filter((nft) => {
       const convertedNftName = convertVIEtaENG(nft.name.toLowerCase());
       const nftNameCondition = convertedNftName.includes(parseSearchKeyword);
@@ -161,8 +165,11 @@ const NftCharacterSlider = () => {
         starFilterValue === StarFilterType.All
           ? true
           : nft.level === Number(starFilterValue);
+      const phaseFilterCondition = phaseFilterValue === nft.phase;
 
-      return nftNameCondition && starFilterValueCondition;
+      return (
+        nftNameCondition && starFilterValueCondition && phaseFilterCondition
+      );
     });
 
     let indexChar = 0;
@@ -175,7 +182,7 @@ const NftCharacterSlider = () => {
       currentIndexChar: indexChar,
       listNftOwn: newNftList,
     });
-  }, [searchKeyword, starFilterValue]);
+  }, [originNftList, searchKeyword, starFilterValue, phaseFilterValue]);
 
   // CALL WHEN CHANGE DEVICE MOBILE AND DESKTOP
   useEffect(() => {
