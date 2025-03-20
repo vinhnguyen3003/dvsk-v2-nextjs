@@ -45,7 +45,7 @@ const StoreItem = ({
     (state) => state.store.allowBuyMilitaryPackages,
   );
   const allowMerchantPackages = useAppSelector(
-    (state) => state.store.allowBuyMilitaryPackages,
+    (state) => state.store.allowMerchantPackages,
   );
 
   const spentAmount = useAppSelector(
@@ -119,11 +119,6 @@ const StoreItem = ({
     }
     setLoading(false);
   };
-  console.log(
-    "Button disabled:",
-
-    name === PackageName.MerchantCard && !allowMerchantPackages,
-  );
   const handleBuyChest = async () => {
     setLoading(true);
     try {

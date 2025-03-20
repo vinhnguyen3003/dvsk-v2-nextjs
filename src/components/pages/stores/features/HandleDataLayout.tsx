@@ -36,20 +36,6 @@ const HandleDataLayout = () => {
           allowBuyMilitaryPackages: data?.data.allowMilitaryCard,
           allowMerchantPackages: data?.data.allowMerchantCard,
         });
-
-        if (!data?.data.allowMilitaryCard) {
-          toast({
-            description: "Không thể lấy thông tin mua gói quân hưởng",
-            status: "error",
-          });
-        }
-
-        if (!data?.data.allowMerchantCard) {
-          toast({
-            description: "Không thể lấy thông tin mua gói thương gia",
-            status: "error",
-          });
-        }
       } else {
         toast({
           description:
