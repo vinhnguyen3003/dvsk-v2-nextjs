@@ -1,14 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import { format } from "date-fns";
-import { Label } from "@radix-ui/react-dropdown-menu";
+import Image from "next/image";
+
+import { Label } from "@/components/ui/Label";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { STATUS_MESSAGES } from "@/constants/message";
+import { getStatusClass } from "@/constants/profile";
 import { IBuyPackagesHistoryResponse } from "@/types/store";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { formatCommaAndDotForBalance } from "@/utils/format";
-import { getStatusClass } from "@/constants/profile";
-import { STATUS_MESSAGES } from "@/constants/message";
 
 interface BuyPackageItemProps {
   item: IBuyPackagesHistoryResponse;
@@ -33,8 +34,8 @@ const StoreItemMilitary = ({ item, index }: BuyPackageItemProps) => {
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
             alt="icon"
-            width={16}
-            height={16}
+            width={12}
+            height={12}
           />
         </Label>
         <Label className="text-center">Trạng thái</Label>

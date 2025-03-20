@@ -1,18 +1,19 @@
 "use client";
 
-import { Label } from "@radix-ui/react-dropdown-menu";
 import { format } from "date-fns";
+
+import { Label } from "@/components/ui/Label";
+import { STATUS_MESSAGES } from "@/constants/message";
+import { getStatusClass } from "@/constants/profile";
 import { IBuyPackagesHistoryResponse } from "@/types/store";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
-import { getStatusClass } from "@/constants/profile";
-import { STATUS_MESSAGES } from "@/constants/message";
 
 interface BuyPackageItemProps {
   item: IBuyPackagesHistoryResponse;
   index: number;
 }
 
-const StoreItemMobileMerchan = ({ item, index }: BuyPackageItemProps) => {
+const StoreItemMobileMerchant = ({ item, index }: BuyPackageItemProps) => {
   const timeFormatted = format(new Date(item.createdAt), DD_MM_YYYY_HH_MM);
 
   return (
@@ -36,4 +37,4 @@ const StoreItemMobileMerchan = ({ item, index }: BuyPackageItemProps) => {
   );
 };
 
-export default StoreItemMobileMerchan;
+export default StoreItemMobileMerchant;

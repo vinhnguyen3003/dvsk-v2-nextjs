@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { useMemo } from "react";
+
 import { TableHeader, TableRow, TableHead } from "@/components/ui/Table";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import HeaderItemMilitaryTable from "./table-military-card/HeaderItemMilitaryTable";
@@ -8,29 +10,19 @@ import HeaderItemMerchantTable from "./table-business-card/HeaderItemMerchantTab
 import HeaderItemChestTable from "./table-chest/HeaderItemChestTable";
 import { PackageName } from "@/types/store";
 
-interface TableStoreHistoryHeaderProps {
-  packageName: PackageName;
-}
-
-const TableStoreHistoryHeader = ({
-  packageName,
-}: TableStoreHistoryHeaderProps) => {
-  let headerItems;
-
-  switch (packageName) {
-    case PackageName.MilitaryCard:
-      headerItems = HeaderItemMilitaryTable;
-      break;
-    case PackageName.MerchantCard:
-      headerItems = HeaderItemMerchantTable;
-      break;
-    case PackageName.Chest:
-      headerItems = HeaderItemChestTable;
-      break;
-    default:
-      headerItems = HeaderItemMilitaryTable;
-      break;
-  }
+const TableStoreHistoryHeader = ({ packageName }: { packageName: string }) => {
+  const headerItems = useMemo(() => {
+    switch (packageName) {
+      case PackageName.MilitaryCard:
+        return HeaderItemMilitaryTable;
+      case PackageName.MerchantCard:
+        return HeaderItemMerchantTable;
+      case PackageName.Chest:
+        return HeaderItemChestTable;
+      default:
+        return HeaderItemMilitaryTable;
+    }
+  }, [packageName]);
 
   return (
     <TableHeader className="bg-[#E7EBEB]">

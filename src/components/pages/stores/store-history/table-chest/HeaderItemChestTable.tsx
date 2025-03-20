@@ -8,7 +8,6 @@ interface HeaderItem {
 }
 
 const HeaderItemChestTable: HeaderItem[] = [
-  { label: "Mã giao dịch", isImage: false },
   { label: "Thời gian", isImage: false },
   {
     label: "Trạng thái",

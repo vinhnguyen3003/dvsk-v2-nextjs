@@ -38,9 +38,9 @@ const TableInvitationHistory = () => {
   }, [searchParams]);
 
   const handleChangePage = (value: number) => {
-    setCurrPage(value);
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
     router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    setCurrPage(value);
   };
 
   return (
