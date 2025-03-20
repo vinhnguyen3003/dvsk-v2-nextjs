@@ -27,7 +27,7 @@ export const buyPackage = async ({
   currency: AcceptCurrency;
 }) => {
   const { data } = await restConnector().post(
-    "/purchase-packages/buy",
+    "/packages/buy",
     {
       walletAddress,
       signature,
@@ -96,6 +96,23 @@ export const buyChest = async ({
     },
     genCaptchaHeader(captchaToken),
   );
+
+  return data;
+};
+
+export const getUserPurchaseSummary = async ({
+  walletAddress,
+  captchaToken,
+}: {
+  walletAddress: string;
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get("item-boxes/purchase-summary", {
+    params: {
+      walletAddress,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
 
   return data;
 };
