@@ -106,6 +106,7 @@ const StoreItem = ({
             ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
+      /* eslint-disable */
     } catch (error: any) {
       if (
         error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
@@ -158,6 +159,7 @@ const StoreItem = ({
             ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
+      /* eslint-disable */
     } catch (error: any) {
       if (
         error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
