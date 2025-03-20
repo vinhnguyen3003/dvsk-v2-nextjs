@@ -127,6 +127,7 @@ export interface IUserData {
   rubyReceived: number;
   maxClaimableAmount: number;
   claimedAmount: number;
+  spentAmount: number;
 }
 
 export interface IBranchData {

@@ -1,7 +1,7 @@
 import { signMessage } from "@wagmi/core";
 import { useReCaptcha } from "next-recaptcha-v3";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { useAccount } from "wagmi";
 
 import { GET_STATIC_IMAGE_URL, isProduction } from "@/constants/commons";
@@ -24,6 +24,7 @@ import { config } from "@/wagmi/config";
 import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useAppSelector } from "@/hooks/store";
+import { formatCommaAndDotForBalance } from "@/utils/format";
 
 const StoreItem = ({
   isChestCard = false,
@@ -32,7 +33,6 @@ const StoreItem = ({
   name,
   price,
   description,
-  currentRuby = 0,
   image,
   imageBg,
   imageGradientClassName,
@@ -40,17 +40,22 @@ const StoreItem = ({
   const { address } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
   const [loading, setLoading] = useState(false);
+
   // Redux
   const { setWalletConnectProps, setProfileProps } = useBoundActions();
   const allowBuyMilitaryPackages = useAppSelector(
     (state) => state.store.allowBuyMilitaryPackages,
   );
 
+  const spentAmount = useAppSelector(
+    (state) => state.profile.userData.spentAmount,
+  );
+
+  const formattedSpentAmount = useMemo(() => {
+    return spentAmount ? formatCommaAndDotForBalance(spentAmount) : "0";
+  }, [spentAmount]);
+
   const handleBuyPackage = async () => {
-    if (!address) {
-      setWalletConnectProps({ isOpenModalConnectWallet: true });
-      return;
-    }
     if (name === PackageName.MilitaryCard && !allowBuyMilitaryPackages) {
       toast({
         description: "Bạn không thể mua thẻ quân hưởng",
@@ -58,7 +63,6 @@ const StoreItem = ({
       });
       return;
     }
-
     setLoading(true);
     try {
       const signature = await signMessage(config, {
@@ -81,7 +85,7 @@ const StoreItem = ({
       });
       if (data?.success) {
         toast({
-          description: "Mua thẻ vật phẩm thành công",
+          description: `${isTraderCard ? "Nhận" : "Mua"} thẻ vật phẩm thành công`,
           status: "success",
         });
         setProfileProps({
@@ -117,10 +121,6 @@ const StoreItem = ({
   };
 
   const handleBuyChest = async () => {
-    if (!address) {
-      setWalletConnectProps({ isOpenModalConnectWallet: true });
-      return;
-    }
     setLoading(true);
     try {
       const signature = await signMessage(config, {
@@ -135,7 +135,7 @@ const StoreItem = ({
       const data = await buyChest({
         captchaToken: token,
         signature,
-        userAddress: address,
+        userAddress: address || "",
       });
       if (data?.success) {
         toast({
@@ -175,9 +175,14 @@ const StoreItem = ({
   };
 
   const handleClickButton = () => {
+    if (!address) {
+      setWalletConnectProps({ isOpenModalConnectWallet: true });
+      return;
+    }
+
     if (isChestCard) {
       handleBuyChest();
-    } else if (name === PackageName.MilitaryCard) {
+    } else if (name === PackageName.MilitaryCard || isTraderCard) {
       handleBuyPackage();
     }
   };
@@ -215,7 +220,7 @@ const StoreItem = ({
           <div className="flex items-center justify-center gap-0.5 text-base font-bold text-[#6B0E01] lg:!gap-1 lg:!text-lg">
             {isTraderCard ? (
               <div>
-                {currentRuby}/{price}
+                {formattedSpentAmount}/{price}
               </div>
             ) : (
               <div>{price}</div>
@@ -232,7 +237,7 @@ const StoreItem = ({
           <Button
             loading={loading}
             onClick={handleClickButton}
-            disabled={isTraderCard || loading}
+            disabled={loading}
             className="relative h-10 w-full rounded-lg border border-solid border-[#E5BA54] bg-[#6B0E01] px-6 font-bold text-whiteBase shadow-[0_0_10px_0_#FDCB5A66] hover:opacity-80 md:h-[48px] md:w-fit lg:px-12"
           >
             <div className="absolute h-full w-full overflow-hidden shadow-[0_0_10px_0_#FDCB5A]">

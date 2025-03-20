@@ -28,6 +28,7 @@ const initialState: IProfileState = {
     rubyReceived: 0,
     maxClaimableAmount: 0,
     claimedAmount: 0,
+    spentAmount: 0,
   },
   triggerFetchUserBalance: "",
   triggerFetchClaimSummary: "",
