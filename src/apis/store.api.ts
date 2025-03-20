@@ -62,7 +62,7 @@ export const getBuyPackagesHistory = async ({
   sort?: string;
   offset?: number;
 }) => {
-  const { data } = await restConnector().get("/purchase-packages/histories", {
+  const { data } = await restConnector().get("/packages/purchase-histories", {
     params: {
       walletAddress,
       status,
