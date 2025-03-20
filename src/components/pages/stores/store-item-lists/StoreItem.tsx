@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useAccount } from "wagmi";
@@ -22,6 +22,8 @@ import { signMessage } from "@wagmi/core";
 import { config } from "@/wagmi/config";
 import { genBuyChestSign, genBuyPackageSign } from "@/utils/signature";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { useAppSelector } from "@/hooks/store";
+import { formatCommaAndDotForBalance } from "@/utils/format";
 
 const StoreItem = ({
   isChestCard = false,
@@ -30,7 +32,6 @@ const StoreItem = ({
   name,
   price,
   description,
-  currentRuby = 0,
   image,
   imageBg,
   imageGradientClassName,
@@ -39,6 +40,13 @@ const StoreItem = ({
   const { executeRecaptcha } = useReCaptcha();
   const { setWalletConnectProps, setProfileProps } = useBoundActions();
   const [loading, setLoading] = useState(false);
+  const spentAmount = useAppSelector(
+    (state) => state.profile.userData.spentAmount,
+  );
+
+  const formattedSpentAmount = useMemo(() => {
+    return spentAmount ? formatCommaAndDotForBalance(spentAmount) : "0";
+  }, [spentAmount]);
 
   const handleBuyPackage = async () => {
     setLoading(true);
@@ -198,7 +206,7 @@ const StoreItem = ({
           <div className="flex items-center justify-center gap-0.5 text-base font-bold text-[#6B0E01] lg:!gap-1 lg:!text-lg">
             {isTraderCard ? (
               <div>
-                {currentRuby}/{price}
+                {formattedSpentAmount}/{price}
               </div>
             ) : (
               <div>{price}</div>

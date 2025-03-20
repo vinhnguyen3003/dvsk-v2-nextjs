@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useAccount } from "wagmi";
-import { getPackageList } from "@/apis/store.api";
+import { getPackageList, getUserPurchaseSummary } from "@/apis/store.api";
 import { isProduction } from "@/constants/commons";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
@@ -64,10 +64,24 @@ const HandleDataLayout = () => {
         updateUserData({
           rubyAmount: data?.data,
         });
-      } else {
-        toast({
-          description: "Không thể lấy số dư người dùng",
-          status: "error",
+      }
+    } catch (error) {
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
+  };
+
+  const handleGetUserPurchaseSummary = async () => {
+    try {
+      const captchaToken = await executeRecaptcha("get_user_purchase_summary");
+      const { data } = await getUserPurchaseSummary({
+        walletAddress: address || "",
+        captchaToken: captchaToken,
+      });
+      if (data?.success) {
+        updateUserData({
+          spentAmount: data?.data?.totalSpent,
         });
       }
     } catch (error) {
@@ -78,8 +92,9 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!loaded || !isConnectedWallet) return;
+    if (!loaded || !address || !isConnectedWallet) return;
 
+    handleGetUserPurchaseSummary();
     handleFetchPackageList();
   }, [loaded, address, isConnectedWallet]);
 
