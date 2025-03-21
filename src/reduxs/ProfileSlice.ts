@@ -8,7 +8,7 @@ const initialState: IProfileState = {
   listNftOwn: [],
   currentIndexChar: 0,
   starFilterValue: StarFilterType.All,
-  phaseFilterValue: CharacterPhaseType.Phase2,
+  phaseFilterValue: CharacterPhaseType.Phase1,
   searchKeyword: "",
   swapToRuby: {
     vpc: 0,

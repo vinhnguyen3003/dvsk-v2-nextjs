@@ -5,11 +5,11 @@ import Image from "next/image";
 
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
-import { CURRENT_CHARACTER_LIST } from "@/constants/character";
+import { NFT_CHARACTER_LIST } from "@/constants/character";
 
 const NftTagName = () => {
   const nftDialogData = useAppSelector((state) => state.giftbox.nftDialogData);
-  const nftData = CURRENT_CHARACTER_LIST.find(
+  const nftData = NFT_CHARACTER_LIST.find(
     (character) => Number(character.id) === nftDialogData?.giftboxData.tokenId,
   );
 
@@ -34,7 +34,7 @@ const NftTagName = () => {
             height={32}
             className="w-1/4 object-fill object-center"
           />
-          <div className="my-3 flex gap-2">
+          <div className="my-1 flex gap-1 lg:my-3 lg:gap-2">
             {new Array(nftData?.level).fill("").map((_, index) => (
               <i
                 key={index}

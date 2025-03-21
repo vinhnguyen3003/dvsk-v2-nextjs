@@ -45,7 +45,7 @@ const NftOwnershipDisplay = () => {
 
   return (
     <section className="relative mt-6 flex h-full w-full flex-col items-center justify-center rounded-lg border-2 border-solid border-[#A2AFB1]">
-      <div className="absolute h-full w-full overflow-hidden rounded-lg">
+      <div className="absolute z-[2] h-full w-full overflow-hidden rounded-lg">
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/nfts/banner-nft.png`}
           alt="character"

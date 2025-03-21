@@ -1,18 +1,19 @@
 import React from "react";
 import Image from "next/image";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import { CURRENT_CHARACTER_LIST } from "@/constants/character";
+import { NFT_CHARACTER_LIST } from "@/constants/character";
 import { useAppSelector } from "@/hooks/store";
+import { ICharacterItem } from "@/types/character";
 
 const NftSkill = () => {
   const nftDialogData = useAppSelector((state) => state.giftbox.nftDialogData);
-  const nftData = CURRENT_CHARACTER_LIST.find(
+  const nftData = NFT_CHARACTER_LIST.find(
     (character) => Number(character.id) === nftDialogData?.giftboxData.tokenId,
-  );
+  ) as Partial<ICharacterItem>;
 
   return (
     <div className="mt-10 hidden w-full max-w-[640px] grid-cols-1 gap-4 pl-[2%] md:grid-cols-5 xl:grid">
-      {nftData?.skills.map((skill, index) => (
+      {nftData?.skills?.map((skill, index) => (
         <div
           key={index}
           className="flex flex-col-reverse items-start gap-4 md:flex-col md:items-center md:gap-2"
