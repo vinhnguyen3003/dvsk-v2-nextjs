@@ -26,6 +26,7 @@ import nftAbi from "@/wagmi/abis/nftAbi.json";
 import { config } from "@/wagmi/config";
 import NftCharacterCard from "./NftCharacterCard";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
+import NoResultsDisplay from "@/components/pages/commons/NoResultsDisplay";
 
 export const ADDRESS_TOKEN = process.env
   .NEXT_PUBLIC_NFT_ADDRESS as `0x${string}`;
@@ -208,38 +209,37 @@ const NftCharacterSlider = () => {
   if (!mounted) return null;
 
   return (
-    <div className="relative w-full">
-      <Carousel
-        opts={{
-          align: "start",
-          loop: true,
-        }}
-        setApi={setApi}
-        className="container px-4 xl:px-24"
-      >
-        <CarouselContent className="items-center">
-          {listNftOwn?.map((item, index) => {
-            const isCenter = currentIndex === index;
-            return (
-              <CarouselItem
-                onClick={() => handleClickNft(index)}
-                key={index}
-                className={cn(
-                  renderBasisCarouse,
-                  "flex h-[600px] cursor-pointer items-center justify-center active:cursor-grabbing lg:h-[700px] xl:pl-8",
-                )}
-              >
-                <NftCharacterCard isCenter={isCenter} data={item} />
-              </CarouselItem>
-            );
-          })}
-        </CarouselContent>
-        <CarouselPrevious className="hidden" ref={prevButtonRef} />
-        <CarouselNext className="hidden" ref={nextButtonRef} />
-      </Carousel>
-
-      {listNftOwn.length !== 0 && (
-        <>
+    <>
+      {listNftOwn.length ? (
+        <div className="relative z-[3] w-full">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            setApi={setApi}
+            className="container px-4 xl:px-24"
+          >
+            <CarouselContent className="items-center">
+              {listNftOwn?.map((item, index) => {
+                const isCenter = currentIndex === index;
+                return (
+                  <CarouselItem
+                    onClick={() => handleClickNft(index)}
+                    key={index}
+                    className={cn(
+                      renderBasisCarouse,
+                      "flex h-[600px] cursor-pointer items-center justify-center active:cursor-grabbing lg:h-[700px] xl:pl-8",
+                    )}
+                  >
+                    <NftCharacterCard isCenter={isCenter} data={item} />
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <CarouselPrevious className="hidden" ref={prevButtonRef} />
+            <CarouselNext className="hidden" ref={nextButtonRef} />
+          </Carousel>
           <div
             onClick={handleTriggerPrevButton}
             className="absolute left-0 top-1/2 z-50 -translate-y-1/2 cursor-pointer"
@@ -264,9 +264,11 @@ const NftCharacterSlider = () => {
               className="h-[76px] w-[38px] md:h-[147px] md:w-[74px]"
             />
           </div>
-        </>
+        </div>
+      ) : (
+        <NoResultsDisplay className="md:h-[700px]" />
       )}
-    </div>
+    </>
   );
 };
 
