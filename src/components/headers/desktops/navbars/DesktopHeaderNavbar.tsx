@@ -4,7 +4,7 @@ import DesktopHeaderNavbarItem from "./DesktopHeaderNavbarItem";
 
 const DesktopHeaderNavbar = () => {
   return (
-    <ul className="hidden items-center gap-4 lg:flex lg:gap-6 xl:gap-10">
+    <ul className="hidden items-center gap-4 lg:flex lg:gap-4 xl:gap-6 2xl:gap-10">
       {NAV_MENU.map((menu) => (
         <DesktopHeaderNavbarItem key={menu.name} data={menu} />
       ))}
