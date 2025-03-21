@@ -54,43 +54,6 @@ export const INFO_CARD_LIST = [
 ];
 
 export const LAUNCHING_ROADMAP_DATA: Record<number, IRoadmapItem> = {
-  2024: {
-    year: "2024",
-    data: [
-      {
-        title: `Quý 1 (${DEVELOPMENT_ROADMAP[2024][0].timeLine}): ${DEVELOPMENT_ROADMAP[2024][0].title}`,
-        content: DEVELOPMENT_ROADMAP[2024][0].content,
-        image: "roadmap-character-1.png",
-        thumbnailImage: "roadmap-thumbnail-1.png",
-      },
-      {
-        title: `Quý 2 (${DEVELOPMENT_ROADMAP[2024][1].timeLine}): ${DEVELOPMENT_ROADMAP[2024][1].title}`,
-        content: DEVELOPMENT_ROADMAP[2024][1].content,
-        image: "roadmap-character-2.png",
-        thumbnailImage: "roadmap-thumbnail-2.png",
-      },
-      {
-        title: "Khám Phá Thế Giới Game",
-        content: [
-          'Với tính năng "Mua, Chọn và Khóa Hộp Quà Ngẫu Nhiên"! Người chơi sẽ có cơ hội mua hộp quà đặc biệt và nhận những tướng mạnh ngẫu nhiên. Tham gia sự kiện và thu thập vật phẩm quý giá để đổi lấy những phần thưởng hấp dẫn. Nâng cấp tướng của bạn và trở thành người dẫn đầu!',
-        ],
-        image: "roadmap-crown.png",
-        thumbnailImage: "roadmap-thumbnail-3.png",
-      },
-      {
-        title: `Quý 3 (${DEVELOPMENT_ROADMAP[2024][2].timeLine}): ${DEVELOPMENT_ROADMAP[2024][2].title}`,
-        content: DEVELOPMENT_ROADMAP[2024][2].content,
-        image: "roadmap-arrows.png",
-        thumbnailImage: "roadmap-thumbnail-4.png",
-      },
-      {
-        title: `Quý 4 (${DEVELOPMENT_ROADMAP[2024][3].timeLine}): ${DEVELOPMENT_ROADMAP[2024][3].title}`,
-        content: DEVELOPMENT_ROADMAP[2024][3].content,
-        image: "roadmap-character-3.png",
-        thumbnailImage: "roadmap-thumbnail-5.png",
-      },
-    ],
-  },
   2025: {
     year: "2025",
     data: [
@@ -123,6 +86,43 @@ export const LAUNCHING_ROADMAP_DATA: Record<number, IRoadmapItem> = {
       {
         title: `Quý 4 (${DEVELOPMENT_ROADMAP[2025][3].timeLine}): ${DEVELOPMENT_ROADMAP[2025][3].title}`,
         content: DEVELOPMENT_ROADMAP[2025][3].content,
+        image: "roadmap-character-3.png",
+        thumbnailImage: "roadmap-thumbnail-5.png",
+      },
+    ],
+  },
+  2026: {
+    year: "2026",
+    data: [
+      {
+        title: `Quý 1 (${DEVELOPMENT_ROADMAP[2026][0].timeLine}): ${DEVELOPMENT_ROADMAP[2026][0].title}`,
+        content: DEVELOPMENT_ROADMAP[2026][0].content,
+        image: "roadmap-character-1.png",
+        thumbnailImage: "roadmap-thumbnail-1.png",
+      },
+      {
+        title: `Quý 2 (${DEVELOPMENT_ROADMAP[2026][1].timeLine}): ${DEVELOPMENT_ROADMAP[2026][1].title}`,
+        content: DEVELOPMENT_ROADMAP[2026][1].content,
+        image: "roadmap-character-2.png",
+        thumbnailImage: "roadmap-thumbnail-2.png",
+      },
+      {
+        title: "Khám Phá Thế Giới Game",
+        content: [
+          'Với tính năng "Mua, Chọn và Khóa Hộp Quà Ngẫu Nhiên"! Người chơi sẽ có cơ hội mua hộp quà đặc biệt và nhận những tướng mạnh ngẫu nhiên. Tham gia sự kiện và thu thập vật phẩm quý giá để đổi lấy những phần thưởng hấp dẫn. Nâng cấp tướng của bạn và trở thành người dẫn đầu!',
+        ],
+        image: "roadmap-crown.png",
+        thumbnailImage: "roadmap-thumbnail-3.png",
+      },
+      {
+        title: `Quý 3 (${DEVELOPMENT_ROADMAP[2026][2].timeLine}): ${DEVELOPMENT_ROADMAP[2026][2].title}`,
+        content: DEVELOPMENT_ROADMAP[2026][2].content,
+        image: "roadmap-arrows.png",
+        thumbnailImage: "roadmap-thumbnail-4.png",
+      },
+      {
+        title: `Quý 4 (${DEVELOPMENT_ROADMAP[2026][3].timeLine}): ${DEVELOPMENT_ROADMAP[2026][3].title}`,
+        content: DEVELOPMENT_ROADMAP[2026][3].content,
         image: "roadmap-character-3.png",
         thumbnailImage: "roadmap-thumbnail-5.png",
       },
