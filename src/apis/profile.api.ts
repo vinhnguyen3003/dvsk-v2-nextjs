@@ -23,6 +23,23 @@ export const getUserRubyBalance = async ({
   return data;
 };
 
+export const getUserCommissionData = async ({
+  walletAddress,
+  captchaToken,
+}: {
+  walletAddress: string;
+  captchaToken: string;
+}) => {
+  const data = await restConnector().get("/commissions/breakdown", {
+    params: {
+      walletAddress,
+    },
+    ...genCaptchaHeader(captchaToken),
+  });
+
+  return data;
+};
+
 export const getClaimSummary = async ({
   walletAddress,
   captchaToken,

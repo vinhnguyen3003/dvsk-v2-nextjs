@@ -1,17 +1,22 @@
 import Image from "next/image";
 import React, { useMemo } from "react";
 
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import {
+  EMPTY_DISPLAY_PATTERN,
+  GET_STATIC_IMAGE_URL,
+} from "@/constants/commons";
 import { LEVEL_UP_REQUIREMENTS_WITH_BENEFITS } from "@/constants/profile";
 import { cn } from "@/utils";
 import { useAppSelector } from "@/hooks/store";
 import RankBenefitsDisplay from "./RankBenefitsDisplay";
 import { utmThuPhapThienAn } from "@/constants/fonts";
+import { formatCommaAndDotForBalance } from "@/utils/format";
 
 const LevelUpCondition: React.FC = () => {
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
-  const { totalMember, externalBranchRevenueTotal, mainBranchRevenueTotal } =
-    useAppSelector((state) => state.profile.referralData);
+  const { f1Count, otherBranchSales, leaderBranchSales } = useAppSelector(
+    (state) => state.profile.commissionData,
+  );
   const level = LEVEL_UP_REQUIREMENTS_WITH_BENEFITS.find(
     (item) => item.level === currentLevel,
   );
@@ -24,16 +29,11 @@ const LevelUpCondition: React.FC = () => {
       return false;
     }
     return (
-      totalMember >= nextLevel.totalMemberF1 &&
-      mainBranchRevenueTotal >= nextLevel.totalRubyInMainBranch &&
-      externalBranchRevenueTotal >= nextLevel.totalRubyInOtherBranch
+      f1Count >= nextLevel.totalMemberF1 &&
+      leaderBranchSales >= nextLevel.totalRubyInMainBranch &&
+      otherBranchSales >= nextLevel.totalRubyInOtherBranch
     );
-  }, [
-    totalMember,
-    mainBranchRevenueTotal,
-    externalBranchRevenueTotal,
-    nextLevel,
-  ]);
+  }, [f1Count, leaderBranchSales, otherBranchSales, nextLevel]);
 
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-6 xl:flex-row">
@@ -64,7 +64,7 @@ const LevelUpCondition: React.FC = () => {
               <div className="flex w-full flex-col items-center justify-center gap-4 xl:flex-row">
                 <LevelUpConditionItem
                   condition="Có 5 thành viên F1"
-                  currentValue={totalMember}
+                  currentValue={f1Count}
                   totalValue={nextLevel.totalMemberF1}
                   className={cn(
                     currentLevel > 1
@@ -76,7 +76,7 @@ const LevelUpCondition: React.FC = () => {
                 />
                 <LevelUpConditionItem
                   condition="Tổng doanh số 5 nhánh mạnh nhất đạt"
-                  currentValue={mainBranchRevenueTotal}
+                  currentValue={leaderBranchSales}
                   totalValue={nextLevel.totalRubyInMainBranch}
                   className={cn(
                     currentLevel > 1
@@ -85,10 +85,11 @@ const LevelUpCondition: React.FC = () => {
                     canLevelUp && "xl:h-[237px] xl:px-12",
                     currentLevel > 1 && canLevelUp && "xl:h-[68px] xl:px-8",
                   )}
+                  suffix="Ruby"
                 />
                 <LevelUpConditionItem
                   condition="Doanh số các nhánh còn lại đạt"
-                  currentValue={externalBranchRevenueTotal}
+                  currentValue={otherBranchSales}
                   totalValue={nextLevel.totalRubyInOtherBranch}
                   className={cn(
                     currentLevel > 1
@@ -97,6 +98,7 @@ const LevelUpCondition: React.FC = () => {
                     canLevelUp && "xl:h-[237px] xl:px-12",
                     currentLevel > 1 && canLevelUp && "xl:h-[68px] xl:px-8",
                   )}
+                  suffix="Ruby"
                 />
               </div>
             )}
@@ -114,10 +116,10 @@ const LevelUpCondition: React.FC = () => {
           />
           <div className="absolute z-[2] flex w-[69px] flex-col items-center justify-center gap-3 px-4 text-center xl:px-20 xl:pt-4">
             <h3
-              className={`${utmThuPhapThienAn.className} text mt-10 text-[40px] font-bold text-[#EDCC7F] [text-shadow:0_0_10_0_#FFFFFF66] md:mt-20 md:text-[72px] xl:mt-16 xl:text-[56px]`}
+              className={`${utmThuPhapThienAn.className} text text-[40px] font-bold text-[#EDCC7F] [text-shadow:0_0_10_0_#FFFFFF66] md:text-[72px] xl:text-[56px]`}
             >
               {level?.label?.split(" ").map((word, index) => (
-                <div className="xl:py-4" key={index}>
+                <div className="xl:py-2" key={index}>
                   {word}
                 </div>
               ))}
@@ -136,6 +138,7 @@ interface LevelUpConditionItemProps {
   currentValue: number;
   totalValue: number;
   className?: string;
+  suffix?: string;
 }
 
 const LevelUpConditionItem = ({
@@ -143,8 +146,15 @@ const LevelUpConditionItem = ({
   currentValue,
   totalValue,
   className,
+  suffix,
 }: LevelUpConditionItemProps) => {
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
+  const formattedCurrentValue = currentValue
+    ? formatCommaAndDotForBalance(currentValue)
+    : "0";
+  const formattedTotalValue = totalValue
+    ? formatCommaAndDotForBalance(totalValue)
+    : EMPTY_DISPLAY_PATTERN;
 
   const styleByLevel = useMemo(() => {
     switch (currentLevel) {
@@ -162,7 +172,7 @@ const LevelUpConditionItem = ({
   return (
     <div
       className={cn(
-        "relative flex w-full flex-1 items-center justify-center rounded-2xl bg-gradient-radial-to-middle px-4 py-6 xl:h-[92px] xl:px-20 xl:py-10",
+        "relative flex w-full flex-1 items-center justify-center rounded-2xl bg-gradient-radial-to-middle px-4 py-6 xl:h-[92px] xl:px-8 xl:py-4",
         styleByLevel,
         className,
       )}
@@ -182,12 +192,13 @@ const LevelUpConditionItem = ({
         )}
       >
         {condition} <br />
-        {currentValue}/
+        {formattedCurrentValue}/
         <span
           className={cn(currentLevel > 1 ? "text-[#6B0E01]" : "text-[#F0BDC0]")}
         >
-          {totalValue}
+          {formattedTotalValue}
         </span>
+        {suffix && <span className="ml-2">{suffix}</span>}
       </h4>
     </div>
   );

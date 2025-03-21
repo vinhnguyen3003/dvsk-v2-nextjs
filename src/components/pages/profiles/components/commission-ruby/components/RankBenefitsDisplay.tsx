@@ -27,7 +27,7 @@ const RankBenefitsDisplay = ({ canLevelUp }: { canLevelUp: boolean }) => {
 
   if (currentLevel === 5) {
     return (
-      <div className="relative flex h-full w-full flex-col items-center justify-center gap-6 rounded-2xl border border-solid border-[#6B0E01] p-6 md:h-[200px] lg:h-[300px] 2xl:h-[340px] 2xl:w-[720px]">
+      <div className="relative flex h-full w-full flex-col items-center justify-center gap-6 rounded-2xl border border-solid border-[#6B0E01] p-6 md:h-[200px] lg:h-[300px] 2xl:h-[356px] 2xl:w-[720px]">
         <div className="absolute h-full w-full overflow-hidden rounded-2xl">
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/highest-level-banner.png`}
@@ -37,9 +37,9 @@ const RankBenefitsDisplay = ({ canLevelUp }: { canLevelUp: boolean }) => {
           />
           <div className="absolute h-full w-full [background:radial-gradient(65.67%_96.01%_at_50%_3.99%,rgba(195,82,66,0.70)_0%,#560B01_100%)]" />
         </div>
-        <div className="relative z-10 flex w-full flex-col items-center justify-center gap-4 rounded-2xl border border-solid border-[#E16857] px-4 py-4 text-center [background:radial-gradient(104.22%_102.82%_at_50%_0%,rgba(198,27,39,0.8)_0%,#771017_100%)] md:px-10 md:py-5 lg:h-full lg:w-[432px] lg:px-10 lg:py-7">
+        <div className="relative z-10 flex w-full flex-col items-center justify-center gap-4 rounded-2xl border border-solid border-[#E16857] px-4 py-4 text-center [background:radial-gradient(104.22%_102.82%_at_50%_0%,rgba(198,27,39,0.8)_0%,#771017_100%)] md:px-10 md:py-5 lg:h-fit lg:w-[432px] lg:px-10 lg:py-10">
           <h2 className="text-xl font-extrabold text-[#F4F4ED] lg:text-[32px]">
-            Lợi ích của cấp {level?.label}
+            Lợi ích của {level?.label}
           </h2>
           <p className="font-extrabold text-white lg:text-2xl">
             {level?.benefitDescription}
