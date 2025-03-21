@@ -12,7 +12,7 @@ import CurrencyToggle from "./giftbox-transactions/CurrencyToggle";
 const Giftbox = () => {
   return (
     <div className="relative z-10 px-4 py-10 md:px-6 md:py-24">
-      <div className="relative flex justify-center">
+      <div className="relative mb-10 flex items-center justify-center lg:mb-16">
         <Link
           href="/market-place"
           className="absolute left-0 top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer items-center gap-1 hover:opacity-80 md:inline-flex"

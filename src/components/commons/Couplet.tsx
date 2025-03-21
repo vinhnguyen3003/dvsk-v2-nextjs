@@ -22,10 +22,10 @@ const Couplet: React.FC = () => {
               className="h-screen w-full object-fill object-bottom"
             />
             <div
-              className={`${utmThuPhapThienAn.className} absolute inset-0 my-24 flex flex-col items-center justify-between text-[calc(24px+0.7vw)] leading-responsive text-[#F6DFA9]`}
+              className={`${utmThuPhapThienAn.className} absolute inset-0 my-32 flex flex-col items-center justify-between text-[calc(24px+0.7vw)] leading-responsive text-[#F6DFA9]`}
             >
-              {leftCouplet.map((word, index) => (
-                <span key={index} className="text-center">
+              {leftCouplet.map((word) => (
+                <span key={word} className="text-center">
                   {word}
                   <br />
                 </span>
@@ -33,7 +33,6 @@ const Couplet: React.FC = () => {
             </div>
           </div>
 
-          {/* Couplet Right */}
           <div className="fixed bottom-0 left-[calc(50%+960px)] h-screen w-[calc(50%-960px)]">
             <Image
               src={`${GET_STATIC_IMAGE_URL}/assets/images/couplet.png`}
@@ -43,7 +42,7 @@ const Couplet: React.FC = () => {
               className="h-screen w-full object-fill object-bottom"
             />
             <div
-              className={`${utmThuPhapThienAn.className} absolute inset-0 my-24 flex flex-col items-center justify-between text-[calc(24px+0.7vw)] leading-responsive text-[#F6DFA9]`}
+              className={`${utmThuPhapThienAn.className} absolute inset-0 my-32 flex flex-col items-center justify-between text-[calc(24px+0.7vw)] leading-responsive text-[#F6DFA9]`}
             >
               {rightCouplet.map((word, index) => (
                 <span key={index} className="text-center">
