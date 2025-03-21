@@ -29,9 +29,9 @@ const PlotLineDetailCharacterSession = () => {
   return (
     <div className="my-28 flex w-full flex-col items-center justify-center gap-8 lg:gap-16">
       <TitleTag>
-        <span className="uppercase">{name} Tướng</span>
+        <span className="uppercase">Tướng {name} thành</span>
       </TitleTag>
-      <div className="hidden h-full w-full flex-wrap items-center justify-center gap-5 md:flex">
+      <div className="relative z-10 hidden h-full w-full flex-wrap items-center justify-center gap-5 md:flex">
         {listCharacter.map((data, index) => (
           <PlotLineDetailCharacterCard key={index} data={data} />
         ))}
