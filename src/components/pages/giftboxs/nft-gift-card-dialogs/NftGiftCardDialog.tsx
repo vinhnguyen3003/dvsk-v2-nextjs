@@ -41,7 +41,7 @@ const NftGiftCardDialog = () => {
         <div className="absolute inset-0 z-10 flex flex-col justify-between xl:justify-start">
           <NftTagName />
           <NftSkill />
-          <div className="mb-[18%] mt-6 flex max-w-[640px] flex-col items-center gap-2 px-4 xl:mb-0 xl:pl-[2%]">
+          <div className="mb-[20%] mt-6 flex max-w-[640px] flex-col items-center gap-2 px-4 xl:mb-0 xl:pl-[2%]">
             <span className="bg-gradient-to-r from-[#FFF4A8] to-[#EBFF6C] bg-clip-text text-base font-bold italic text-transparent xl:text-3xl">
               Sở Hữu Huyền Thoại - Chinh Phục Đỉnh Cao
             </span>
