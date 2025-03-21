@@ -37,8 +37,8 @@ const MainHeader = () => {
         isScrolled ? "shadow-md md:h-14" : "md:h-20",
       )}
     >
-      <div className="container relative z-10 flex h-full items-center justify-between gap-4 px-6 3xl:px-40">
-        <div className="h-14 md:h-full">
+      <div className="relative z-10 flex h-full items-center justify-between gap-4 px-4 lg:container md:px-6 lg:px-0 xl:px-6">
+        <div className="flex h-14 md:h-full">
           <MainLogo />
         </div>
         <DesktopHeaderNavbar />

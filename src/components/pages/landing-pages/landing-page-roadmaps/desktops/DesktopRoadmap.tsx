@@ -17,8 +17,8 @@ const DesktopRoadmap = () => {
 
   return (
     <div className="flex flex-col gap-[200px]">
-      <RoadmapThumbnailGrid data={LAUNCHING_ROADMAP_DATA[2024]} />
       <RoadmapThumbnailGrid data={LAUNCHING_ROADMAP_DATA[2025]} />
+      <RoadmapThumbnailGrid data={LAUNCHING_ROADMAP_DATA[2026]} />
     </div>
   );
 };
