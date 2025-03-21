@@ -31,7 +31,7 @@ const PlotLineDetailFactionSession = () => {
   return (
     <div className="my-28 flex w-full flex-col items-center justify-center gap-8 px-4 lg:gap-16">
       <TitleTag>
-        <span className="uppercase">Phe phái</span>
+        <span className="uppercase">các thành khác</span>
       </TitleTag>
       <div className="flex w-full flex-wrap justify-center gap-6">
         {surroundingFactions.map((item, index) => (

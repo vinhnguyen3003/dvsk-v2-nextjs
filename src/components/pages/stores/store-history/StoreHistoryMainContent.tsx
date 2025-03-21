@@ -17,7 +17,7 @@ const StoreHistoryMainContent = () => {
         >
           <MousePointer2 className="h-9 w-9 rotate-[-45deg] fill-[#D39400] text-[#D39400]" />
 
-          <span className="text-xl font-semibold text-[#D39400]">Trở về</span>
+          <span className="text-2xl font-semibold text-[#D39400]">Trở về</span>
         </Link>
         <TitleTag>LỊCH SỬ CỬA HÀNG</TitleTag>
       </div>

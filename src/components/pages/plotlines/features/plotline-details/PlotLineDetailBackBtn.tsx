@@ -12,7 +12,7 @@ const PlotLineDetailBackBtn = () => {
 
   return (
     <div
-      className="absolute left-4 top-8 z-10 flex cursor-pointer items-center justify-center gap-1 lg:left-32 lg:top-14"
+      className="absolute left-4 top-8 z-10 flex cursor-pointer items-center justify-center gap-1 lg:left-6 lg:top-[170px]"
       onClick={handleBackToPlotLine}
     >
       <MousePointer2 className="h-7 w-7 rotate-[-45deg] fill-[#D5C17E] text-[#D5C17E] lg:h-9 lg:w-9" />
