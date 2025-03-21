@@ -11,12 +11,12 @@ import NftCharacter from "./NftCharacter";
 import AddNftBtn from "./AddNftBtn";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useAppSelector } from "@/hooks/store";
-import { CURRENT_CHARACTER_LIST } from "@/constants/character";
+import { NFT_CHARACTER_LIST } from "@/constants/character";
 
 const NftGiftCardDialog = () => {
   const { setGiftboxProps } = useBoundActions();
   const nftDialogData = useAppSelector((state) => state.giftbox.nftDialogData);
-  const nftData = CURRENT_CHARACTER_LIST.find(
+  const nftData = NFT_CHARACTER_LIST.find(
     (character) => Number(character.id) === nftDialogData?.giftboxData.tokenId,
   );
 
@@ -41,7 +41,7 @@ const NftGiftCardDialog = () => {
         <div className="absolute inset-0 z-10 flex flex-col justify-between xl:justify-start">
           <NftTagName />
           <NftSkill />
-          <div className="mb-[18%] mt-6 flex max-w-[640px] flex-col items-center gap-2 px-4 xl:mb-0 xl:pl-[2%]">
+          <div className="mb-[20%] mt-6 flex max-w-[640px] flex-col items-center gap-2 px-4 xl:mb-0 xl:pl-[2%]">
             <span className="bg-gradient-to-r from-[#FFF4A8] to-[#EBFF6C] bg-clip-text text-base font-bold italic text-transparent xl:text-3xl">
               Sở Hữu Huyền Thoại - Chinh Phục Đỉnh Cao
             </span>
@@ -63,7 +63,7 @@ const NftGiftCardDialog = () => {
             alt="close-icon"
             width={24}
             height={24}
-            className="h-6 w-6 object-fill object-center md:h-8 md:w-8"
+            className="h-8 w-8 object-fill object-center md:h-10 md:w-10"
           />
         </div>
       </DialogContent>
