@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from "react";
-import { useAccount } from "wagmi";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useAccount } from "wagmi";
 
-import ExchangeHistoryItem from "./ExchangeHistoryItem";
 import { getGiftboxHistory } from "@/apis/giftbox.api";
-import { IGiftboxItem } from "@/types/giftbox";
+import LoadingTable from "@/components/commons/LoadingTable";
 import MainPagination from "@/components/commons/Pagination";
 import { DEFAULT_PAGE_SIZE, isProduction } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
+import { IGiftboxItem } from "@/types/giftbox";
+import ExchangeHistoryItem from "./ExchangeHistoryItem";
 
 const ExchangeHistoryList = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -66,10 +66,7 @@ const ExchangeHistoryList = () => {
         )}
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center bg-whiteBase/70">
-            <Loader2
-              className="ml-2 h-6 w-6 animate-spin md:h-8 md:w-8"
-              color="#6B0E01"
-            />
+            <LoadingTable />
           </div>
         )}
       </div>
@@ -78,6 +75,7 @@ const ExchangeHistoryList = () => {
         total={total}
         handlePageChange={(value) => handleChangePage(value)}
       />
+      z
     </>
   );
 };

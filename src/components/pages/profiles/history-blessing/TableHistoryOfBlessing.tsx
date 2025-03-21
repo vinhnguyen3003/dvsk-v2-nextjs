@@ -47,17 +47,13 @@ const TableHistoryOfBlessing = () => {
         <Table className="w-full border-collapse text-center text-base">
           <TableHistoryOfBlessingHeader />
           <TableBody className="bg-white">
-            {rows?.length ? (
+            {blessingHistoryLoading ? (
+              <TableRowSkeleton className="h-20" />
+            ) : rows?.length ? (
               <>
-                {blessingHistoryLoading ? (
-                  <TableRowSkeleton className="h-20" />
-                ) : (
-                  <>
-                    {rows.map((item) => (
-                      <TableHistoryOfBlessingContent key={item?.id} {...item} />
-                    ))}
-                  </>
-                )}
+                {rows.map((item) => (
+                  <TableHistoryOfBlessingContent key={item.id} {...item} />
+                ))}
               </>
             ) : (
               <TableRowEmpty cellClassName="p-0">
