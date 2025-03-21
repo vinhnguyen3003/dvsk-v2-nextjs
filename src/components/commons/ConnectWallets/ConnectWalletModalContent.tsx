@@ -155,6 +155,7 @@ const ConnectWalletModalContent = () => {
   return (
     <div className="flex w-full flex-col gap-2">
       <Button
+        disabled={walletSelected !== E_CONNECTOR_DISPLAY_NAMES.UNKNOWN}
         className={cn(
           walletSelected === E_CONNECTOR_DISPLAY_NAMES.WALLET_CONNECT
             ? "cursor-not-allowed text-[#a3aeb3]"
@@ -180,6 +181,7 @@ const ConnectWalletModalContent = () => {
       </Button>
 
       <Button
+        disabled={walletSelected !== E_CONNECTOR_DISPLAY_NAMES.UNKNOWN}
         className={cn(
           walletSelected === E_CONNECTOR_DISPLAY_NAMES.INJECTED
             ? "cursor-not-allowed text-[#a3aeb3]"
