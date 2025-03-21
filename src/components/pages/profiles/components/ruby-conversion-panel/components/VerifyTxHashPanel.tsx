@@ -128,7 +128,7 @@ const VerifyTxHashPanel = () => {
             id="txHash"
             placeholder="Vui lòng nhập mã giao dịch"
             value={verifyTxHash}
-            className="h-10 w-full rounded-[4px] border border-solid px-2 outline-none focus-visible:ring-0 md:text-lg lg:w-1/3"
+            className="mx-auto h-10 rounded-[4px] border border-solid px-2 outline-none focus-visible:ring-0 md:text-lg lg:w-1/3"
             onChange={handleChangeVerifyHash}
           />
           <Button
