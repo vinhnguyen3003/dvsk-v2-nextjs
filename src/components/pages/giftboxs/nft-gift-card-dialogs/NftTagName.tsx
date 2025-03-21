@@ -34,11 +34,11 @@ const NftTagName = () => {
             height={32}
             className="w-1/4 object-fill object-center"
           />
-          <div className="my-1 flex gap-1 lg:my-3 lg:gap-2">
+          <div className="my-1 flex gap-1 xl:my-3 xl:gap-2">
             {new Array(nftData?.level).fill("").map((_, index) => (
               <i
                 key={index}
-                className="icon-star text-2xl text-[#E5BA54] lg:text-4xl"
+                className="icon-star text-2xl text-[#E5BA54] xl:text-4xl"
               />
             ))}
           </div>
