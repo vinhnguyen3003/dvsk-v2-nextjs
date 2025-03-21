@@ -17,8 +17,8 @@ const MobileRoadmap = () => {
 
   return (
     <div className="flex flex-col gap-16 px-6">
-      <RoadmapList data={LAUNCHING_ROADMAP_DATA[2024]} />
       <RoadmapList data={LAUNCHING_ROADMAP_DATA[2025]} />
+      <RoadmapList data={LAUNCHING_ROADMAP_DATA[2026]} />
     </div>
   );
 };

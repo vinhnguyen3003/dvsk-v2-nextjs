@@ -12,8 +12,8 @@ const LandingPageRoadmap = () => {
         <DesktopRoadmap />
         <MobileRoadmap />
         <div className="my-32 flex flex-col items-center gap-36 lg:my-52 lg:gap-[280px]">
-          <ClockedRoadmapDisplay year="2026" />
           <ClockedRoadmapDisplay year="2027" />
+          <ClockedRoadmapDisplay year="2028" />
         </div>
       </div>
     </div>

@@ -1,8 +1,8 @@
 import { DevelopmentRoadmap } from "@/types/roadmap";
 
-export const TIMELINE_LIST = [2024, 2025, 2026, 2027];
+export const TIMELINE_LIST = [2025, 2026, 2027, 2028];
 export const DEVELOPMENT_ROADMAP: Record<number, DevelopmentRoadmap> = {
-  2024: [
+  2025: [
     {
       timeLine: "Tháng 1 - Tháng 3",
       title: "Giai đoạn khởi động & chuẩn bị",
@@ -33,7 +33,7 @@ export const DEVELOPMENT_ROADMAP: Record<number, DevelopmentRoadmap> = {
       ],
     },
   ],
-  2025: [
+  2026: [
     {
       timeLine: "Tháng 2",
       title: "Sự kiện đặc biệt và khởi động năm mới",
