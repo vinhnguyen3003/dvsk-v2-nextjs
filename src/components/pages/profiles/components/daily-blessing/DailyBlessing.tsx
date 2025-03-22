@@ -9,13 +9,9 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { formatCommaAndDotForBalance } from "@/utils/format";
 import DailyBlessingButton from "./features/DailyBlessingButton";
-import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import LoadingModal from "@/components/commons/LoadingModal";
 
 const DailyBlessing = () => {
   const { address } = useAccount();
-  const [openLoading, setOpenLoading] = useState(false);
   const claimedAmount = useAppSelector((state) => {
     const data = state.profile.userData.claimedAmount;
     return formatCommaAndDotForBalance(data);
@@ -75,12 +71,7 @@ const DailyBlessing = () => {
               Hôm nay bạn chưa nhận được phần thưởng của mình sao?
               <br /> Hãy điểm danh ngay để nhận quà liền tay nào!
             </p>
-            <Button
-              variant="primary"
-              onClick={() => setOpenLoading(!openLoading)}
-            >
-              Toggle Loading
-            </Button>
+
             <DailyBlessingButton />
             <Link
               href="/profile/history-blessing"
@@ -104,7 +95,6 @@ const DailyBlessing = () => {
           </div>
         </div>
       </div>
-      <LoadingModal open={openLoading} onOpenChange={setOpenLoading} />
     </section>
   );
 };
