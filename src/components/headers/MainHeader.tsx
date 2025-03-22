@@ -37,7 +37,7 @@ const MainHeader = () => {
         isScrolled ? "shadow-md md:h-14" : "md:h-20",
       )}
     >
-      <div className="container relative z-[100] flex h-full items-center justify-between gap-4 px-4 lg:container md:px-6 lg:px-0 xl:px-6 2xl:max-w-[1920px]">
+      <div className="relative z-[99] flex h-full justify-between gap-4 px-4 lg:container md:px-6 lg:px-0 xl:px-6">
         <div className="flex h-14 md:h-full">
           <MainLogo />
         </div>
