@@ -4,11 +4,11 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import MainPagination from "@/components/commons/Pagination";
-import { Skeleton } from "@/components/ui/Skeleton";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import MobileTableRewardHistoryContent from "./MobileTableRewardHistoryContent";
 import NoResultsDisplay from "../../commons/NoResultsDisplay";
+import LoadingTable from "@/components/commons/LoadingTable";
 
 const MobileTableRewardHistory = () => {
   const router = useRouter();
@@ -38,7 +38,7 @@ const MobileTableRewardHistory = () => {
   // Render history items
   const renderHistoryItems = () => {
     if (rewardHistoryLoading) {
-      return <Skeleton className="h-20 w-full rounded-xl bg-[#F4F4ED]" />;
+      return <LoadingTable />;
     }
 
     if (rows.length === 0) {

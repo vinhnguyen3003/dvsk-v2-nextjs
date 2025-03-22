@@ -3,11 +3,11 @@
 import { useEffect, useState, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import MainPagination from "@/components/commons/Pagination";
-import { Skeleton } from "@/components/ui/Skeleton";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import MobileTableInvitationHistoryContent from "./MobileTableInvitationHistoryContent";
 import NoResultsDisplay from "../../commons/NoResultsDisplay";
+import LoadingTable from "@/components/commons/LoadingTable";
 
 const MobileTableInvitationHistory = () => {
   const router = useRouter();
@@ -31,7 +31,7 @@ const MobileTableInvitationHistory = () => {
 
   const renderHistoryItems = useMemo(() => {
     if (invitationHistoryLoading) {
-      return <Skeleton className="h-20 w-full rounded-xl bg-slate-100" />;
+      return <LoadingTable />;
     }
 
     if (rows.length === 0) {
