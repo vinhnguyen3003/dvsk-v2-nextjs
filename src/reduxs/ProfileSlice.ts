@@ -61,6 +61,7 @@ const initialState: IProfileState = {
   },
   branchManagementLoading: false,
   branchManagementSearchKeyword: "",
+  scrolledElement: "",
 };
 
 const slice = createSlice({
