@@ -38,11 +38,14 @@ const ConnectWalletBtn = () => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-full border-[2px] border-solid border-[#E5BA54] !bg-[#2B0600] shadow-[0_0_10px_0_#FDCB5A66] xl:w-[270px]">
-        <DropdownMenuItem className="flex cursor-pointer justify-center p-0 px-8 text-[16px] text-whiteBase transition-all hover:bg-white/50 hover:text-[#6B0E01] lg:text-xl">
-          <Link href="/profile" className="inline-block px-2 py-2">
+        <Link
+          href="/profile"
+          className="flex cursor-pointer justify-center p-0 px-8 text-whiteBase transition-all hover:bg-white/50 hover:text-[#6B0E01]"
+        >
+          <DropdownMenuItem className="inline-block px-2 py-2 text-[16px] lg:text-xl">
             Hồ sơ cá nhân
-          </Link>
-        </DropdownMenuItem>
+          </DropdownMenuItem>
+        </Link>
         <DropdownMenuItem
           onClick={handleOpenModalWalletTools}
           className="flex cursor-pointer justify-center px-8 py-2 text-[16px] text-whiteBase transition-all hover:bg-white/50 hover:text-[#6B0E01] lg:text-xl"
