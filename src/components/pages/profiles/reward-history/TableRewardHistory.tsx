@@ -43,21 +43,19 @@ const TableRewardHistory = () => {
     <div>
       <Table className="mt-4 h-auto w-full border-collapse text-center text-base xl:h-full xl:w-full">
         <TableRewardHistoryHeader />
-        <TableBody className="bg-[#F4F4ED]">
+        <TableBody className="bg-white">
           {depositRubyHistoryLoading ? (
             <TableRowSkeleton className="h-20" />
-          ) : (
+          ) : rows?.length ? (
             <>
-              {rows?.length ? (
-                rows?.map((item) => (
-                  <TableRewardHistoryContent key={item.id} {...item} />
-                ))
-              ) : (
-                <TableRowEmpty cellClassName="p-0">
-                  <NoResultsDisplay />
-                </TableRowEmpty>
-              )}
+              {rows.map((item) => (
+                <TableRewardHistoryContent key={item.id} {...item} />
+              ))}
             </>
+          ) : (
+            <TableRowEmpty cellClassName="p-0">
+              <NoResultsDisplay />
+            </TableRowEmpty>
           )}
         </TableBody>
       </Table>

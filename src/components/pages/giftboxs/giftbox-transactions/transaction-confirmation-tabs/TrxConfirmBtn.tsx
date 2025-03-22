@@ -210,16 +210,18 @@ const TrxConfirmBtn = () => {
   if (boughtGiftboxAmount >= MAXIMUM_GIFTBOX_AMOUNT) return null;
 
   return (
-    <Button
-      variant="primary"
-      size="auto"
-      className="mx-auto w-fit min-w-[180px]"
-      disabled={isDisabledButton}
-      loading={isLoading}
-      onClick={handleConfirm}
-    >
-      Xác nhận
-    </Button>
+    <>
+      <Button
+        variant="primary"
+        size="auto"
+        className="mx-auto w-fit min-w-[180px]"
+        disabled={isDisabledButton}
+        loading={isLoading}
+        onClick={handleConfirm}
+      >
+        Xác nhận
+      </Button>
+    </>
   );
 };
 

@@ -36,6 +36,7 @@ import {
   ERROR_MESSAGE,
   WEB3_ERROR_PATTERN,
 } from "@/constants/message";
+import LoadingModal from "@/components/commons/LoadingModal";
 
 const PurchaseBtn = () => {
   const { setGiftboxProps } = useBoundActions();
@@ -262,16 +263,19 @@ const PurchaseBtn = () => {
   if (boughtGiftboxAmount >= MAXIMUM_GIFTBOX_AMOUNT) return null;
 
   return (
-    <Button
-      loading={isLoading}
-      disabled={isDisableButton}
-      variant="primary"
-      size="auto"
-      className="mx-auto w-fit min-w-[180px]"
-      onClick={handleClickButton}
-    >
-      {lockedGiftbox ? "Thanh toán" : "Mua"}
-    </Button>
+    <>
+      <Button
+        loading={isLoading}
+        disabled={isDisableButton}
+        variant="primary"
+        size="auto"
+        className="mx-auto w-fit min-w-[180px]"
+        onClick={handleClickButton}
+      >
+        {lockedGiftbox ? "Thanh toán" : "Mua"}
+      </Button>
+      <LoadingModal open={isLoading} onOpenChange={setIsLoading} />
+    </>
   );
 };
 

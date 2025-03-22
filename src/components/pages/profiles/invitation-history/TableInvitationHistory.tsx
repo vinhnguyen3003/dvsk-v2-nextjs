@@ -47,21 +47,19 @@ const TableInvitationHistory = () => {
     <div className="h-auto w-full">
       <Table className="mt-4 w-full border-collapse text-center text-base">
         <TableInvitationHistoryHeader />
-        <TableBody className="bg-[#F4F4ED]">
+        <TableBody className="bg-white">
           {invitationHistoryLoading ? (
             <TableRowSkeleton className="h-20" />
-          ) : (
+          ) : rows?.length ? (
             <>
-              {rows?.length ? (
-                rows?.map((item) => (
-                  <TableInvitationHistoryContent key={item.userId} {...item} />
-                ))
-              ) : (
-                <TableRowEmpty cellClassName="p-0">
-                  <NoResultsDisplay />
-                </TableRowEmpty>
-              )}
+              {rows.map((item) => (
+                <TableInvitationHistoryContent key={item.userId} {...item} />
+              ))}
             </>
+          ) : (
+            <TableRowEmpty cellClassName="p-0">
+              <NoResultsDisplay />
+            </TableRowEmpty>
           )}
         </TableBody>
       </Table>

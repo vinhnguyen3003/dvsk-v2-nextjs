@@ -1,14 +1,13 @@
 import React from "react";
 
 import { TableCell, TableRow } from "../ui/Table";
-import { Skeleton } from "../ui/Skeleton";
-import { cn } from "@/utils";
+import LoadingTable from "./LoadingTable";
 
-const TableRowSkeleton = ({ className }: { className?: string }) => {
+const TableRowSkeleton = ({}: { className?: string }) => {
   return (
     <TableRow>
-      <TableCell colSpan={12}>
-        <Skeleton className={cn("h-[400px] w-full bg-[#F4F4ED]", className)} />
+      <TableCell colSpan={12} className="">
+        <LoadingTable />
       </TableCell>
     </TableRow>
   );
