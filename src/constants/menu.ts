@@ -39,12 +39,12 @@ export const FOOTER_MENU = [
       {
         name: "whitePaperEn",
         label: "White paper (EN)",
-        link: "/white-paper-en",
+        link: "#",
       },
       {
         name: "whitePaperTaiwan",
         label: "White paper (Taiwan)",
-        link: "/white-paper-taiwan",
+        link: "#",
       },
     ],
   },
@@ -55,12 +55,12 @@ export const FOOTER_MENU = [
       {
         name: "feedback",
         label: "Phản hồi",
-        link: "/feedback",
+        link: "#",
       },
       {
         name: "term",
         label: "Điều khoản và điều kiện",
-        link: "/term",
+        link: "#",
       },
     ],
   },
@@ -71,17 +71,17 @@ export const FOOTER_MENU = [
       {
         name: "discord",
         label: "Discord",
-        link: "/",
+        link: "#",
       },
       {
         name: "youtube",
         label: "Youtube",
-        link: "/",
+        link: "#",
       },
       {
         name: "facebook",
         label: "Facebook",
-        link: "/",
+        link: "#",
       },
     ],
   },

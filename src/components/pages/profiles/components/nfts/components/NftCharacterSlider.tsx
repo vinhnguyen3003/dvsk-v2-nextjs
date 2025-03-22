@@ -266,7 +266,7 @@ const NftCharacterSlider = () => {
           </div>
         </div>
       ) : (
-        <NoResultsDisplay className="md:h-[700px]" />
+        <NoResultsDisplay className="h-[600px] md:h-[700px]" />
       )}
     </>
   );

@@ -208,7 +208,7 @@ const StoreItem = ({
   };
 
   return (
-    <div className="relative flex h-[340px] w-full flex-col rounded-lg bg-white p-4 shadow-xl sm:h-[400px] sm:w-[300px] md:h-[500px] md:w-full lg:w-[320px] 2xl:h-[608px] 2xl:w-[368px]">
+    <div className="relative mx-auto flex h-[340px] w-full flex-col rounded-lg bg-white p-4 shadow-xl sm:h-[400px] sm:w-[300px] md:h-[500px] md:w-full lg:w-[320px] 2xl:h-[608px] 2xl:w-[368px]">
       <figure className="relative flex h-full w-full items-center justify-center overflow-hidden rounded p-5">
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/game-market/${imageBg}`}

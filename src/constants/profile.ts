@@ -75,3 +75,5 @@ export const rewardTypeOptions = [
   { value: COMMISSION_REWARD_TYPE.ROOKIE, label: "Thưởng tân binh" },
   { value: COMMISSION_REWARD_TYPE.LEADER, label: "Thưởng lãnh dạo" },
 ];
+
+export const RUBY_CONVERSION_SECTION_ID = "ruby-conversion";

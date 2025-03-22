@@ -38,6 +38,7 @@ export const ERROR_CODE = {
   WALLET_NOT_FOUND: "wallet_not_found",
   UNABLE_TO_GET_MERCHANT_CARD: "unable_to_get_merchant_card",
   UNABLE_TO_BUY_MILITARY_CARD: "unable_to_buy_military_card",
+  BAD_REQUEST: "bad_request",
 };
 
 export const ERROR_MESSAGE = {
@@ -79,6 +80,7 @@ export const ERROR_MESSAGE = {
   [ERROR_CODE.WALLET_NOT_FOUND]: "Không tìm thấy ví",
   [ERROR_CODE.UNABLE_TO_GET_MERCHANT_CARD]: "Không thể nhận thẻ thương nhân",
   [ERROR_CODE.UNABLE_TO_BUY_MILITARY_CARD]: "Không thể mua thẻ quân hưởng",
+  [ERROR_CODE.BAD_REQUEST]: "Không thể thực hiện thao tác",
 };
 
 export const WEB3_ERROR_PATTERN = {
