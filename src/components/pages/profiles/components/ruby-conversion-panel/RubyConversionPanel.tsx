@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
-import { ArrowRightLeft } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useAccount } from "wagmi";
 
@@ -70,7 +70,7 @@ const RubyConversionPanel = () => {
       </div>
       <div className="flex w-full flex-col items-center justify-center lg:flex-row">
         <VpcInputSwapPanel />
-        <ArrowRightLeft className="m-4 w-[15%] rotate-90 text-center min-[992px]:rotate-0" />
+        <ArrowRight className="m-4 w-[15%] rotate-90 text-center min-[992px]:rotate-0" />
         <RubyInputSwapPanel />
       </div>
       <TokenExchangeButton />

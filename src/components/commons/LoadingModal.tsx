@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import {
   Dialog,
   DialogContent,
@@ -6,7 +7,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../ui/Dialog";
-import Image from "next/image";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const LoadingModal = ({
