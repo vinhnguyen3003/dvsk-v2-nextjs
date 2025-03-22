@@ -23,7 +23,7 @@ const TableRewardHistoryBody = ({
   const renderType = rewardTypeOptions.find(
     (item) => item.value === type,
   )?.label;
-  const commissionPercentageFormatted = `${commissionPercentage * 100}%`;
+  const commissionPercentageFormatted = `${formatCommaAndDotForBalance(commissionPercentage * 100)}%`;
 
   return (
     <TableRow key={id} className="border-b hover:bg-blue-50">

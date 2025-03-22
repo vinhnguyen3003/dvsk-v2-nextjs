@@ -7,6 +7,7 @@ import {
 import { useAppSelector } from "@/hooks/store";
 import { cn } from "@/utils";
 import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
+import CopyButton from "@/components/commons/CopyButton";
 
 const TopRubyBranchHonors = () => {
   const { f1LeaderBoard } = useAppSelector(
@@ -91,7 +92,10 @@ const RubyBranchHonorItem = ({
       </div>
 
       <div className="z-10 flex flex-col items-center justify-center text-center text-base font-extrabold text-[#F4F4ED]">
-        {formattedPlayerName}
+        <div className="flex gap-2">
+          {formattedPlayerName}
+          <CopyButton value={playerName} className="text-[#F4F4ED]" />
+        </div>
         <div className="flex items-center justify-center gap-2">
           <p className="profile-text-colo font-garamond text-xl font-medium">
             {formattedTotalRuby}
