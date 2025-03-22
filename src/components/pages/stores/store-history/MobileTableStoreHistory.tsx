@@ -4,7 +4,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import MainPagination from "@/components/commons/Pagination";
-import { Skeleton } from "@/components/ui/Skeleton";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import {
@@ -16,6 +15,7 @@ import NoResultsDisplay from "../../commons/NoResultsDisplay";
 import StoreItemMobileMerchant from "./table-business-card/StoreItemMobileMerchant";
 import StoreItemMobileChest from "./table-chest/StoreItemMobileChest";
 import StoreItemMilitary from "./table-military-card/StoreItemMobileMilitary";
+import LoadingTable from "@/components/commons/LoadingTable";
 
 const MobileTableStoreHistory = () => {
   const router = useRouter();
@@ -80,7 +80,7 @@ const MobileTableStoreHistory = () => {
 
   const renderHistoryItems = () => {
     if (fetchPurchaseHistoryLoading) {
-      return <Skeleton className="h-20 w-full rounded-xl bg-[#F4F4ED]" />;
+      return <LoadingTable />;
     }
 
     if (rows.length === 0) {
