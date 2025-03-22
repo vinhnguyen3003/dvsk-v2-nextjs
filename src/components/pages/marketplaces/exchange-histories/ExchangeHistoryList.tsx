@@ -75,7 +75,6 @@ const ExchangeHistoryList = () => {
         total={total}
         handlePageChange={(value) => handleChangePage(value)}
       />
-      z
     </>
   );
 };
