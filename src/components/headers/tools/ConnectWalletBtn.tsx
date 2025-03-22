@@ -31,21 +31,24 @@ const ConnectWalletBtn = () => {
   return address ? (
     <DropdownMenu open={openDropdownMenu} onOpenChange={setOpenDropdownMenu}>
       <DropdownMenuTrigger asChild>
-        <Button variant="shadow" size="default" className="px-2">
+        <Button variant="shadow" size="default" className="px-2 xl:w-[270px]">
           <Wallet size={20} />
           {address && formatTrxId(address, 6)}
           <ChevronDown />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-full border-[2px] border-solid border-[#E5BA54] !bg-[#2B0600] px-3 py-2 shadow-[0_0_10px_0_#FDCB5A66] md:px-4">
-        <DropdownMenuItem className="cursor-pointer p-0 text-whiteBase transition-all hover:bg-white/50 hover:text-[#6B0E01] lg:text-xl">
-          <Link href="/profile" className="inline-block px-2 py-1.5">
+      <DropdownMenuContent className="w-full border-[2px] border-solid border-[#E5BA54] !bg-[#2B0600] shadow-[0_0_10px_0_#FDCB5A66] xl:w-[270px]">
+        <Link
+          href="/profile"
+          className="flex cursor-pointer justify-center p-0 px-8 text-whiteBase transition-all hover:bg-white/50 hover:text-[#6B0E01]"
+        >
+          <DropdownMenuItem className="inline-block px-2 py-2 text-[16px] lg:text-xl">
             Hồ sơ cá nhân
-          </Link>
-        </DropdownMenuItem>
+          </DropdownMenuItem>
+        </Link>
         <DropdownMenuItem
           onClick={handleOpenModalWalletTools}
-          className="cursor-pointer text-whiteBase transition-all hover:bg-white/50 hover:text-[#6B0E01] lg:text-xl"
+          className="flex cursor-pointer justify-center px-8 py-2 text-[16px] text-whiteBase transition-all hover:bg-white/50 hover:text-[#6B0E01] lg:text-xl"
         >
           Ngắt kết nối ví
         </DropdownMenuItem>

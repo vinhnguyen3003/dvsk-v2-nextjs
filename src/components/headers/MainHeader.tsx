@@ -33,11 +33,11 @@ const MainHeader = () => {
         backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/header-bg.png)`,
       }}
       className={cn(
-        "fixed top-0 z-50 h-16 w-full bg-cover bg-center transition-all duration-300 3xl:max-w-[1920px]",
+        "fixed top-0 z-50 h-16 w-full bg-cover bg-center transition-all duration-300 2xl:max-w-[1920px]",
         isScrolled ? "shadow-md md:h-14" : "md:h-20",
       )}
     >
-      <div className="relative z-10 flex h-full items-center justify-between gap-4 px-4 lg:container md:px-6 lg:px-0 xl:px-6">
+      <div className="relative z-[99] flex h-full justify-between gap-4 px-4 lg:container md:px-6 lg:px-0 xl:px-6">
         <div className="flex h-14 md:h-full">
           <MainLogo />
         </div>

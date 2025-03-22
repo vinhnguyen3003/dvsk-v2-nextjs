@@ -23,7 +23,7 @@ const TitleTag = ({ children }: { children: React.ReactNode }) => {
         "relative z-10 inline-flex items-center justify-center",
         isSmallDesktop
           ? "m-16 h-[72px] w-[850px] text-3xl"
-          : "mt-10 h-[36px] w-full max-w-[360px] text-base",
+          : "mt-16 h-[36px] w-full max-w-[360px] text-base",
       )}
     >
       <div className="bg-gradient-to-b from-[#FBE190] to-[#FFFBEF] bg-clip-text font-bold text-transparent">
