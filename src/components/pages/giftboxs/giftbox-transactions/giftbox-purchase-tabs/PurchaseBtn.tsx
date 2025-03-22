@@ -1,42 +1,41 @@
 "use client";
 
-import React, { useState } from "react";
-import { useAccount } from "wagmi";
-import { useReCaptcha } from "next-recaptcha-v3";
-import { parseUnits } from "viem";
-import { Button } from "@/components/ui/Button";
-import { useAppSelector } from "@/hooks/store";
-import {
-  signMessage,
-  waitForTransactionReceipt,
-  writeContract,
-} from "@wagmi/core";
-import { config } from "@/wagmi/config";
-import { genBuyGifboxSign, genLockGiftboxSign } from "@/utils/signature";
 import { buyGiftbox, lockGiftbox } from "@/apis/giftbox.api";
+import { Button } from "@/components/ui/Button";
 import { isProduction } from "@/constants/commons";
-import { toast } from "@/hooks/useToast";
-import { parseCurrencyToEToken } from "@/utils/marketPlace";
-import { MarketPlaceCurrency } from "@/types/marketPlace";
 import {
   DEFAULT_USDT_GIFT_RATE,
   MAXIMUM_GIFTBOX_AMOUNT,
 } from "@/constants/marketPlace";
-import abiUsdtToken from "@/wagmi/abis/token.json";
+import {
+  ERROR_CODE,
+  ERROR_MESSAGE,
+  WEB3_ERROR_PATTERN,
+} from "@/constants/message";
 import {
   CONTRACT_ADDRESS,
   E_NETWORK_ID,
   FUNCTION_NAME,
   MINIMUM_TX_CONFIRMATION,
 } from "@/constants/web3";
-import { generateUUID } from "@/utils";
+import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { toast } from "@/hooks/useToast";
+import { MarketPlaceCurrency } from "@/types/marketPlace";
+import { generateUUID } from "@/utils";
+import { parseCurrencyToEToken } from "@/utils/marketPlace";
+import { genBuyGifboxSign, genLockGiftboxSign } from "@/utils/signature";
+import abiUsdtToken from "@/wagmi/abis/token.json";
+import { config } from "@/wagmi/config";
 import {
-  ERROR_CODE,
-  ERROR_MESSAGE,
-  WEB3_ERROR_PATTERN,
-} from "@/constants/message";
-import LoadingModal from "@/components/commons/LoadingModal";
+  signMessage,
+  waitForTransactionReceipt,
+  writeContract,
+} from "@wagmi/core";
+import { useReCaptcha } from "next-recaptcha-v3";
+import { useState } from "react";
+import { parseUnits } from "viem";
+import { useAccount } from "wagmi";
 
 const PurchaseBtn = () => {
   const { setGiftboxProps } = useBoundActions();
@@ -274,7 +273,6 @@ const PurchaseBtn = () => {
       >
         {lockedGiftbox ? "Thanh toán" : "Mua"}
       </Button>
-      <LoadingModal open={isLoading} onOpenChange={setIsLoading} />
     </>
   );
 };
