@@ -70,6 +70,7 @@ export interface IProfileState {
   rewardHistoryLoading: boolean;
   invitationHistory: IDefaultTableResponse<IInvitationHistoryResponse>;
   invitationHistoryLoading: boolean;
+  scrolledElement: string;
 }
 
 export interface IProfileStateForData {
@@ -104,6 +105,7 @@ export interface IProfileStateForData {
   rewardHistoryLoading?: boolean;
   invitationHistory?: IDefaultTableResponse<IInvitationHistoryResponse>;
   invitationHistoryLoading?: boolean;
+  scrolledElement?: string;
 }
 
 export interface IProfileNftCard {

@@ -45,6 +45,7 @@ const initialState: IProfileState = {
   rewardHistoryLoading: false,
   invitationHistory: DEFAULT_INIT_TABLE_RESPONSE,
   invitationHistoryLoading: false,
+  scrolledElement: "",
 };
 
 const slice = createSlice({
