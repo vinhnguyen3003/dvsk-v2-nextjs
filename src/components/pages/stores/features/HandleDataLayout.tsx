@@ -36,10 +36,10 @@ const HandleDataLayout = () => {
       const captchaToken = await executeRecaptcha("get_allow_buy_packages");
       const data = await getAllowBuyMilitaryPackages(captchaToken);
 
-      if (data?.success) {
+      if (data?.success && data?.data) {
         setStoreProps({
-          allowBuyMilitaryPackages: data?.data.allowMilitaryCard,
-          allowMerchantPackages: data?.data.allowMerchantCard,
+          allowBuyMilitaryPackages: data.data.allowMilitaryCard?.success,
+          allowMerchantPackages: data.data.allowMerchantCard?.success,
         });
       } else {
         toast({
