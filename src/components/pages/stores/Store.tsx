@@ -1,11 +1,12 @@
 "use client";
 
+import { useMemo } from "react";
+
 import FeatureUnclockBox from "@/components/commons/FeatureUnclockBox";
 import LoadingTable from "@/components/commons/LoadingTable";
 import TitleTag from "@/components/commons/TitleTag";
 import { useAppSelector } from "@/hooks/store";
 import { IStoreCardItem, PackageName } from "@/types/store";
-import { useMemo } from "react";
 import { useAccount } from "wagmi";
 import StoreStatistic from "./features/StoreStatistic";
 import StoreItemList from "./store-item-lists/StoreItemList";
