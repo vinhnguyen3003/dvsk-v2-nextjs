@@ -1,3 +1,4 @@
+import CopyButton from "@/components/commons/CopyButton";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { cn } from "@/utils";
@@ -12,6 +13,7 @@ const data = [
   },
   {
     playerName: "Người chơi 2",
+
     totalRuby: 200,
   },
   {
@@ -92,7 +94,10 @@ const RubyBranchHonorItem = ({
       </div>
 
       <div className="z-10 flex flex-col items-center justify-center text-center text-base font-extrabold text-[#F4F4ED]">
-        {playerName}
+        <div className="flex gap-2">
+          {playerName}
+          <CopyButton value={playerName} className="text-[#F4F4ED]" />
+        </div>
         <div className="flex items-center justify-center gap-2">
           <p className="profile-text-colo font-garamond text-xl font-medium">
             {totalRuby}

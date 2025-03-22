@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useMemo } from "react";
-import { Loader2 } from "lucide-react";
-import { useAccount } from "wagmi";
-import TitleTag from "@/components/commons/TitleTag";
-import StoreItemList from "./store-item-lists/StoreItemList";
-import { IStoreCardItem, PackageName } from "@/types/store";
-import { useAppSelector } from "@/hooks/store";
+import { useMemo } from "react";
+
 import FeatureUnclockBox from "@/components/commons/FeatureUnclockBox";
+import LoadingTable from "@/components/commons/LoadingTable";
+import TitleTag from "@/components/commons/TitleTag";
+import { useAppSelector } from "@/hooks/store";
+import { IStoreCardItem, PackageName } from "@/types/store";
+import { useAccount } from "wagmi";
 import StoreStatistic from "./features/StoreStatistic";
+import StoreItemList from "./store-item-lists/StoreItemList";
 
 const chestData = [
   {
@@ -83,11 +84,8 @@ const Store = () => {
         <div className="z-0 mt-6 flex h-full w-full flex-col gap-4 lg:container lg:mt-16 lg:gap-8">
           <StoreStatistic />
           {fetchPackageListLoading ? (
-            <div className="flex h-[100px] w-full items-center justify-center">
-              <Loader2
-                className="h-8 w-8 animate-spin sm:h-14 sm:w-14"
-                color="#6B0E01"
-              />
+            <div className="my-32 flex h-[100px] w-full items-center justify-center">
+              <LoadingTable />
             </div>
           ) : (
             <StoreItemList

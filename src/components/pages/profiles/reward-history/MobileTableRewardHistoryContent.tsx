@@ -22,6 +22,8 @@ const MobileTableRewardHistoryContent = ({
 }: IRewardHistoryResponse) => {
   const amountFormatted = formatCommaAndDotForBalance(amount);
   const timeFormatted = format(new Date(createdAt), DD_MM_YYYY_HH_MM);
+  const commissionPercentageFormatted = `${formatCommaAndDotForBalance(commissionPercentage * 100)}%`;
+
   const renderType = rewardTypeOptions.find(
     (item) => item.value === type,
   )?.label;
@@ -38,7 +40,7 @@ const MobileTableRewardHistoryContent = ({
             F{commissionLevel}
           </span>
           <span className="flex h-[37px] items-center justify-center gap-4 rounded-lg border-2 border-solid border-[#C61B27] bg-[#FBE5E6] px-3 text-[#C61B27]">
-            Hoa hồng: {commissionPercentage}%
+            Hoa hồng: {commissionPercentageFormatted}
           </span>
         </div>
       </div>

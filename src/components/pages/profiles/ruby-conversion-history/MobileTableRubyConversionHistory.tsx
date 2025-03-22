@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 
 import MainPagination from "@/components/commons/Pagination";
 import NoResultsDisplay from "../../commons/NoResultsDisplay";
-import { Skeleton } from "@/components/ui/Skeleton";
 import { DEFAULT_PAGE_SIZE_MOBILE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import MobileTableRubyConversionHistoryContent from "./MobileTableRubyConversionHistoryContent";
+import LoadingTable from "@/components/commons/LoadingTable";
 
 const MobileTableRubyConversionHistory = () => {
   const router = useRouter();
@@ -44,7 +44,7 @@ const MobileTableRubyConversionHistory = () => {
   // Render history items
   const renderHistoryItems = () => {
     if (depositRubyHistoryLoading) {
-      return <Skeleton className="h-20 w-full rounded-xl bg-[#F4F4ED]" />;
+      return <LoadingTable />;
     }
 
     if (rows.length === 0) {

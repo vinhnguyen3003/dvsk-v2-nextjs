@@ -190,7 +190,6 @@ const NftCharacterSlider = () => {
     if (!api) {
       return;
     }
-    const defaultIndexMobileToDesktop = 4;
     if (isSmallDesktop) {
       api.reInit({
         align: "start",
@@ -201,10 +200,10 @@ const NftCharacterSlider = () => {
       api.reInit({
         align: "start",
         loop: true,
-        startIndex: currentIndex + defaultIndexMobileToDesktop,
+        startIndex: listNftOwn.length,
       });
     }
-  }, [isSmallDesktop, api]);
+  }, [isSmallDesktop, listNftOwn, api]);
 
   if (!mounted) return null;
 

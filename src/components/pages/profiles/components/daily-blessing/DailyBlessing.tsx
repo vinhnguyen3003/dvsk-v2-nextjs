@@ -71,6 +71,7 @@ const DailyBlessing = () => {
               Hôm nay bạn chưa nhận được phần thưởng của mình sao?
               <br /> Hãy điểm danh ngay để nhận quà liền tay nào!
             </p>
+
             <DailyBlessingButton />
             <Link
               href="/profile/history-blessing"
