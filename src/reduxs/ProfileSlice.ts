@@ -46,6 +46,7 @@ const initialState: IProfileState = {
   invitationHistory: DEFAULT_INIT_TABLE_RESPONSE,
   invitationHistoryLoading: false,
   scrolledElement: "",
+  wvpcToRubyRate: 0,
 };
 
 const slice = createSlice({

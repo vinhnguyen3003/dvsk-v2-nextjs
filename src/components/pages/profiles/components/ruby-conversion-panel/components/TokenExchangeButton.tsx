@@ -43,6 +43,9 @@ const TokenExchangeButton = () => {
   const swapRubyLoading = useAppSelector(
     (state) => state.profile.swapRubyLoading,
   );
+  const disableSwapRuby = useAppSelector(
+    (state) => state.profile.wvpcToRubyRate === 0,
+  );
 
   const handleDepositRuby = async () => {
     if (!loaded) return;
@@ -57,7 +60,7 @@ const TokenExchangeButton = () => {
       });
       return;
     }
-    if (swapRubyLoading) return;
+    if (swapRubyLoading || disableSwapRuby) return;
 
     try {
       setProfileProps({ swapRubyLoading: true });
@@ -65,6 +68,7 @@ const TokenExchangeButton = () => {
         description: "Đang tiến hành thanh toán, vui lòng chờ",
         isHideCloseToast: true,
         status: "info",
+        duration: 100000,
       });
 
       const hash = await writeContract(config, {
@@ -141,7 +145,7 @@ const TokenExchangeButton = () => {
         variant="primary"
         className="w-full lg:w-fit lg:px-8 lg:py-5"
         onClick={handleDepositRuby}
-        disabled={swapRubyLoading}
+        disabled={swapRubyLoading || disableSwapRuby}
       >
         <p className="font-garamond text-lg font-bold text-[#F6DFA9] [text-shadow:0_0_5px_0_#FDCB5AB2] lg:text-xl">
           {swapRubyLoading ? <Loader2 className="animate-spin" /> : "Trao đổi"}

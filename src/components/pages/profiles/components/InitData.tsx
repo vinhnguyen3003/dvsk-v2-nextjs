@@ -1,19 +1,16 @@
 "use client";
 
+import axios from "axios";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect } from "react";
 import { useAccount } from "wagmi";
 
-import {
-  getClaimSummary,
-  getSystemConfig,
-  getUserRubyBalance,
-} from "@/apis/profile.api";
+import { getClaimSummary, getUserRubyBalance } from "@/apis/profile.api";
 import { isProduction } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
 
 const ProfileInitData = () => {
   const { address } = useAccount();
@@ -31,28 +28,21 @@ const ProfileInitData = () => {
       state.walletConnect.userWallet && state.walletConnect.userSignature,
   );
 
-  const handleFetchSystemConfig = async () => {
-    if (!loaded) return;
-
+  const handleGetWvpcPriceRate = async () => {
     try {
-      const captchaToken = await executeRecaptcha("get_system_config");
-      const { data } = await getSystemConfig({
-        captchaToken: captchaToken,
-      });
-      if (data?.success) {
+      const data = await axios.get(URL_GET_WVPC_PRICE_RATE);
+
+      if (data?.status) {
         setProfileProps({
-          systemConfig: data?.data,
+          wvpcToRubyRate: data.data.summary.usd_price_latest,
         });
       } else {
-        toast({
-          description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
-          status: "error",
+        setProfileProps({
+          wvpcToRubyRate: 0,
         });
       }
     } catch (error) {
-      if (!isProduction) {
-        console.error(error);
-      }
+      if (!isProduction) console.log(error);
     }
   };
 
@@ -111,10 +101,8 @@ const ProfileInitData = () => {
   };
 
   useEffect(() => {
-    if (!isConnectedWallet) return;
-
-    handleFetchSystemConfig();
-  }, [loaded, isConnectedWallet]);
+    handleGetWvpcPriceRate();
+  }, []);
 
   useEffect(() => {
     if (!isConnectedWallet || !address) return;
