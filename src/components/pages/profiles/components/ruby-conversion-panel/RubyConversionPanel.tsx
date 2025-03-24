@@ -1,32 +1,29 @@
 "use client";
 
-import { useLayoutEffect } from "react";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useLayoutEffect } from "react";
 import { useAccount } from "wagmi";
 
+import { EMPTY_DISPLAY_PATTERN } from "@/constants/commons";
 import {
   RUBY_CONVERSION_SECTION_ID,
   WVPC_EXCHANGE_RATE,
 } from "@/constants/profile";
 import { useAppSelector } from "@/hooks/store";
-import { SYSTEM_CONFIG } from "@/types/profile";
+import { useBoundActions } from "@/hooks/useBoundActions";
 import RubyInputSwapPanel from "./components/RubyInputSwapPanel";
 import TokenExchangeButton from "./components/TokenExchangeButton";
 import VerifyTxHashPanel from "./components/VerifyTxHashPanel";
 import VpcInputSwapPanel from "./components/VpcInputSwapPanel";
-import { EMPTY_DISPLAY_PATTERN } from "@/constants/commons";
-import { useBoundActions } from "@/hooks/useBoundActions";
+import { formatCommaAndDotForBalance } from "@/utils/format";
 
 const RubyConversionPanel = () => {
   const { address } = useAccount();
   const { setProfileProps } = useBoundActions();
-  const depositRubyExchangeRate = useAppSelector((state) => {
-    const depositConfig = state.profile.systemConfig.find(
-      (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
-    );
-    return depositConfig?.metadata?.wvpc2rubyRate || 0;
-  });
+  const depositRubyExchangeRate = useAppSelector((state) =>
+    formatCommaAndDotForBalance(state.profile.wvpc2rubyRate),
+  );
   const scrolledElement = useAppSelector(
     (state) => state.profile.scrolledElement,
   );
@@ -57,7 +54,7 @@ const RubyConversionPanel = () => {
         </h3>
         <div className="flex w-full items-center justify-between">
           <p className="m-0 p-0 text-sm font-semibold lg:!text-2xl">
-            {WVPC_EXCHANGE_RATE} WVPC ={" "}
+            {WVPC_EXCHANGE_RATE} WVPC ≈{" "}
             {depositRubyExchangeRate || EMPTY_DISPLAY_PATTERN} RUBY
           </p>
           <Link
