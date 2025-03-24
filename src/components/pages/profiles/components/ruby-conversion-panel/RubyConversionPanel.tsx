@@ -22,7 +22,7 @@ const RubyConversionPanel = () => {
   const { address } = useAccount();
   const { setProfileProps } = useBoundActions();
   const depositRubyExchangeRate = useAppSelector((state) =>
-    formatCommaAndDotForBalance(state.profile.wvpc2rubyRate),
+    formatCommaAndDotForBalance(state.profile.wvpcToRubyRate),
   );
   const scrolledElement = useAppSelector(
     (state) => state.profile.scrolledElement,

@@ -11,7 +11,6 @@ import {
   getUserRubyBalance,
 } from "@/apis/profile.api";
 import { isProduction } from "@/constants/commons";
-import { DEFAULT_USDT_TO_WVPC_EXCHANGE_RATE } from "@/constants/marketPlace";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
@@ -39,11 +38,18 @@ const ProfileInitData = () => {
     try {
       const data = await axios.get(URL_GET_WVPC_PRICE_RATE);
 
-      if (data?.status) {
+      if (data) {
         setProfileProps({
-          wvpc2rubyRate:
-            data.data.summary.usd_price_latest ||
-            DEFAULT_USDT_TO_WVPC_EXCHANGE_RATE,
+          wvpcToRubyRate: data.data.summary.usd_price_latest,
+        });
+      } else {
+        toast({
+          status: "error",
+          description: "Không thể lấy tỷ giá WVPC. Vui lòng thử lại sau",
+          duration: 5000,
+        });
+        setProfileProps({
+          disableSwapRuby: true,
         });
       }
     } catch (error) {

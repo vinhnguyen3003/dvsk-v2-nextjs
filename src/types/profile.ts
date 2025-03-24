@@ -71,7 +71,8 @@ export interface IProfileState {
   branchManagementLoading: boolean;
   branchManagementSearchKeyword: string;
   scrolledElement: string;
-  wvpc2rubyRate: number;
+  wvpcToRubyRate: number;
+  disableSwapRuby: boolean;
 }
 
 export interface IProfileStateForData {
@@ -107,7 +108,8 @@ export interface IProfileStateForData {
   branchManagementLoading?: boolean;
   branchManagementSearchKeyword?: string;
   scrolledElement?: string;
-  wvpc2rubyRate?: number;
+  wvpcToRubyRate?: number;
+  disableSwapRuby?: boolean;
 }
 
 export interface IProfileNftCard {
