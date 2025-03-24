@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { Loader2 } from "lucide-react";
+import { useAccount } from "wagmi";
 
 import SmallTitleTextBox from "@/components/commons/SmallTitleTextBox";
 import { useAppSelector } from "@/hooks/store";
@@ -12,6 +13,7 @@ import ReferralOverview from "./components/ReferralOverview";
 import TopRubyBranchHonors from "./components/TopRubyBranchHonors";
 
 const CommissionRubyPanel = () => {
+  const { address } = useAccount();
   const currentLevel = useAppSelector((state) => state.profile.currentLevel);
   const commissionDataLoading = useAppSelector(
     (state) => state.profile.commissionDataLoading,
@@ -39,7 +41,7 @@ const CommissionRubyPanel = () => {
     }
   }, [currentLevel]);
 
-  if (!isConnectedWallet) return null;
+  if (!isConnectedWallet || !address) return null;
 
   return (
     <section
