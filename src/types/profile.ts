@@ -72,7 +72,6 @@ export interface IProfileState {
   invitationHistoryLoading: boolean;
   scrolledElement: string;
   wvpcToRubyRate: number;
-  disableSwapRuby: boolean;
 }
 
 export interface IProfileStateForData {
@@ -109,7 +108,6 @@ export interface IProfileStateForData {
   invitationHistoryLoading?: boolean;
   scrolledElement?: string;
   wvpcToRubyRate?: number;
-  disableSwapRuby?: boolean;
 }
 
 export interface IProfileNftCard {

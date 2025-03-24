@@ -22,7 +22,9 @@ const RubyConversionPanel = () => {
   const { address } = useAccount();
   const { setProfileProps } = useBoundActions();
   const depositRubyExchangeRate = useAppSelector((state) =>
-    formatCommaAndDotForBalance(state.profile.wvpcToRubyRate),
+    state.profile.wvpcToRubyRate === 0
+      ? EMPTY_DISPLAY_PATTERN
+      : formatCommaAndDotForBalance(state.profile.wvpcToRubyRate),
   );
   const scrolledElement = useAppSelector(
     (state) => state.profile.scrolledElement,
@@ -54,8 +56,7 @@ const RubyConversionPanel = () => {
         </h3>
         <div className="flex w-full items-center justify-between">
           <p className="m-0 p-0 text-sm font-semibold lg:!text-2xl">
-            {WVPC_EXCHANGE_RATE} WVPC ≈{" "}
-            {depositRubyExchangeRate || EMPTY_DISPLAY_PATTERN} RUBY
+            {WVPC_EXCHANGE_RATE} WVPC ≈ {depositRubyExchangeRate} RUBY
           </p>
           <Link
             href="/profile/history-swap"

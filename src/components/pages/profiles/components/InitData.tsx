@@ -32,18 +32,13 @@ const ProfileInitData = () => {
     try {
       const data = await axios.get(URL_GET_WVPC_PRICE_RATE);
 
-      if (data) {
+      if (data?.status) {
         setProfileProps({
           wvpcToRubyRate: data.data.summary.usd_price_latest,
         });
       } else {
-        toast({
-          status: "error",
-          description: "Không thể lấy tỷ giá WVPC. Vui lòng thử lại sau",
-          duration: 5000,
-        });
         setProfileProps({
-          disableSwapRuby: true,
+          wvpcToRubyRate: 0,
         });
       }
     } catch (error) {

@@ -3,7 +3,6 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { CharacterPhaseType, StarFilterType } from "@/types/character";
 import { IProfileState, IProfileStateForData } from "@/types/profile";
 import { DEFAULT_INIT_TABLE_RESPONSE } from "@/constants/commons";
-import { DEFAULT_USDT_TO_WVPC_EXCHANGE_RATE } from "@/constants/marketPlace";
 
 const initialState: IProfileState = {
   listNftOwn: [],
@@ -47,8 +46,7 @@ const initialState: IProfileState = {
   invitationHistory: DEFAULT_INIT_TABLE_RESPONSE,
   invitationHistoryLoading: false,
   scrolledElement: "",
-  wvpcToRubyRate: DEFAULT_USDT_TO_WVPC_EXCHANGE_RATE,
-  disableSwapRuby: false,
+  wvpcToRubyRate: 0,
 };
 
 const slice = createSlice({
