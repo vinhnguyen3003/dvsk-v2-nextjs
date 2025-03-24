@@ -62,6 +62,7 @@ const initialState: IProfileState = {
   branchManagementLoading: false,
   branchManagementSearchKeyword: "",
   scrolledElement: "",
+  wvpc2rubyRate: 0,
 };
 
 const slice = createSlice({

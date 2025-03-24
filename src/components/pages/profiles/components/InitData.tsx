@@ -1,21 +1,22 @@
 "use client";
 
+import axios from "axios";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect } from "react";
 import { useAccount } from "wagmi";
 
 import {
   getClaimSummary,
-  getSystemConfig,
   getUserCommissionData,
   getUserRubyBalance,
 } from "@/apis/profile.api";
 import { isProduction } from "@/constants/commons";
+import { DEFAULT_USDT_TO_WVPC_EXCHANGE_RATE } from "@/constants/marketPlace";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { convertVipLevelResToCurrLevel } from "@/utils/profile";
+import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
 
 const ProfileInitData = () => {
   const { address } = useAccount();
@@ -34,27 +35,19 @@ const ProfileInitData = () => {
       state.walletConnect.userWallet && state.walletConnect.userSignature,
   );
 
-  const handleFetchSystemConfig = async () => {
-    if (!loaded) return;
+  const handleGetWvpcPriceRate = async () => {
     try {
-      const captchaToken = await executeRecaptcha("get_system_config");
-      const { data } = await getSystemConfig({
-        captchaToken: captchaToken,
-      });
-      if (data?.success) {
+      const data = await axios.get(URL_GET_WVPC_PRICE_RATE);
+
+      if (data?.status) {
         setProfileProps({
-          systemConfig: data?.data,
-        });
-      } else {
-        toast({
-          description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
-          status: "error",
+          wvpc2rubyRate:
+            data.data.summary.usd_price_latest ||
+            DEFAULT_USDT_TO_WVPC_EXCHANGE_RATE,
         });
       }
     } catch (error) {
-      if (!isProduction) {
-        console.error(error);
-      }
+      if (!isProduction) console.log(error);
     }
   };
 
@@ -149,8 +142,11 @@ const ProfileInitData = () => {
     if (!isConnectedWallet || !address) return;
 
     handleGetUserCommissionData();
-    handleFetchSystemConfig();
   }, [loaded, isConnectedWallet, address]);
+
+  useEffect(() => {
+    handleGetWvpcPriceRate();
+  }, []);
 
   useEffect(() => {
     if (!isConnectedWallet || !address) return;

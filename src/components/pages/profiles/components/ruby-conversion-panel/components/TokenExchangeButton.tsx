@@ -65,6 +65,7 @@ const TokenExchangeButton = () => {
         description: "Đang tiến hành thanh toán, vui lòng chờ",
         isHideCloseToast: true,
         status: "info",
+        duration: 10000,
       });
 
       const hash = await writeContract(config, {
