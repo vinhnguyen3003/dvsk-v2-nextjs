@@ -71,7 +71,8 @@ export interface IProfileState {
   invitationHistory: IDefaultTableResponse<IInvitationHistoryResponse>;
   invitationHistoryLoading: boolean;
   scrolledElement: string;
-  wvpc2rubyRate: number;
+  wvpcToRubyRate: number;
+  disableSwapRuby: boolean;
 }
 
 export interface IProfileStateForData {
@@ -107,7 +108,8 @@ export interface IProfileStateForData {
   invitationHistory?: IDefaultTableResponse<IInvitationHistoryResponse>;
   invitationHistoryLoading?: boolean;
   scrolledElement?: string;
-  wvpc2rubyRate?: number;
+  wvpcToRubyRate?: number;
+  disableSwapRuby?: boolean;
 }
 
 export interface IProfileNftCard {

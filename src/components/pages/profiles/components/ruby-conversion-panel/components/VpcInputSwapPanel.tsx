@@ -8,7 +8,7 @@ const VpcInputSwapPanel = () => {
   const { updateSwapToRuby } = useBoundActions();
   const vpcValue = useAppSelector((state) => state.profile.swapToRuby.vpc);
   const depositRubyExchangeRate = useAppSelector(
-    (state) => state.profile.wvpc2rubyRate,
+    (state) => state.profile.wvpcToRubyRate,
   );
 
   const handleChangeVpcValue = (event: React.ChangeEvent<HTMLInputElement>) => {
