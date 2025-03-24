@@ -44,7 +44,7 @@ const TokenExchangeButton = () => {
     (state) => state.profile.swapRubyLoading,
   );
   const disableSwapRuby = useAppSelector(
-    (state) => state.profile.disableSwapRuby,
+    (state) => state.profile.wvpcToRubyRate === 0,
   );
 
   const handleDepositRuby = async () => {
