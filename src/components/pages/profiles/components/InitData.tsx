@@ -52,6 +52,8 @@ const ProfileInitData = () => {
   };
 
   const handleFetchSystemConfig = async () => {
+    if (!loaded) return;
+
     try {
       const captchaToken = await executeRecaptcha("get_system_config");
       const { data } = await getSystemConfig({
@@ -133,7 +135,7 @@ const ProfileInitData = () => {
   }, []);
 
   useEffect(() => {
-    if (!isConnectedWallet || !loaded || !address) return;
+    if (!isConnectedWallet || !address) return;
 
     handleFetchSystemConfig();
   }, [loaded, isConnectedWallet, address]);
