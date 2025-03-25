@@ -47,12 +47,16 @@ const TokenExchangeButton = () => {
   const disableSwapRuby = useAppSelector(
     (state) => state.profile.wvpcToRubyRate === 0,
   );
-  const disableDeposit = useAppSelector(
-    (state) =>
-      state.profile.systemConfig.find(
-        (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
-      )?.metadata?.depositEnabled === false,
-  );
+  const disableDeposit = useAppSelector((state) => {
+    const depositConfig = state.profile.systemConfig.find(
+      (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
+    );
+    if (depositConfig) {
+      return !depositConfig?.metadata?.depositEnabled;
+    } else {
+      return true;
+    }
+  });
 
   const handleDepositRuby = async () => {
     if (!loaded) return;
@@ -67,15 +71,8 @@ const TokenExchangeButton = () => {
       });
       return;
     }
-    if (disableDeposit) {
-      toast({
-        status: "error",
-        description: "Chức năng này đang tạm thời bị vô hiệu hóa",
-      });
-      return;
-    }
 
-    if (swapRubyLoading || disableSwapRuby) return;
+    if (swapRubyLoading || disableSwapRuby || disableDeposit) return;
 
     try {
       setProfileProps({ swapRubyLoading: true });
@@ -155,12 +152,17 @@ const TokenExchangeButton = () => {
   };
 
   return (
-    <div className="flex w-full justify-center">
+    <div className="flex w-full flex-col items-center justify-center gap-4">
+      {disableDeposit && (
+        <p className="text-lg font-semibold text-redBase md:text-2xl">
+          Tính năng đang bị vô hiệu hoá tạm thời
+        </p>
+      )}
       <Button
         variant="primary"
         className="w-full lg:w-fit lg:px-8 lg:py-5"
         onClick={handleDepositRuby}
-        disabled={swapRubyLoading || disableSwapRuby}
+        disabled={swapRubyLoading || disableSwapRuby || disableDeposit}
       >
         <p className="font-garamond text-lg font-bold text-[#F6DFA9] [text-shadow:0_0_5px_0_#FDCB5AB2] lg:text-xl">
           {swapRubyLoading ? <Loader2 className="animate-spin" /> : "Trao đổi"}

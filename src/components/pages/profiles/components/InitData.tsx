@@ -133,10 +133,10 @@ const ProfileInitData = () => {
   }, []);
 
   useEffect(() => {
-    if (!isConnectedWallet || !loaded) return;
+    if (!isConnectedWallet || !loaded || !address) return;
 
     handleFetchSystemConfig();
-  }, [loaded, isConnectedWallet]);
+  }, [loaded, isConnectedWallet, address]);
 
   useEffect(() => {
     if (!isConnectedWallet || !address) return;

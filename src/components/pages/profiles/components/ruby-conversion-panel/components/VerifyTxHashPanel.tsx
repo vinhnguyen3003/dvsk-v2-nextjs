@@ -41,12 +41,16 @@ const VerifyTxHashPanel = () => {
   const disableSwapRuby = useAppSelector(
     (state) => state.profile.wvpcToRubyRate === 0,
   );
-  const disableDeposit = useAppSelector(
-    (state) =>
-      state.profile.systemConfig.find(
-        (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
-      )?.metadata?.depositEnabled === false,
-  );
+  const disableDeposit = useAppSelector((state) => {
+    const depositConfig = state.profile.systemConfig.find(
+      (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
+    );
+    if (depositConfig) {
+      return !depositConfig?.metadata?.depositEnabled;
+    } else {
+      return true;
+    }
+  });
 
   const handleChangeVerifyHash = (e: React.ChangeEvent<HTMLInputElement>) => {
     setProfileProps({ verifyTxHash: e.target.value });
@@ -66,15 +70,7 @@ const VerifyTxHashPanel = () => {
       return;
     }
 
-    if (disableDeposit) {
-      toast({
-        status: "error",
-        description: "Chức năng này đang tạm thời bị vô hiệu hóa",
-      });
-      return;
-    }
-
-    if (swapRubyLoading || disableSwapRuby) return;
+    if (swapRubyLoading || disableSwapRuby || disableDeposit) return;
 
     try {
       setProfileProps({ swapRubyLoading: true });
@@ -132,40 +128,42 @@ const VerifyTxHashPanel = () => {
   };
 
   return (
-    <Accordion type="single" collapsible>
-      <AccordionItem value="item-1" className="inline">
-        <AccordionTrigger
-          disableIcon={true}
-          className="mx-auto w-full flex-grow-0 cursor-pointer flex-col items-center justify-center whitespace-nowrap text-sm font-semibold text-[#6B0E01] lg:!text-lg"
-        >
-          Xác minh mã giao dịch?
-        </AccordionTrigger>
-        <AccordionContent className="flex flex-col items-center justify-center gap-3">
-          <label htmlFor="txHash" className="text-base lg:!text-xl">
-            Mã giao dịch:
-          </label>
-          <Input
-            id="txHash"
-            placeholder="Vui lòng nhập mã giao dịch"
-            value={verifyTxHash}
-            className="h-10 w-full rounded-[4px] border border-solid px-2 outline-none focus-visible:ring-0 md:text-lg lg:w-1/3"
-            onChange={handleChangeVerifyHash}
-          />
-          <Button
-            disabled={swapRubyLoading || disableSwapRuby}
-            variant="primary"
-            onClick={handleVerifyHash}
-            className="w-full lg:w-fit lg:px-8 lg:py-2"
+    !disableDeposit && (
+      <Accordion type="single" collapsible>
+        <AccordionItem value="item-1" className="inline">
+          <AccordionTrigger
+            disableIcon={true}
+            className="mx-auto w-full flex-grow-0 cursor-pointer flex-col items-center justify-center whitespace-nowrap text-sm font-semibold text-[#6B0E01] lg:!text-lg"
           >
-            {swapRubyLoading ? (
-              <Loader2 className="animate-spin" />
-            ) : (
-              "Xác minh"
-            )}
-          </Button>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+            Xác minh mã giao dịch?
+          </AccordionTrigger>
+          <AccordionContent className="flex flex-col items-center justify-center gap-3">
+            <label htmlFor="txHash" className="text-base lg:!text-xl">
+              Mã giao dịch:
+            </label>
+            <Input
+              id="txHash"
+              placeholder="Vui lòng nhập mã giao dịch"
+              value={verifyTxHash}
+              className="h-10 w-full rounded-[4px] border border-solid px-2 outline-none focus-visible:ring-0 md:text-lg lg:w-1/3"
+              onChange={handleChangeVerifyHash}
+            />
+            <Button
+              disabled={swapRubyLoading || disableSwapRuby}
+              variant="primary"
+              onClick={handleVerifyHash}
+              className="w-full lg:w-fit lg:px-8 lg:py-2"
+            >
+              {swapRubyLoading ? (
+                <Loader2 className="animate-spin" />
+              ) : (
+                "Xác minh"
+              )}
+            </Button>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    )
   );
 };
 
