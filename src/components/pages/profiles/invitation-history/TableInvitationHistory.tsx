@@ -45,9 +45,9 @@ const TableInvitationHistory = () => {
 
   return (
     <div className="h-auto w-full">
-      <Table className="mt-4 w-full border-collapse text-center text-base">
+      <Table className="w-full border-collapse text-center text-base">
         <TableInvitationHistoryHeader />
-        <TableBody className="bg-white">
+        <TableBody>
           {invitationHistoryLoading ? (
             <TableRowSkeleton className="h-20" />
           ) : rows?.length ? (

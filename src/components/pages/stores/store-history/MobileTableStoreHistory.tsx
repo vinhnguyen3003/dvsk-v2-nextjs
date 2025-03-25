@@ -93,7 +93,7 @@ const MobileTableStoreHistory = () => {
           <div key={item.id}>
             {index !== 0 && (
               <div className="mb-6 mt-4 flex justify-center">
-                <hr className="m-0 h-px w-[90%] bg-gray-200" />
+                <hr className="m-0 h-px w-[90%] border-b border-solid border-[#D9DFE0]" />
               </div>
             )}
             {getItemComponent(item)}
@@ -112,7 +112,7 @@ const MobileTableStoreHistory = () => {
 
   return (
     <div>
-      <div className="mt-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white p-4 shadow-xl shadow-[#FDD23933]">
+      <div className="flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-[#F4F4ED] p-4 shadow-xl shadow-[#FDD23933]">
         {renderHistoryItems()}
       </div>
 

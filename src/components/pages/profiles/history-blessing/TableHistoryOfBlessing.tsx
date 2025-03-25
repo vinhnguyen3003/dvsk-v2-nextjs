@@ -43,7 +43,7 @@ const TableHistoryOfBlessing = () => {
 
   return (
     <>
-      <div className="my-4 w-full">
+      <div className="w-full">
         <Table className="w-full border-collapse text-center text-base">
           <TableHistoryOfBlessingHeader />
           <TableBody className="bg-white">

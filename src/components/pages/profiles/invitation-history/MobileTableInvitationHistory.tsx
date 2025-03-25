@@ -44,7 +44,7 @@ const MobileTableInvitationHistory = () => {
           <div key={item.userId}>
             {index !== 0 && (
               <div className="my-4 flex justify-center">
-                <hr className="w-full max-w-[90%] border-t border-gray-200" />
+                <hr className="m-0 h-px w-[90%] border-b border-solid border-[#D9DFE0]" />
               </div>
             )}
             <MobileTableInvitationHistoryContent {...item} />
@@ -62,7 +62,7 @@ const MobileTableInvitationHistory = () => {
 
   return (
     <div>
-      <div className="mt-4 flex flex-col rounded-xl border-2 border-[#A2AFB1] bg-white p-4 shadow-lg">
+      <div className="flex flex-col rounded-xl border-2 border-[#A2AFB1] bg-[#F4F4ED] p-4 shadow-lg">
         {renderHistoryItems}
       </div>
       {total > DEFAULT_PAGE_SIZE && (

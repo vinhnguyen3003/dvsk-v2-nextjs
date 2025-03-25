@@ -17,7 +17,6 @@ const MobileTableHistoryOfBlessingContent = ({
     <div className="p-6 pb-2 font-garamond font-semibold">
       <div className="flex items-center justify-between text-[#0D49AA]">
         <span>Thời gian</span>
-
         <span className="inline-flex items-center gap-1">
           <span>Số lượng</span>
           <Image

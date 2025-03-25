@@ -53,9 +53,9 @@ const TableStoreHistory = () => {
 
   return (
     <div>
-      <Table className="mt-4 w-full border-collapse text-center text-base">
+      <Table className="w-full border-collapse text-center text-base">
         <TableStoreHistoryHeader packageName={packageName} />
-        <TableBody className="bg-white">
+        <TableBody>
           {fetchPurchaseHistoryLoading ? (
             <TableRowSkeleton className="h-20" />
           ) : (

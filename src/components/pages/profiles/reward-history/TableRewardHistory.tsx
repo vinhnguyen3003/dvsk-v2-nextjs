@@ -41,9 +41,9 @@ const TableRewardHistory = () => {
 
   return (
     <div>
-      <Table className="mt-4 h-auto w-full border-collapse text-center text-base xl:h-full xl:w-full">
+      <Table className="h-auto w-full border-collapse text-center text-base xl:h-full xl:w-full">
         <TableRewardHistoryHeader />
-        <TableBody className="bg-white">
+        <TableBody>
           {depositRubyHistoryLoading ? (
             <TableRowSkeleton className="h-20" />
           ) : rows?.length ? (

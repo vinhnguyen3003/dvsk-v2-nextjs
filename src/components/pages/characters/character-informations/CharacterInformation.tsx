@@ -30,7 +30,7 @@ const CharacterInformation = () => {
 
   return (
     characterData?.id && (
-      <div>
+      <div className="">
         <IntroInformation />
         <BiographyInformation />
       </div>

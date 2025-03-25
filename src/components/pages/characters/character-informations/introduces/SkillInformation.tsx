@@ -21,8 +21,8 @@ const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
   if (!mounted) return;
 
   return (
-    <>
-      <div className="mt-10 grid w-full max-w-[680px] grid-cols-1 gap-4 px-4 md:grid-cols-5">
+    <div className="rounded-2xl from-[#FEFEFCE5] to-[#F4F4EDE5] md:h-auto md:w-[680px] lg:bg-gradient-to-b">
+      <div className="ml-auto mt-10 grid w-full max-w-[680px] grid-cols-1 justify-between gap-4 px-4 md:grid-cols-5">
         {data.map((skill, index) => (
           <div
             key={index}
@@ -62,7 +62,7 @@ const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
       <span className="mt-2 hidden whitespace-pre-line px-10 text-center text-2xl font-bold text-[#6B0E01] md:inline-block md:min-h-40">
         {data[selectedSkill]?.description}
       </span>
-    </>
+    </div>
   );
 };
 

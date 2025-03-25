@@ -9,8 +9,8 @@ const ProfileMainContentWrapper = () => {
     <div className="container z-0 w-full">
       <ProfileInfo />
       <DailyBlessing />
-      <NftOwnershipDisplay />
       <RubyConversionPanel />
+      <NftOwnershipDisplay />
       <CommissionRubyPanel />
     </div>
   );
