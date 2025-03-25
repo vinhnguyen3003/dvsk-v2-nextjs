@@ -5,8 +5,13 @@ import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect } from "react";
 import { useAccount } from "wagmi";
 
-import { getClaimSummary, getUserRubyBalance } from "@/apis/profile.api";
+import {
+  getClaimSummary,
+  getSystemConfig,
+  getUserRubyBalance,
+} from "@/apis/profile.api";
 import { isProduction } from "@/constants/commons";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
@@ -43,6 +48,29 @@ const ProfileInitData = () => {
       }
     } catch (error) {
       if (!isProduction) console.log(error);
+    }
+  };
+
+  const handleFetchSystemConfig = async () => {
+    try {
+      const captchaToken = await executeRecaptcha("get_system_config");
+      const { data } = await getSystemConfig({
+        captchaToken: captchaToken,
+      });
+      if (data?.success) {
+        setProfileProps({
+          systemConfig: data?.data,
+        });
+      } else {
+        toast({
+          description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
+          status: "error",
+        });
+      }
+    } catch (error) {
+      if (!isProduction) {
+        console.error(error);
+      }
     }
   };
 
@@ -103,6 +131,12 @@ const ProfileInitData = () => {
   useEffect(() => {
     handleGetWvpcPriceRate();
   }, []);
+
+  useEffect(() => {
+    if (!isConnectedWallet || !loaded) return;
+
+    handleFetchSystemConfig();
+  }, [loaded, isConnectedWallet]);
 
   useEffect(() => {
     if (!isConnectedWallet || !address) return;

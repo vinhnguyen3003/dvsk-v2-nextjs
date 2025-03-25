@@ -26,6 +26,7 @@ import { toast } from "@/hooks/useToast";
 import { generateUUID } from "@/utils";
 import { genDepositCryptoSign } from "@/utils/signature";
 import { config } from "@/wagmi/config";
+import { SYSTEM_CONFIG } from "@/types/profile";
 
 const VerifyTxHashPanel = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -36,6 +37,15 @@ const VerifyTxHashPanel = () => {
   const verifyTxHash = useAppSelector((state) => state.profile.verifyTxHash);
   const swapRubyLoading = useAppSelector(
     (state) => state.profile.swapRubyLoading,
+  );
+  const disableSwapRuby = useAppSelector(
+    (state) => state.profile.wvpcToRubyRate === 0,
+  );
+  const disableDeposit = useAppSelector(
+    (state) =>
+      state.profile.systemConfig.find(
+        (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
+      )?.metadata?.depositEnabled === false,
   );
 
   const handleChangeVerifyHash = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -55,6 +65,16 @@ const VerifyTxHashPanel = () => {
       });
       return;
     }
+
+    if (disableDeposit) {
+      toast({
+        status: "error",
+        description: "Chức năng này đang tạm thời bị vô hiệu hóa",
+      });
+      return;
+    }
+
+    if (swapRubyLoading || disableSwapRuby) return;
 
     try {
       setProfileProps({ swapRubyLoading: true });
@@ -132,7 +152,7 @@ const VerifyTxHashPanel = () => {
             onChange={handleChangeVerifyHash}
           />
           <Button
-            disabled={swapRubyLoading}
+            disabled={swapRubyLoading || disableSwapRuby}
             variant="primary"
             onClick={handleVerifyHash}
             className="w-full lg:w-fit lg:px-8 lg:py-2"
