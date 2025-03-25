@@ -70,7 +70,7 @@ const VerifyTxHashPanel = () => {
       return;
     }
 
-    if (swapRubyLoading || disableSwapRuby || disableDeposit) return;
+    if (swapRubyLoading || disableSwapRuby) return;
 
     try {
       setProfileProps({ swapRubyLoading: true });
