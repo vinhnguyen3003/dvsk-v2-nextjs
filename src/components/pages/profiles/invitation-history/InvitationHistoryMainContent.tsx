@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { MousePointer2 } from "lucide-react";
 import TitleTag from "@/components/commons/TitleTag";
 import DropdownInvitationHistory from "./DropdownInvitationHistory";
 import TableInvitationHistory from "./TableInvitationHistory";
