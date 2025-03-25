@@ -14,7 +14,7 @@ const TableHistoryOfBlessingContent = ({
   const amountFormatted = formatCommaAndDotForBalance(amount);
 
   return (
-    <TableRow key={id} className="border-b hover:bg-blue-50">
+    <TableRow key={id} className="border-b bg-[#F4F4ED] hover:bg-slate-100">
       <TableCell className="p-8 text-lg">{timeFormatted}</TableCell>
       <TableCell className="p-8 text-lg">{amountFormatted}</TableCell>
     </TableRow>

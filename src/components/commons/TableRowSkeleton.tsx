@@ -6,7 +6,7 @@ import LoadingTable from "./LoadingTable";
 const TableRowSkeleton = ({}: { className?: string }) => {
   return (
     <TableRow>
-      <TableCell colSpan={12} className="">
+      <TableCell colSpan={12} className="bg-[#F4F4ED]">
         <LoadingTable />
       </TableCell>
     </TableRow>

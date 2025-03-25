@@ -5,7 +5,7 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const TableRewardHistoryHeader = () => {
   return (
-    <TableHeader className="bg-[#E7EBEB]">
+    <TableHeader className="bg-[#E7EBEB] text-[#0D49AA]">
       <TableRow>
         <TableHead className="table-header">Người trả</TableHead>
         <TableHead className="table-header">Tầng</TableHead>

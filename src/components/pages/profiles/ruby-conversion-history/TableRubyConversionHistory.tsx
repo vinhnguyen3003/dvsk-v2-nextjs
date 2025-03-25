@@ -45,7 +45,7 @@ const TableRubyConversionHistory = () => {
 
   return (
     <div className="flex flex-col">
-      <Table className="mt-4 h-auto w-full border-collapse bg-white text-center text-base">
+      <Table className="h-auto w-full border-collapse text-center text-base">
         <TableRubyConversionHistoryHeader />
         <TableBody>
           {depositRubyHistoryLoading ? (

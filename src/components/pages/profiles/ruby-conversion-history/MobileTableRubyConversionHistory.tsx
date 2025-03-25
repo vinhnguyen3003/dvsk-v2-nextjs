@@ -57,7 +57,7 @@ const MobileTableRubyConversionHistory = () => {
           <div key={item.id} className="p-4">
             {index !== 0 && (
               <div className="mb-6 flex justify-center">
-                <hr className="m-0 h-px w-[90%] border-b border-solid border-gray-200" />
+                <hr className="m-0 h-px w-[90%] border-b border-solid border-[#D9DFE0]" />
               </div>
             )}
             <MobileTableRubyConversionHistoryContent {...item} />
@@ -69,7 +69,7 @@ const MobileTableRubyConversionHistory = () => {
 
   return (
     <div>
-      <div className="mt-4 flex h-full flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white shadow-xl shadow-[#FDD23933]">
+      <div className="flex h-full flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-[#F4F4ED] shadow-xl shadow-[#FDD23933]">
         {renderHistoryItems()}
       </div>
 

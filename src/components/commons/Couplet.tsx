@@ -17,8 +17,8 @@ const Couplet: React.FC = () => {
             <Image
               src={`${GET_STATIC_IMAGE_URL}/assets/images/couplet.png`}
               alt="Couplet Left"
-              width={0}
-              height={0}
+              width={211}
+              height={1184}
               className="h-screen w-full object-fill object-bottom"
             />
             <div
@@ -37,8 +37,8 @@ const Couplet: React.FC = () => {
             <Image
               src={`${GET_STATIC_IMAGE_URL}/assets/images/couplet.png`}
               alt="Couplet Right"
-              width={0}
-              height={0}
+              width={211}
+              height={1184}
               className="h-screen w-full object-fill object-bottom"
             />
             <div

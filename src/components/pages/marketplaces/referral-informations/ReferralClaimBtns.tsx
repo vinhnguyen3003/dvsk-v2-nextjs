@@ -64,7 +64,7 @@ const ReferralClaimBtns = () => {
   };
 
   const handleRedirectToRefHistory = () => {
-    push("/referral-history");
+    push("/market-place/referral-history");
   };
 
   return (
