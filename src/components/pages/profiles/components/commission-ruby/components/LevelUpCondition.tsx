@@ -172,7 +172,7 @@ const LevelUpConditionItem = ({
           src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/level-bg.png`}
           alt="background"
           fill
-          className="object-cover"
+          className="object-cover opacity-25"
         />
       </div>
       <h4

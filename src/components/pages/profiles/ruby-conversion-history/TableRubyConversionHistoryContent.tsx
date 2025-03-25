@@ -28,7 +28,7 @@ const TableRubyConversionHistoryContent = ({
   const timeFormatted = format(new Date(createdAt), DD_MM_YYYY_HH_MM);
 
   return (
-    <TableRow className="border-b hover:bg-blue-50">
+    <TableRow className="border-b bg-[#F4F4ED] hover:bg-slate-100">
       <TableCell className="flex items-center justify-center whitespace-nowrap p-4 text-lg">
         <span>{txHashFormatted} &ensp;</span>
         <CopyButton value={txHash} />

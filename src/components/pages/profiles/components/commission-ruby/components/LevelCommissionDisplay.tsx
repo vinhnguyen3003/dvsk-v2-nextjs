@@ -35,7 +35,7 @@ const LevelCommissionDisplay = () => {
   const bgStyleByLevel = useMemo(() => {
     switch (currentLevel) {
       case 1:
-        return "from-[#D9DFE000] to-[#E7EBEB]";
+        return "from-[#A2AFB1] to-[#E7EBEB]";
       case 2:
         return "from-[#F4F4ED00] to-[#A4D3B5]";
       case 3:
@@ -74,12 +74,12 @@ const LevelCommissionDisplay = () => {
           bgStyleByLevel,
         )}
       >
-        <div className="absolute h-full w-full overflow-hidden opacity-50">
+        <div className="absolute h-full w-full overflow-hidden">
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/level-bg.png`}
             alt="background"
             fill
-            className="object-cover"
+            className="object-cover opacity-50"
           />
         </div>
         <h2 className="bg-gradient-to-b from-[#741E06] to-[#B42700] bg-clip-text text-[32px] font-bold uppercase text-transparent">

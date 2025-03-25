@@ -56,7 +56,7 @@ const MobileTableHistoryOfBlessing = () => {
           <div key={item.id}>
             {index !== 0 && (
               <div className="mb-6 mt-4 flex justify-center">
-                <hr className="m-0 h-px w-[90%] border-b border-solid border-gray-200" />
+                <hr className="m-0 h-px w-[90%] border-b border-solid border-[#D9DFE0]" />
               </div>
             )}
             <MobileTableHistoryOfBlessingContent {...item} />
@@ -68,7 +68,7 @@ const MobileTableHistoryOfBlessing = () => {
 
   return (
     <div>
-      <div className="my-4 flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-white shadow-xl shadow-[#FDD23933]">
+      <div className="flex flex-col rounded-xl border-2 border-solid border-[#A2AFB1] bg-[#F4F4ED] shadow-xl shadow-[#FDD23933]">
         {renderHistoryItems()}
       </div>
 
