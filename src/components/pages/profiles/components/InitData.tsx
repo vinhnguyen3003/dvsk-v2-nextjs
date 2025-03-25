@@ -8,9 +8,11 @@ import { useAccount } from "wagmi";
 import {
   getClaimSummary,
   getUserCommissionData,
+  getSystemConfig,
   getUserRubyBalance,
 } from "@/apis/profile.api";
 import { isProduction } from "@/constants/commons";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
@@ -49,6 +51,29 @@ const ProfileInitData = () => {
       }
     } catch (error) {
       if (!isProduction) console.log(error);
+    }
+  };
+
+  const handleFetchSystemConfig = async () => {
+    try {
+      const captchaToken = await executeRecaptcha("get_system_config");
+      const { data } = await getSystemConfig({
+        captchaToken: captchaToken,
+      });
+      if (data?.success) {
+        setProfileProps({
+          systemConfig: data?.data,
+        });
+      } else {
+        toast({
+          description: ERROR_MESSAGE[data?.code || ERROR_CODE.TRY_AGAIN],
+          status: "error",
+        });
+      }
+    } catch (error) {
+      if (!isProduction) {
+        console.error(error);
+      }
     }
   };
 
@@ -143,6 +168,7 @@ const ProfileInitData = () => {
     if (!isConnectedWallet || !address) return;
 
     handleGetUserCommissionData();
+    handleFetchSystemConfig();
   }, [loaded, isConnectedWallet, address]);
 
   useEffect(() => {

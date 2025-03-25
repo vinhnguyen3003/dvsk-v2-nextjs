@@ -32,6 +32,7 @@ import { generateUUID } from "@/utils";
 import { genDepositCryptoSign } from "@/utils/signature";
 import abiUsdtToken from "@/wagmi/abis/token.json";
 import { config } from "@/wagmi/config";
+import { SYSTEM_CONFIG } from "@/types/profile";
 
 const TokenExchangeButton = () => {
   const { address, chainId } = useAccount();
@@ -45,6 +46,12 @@ const TokenExchangeButton = () => {
   );
   const disableSwapRuby = useAppSelector(
     (state) => state.profile.wvpcToRubyRate === 0,
+  );
+  const disableDeposit = useAppSelector(
+    (state) =>
+      state.profile.systemConfig.find(
+        (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
+      )?.metadata?.depositEnabled === false,
   );
 
   const handleDepositRuby = async () => {
@@ -60,6 +67,14 @@ const TokenExchangeButton = () => {
       });
       return;
     }
+    if (disableDeposit) {
+      toast({
+        status: "error",
+        description: "Chức năng này đang tạm thời bị vô hiệu hóa",
+      });
+      return;
+    }
+
     if (swapRubyLoading || disableSwapRuby) return;
 
     try {
