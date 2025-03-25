@@ -47,16 +47,12 @@ const TokenExchangeButton = () => {
   const disableSwapRuby = useAppSelector(
     (state) => state.profile.wvpcToRubyRate === 0,
   );
-  const disableDeposit = useAppSelector((state) => {
-    const depositConfig = state.profile.systemConfig.find(
-      (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
-    );
-    if (depositConfig) {
-      return !depositConfig?.metadata?.depositEnabled;
-    } else {
-      return true;
-    }
-  });
+  const disableDeposit = useAppSelector(
+    (state) =>
+      state.profile.systemConfig.find(
+        (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
+      )?.metadata?.depositEnabled === false,
+  );
 
   const handleDepositRuby = async () => {
     if (!loaded) return;
