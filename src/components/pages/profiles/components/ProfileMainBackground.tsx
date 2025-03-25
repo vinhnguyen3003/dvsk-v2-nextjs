@@ -16,13 +16,16 @@ const ProfileMainBackground = () => {
   if (!mounted) return;
 
   return (
-    <Image
-      src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/character-${isMinTablet ? "desktop" : "mobile"}-bg.png`}
-      alt="btn"
-      width={800}
-      height={72}
-      className="absolute inset-0 z-[-1] h-full w-full object-cover object-center"
-    />
+    <>
+      <Image
+        src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/character-${isMinTablet ? "desktop" : "mobile"}-bg.png`}
+        alt="btn"
+        width={800}
+        height={72}
+        className="absolute inset-0 z-[-2] h-full w-full object-cover object-center"
+      />
+      <div className="absolute inset-0 z-[-2] h-full w-full bg-gradient-to-t from-[#FEFEFB4D] to-whiteBase sm:bg-gradient-to-b" />
+    </>
   );
 };
 

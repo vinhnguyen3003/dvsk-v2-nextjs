@@ -18,7 +18,7 @@ const TableInvitationHistoryContent = ({
   const userIdFormatted = useMemo(() => formatTrxId(userId), [userId]);
 
   return (
-    <TableRow key={userId} className="border-b hover:bg-blue-50">
+    <TableRow key={userId} className="border-b bg-[#F4F4ED] hover:bg-slate-100">
       <TableCell className="flex items-center justify-center gap-2 p-4 text-lg">
         <span>{userIdFormatted}</span>
         <CopyButton value={userId} />
