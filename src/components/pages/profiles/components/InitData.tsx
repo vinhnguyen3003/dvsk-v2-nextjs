@@ -55,6 +55,8 @@ const ProfileInitData = () => {
   };
 
   const handleFetchSystemConfig = async () => {
+    if (!loaded) return;
+
     try {
       const captchaToken = await executeRecaptcha("get_system_config");
       const { data } = await getSystemConfig({
@@ -163,6 +165,10 @@ const ProfileInitData = () => {
       }
     }
   };
+
+  useEffect(() => {
+    handleGetWvpcPriceRate();
+  }, []);
 
   useEffect(() => {
     if (!isConnectedWallet || !address) return;
