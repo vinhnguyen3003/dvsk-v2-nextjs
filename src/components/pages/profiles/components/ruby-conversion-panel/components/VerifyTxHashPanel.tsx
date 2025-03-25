@@ -41,16 +41,12 @@ const VerifyTxHashPanel = () => {
   const disableSwapRuby = useAppSelector(
     (state) => state.profile.wvpcToRubyRate === 0,
   );
-  const disableDeposit = useAppSelector((state) => {
-    const depositConfig = state.profile.systemConfig.find(
-      (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
-    );
-    if (depositConfig) {
-      return !depositConfig?.metadata?.depositEnabled;
-    } else {
-      return true;
-    }
-  });
+  const disableDeposit = useAppSelector(
+    (state) =>
+      state.profile.systemConfig.find(
+        (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
+      )?.metadata?.depositEnabled === false,
+  );
 
   const handleChangeVerifyHash = (e: React.ChangeEvent<HTMLInputElement>) => {
     setProfileProps({ verifyTxHash: e.target.value });
@@ -70,7 +66,7 @@ const VerifyTxHashPanel = () => {
       return;
     }
 
-    if (swapRubyLoading || disableSwapRuby || disableDeposit) return;
+    if (swapRubyLoading || disableSwapRuby) return;
 
     try {
       setProfileProps({ swapRubyLoading: true });
