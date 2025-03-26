@@ -1,5 +1,5 @@
-import BranchManagementMainContent from "@/components/pages/profiles/branch-banagement/BranchManagementMainContent";
-import BranchManagementInitData from "@/components/pages/profiles/branch-banagement/InitData";
+import BranchManagementMainContent from "@/components/pages/profiles/branch-management/BranchManagementMainContent";
+import BranchManagementInitData from "@/components/pages/profiles/branch-management/InitData";
 
 const BranchManagement = () => {
   return (

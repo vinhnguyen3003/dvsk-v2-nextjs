@@ -144,6 +144,8 @@ export interface IBranchData {
   totalSpent: number;
   totalBranchSpent: number;
   vipLevel: number;
+  totalMembers: number;
+  floorName: string;
 }
 
 export interface IDailyBlessingHistoryResponse {

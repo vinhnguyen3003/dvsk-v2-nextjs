@@ -10,7 +10,7 @@ const TableBranchManagementHeader = () => {
     <TableHeader className="bg-[#E7EBEB]">
       <TableRow>
         <TableHead className="table-header">Tầng</TableHead>
-        <TableHead className="table-header">ID Cấp dưới</TableHead>
+        <TableHead className="table-header">Thành viên</TableHead>
         <TableHead className="table-header inline-flex items-center justify-center gap-1">
           Ruby
           <Image

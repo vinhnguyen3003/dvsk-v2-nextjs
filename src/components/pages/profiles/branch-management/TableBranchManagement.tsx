@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import MainPagination from "@/components/commons/Pagination";
 import TableRowEmpty from "@/components/commons/TableRowEmpty";
@@ -9,9 +9,41 @@ import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
 import { Table, TableBody } from "@/components/ui/Table";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 import TableBranchManagementContent from "./TableBranchManagementContent";
 import TableBranchManagementHeader from "./TableBranchManagementHeader";
-import NoResultsDisplay from "../../commons/NoResultsDisplay";
+
+export const dumbData = [
+  {
+    floorName: "F1",
+    totalMembers: 10,
+    totalBranchSpent: 1000,
+  },
+  {
+    floorName: "F2",
+    totalMembers: 5,
+    totalBranchSpent: 2000,
+    upperFloor: { walletAddress: "0x1234567890", totalBranchSpent: 1000 },
+  },
+  {
+    floorName: "F3",
+    totalMembers: 3,
+    totalBranchSpent: 1200,
+    upperFloor: { walletAddress: "0x1234567890", totalBranchSpent: 1000 },
+  },
+  {
+    floorName: "F4",
+    totalMembers: 10,
+    totalBranchSpent: 5000,
+    upperFloor: { walletAddress: "0x1234567890", totalBranchSpent: 1000 },
+  },
+  {
+    floorName: "F5",
+    totalMembers: 10,
+    totalBranchSpent: 1000,
+    upperFloor: { walletAddress: "0x1234567890", totalBranchSpent: 1000 },
+  },
+];
 
 const TableBranchManagement = () => {
   const router = useRouter();
@@ -19,30 +51,12 @@ const TableBranchManagement = () => {
   const [currPage, setCurrPage] = useState<number>(1);
 
   // Redux
-  const f1BranchData = useAppSelector(
-    (state) => state.profile.branchManagement.f1BranchData || [],
-  );
   const total = useAppSelector(
     (state) => state.profile.branchManagement.f1BranchData?.length || 0,
   );
   const branchManagementLoading = useAppSelector(
     (state) => state.profile.branchManagementLoading,
   );
-  const searchBranch = useAppSelector(
-    (state) => state.profile.branchManagementSearchKeyword,
-  );
-
-  const rows = useMemo(() => {
-    if (searchBranch) {
-      return f1BranchData.filter((item) =>
-        item.userId.toLowerCase().includes(searchBranch.toLowerCase()),
-      );
-    }
-    return f1BranchData.slice(
-      (currPage - 1) * DEFAULT_PAGE_SIZE,
-      currPage * DEFAULT_PAGE_SIZE,
-    );
-  }, [f1BranchData, currPage, searchBranch]);
 
   const handleChangePage = useCallback(
     (value: number) => {
@@ -73,9 +87,12 @@ const TableBranchManagement = () => {
             <TableRowSkeleton className="h-20 bg-gray-200" />
           ) : (
             <>
-              {rows?.length ? (
-                rows?.map((item) => (
-                  <TableBranchManagementContent key={item.userId} {...item} />
+              {dumbData?.length ? (
+                dumbData?.map((item) => (
+                  <TableBranchManagementContent
+                    key={item.floorName}
+                    {...item}
+                  />
                 ))
               ) : (
                 <TableRowEmpty cellClassName="p-0">
