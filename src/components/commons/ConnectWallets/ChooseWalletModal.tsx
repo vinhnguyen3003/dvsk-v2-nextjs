@@ -22,6 +22,7 @@ const ChooseWalletModal = () => {
   const handleToggleModal = () => {
     setWalletConnectProps({
       isOpenModalConnectWallet: !isOpenModalConnectWallet,
+      isShowSignAndConnect: false,
     });
   };
 

@@ -10,6 +10,7 @@ import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsMod
 import { Toaster } from "@/components/ui/Toaster";
 import HandleAuthLayout from "@/components/layouts/HandleAuthLayout";
 import Couplet from "@/components/commons/Couplet";
+import ReconnectHandler from "@/components/commons/ConnectWallets/ReConnectHandler";
 
 export const metadata: Metadata = {
   title: "Đại việt sử ký",
@@ -52,6 +53,7 @@ export default function RootLayout({
               <div className="mx-auto min-[1920px]:max-w-[1920px]">
                 {children}
               </div>
+              <ReconnectHandler />
               <ChooseWalletModal />
               <Toaster />
               <WalletToolsModal />
