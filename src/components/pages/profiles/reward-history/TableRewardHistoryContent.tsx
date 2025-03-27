@@ -26,7 +26,7 @@ const TableRewardHistoryBody = ({
   const commissionPercentageFormatted = `${formatCommaAndDotForBalance(commissionPercentage * 100)}%`;
 
   return (
-    <TableRow key={id} className="border-b hover:bg-blue-50">
+    <TableRow key={id} className="border-b bg-[#F4F4ED] hover:bg-slate-100">
       <TableCell className="inline-flex items-center justify-center gap-1 p-4 text-center">
         {formatTrxId(buyerId)}
         <CopyButton value={buyerId} />

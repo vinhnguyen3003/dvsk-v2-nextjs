@@ -36,6 +36,7 @@ import {
   ERROR_MESSAGE,
   WEB3_ERROR_PATTERN,
 } from "@/constants/message";
+import LoadingModal from "@/components/commons/LoadingModal";
 
 const PurchaseBtn = () => {
   const { setGiftboxProps } = useBoundActions();
@@ -273,6 +274,7 @@ const PurchaseBtn = () => {
       >
         {lockedGiftbox ? "Thanh toán" : "Mua"}
       </Button>
+      <LoadingModal open={isLoading} onOpenChange={setIsLoading} />
     </>
   );
 };

@@ -16,42 +16,35 @@ const LoadingModal = ({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) => {
-  /* eslint-disable */
-  const handlePreventCloseDialog = (e: any) => {
-    e.preventDefault();
-  };
-
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        onInteractOutside={handlePreventCloseDialog}
-        onEscapeKeyDown={handlePreventCloseDialog}
-        showCloseButton={false}
-        className="flex h-[500px] w-[500px] flex-col items-center justify-center gap-0 border-none bg-transparent outline-none ring-0"
-      >
-        <DialogHeader>
-          <DialogTitle className="hidden" />
-          <DialogDescription className="hidden" />
-          <Image
-            src={`${GET_STATIC_IMAGE_URL}/assets/images/logo.png`}
-            alt="logo"
-            layout="responsive"
-            width={400}
-            height={400}
-            className="object-contain"
-          />
-        </DialogHeader>
-        <div className="flex w-8 flex-row flex-nowrap items-center justify-between">
-          {Array.from({ length: 4 }).map((_, index) => (
-            <span
-              key={index}
-              className={`animate-grow h-7 w-1 bg-whiteBase delay-[${index * 150}ms]`}
+    <>
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent
+          showCloseButton={false}
+          className="fixed z-[60] mt-16 flex h-auto select-none flex-col items-center justify-center gap-0 rounded-lg border-none bg-transparent p-4 shadow-lg outline-none ring-0 2xl:w-[1920px]"
+        >
+          <DialogHeader className="sm:h-[600px]">
+            <DialogTitle className="hidden" />
+            <DialogDescription className="hidden" />
+
+            <Image
+              src={`${GET_STATIC_IMAGE_URL}/assets/images/logo.png`}
+              alt="logo"
+              layout="fill"
+              className="object-contain"
             />
-          ))}
-          <div className="" />
-        </div>
-      </DialogContent>
-    </Dialog>
+          </DialogHeader>
+          <div className="flex w-8 flex-row flex-nowrap items-center justify-between">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <span
+                key={index}
+                className={`animate-grow h-7 w-1 bg-whiteBase delay-[${index * 150}ms]`}
+              />
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 
