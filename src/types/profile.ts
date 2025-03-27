@@ -49,11 +49,8 @@ export interface IProfileState {
     ruby: number;
   };
   currentLevel: number;
-  referralData: {
-    totalMember: number;
-    mainBranchRevenueTotal: number;
-    externalBranchRevenueTotal: number;
-  };
+  commissionData: ICommissionData;
+  commissionDataLoading: boolean;
   isOpenComingSoonModal: boolean;
   userData: IUserData;
   triggerFetchUserBalance: string;
@@ -85,11 +82,8 @@ export interface IProfileStateForData {
     ruby: number;
   };
   currentLevel?: number;
-  referralData?: {
-    totalMember: number;
-    mainBranchRevenueTotal: number;
-    externalBranchRevenueTotal: number;
-  };
+  commissionData?: ICommissionData;
+  commissionDataLoading?: boolean;
   isOpenComingSoonModal?: boolean;
   userData?: IUserData;
   triggerFetchUserBalance?: string;
@@ -128,7 +122,6 @@ export interface IUserData {
   idGame: string;
   level: string;
   rubyAmount: number;
-  rubyReceived: number;
   maxClaimableAmount: number;
   claimedAmount: number;
   spentAmount: number;
@@ -194,4 +187,25 @@ export interface IRewardHistoryResponse {
 export interface IInvitationHistoryResponse {
   userId: string;
   createdAt: string;
+}
+
+export interface ICommissionData {
+  totalCommissionAmount: number;
+  f1Count: number;
+  leaderBranchSales: number;
+  otherBranchSales: number;
+  f1LeaderBoard: Array<IF1LeaderBoardItem>;
+}
+
+export interface IF1LeaderBoardItem {
+  userId: string;
+  totalSpent: number;
+}
+
+export enum LeaderCommissionLevel {
+  None = 0,
+  TriPhu = 6,
+  PhuDoan = 7,
+  TriHuyen = 8,
+  TongDoc = 9,
 }
