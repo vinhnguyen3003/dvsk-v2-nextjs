@@ -14,6 +14,7 @@ import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { cn } from "@/utils";
+import { removeAuthCookies } from "@/utils/auth";
 import { genConnectionRequestSign } from "@/utils/signature";
 import { config } from "@/wagmi/config";
 import { useState } from "react";
@@ -39,10 +40,13 @@ const ConnectWalletModalContent = () => {
       status: "error",
     });
     disconnect();
+    removeAuthCookies();
     setWalletConnectProps({
       userSignature: "",
       userWallet: "",
+      walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
     });
+    localStorage.removeItem("isConnecting");
   };
 
   const handleGetMyReferralInfo = async (
@@ -55,13 +59,6 @@ const ConnectWalletModalContent = () => {
     const data = await getMyReferralInfo(address, token, signature);
 
     if (data.success) {
-      Cookie.set(USER_WALLET_KEY, address, {
-        expires: 365,
-      });
-      Cookie.set(USER_SIGNATURE_KEY, signature, {
-        expires: 365,
-      });
-
       setWalletConnectProps({
         isOpenModalConnectWallet: false,
         isOpenModalWalletTools: false,
@@ -91,6 +88,13 @@ const ConnectWalletModalContent = () => {
         handleConnectFail();
         return;
       }
+      Cookie.set(USER_WALLET_KEY, address || "", {
+        expires: 365,
+      });
+      Cookie.set(USER_SIGNATURE_KEY, signature, {
+        expires: 365,
+      });
+      localStorage.removeItem("isConnecting");
 
       setWalletConnectProps({
         walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
@@ -109,6 +113,7 @@ const ConnectWalletModalContent = () => {
     walletSelected: E_CONNECTOR_DISPLAY_NAMES,
   ) => {
     try {
+      localStorage.setItem("isConnecting", "true");
       setWalletConnectProps({ walletSelected });
 
       const selectedConnector =
@@ -123,6 +128,7 @@ const ConnectWalletModalContent = () => {
 
       await connect(config, { connector: selectedConnector }).then(() => {
         setWalletConnectProps({
+          isOpenModalWalletTools: false,
           isShowSignAndConnect: true,
           isOpenModalConnectWallet: true,
         });
@@ -130,6 +136,7 @@ const ConnectWalletModalContent = () => {
 
       /* eslint-disable */
     } catch (error: any) {
+      localStorage.removeItem("isConnecting");
       setWalletConnectProps({
         walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
         userSignature: "",

@@ -23,18 +23,28 @@ const HandleAuthLayout = () => {
       userSignature: "",
       userWallet: "",
     });
+    localStorage.removeItem("isConnecting");
   };
 
   useEffect(() => {
-    if (!address || isOpenModalConnectWallet) return;
+    const checkConnection = async () => {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      const isConnecting = localStorage.getItem("isConnecting") === "true";
 
-    if (address !== Cookie.get(USER_WALLET_KEY)) {
-      handleDisconnectWallet();
-    }
+      if (!address || isOpenModalConnectWallet || isConnecting) return;
+
+      const storedWallet = Cookie.get(USER_WALLET_KEY);
+      if (address !== storedWallet) {
+        handleDisconnectWallet();
+      }
+    };
+
+    checkConnection();
   }, [address]);
 
   useEffect(() => {
-    if (!checkIsValidAuth()) {
+    const isConnecting = localStorage.getItem("isConnecting") === "true";
+    if (!checkIsValidAuth() && !isConnecting) {
       setTimeout(() => {
         handleDisconnectWallet();
       }, 800);
