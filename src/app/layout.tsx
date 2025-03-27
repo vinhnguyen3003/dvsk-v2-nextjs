@@ -3,14 +3,15 @@ import { ReCaptchaProvider } from "next-recaptcha-v3";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { ebGaramond } from "@/constants/fonts";
 import ReduxProvider from "@/providers/ReduxProvider";
+
 import "../styles/index.scss";
+
 import ChooseWalletModal from "@/components/commons/ConnectWallets/ChooseWalletModal";
 import WagmiProviders from "@/providers/WagmiProviders";
 import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsModal";
 import { Toaster } from "@/components/ui/Toaster";
 import HandleAuthLayout from "@/components/layouts/HandleAuthLayout";
 import Couplet from "@/components/commons/Couplet";
-import ReconnectHandler from "@/components/commons/ConnectWallets/ReConnectHandler";
 
 export const metadata: Metadata = {
   title: "Đại việt sử ký",
@@ -53,7 +54,6 @@ export default function RootLayout({
               <div className="mx-auto min-[1920px]:max-w-[1920px]">
                 {children}
               </div>
-              <ReconnectHandler />
               <ChooseWalletModal />
               <Toaster />
               <WalletToolsModal />
