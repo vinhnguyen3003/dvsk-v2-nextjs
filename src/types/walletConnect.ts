@@ -6,6 +6,7 @@ export interface IWalletConnectState {
   isOpenModalWalletTools: boolean;
   userWallet: string;
   userSignature: string;
+  isShowSignAndConnect: boolean;
 }
 
 export interface IWalletConnectStateForData {
@@ -14,4 +15,5 @@ export interface IWalletConnectStateForData {
   isOpenModalWalletTools?: boolean;
   userWallet?: string;
   userSignature?: string;
+  isShowSignAndConnect?: boolean;
 }

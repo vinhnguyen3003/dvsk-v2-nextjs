@@ -1,12 +1,12 @@
 import { connect } from "@wagmi/core";
-import { LoaderCircle } from "lucide-react";
 import Cookie from "js-cookie";
-import { useDisconnect } from "wagmi";
-import { injected, walletConnect } from "wagmi/connectors";
-import { signMessage } from "@wagmi/core";
+import { LoaderCircle } from "lucide-react";
 import { useReCaptcha } from "next-recaptcha-v3";
+import { useAccount, useConnect, useDisconnect, useSignMessage } from "wagmi";
 
+import { getMyReferralInfo } from "@/apis/marketPlace.api";
 import { Button } from "@/components/ui/Button";
+import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
 import { isProduction } from "@/constants/commons";
 import { WEB3_ERROR_PATTERN } from "@/constants/message";
 import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
@@ -14,24 +14,25 @@ import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { cn } from "@/utils";
-import { config } from "@/wagmi/config";
-import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
+import { removeAuthCookies } from "@/utils/auth";
 import { genConnectionRequestSign } from "@/utils/signature";
-import { getMyReferralInfo } from "@/apis/marketPlace.api";
-
-const connector = walletConnect({
-  projectId: process.env.NEXT_PUBLIC_WAllETCONNECT_PROJECT_ID || "",
-});
-
-const injectedConnector = injected();
+import { config } from "@/wagmi/config";
+import { useState } from "react";
 
 const ConnectWalletModalContent = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
   const { setWalletConnectProps } = useBoundActions();
+  const { disconnect } = useDisconnect();
+  const { address, connector } = useAccount();
+  const { connectors } = useConnect();
+  const { signMessageAsync } = useSignMessage();
+  const [signLoading, setSignLoading] = useState(false);
   const walletSelected = useAppSelector(
     (state) => state.walletConnect.walletSelected,
   );
-  const { disconnect } = useDisconnect();
+  const isShowSignAndConnect = useAppSelector(
+    (state) => state.walletConnect.isShowSignAndConnect,
+  );
 
   const handleConnectFail = () => {
     toast({
@@ -39,10 +40,13 @@ const ConnectWalletModalContent = () => {
       status: "error",
     });
     disconnect();
+    removeAuthCookies();
     setWalletConnectProps({
       userSignature: "",
       userWallet: "",
+      walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
     });
+    localStorage.removeItem("isConnecting");
   };
 
   const handleGetMyReferralInfo = async (
@@ -55,16 +59,10 @@ const ConnectWalletModalContent = () => {
     const data = await getMyReferralInfo(address, token, signature);
 
     if (data.success) {
-      Cookie.set(USER_WALLET_KEY, address, {
-        expires: 365,
-      });
-      Cookie.set(USER_SIGNATURE_KEY, signature, {
-        expires: 365,
-      });
-
       setWalletConnectProps({
         isOpenModalConnectWallet: false,
         isOpenModalWalletTools: false,
+        isShowSignAndConnect: false,
         userSignature: signature,
         userWallet: address,
       });
@@ -79,37 +77,66 @@ const ConnectWalletModalContent = () => {
     handleConnectFail();
   };
 
-  const handleSignConnectionMessage = async (address: string) => {
-    const signature = await signMessage(config, {
-      account: address as `0x${string}`,
-      message: genConnectionRequestSign(address),
-    });
-    if (!signature) {
-      handleConnectFail();
-      return;
-    }
+  const handleSignConnectionMessage = async () => {
+    setSignLoading(true);
+    try {
+      const signature = await signMessageAsync({
+        message: genConnectionRequestSign(address || ""),
+        connector,
+      });
+      if (!signature) {
+        handleConnectFail();
+        return;
+      }
+      Cookie.set(USER_WALLET_KEY, address || "", {
+        expires: 365,
+      });
+      Cookie.set(USER_SIGNATURE_KEY, signature, {
+        expires: 365,
+      });
+      localStorage.removeItem("isConnecting");
 
-    await handleGetMyReferralInfo(address, signature);
+      setWalletConnectProps({
+        walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
+      });
+      await handleGetMyReferralInfo(address || "", signature);
+    } catch (error) {
+      alert(`102: ${error}`);
+      if (!isProduction) console.log(error);
+      handleConnectFail();
+    }
+    setSignLoading(false);
   };
 
   /* eslint-disable */
   const activateConnector = async (
-    connector: any,
     walletSelected: E_CONNECTOR_DISPLAY_NAMES,
   ) => {
     try {
+      localStorage.setItem("isConnecting", "true");
       setWalletConnectProps({ walletSelected });
 
-      const result = await connect(config, { connector });
+      const selectedConnector =
+        walletSelected === E_CONNECTOR_DISPLAY_NAMES.INJECTED
+          ? connectors[0]
+          : connectors[1];
 
-      if (result.accounts[0]) {
-        await handleSignConnectionMessage(result.accounts[0]);
+      if (!selectedConnector) {
+        handleConnectFail();
+        return;
       }
-      setWalletConnectProps({
-        walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
+
+      await connect(config, { connector: selectedConnector }).then(() => {
+        setWalletConnectProps({
+          isOpenModalWalletTools: false,
+          isShowSignAndConnect: true,
+          isOpenModalConnectWallet: true,
+        });
       });
+
       /* eslint-disable */
     } catch (error: any) {
+      localStorage.removeItem("isConnecting");
       setWalletConnectProps({
         walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
         userSignature: "",
@@ -154,56 +181,74 @@ const ConnectWalletModalContent = () => {
 
   return (
     <div className="flex w-full flex-col gap-2">
-      <Button
-        disabled={walletSelected !== E_CONNECTOR_DISPLAY_NAMES.UNKNOWN}
-        className={cn(
-          walletSelected === E_CONNECTOR_DISPLAY_NAMES.WALLET_CONNECT
-            ? "cursor-not-allowed text-[#a3aeb3]"
-            : "",
-          "h-12 justify-between gap-2 rounded-[4px] border border-solid border-[#D39400] bg-transparent text-center",
-        )}
-        onClick={() =>
-          activateConnector(
-            injectedConnector,
-            E_CONNECTOR_DISPLAY_NAMES.INJECTED,
-          )
-        }
-      >
-        <div className="flex w-full items-center justify-between gap-2">
-          <div className="flex items-center gap-1">
-            {walletSelected === E_CONNECTOR_DISPLAY_NAMES.INJECTED && (
-              <LoaderCircle className="mx-1 animate-spin" size={20} />
-            )}
-            <p className="text-2xl">{E_CONNECTOR_DISPLAY_NAMES.INJECTED}</p>
+      {isShowSignAndConnect ? (
+        <Button
+          disabled={signLoading}
+          className="h-12 justify-between gap-2 rounded-[4px] border border-solid border-[#D39400] bg-transparent text-center"
+          onClick={handleSignConnectionMessage}
+        >
+          <div className="flex w-full items-center justify-between gap-2">
+            <div className="flex items-center gap-1">
+              {signLoading && (
+                <LoaderCircle className="mx-1 animate-spin" size={20} />
+              )}
+              <p className="text-2xl">Ký và kết nối</p>
+            </div>
+            <i className="icon-inject-connect text-2xl" />
           </div>
-          <i className="icon-inject-connect text-2xl" />
-        </div>
-      </Button>
+        </Button>
+      ) : (
+        <>
+          <Button
+            disabled={walletSelected !== E_CONNECTOR_DISPLAY_NAMES.UNKNOWN}
+            className={cn(
+              walletSelected === E_CONNECTOR_DISPLAY_NAMES.WALLET_CONNECT
+                ? "cursor-not-allowed text-[#a3aeb3]"
+                : "",
+              "h-12 justify-between gap-2 rounded-[4px] border border-solid border-[#D39400] bg-transparent text-center",
+            )}
+            onClick={() =>
+              activateConnector(E_CONNECTOR_DISPLAY_NAMES.INJECTED)
+            }
+          >
+            <div className="flex w-full items-center justify-between gap-2">
+              <div className="flex items-center gap-1">
+                {walletSelected === E_CONNECTOR_DISPLAY_NAMES.INJECTED && (
+                  <LoaderCircle className="mx-1 animate-spin" size={20} />
+                )}
+                <p className="text-2xl">{E_CONNECTOR_DISPLAY_NAMES.INJECTED}</p>
+              </div>
+              <i className="icon-inject-connect text-2xl" />
+            </div>
+          </Button>
 
-      <Button
-        disabled={walletSelected !== E_CONNECTOR_DISPLAY_NAMES.UNKNOWN}
-        className={cn(
-          walletSelected === E_CONNECTOR_DISPLAY_NAMES.INJECTED
-            ? "cursor-not-allowed text-[#a3aeb3]"
-            : "",
-          "h-12 justify-between gap-2 rounded-[4px] border border-solid border-[#D39400] bg-transparent text-center",
-        )}
-        onClick={() =>
-          activateConnector(connector, E_CONNECTOR_DISPLAY_NAMES.WALLET_CONNECT)
-        }
-      >
-        <div className="flex w-full items-center justify-between gap-2">
-          <div className="flex items-center gap-1">
-            {walletSelected === E_CONNECTOR_DISPLAY_NAMES.WALLET_CONNECT && (
-              <LoaderCircle className="mx-1 animate-spin" size={20} />
+          <Button
+            disabled={walletSelected !== E_CONNECTOR_DISPLAY_NAMES.UNKNOWN}
+            className={cn(
+              walletSelected === E_CONNECTOR_DISPLAY_NAMES.INJECTED
+                ? "cursor-not-allowed text-[#a3aeb3]"
+                : "",
+              "h-12 justify-between gap-2 rounded-[4px] border border-solid border-[#D39400] bg-transparent text-center",
             )}
-            <p className="text-2xl">
-              {E_CONNECTOR_DISPLAY_NAMES.WALLET_CONNECT}
-            </p>
-          </div>
-          <i className="icon-wallet-connect text-2xl" />
-        </div>
-      </Button>
+            onClick={() =>
+              activateConnector(E_CONNECTOR_DISPLAY_NAMES.WALLET_CONNECT)
+            }
+          >
+            <div className="flex w-full items-center justify-between gap-2">
+              <div className="flex items-center gap-1">
+                {walletSelected ===
+                  E_CONNECTOR_DISPLAY_NAMES.WALLET_CONNECT && (
+                  <LoaderCircle className="mx-1 animate-spin" size={20} />
+                )}
+                <p className="text-2xl">
+                  {E_CONNECTOR_DISPLAY_NAMES.WALLET_CONNECT}
+                </p>
+              </div>
+              <i className="icon-wallet-connect text-2xl" />
+            </div>
+          </Button>
+        </>
+      )}
     </div>
   );
 };

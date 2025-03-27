@@ -11,6 +11,7 @@ const initialState: IWalletConnectState = {
   isOpenModalWalletTools: false,
   userWallet: "",
   userSignature: "",
+  isShowSignAndConnect: false,
 };
 
 const slice = createSlice({

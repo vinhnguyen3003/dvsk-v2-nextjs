@@ -3,7 +3,9 @@ import { ReCaptchaProvider } from "next-recaptcha-v3";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { ebGaramond } from "@/constants/fonts";
 import ReduxProvider from "@/providers/ReduxProvider";
+
 import "../styles/index.scss";
+
 import ChooseWalletModal from "@/components/commons/ConnectWallets/ChooseWalletModal";
 import WagmiProviders from "@/providers/WagmiProviders";
 import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsModal";
