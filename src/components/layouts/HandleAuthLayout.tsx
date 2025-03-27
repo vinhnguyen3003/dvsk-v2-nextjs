@@ -38,8 +38,11 @@ const HandleAuthLayout = () => {
         handleDisconnectWallet();
       }
     };
-
     checkConnection();
+
+    return () => {
+      localStorage.removeItem("isConnecting");
+    };
   }, [address]);
 
   useEffect(() => {

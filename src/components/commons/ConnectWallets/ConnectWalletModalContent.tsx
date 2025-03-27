@@ -101,7 +101,6 @@ const ConnectWalletModalContent = () => {
       });
       await handleGetMyReferralInfo(address || "", signature);
     } catch (error) {
-      alert(`102: ${error}`);
       if (!isProduction) console.log(error);
       handleConnectFail();
     }
