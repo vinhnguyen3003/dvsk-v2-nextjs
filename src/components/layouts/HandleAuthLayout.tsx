@@ -28,7 +28,7 @@ const HandleAuthLayout = () => {
 
   useEffect(() => {
     const checkConnection = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 500));
       const isConnecting = localStorage.getItem("isConnecting") === "true";
 
       if (!address || isOpenModalConnectWallet || isConnecting) return;
@@ -39,10 +39,6 @@ const HandleAuthLayout = () => {
       }
     };
     checkConnection();
-
-    return () => {
-      localStorage.removeItem("isConnecting");
-    };
   }, [address]);
 
   useEffect(() => {
