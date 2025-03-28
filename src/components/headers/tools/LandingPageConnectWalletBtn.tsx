@@ -31,16 +31,13 @@ const LandingPageConnectWalletBtn = () => {
   return address ? (
     <DropdownMenu open={openDropdownMenu} onOpenChange={setOpenDropdownMenu}>
       <DropdownMenuTrigger asChild>
-        <Button
-          size="default"
-          className="bg-[#082C66] px-2 text-[#F4F4ED] xl:w-[270px]"
-        >
+        <Button size="default" className="bg-[#082C66] px-2 text-[#F4F4ED]">
           <Wallet size={20} />
           {address && formatTrxId(address, 6)}
           <ChevronDown />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-full border-[2px] border-solid border-[#082C66] !bg-[#082C66] xl:w-[270px]">
+      <DropdownMenuContent className="w-full border-[2px] border-solid border-[#082C66] !bg-[#082C66]">
         <Link
           href="/profile"
           className="flex cursor-pointer justify-center rounded-lg p-0 px-8 text-whiteBase transition-all hover:bg-[#99B8EA] hover:text-[#0D49AA]"
