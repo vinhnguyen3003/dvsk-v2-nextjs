@@ -33,7 +33,7 @@ const ConnectWalletBtn = () => {
       <DropdownMenuTrigger asChild>
         <Button variant="shadow" size="default" className="px-2">
           <Wallet size={20} />
-          {address && formatTrxId(address, 6)}
+          {address && formatTrxId(address, 5)}
           <ChevronDown />
         </Button>
       </DropdownMenuTrigger>

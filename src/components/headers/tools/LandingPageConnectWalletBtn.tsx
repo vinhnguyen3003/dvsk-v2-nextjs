@@ -36,7 +36,7 @@ const LandingPageConnectWalletBtn = () => {
           className="bg-[#082C66] px-2 text-base font-bold text-whiteBase hover:opacity-80 md:text-lg lg:text-xl"
         >
           <Wallet size={20} />
-          {address && formatTrxId(address, 6)}
+          {address && formatTrxId(address, 5)}
           <ChevronDown />
         </Button>
       </DropdownMenuTrigger>
