@@ -11,7 +11,6 @@ export const config = createConfig({
     injected(),
     walletConnect({
       projectId,
-      disableProviderPing: false,
       metadata: {
         name: "Đại Việt Sử Ký",
         description:

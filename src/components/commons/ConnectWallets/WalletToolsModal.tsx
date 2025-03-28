@@ -13,6 +13,7 @@ import { formatTrxId } from "@/utils/format";
 import { toast } from "@/hooks/useToast";
 import { useHandleCopy } from "@/hooks/useHandleCopy";
 import { removeAuthCookies } from "@/utils/auth";
+import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 
 const WalletToolsModal = () => {
   const { setWalletConnectProps } = useBoundActions();
@@ -29,6 +30,7 @@ const WalletToolsModal = () => {
       setWalletConnectProps({
         userSignature: "",
         userWallet: "",
+        walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
       });
 
       toast({
