@@ -31,13 +31,13 @@ const ConnectWalletBtn = () => {
   return address ? (
     <DropdownMenu open={openDropdownMenu} onOpenChange={setOpenDropdownMenu}>
       <DropdownMenuTrigger asChild>
-        <Button variant="shadow" size="default" className="px-2 xl:w-[270px]">
+        <Button variant="shadow" size="default" className="px-2">
           <Wallet size={20} />
           {address && formatTrxId(address, 6)}
           <ChevronDown />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-full border-[2px] border-solid border-[#E5BA54] !bg-[#2B0600] shadow-[0_0_10px_0_#FDCB5A66] xl:w-[270px]">
+      <DropdownMenuContent className="w-full border-[2px] border-solid border-[#E5BA54] !bg-[#2B0600] shadow-[0_0_10px_0_#FDCB5A66]">
         <Link
           href="/profile"
           className="flex cursor-pointer justify-center p-0 px-8 text-whiteBase transition-all hover:bg-white/50 hover:text-[#6B0E01]"

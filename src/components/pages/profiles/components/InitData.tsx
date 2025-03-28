@@ -9,15 +9,17 @@ import {
   getClaimSummary,
   getUserCommissionData,
   getSystemConfig,
+  getUserCommissionData,
   getUserRubyBalance,
 } from "@/apis/profile.api";
 import { isProduction } from "@/constants/commons";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { convertVipLevelResToCurrLevel } from "@/utils/profile";
 import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import { convertVipLevelResToCurrLevel } from "@/utils/profile";
 
 const ProfileInitData = () => {
   const { address } = useAccount();
@@ -56,7 +58,6 @@ const ProfileInitData = () => {
 
   const handleFetchSystemConfig = async () => {
     if (!loaded) return;
-
     try {
       const captchaToken = await executeRecaptcha("get_system_config");
       const { data } = await getSystemConfig({
