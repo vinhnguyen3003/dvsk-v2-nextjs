@@ -6,6 +6,12 @@ import { useAccount } from "wagmi";
 
 import { Button } from "@/components/ui/Button";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/Tooltip";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -13,11 +19,15 @@ import {
 } from "@/components/ui/DropdownMenu";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { formatTrxId } from "@/utils/format";
+import { cn } from "@/utils";
+import { usePathname } from "next/navigation";
+import { HIGHLIGHTED_PATHS } from "@/constants/commons";
 
 const ConnectWalletBtn = () => {
   const { setWalletConnectProps } = useBoundActions();
   const { address } = useAccount();
   const [openDropdownMenu, setOpenDropdownMenu] = useState(false);
+  const pathname = usePathname();
 
   const handleOpenConnectWalletModal = () => {
     setWalletConnectProps({ isOpenModalConnectWallet: true });
@@ -55,9 +65,32 @@ const ConnectWalletBtn = () => {
       </DropdownMenuContent>
     </DropdownMenu>
   ) : (
-    <Button onClick={handleOpenConnectWalletModal} variant="shadow" size="auto">
-      Liên kết ví
-    </Button>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            onClick={handleOpenConnectWalletModal}
+            variant="shadow"
+            size="auto"
+          >
+            Liên kết ví
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent className="profile-text-color mt-2 w-[150px] items-center">
+          <p
+            className={cn(
+              `text-base font-semibold ${
+                HIGHLIGHTED_PATHS.includes(pathname)
+                  ? "text-whiteBase"
+                  : "text-[#A97600]"
+              } `,
+            )}
+          >
+            Liên kết ví để hiển thị hồ sơ cá nhân
+          </p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 };
 

@@ -13,6 +13,12 @@ import {
 } from "@/components/ui/DropdownMenu";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { formatTrxId } from "@/utils/format";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/Tooltip";
 
 const LandingPageConnectWalletBtn = () => {
   const { setWalletConnectProps } = useBoundActions();
@@ -58,13 +64,24 @@ const LandingPageConnectWalletBtn = () => {
       </DropdownMenuContent>
     </DropdownMenu>
   ) : (
-    <Button
-      onClick={handleOpenConnectWalletModal}
-      size="auto"
-      className="bg-[#082C66] text-[#F4F4ED]"
-    >
-      Liên kết ví
-    </Button>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            onClick={handleOpenConnectWalletModal}
+            variant="shadow"
+            size="auto"
+          >
+            Liên kết ví
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent className="profile-text-color mt-2 w-[150px] items-center">
+          <p className="text-base font-semibold text-[#082C66]">
+            Liên kết ví để hiển thị hồ sơ cá nhân
+          </p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 };
 
