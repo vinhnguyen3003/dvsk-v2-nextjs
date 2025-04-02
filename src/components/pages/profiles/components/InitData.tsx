@@ -9,7 +9,6 @@ import {
   getClaimSummary,
   getUserCommissionData,
   getSystemConfig,
-  getUserCommissionData,
   getUserRubyBalance,
 } from "@/apis/profile.api";
 import { isProduction } from "@/constants/commons";
@@ -19,7 +18,6 @@ import { toast } from "@/hooks/useToast";
 import { convertVipLevelResToCurrLevel } from "@/utils/profile";
 import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
-import { convertVipLevelResToCurrLevel } from "@/utils/profile";
 
 const ProfileInitData = () => {
   const { address } = useAccount();
