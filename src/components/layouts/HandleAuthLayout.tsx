@@ -1,51 +1,42 @@
 "use client";
-
-import { useEffect } from "react";
-import { useAccount, useDisconnect } from "wagmi";
 import Cookie from "js-cookie";
-import { checkIsValidAuth, removeAuthCookies } from "@/utils/auth";
-import { useBoundActions } from "@/hooks/useBoundActions";
+import { useEffect } from "react";
+import { useAccount } from "wagmi";
+
 import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
+import { IS_CONNECTING_WALLET } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
+import { useBoundActions } from "@/hooks/useBoundActions";
+import { useDisconnectWallet } from "@/hooks/useDisconnectWallet";
+import { checkIsValidAuth } from "@/utils/auth";
 
 const HandleAuthLayout = () => {
-  const { disconnect } = useDisconnect();
-  const { setWalletConnectProps } = useBoundActions();
   const { address } = useAccount();
+  const handleDisconnect = useDisconnectWallet();
+  const { setWalletConnectProps } = useBoundActions();
   const isOpenModalConnectWallet = useAppSelector(
     (state) => state.walletConnect.isOpenModalConnectWallet,
   );
 
-  const handleDisconnectWallet = () => {
-    disconnect();
-    removeAuthCookies();
-    setWalletConnectProps({
-      userSignature: "",
-      userWallet: "",
-    });
-    localStorage.removeItem("isConnecting");
+  const checkConnection = async () => {
+    const isConnecting = localStorage.getItem(IS_CONNECTING_WALLET) === "true";
+
+    if (!address || isOpenModalConnectWallet || isConnecting) return;
+
+    const storedWallet = Cookie.get(USER_WALLET_KEY);
+    if (address !== storedWallet) {
+      handleDisconnect();
+    }
   };
 
   useEffect(() => {
-    const checkConnection = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      const isConnecting = localStorage.getItem("isConnecting") === "true";
-
-      if (!address || isOpenModalConnectWallet || isConnecting) return;
-
-      const storedWallet = Cookie.get(USER_WALLET_KEY);
-      if (address !== storedWallet) {
-        handleDisconnectWallet();
-      }
-    };
     checkConnection();
   }, [address]);
 
   useEffect(() => {
-    const isConnecting = localStorage.getItem("isConnecting") === "true";
-    if (!checkIsValidAuth() && !isConnecting) {
+    if (!checkIsValidAuth()) {
       setTimeout(() => {
-        handleDisconnectWallet();
+        handleDisconnect();
       }, 800);
       return;
     }

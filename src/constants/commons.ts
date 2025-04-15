@@ -102,3 +102,4 @@ export const DEFAULT_NETWORK = "bsc";
 export const EMPTY_DISPLAY_PATTERN = "---";
 export const DEFAULT_PARTNER = "vnc";
 export const HIGHLIGHTED_PATHS = ["/home", "/plotline"];
+export const IS_CONNECTING_WALLET = "isConnecting";

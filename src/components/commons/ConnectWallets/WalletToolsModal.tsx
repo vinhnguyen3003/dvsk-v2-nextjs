@@ -1,35 +1,31 @@
 "use client";
 
-import Image from "next/image";
-import { useAccount, useDisconnect } from "wagmi";
 import { Wallet } from "lucide-react";
+import Image from "next/image";
+import { useAccount } from "wagmi";
 
 import { Button } from "@/components/ui/Button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/Dialog";
 import { GET_STATIC_IMAGE_URL, isProduction } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
-import { formatTrxId } from "@/utils/format";
-import { toast } from "@/hooks/useToast";
+import { useDisconnectWallet } from "@/hooks/useDisconnectWallet";
 import { useHandleCopy } from "@/hooks/useHandleCopy";
-import { removeAuthCookies } from "@/utils/auth";
+import { toast } from "@/hooks/useToast";
+import { formatTrxId } from "@/utils/format";
 
 const WalletToolsModal = () => {
   const { setWalletConnectProps } = useBoundActions();
   const { address } = useAccount();
-  const { disconnect } = useDisconnect();
+  const handleDisconnect = useDisconnectWallet();
   const [handleCopy] = useHandleCopy();
   const isOpenModalWalletTools = useAppSelector(
     (state) => state.walletConnect.isOpenModalWalletTools,
   );
-  const handleDisconnect = async () => {
+
+  const handleDisconnectWallet = async () => {
     try {
-      disconnect();
-      removeAuthCookies();
-      setWalletConnectProps({
-        userSignature: "",
-        userWallet: "",
-      });
+      handleDisconnect();
 
       toast({
         description: "Ngắt kết nối ví thành công!",
@@ -55,7 +51,7 @@ const WalletToolsModal = () => {
       open={isOpenModalWalletTools}
       onOpenChange={handleToggleWalletToolsModal}
     >
-      <DialogTitle></DialogTitle>
+      <DialogTitle />
       {address && (
         <DialogContent aria-describedby={undefined} className="w-fit p-0">
           <div className="relative flex h-[340px] w-[320px] flex-col items-center justify-between overflow-hidden rounded-lg p-6 sm:h-[330px] sm:w-[350px]">
@@ -84,7 +80,7 @@ const WalletToolsModal = () => {
               <Button
                 variant="primary"
                 className="w-full font-semibold"
-                onClick={handleDisconnect}
+                onClick={handleDisconnectWallet}
               >
                 Disconnect
               </Button>

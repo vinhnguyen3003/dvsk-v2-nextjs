@@ -1,31 +1,33 @@
+"use client";
+
 import { connect } from "@wagmi/core";
 import Cookie from "js-cookie";
 import { LoaderCircle } from "lucide-react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { useAccount, useConnect, useDisconnect, useSignMessage } from "wagmi";
+import { useState } from "react";
+import { useAccount, useConnect, useSignMessage } from "wagmi";
 
 import { getMyReferralInfo } from "@/apis/marketPlace.api";
 import { Button } from "@/components/ui/Button";
 import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
-import { isProduction } from "@/constants/commons";
+import { IS_CONNECTING_WALLET, isProduction } from "@/constants/commons";
 import { WEB3_ERROR_PATTERN } from "@/constants/message";
 import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { useDisconnectWallet } from "@/hooks/useDisconnectWallet";
 import { toast } from "@/hooks/useToast";
 import { cn } from "@/utils";
-import { removeAuthCookies } from "@/utils/auth";
 import { genConnectionRequestSign } from "@/utils/signature";
 import { config } from "@/wagmi/config";
-import { useState } from "react";
 
 const ConnectWalletModalContent = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
   const { setWalletConnectProps } = useBoundActions();
-  const { disconnect } = useDisconnect();
   const { address, connector } = useAccount();
   const { connectors } = useConnect();
   const { signMessageAsync } = useSignMessage();
+  const handleDisconnect = useDisconnectWallet();
   const [signLoading, setSignLoading] = useState(false);
   const walletSelected = useAppSelector(
     (state) => state.walletConnect.walletSelected,
@@ -33,20 +35,14 @@ const ConnectWalletModalContent = () => {
   const isShowSignAndConnect = useAppSelector(
     (state) => state.walletConnect.isShowSignAndConnect,
   );
+  const [injectedConnector, walletConnectConnector] = connectors;
 
   const handleConnectFail = () => {
     toast({
       description: "Kết nối ví thất bại, vui lòng thử lại.",
       status: "error",
     });
-    disconnect();
-    removeAuthCookies();
-    setWalletConnectProps({
-      userSignature: "",
-      userWallet: "",
-      walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
-    });
-    localStorage.removeItem("isConnecting");
+    handleDisconnect();
   };
 
   const handleGetMyReferralInfo = async (
@@ -94,7 +90,7 @@ const ConnectWalletModalContent = () => {
       Cookie.set(USER_SIGNATURE_KEY, signature, {
         expires: 365,
       });
-      localStorage.removeItem("isConnecting");
+      localStorage.removeItem(IS_CONNECTING_WALLET);
 
       setWalletConnectProps({
         walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
@@ -112,13 +108,13 @@ const ConnectWalletModalContent = () => {
     walletSelected: E_CONNECTOR_DISPLAY_NAMES,
   ) => {
     try {
-      localStorage.setItem("isConnecting", "true");
+      localStorage.setItem(IS_CONNECTING_WALLET, "true");
       setWalletConnectProps({ walletSelected });
 
       const selectedConnector =
         walletSelected === E_CONNECTOR_DISPLAY_NAMES.INJECTED
-          ? connectors[0]
-          : connectors[1];
+          ? injectedConnector
+          : walletConnectConnector;
 
       if (!selectedConnector) {
         handleConnectFail();
@@ -135,13 +131,7 @@ const ConnectWalletModalContent = () => {
 
       /* eslint-disable */
     } catch (error: any) {
-      localStorage.removeItem("isConnecting");
-      setWalletConnectProps({
-        walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
-        userSignature: "",
-        userWallet: "",
-      });
-      disconnect();
+      handleDisconnect();
       if (!isProduction) console.log(error);
 
       if (

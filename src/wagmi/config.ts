@@ -1,17 +1,17 @@
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import { createConfig, http } from "wagmi";
-import { bsc, bscTestnet, mainnet } from "wagmi/chains";
+import { http, createConfig } from "wagmi";
+import { bsc, bscTestnet } from "wagmi/chains";
 import { injected, walletConnect } from "wagmi/connectors";
+
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 
 const projectId = process.env.NEXT_PUBLIC_WAllETCONNECT_PROJECT_ID || "";
 
 export const config = createConfig({
-  chains: [bsc, bscTestnet, mainnet],
+  chains: [bsc, bscTestnet],
   connectors: [
     injected(),
     walletConnect({
       projectId,
-      disableProviderPing: false,
       metadata: {
         name: "Đại Việt Sử Ký",
         description:
@@ -23,7 +23,6 @@ export const config = createConfig({
   ],
   ssr: true,
   transports: {
-    [mainnet.id]: http(""),
     [bsc.id]: http("https://bsc-dataseed1.binance.org/"),
     [bscTestnet.id]: http("https://data-seed-prebsc-1-s1.bnbchain.org:8545"),
   },
