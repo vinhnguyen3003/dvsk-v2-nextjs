@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
 import Image from "next/image";
-import { useAccount, useSwitchChain } from "wagmi";
+import { useEffect } from "react";
+import { useAccount, useDisconnect, useSwitchChain } from "wagmi";
 
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/Dialog";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { CHAIN_ID, E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/Dialog";
-import { CHAIN_ID } from "@/constants/web3";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import ConnectWalletModalContent from "./ConnectWalletModalContent";
 
 const ChooseWalletModal = () => {
@@ -16,13 +16,21 @@ const ChooseWalletModal = () => {
   const isOpenModalConnectWallet = useAppSelector(
     (state) => state.walletConnect.isOpenModalConnectWallet,
   );
+  const isShowSignAndConnect = useAppSelector(
+    (state) => state.walletConnect.isShowSignAndConnect,
+  );
   const { chain, address } = useAccount();
   const { switchChain } = useSwitchChain();
+  const { disconnect } = useDisconnect();
 
-  const handleToggleModal = () => {
+  const handleToggleModal = (open: boolean) => {
+    if (isShowSignAndConnect && !open) {
+      disconnect();
+    }
     setWalletConnectProps({
-      isOpenModalConnectWallet: !isOpenModalConnectWallet,
+      isOpenModalConnectWallet: open,
       isShowSignAndConnect: false,
+      walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
     });
   };
 
@@ -41,7 +49,7 @@ const ChooseWalletModal = () => {
 
   return (
     <Dialog open={isOpenModalConnectWallet} onOpenChange={handleToggleModal}>
-      <DialogTitle></DialogTitle>
+      <DialogTitle />
       <DialogContent aria-describedby={undefined} className="w-fit p-0">
         <div className="relative flex h-[340px] w-[320px] flex-col items-center justify-between overflow-hidden rounded-lg p-6 sm:h-[330px] sm:w-[350px]">
           <div className="h-[100px] w-[100px] sm:h-[140px] sm:w-[140px]">
