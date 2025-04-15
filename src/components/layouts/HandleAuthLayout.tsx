@@ -1,42 +1,42 @@
 "use client";
-
-import { useEffect } from "react";
-import { useAccount, useDisconnect } from "wagmi";
 import Cookie from "js-cookie";
-import { checkIsValidAuth, removeAuthCookies } from "@/utils/auth";
-import { useBoundActions } from "@/hooks/useBoundActions";
+import { useEffect } from "react";
+import { useAccount } from "wagmi";
+
 import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
 import { useAppSelector } from "@/hooks/store";
+import { useBoundActions } from "@/hooks/useBoundActions";
+import { useDisconnectWallet } from "@/hooks/useDisconnectWallet";
+import { checkIsValidAuth } from "@/utils/auth";
 
 const HandleAuthLayout = () => {
-  const { disconnect } = useDisconnect();
-  const { setWalletConnectProps } = useBoundActions();
   const { address } = useAccount();
+  const handleDisconnect = useDisconnectWallet();
+  const { setWalletConnectProps } = useBoundActions();
   const isOpenModalConnectWallet = useAppSelector(
     (state) => state.walletConnect.isOpenModalConnectWallet,
   );
+  const isConnecting = useAppSelector(
+    (state) => state.walletConnect.isConnecting,
+  );
 
-  const handleDisconnectWallet = () => {
-    disconnect();
-    removeAuthCookies();
-    setWalletConnectProps({
-      userSignature: "",
-      userWallet: "",
-    });
+  const checkConnection = async () => {
+    if (!address || isOpenModalConnectWallet || isConnecting) return;
+
+    const storedWallet = Cookie.get(USER_WALLET_KEY);
+    if (address !== storedWallet) {
+      handleDisconnect();
+    }
   };
 
   useEffect(() => {
-    if (!address || isOpenModalConnectWallet) return;
-
-    if (address !== Cookie.get(USER_WALLET_KEY)) {
-      handleDisconnectWallet();
-    }
+    checkConnection();
   }, [address]);
 
   useEffect(() => {
     if (!checkIsValidAuth()) {
       setTimeout(() => {
-        handleDisconnectWallet();
+        handleDisconnect();
       }, 800);
       return;
     }
