@@ -101,3 +101,4 @@ export const DEFAULT_INIT_TABLE_RESPONSE = {
 export const DEFAULT_NETWORK = "bsc";
 export const EMPTY_DISPLAY_PATTERN = "---";
 export const DEFAULT_PARTNER = "vnc";
+export const IS_CONNECTING_WALLET = "isConnecting";

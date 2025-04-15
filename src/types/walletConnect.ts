@@ -1,4 +1,4 @@
-import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
+import type { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 
 export interface IWalletConnectState {
   isOpenModalConnectWallet: boolean;
@@ -6,6 +6,8 @@ export interface IWalletConnectState {
   isOpenModalWalletTools: boolean;
   userWallet: string;
   userSignature: string;
+  isShowSignAndConnect: boolean;
+  isConnecting: boolean;
 }
 
 export interface IWalletConnectStateForData {
@@ -14,4 +16,6 @@ export interface IWalletConnectStateForData {
   isOpenModalWalletTools?: boolean;
   userWallet?: string;
   userSignature?: string;
+  isShowSignAndConnect?: boolean;
+  isConnecting?: boolean;
 }
