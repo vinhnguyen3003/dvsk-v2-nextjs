@@ -2,7 +2,6 @@
 
 import { useDisconnect } from "wagmi";
 
-import { IS_CONNECTING_WALLET } from "@/constants/commons";
 import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 import { removeAuthCookies } from "@/utils/auth";
 import { useBoundActions } from "./useBoundActions";
@@ -20,8 +19,8 @@ export const useDisconnectWallet = () => {
       isOpenModalConnectWallet: false,
       isShowSignAndConnect: false,
       walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
+      isConnecting: false,
     });
-    localStorage.removeItem(IS_CONNECTING_WALLET);
   };
 
   return handleDisconnect;

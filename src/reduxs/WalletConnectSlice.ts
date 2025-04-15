@@ -1,9 +1,9 @@
 import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
-import {
+import type {
   IWalletConnectState,
   IWalletConnectStateForData,
 } from "@/types/walletConnect";
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { type PayloadAction, createSlice } from "@reduxjs/toolkit";
 
 const initialState: IWalletConnectState = {
   isOpenModalConnectWallet: false,
@@ -12,6 +12,7 @@ const initialState: IWalletConnectState = {
   userWallet: "",
   userSignature: "",
   isShowSignAndConnect: false,
+  isConnecting: false,
 };
 
 const slice = createSlice({

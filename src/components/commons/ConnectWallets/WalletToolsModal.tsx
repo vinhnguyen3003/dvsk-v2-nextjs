@@ -15,10 +15,10 @@ import { toast } from "@/hooks/useToast";
 import { formatTrxId } from "@/utils/format";
 
 const WalletToolsModal = () => {
-  const { setWalletConnectProps } = useBoundActions();
   const { address } = useAccount();
   const handleDisconnect = useDisconnectWallet();
   const [handleCopy] = useHandleCopy();
+  const { setWalletConnectProps } = useBoundActions();
   const isOpenModalWalletTools = useAppSelector(
     (state) => state.walletConnect.isOpenModalWalletTools,
   );
@@ -34,6 +34,11 @@ const WalletToolsModal = () => {
       });
     } catch (error) {
       if (!isProduction) console.log(error);
+      toast({
+        description: "Có lỗi xảy ra, vui lòng thử lại!",
+        status: "error",
+        duration: 2000,
+      });
     }
   };
 

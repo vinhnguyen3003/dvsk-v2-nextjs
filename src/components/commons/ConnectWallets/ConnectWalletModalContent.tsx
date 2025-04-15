@@ -10,7 +10,7 @@ import { useAccount, useConnect, useSignMessage } from "wagmi";
 import { getMyReferralInfo } from "@/apis/marketPlace.api";
 import { Button } from "@/components/ui/Button";
 import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
-import { IS_CONNECTING_WALLET, isProduction } from "@/constants/commons";
+import { isProduction } from "@/constants/commons";
 import { WEB3_ERROR_PATTERN } from "@/constants/message";
 import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
@@ -56,6 +56,7 @@ const ConnectWalletModalContent = () => {
 
     if (data.success) {
       setWalletConnectProps({
+        isConnecting: false,
         isOpenModalConnectWallet: false,
         isOpenModalWalletTools: false,
         isShowSignAndConnect: false,
@@ -90,17 +91,18 @@ const ConnectWalletModalContent = () => {
       Cookie.set(USER_SIGNATURE_KEY, signature, {
         expires: 365,
       });
-      localStorage.removeItem(IS_CONNECTING_WALLET);
 
       setWalletConnectProps({
         walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
+        isConnecting: false,
       });
       await handleGetMyReferralInfo(address || "", signature);
     } catch (error) {
       if (!isProduction) console.log(error);
       handleConnectFail();
+    } finally {
+      setSignLoading(false);
     }
-    setSignLoading(false);
   };
 
   /* eslint-disable */
@@ -108,8 +110,7 @@ const ConnectWalletModalContent = () => {
     walletSelected: E_CONNECTOR_DISPLAY_NAMES,
   ) => {
     try {
-      localStorage.setItem(IS_CONNECTING_WALLET, "true");
-      setWalletConnectProps({ walletSelected });
+      setWalletConnectProps({ walletSelected, isConnecting: true });
 
       const selectedConnector =
         walletSelected === E_CONNECTOR_DISPLAY_NAMES.INJECTED
@@ -121,12 +122,12 @@ const ConnectWalletModalContent = () => {
         return;
       }
 
-      await connect(config, { connector: selectedConnector }).then(() => {
-        setWalletConnectProps({
-          isOpenModalWalletTools: false,
-          isShowSignAndConnect: true,
-          isOpenModalConnectWallet: true,
-        });
+      await connect(config, { connector: selectedConnector });
+      setWalletConnectProps({
+        isOpenModalWalletTools: false,
+        isShowSignAndConnect: true,
+        isOpenModalConnectWallet: true,
+        isConnecting: false,
       });
 
       /* eslint-disable */
