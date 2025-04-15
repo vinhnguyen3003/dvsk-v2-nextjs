@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import { useEffect } from "react";
-import { useAccount, useDisconnect, useSwitchChain } from "wagmi";
+import { useAccount, useSwitchChain } from "wagmi";
 
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/Dialog";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { CHAIN_ID, E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { useDisconnectWallet } from "@/hooks/useDisconnectWallet";
 import ConnectWalletModalContent from "./ConnectWalletModalContent";
 
 const ChooseWalletModal = () => {
@@ -21,11 +22,12 @@ const ChooseWalletModal = () => {
   );
   const { chain, address } = useAccount();
   const { switchChain } = useSwitchChain();
-  const { disconnect } = useDisconnect();
+  const handleDisconnect = useDisconnectWallet();
 
   const handleToggleModal = (open: boolean) => {
     if (isShowSignAndConnect && !open) {
-      disconnect();
+      handleDisconnect();
+      return;
     }
     setWalletConnectProps({
       isOpenModalConnectWallet: open,
