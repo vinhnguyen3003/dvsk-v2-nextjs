@@ -10,7 +10,6 @@ import ChooseWalletModal from "@/components/commons/ConnectWallets/ChooseWalletM
 import WagmiProviders from "@/providers/WagmiProviders";
 import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsModal";
 import { Toaster } from "@/components/ui/Toaster";
-import Couplet from "@/components/commons/Couplet";
 import HandleAuthLayout from "@/components/layouts/HandleAuthLayout";
 
 export const metadata: Metadata = {
@@ -50,7 +49,6 @@ export default function RootLayout({
         >
           <WagmiProviders>
             <ReduxProvider>
-              <Couplet />
               <div className="mx-auto min-[1920px]:max-w-[1920px]">
                 {children}
               </div>
