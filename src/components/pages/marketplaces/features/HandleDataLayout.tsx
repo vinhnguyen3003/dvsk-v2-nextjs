@@ -7,7 +7,7 @@ import { formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import { getBalance } from "@wagmi/core";
 import { useBoundActions } from "@/hooks/useBoundActions";
-import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
+import { URL_GET_WVPC_PRICE_RATE_UPDATE } from "@/utils/url";
 import { getMyReferralInfo, getMyReferralReward } from "@/apis/marketPlace.api";
 import { isProduction } from "@/constants/commons";
 import { getGiftboxStatus } from "@/apis/giftbox.api";
@@ -34,11 +34,13 @@ const HandleDataLayout = () => {
 
   const handleGetWvpcPriceRate = async () => {
     try {
-      const data = await axios.get(URL_GET_WVPC_PRICE_RATE);
+      const response = await axios.get(URL_GET_WVPC_PRICE_RATE_UPDATE);
 
-      if (data.status) {
+      if (response.status) {
+        const usd_price_latest = response.data.data;
+
         setMarketPlaceProps({
-          wvpcPriceRate: data.data.summary.usd_price_latest,
+          wvpcPriceRate: usd_price_latest,
         });
       }
     } catch (error) {
