@@ -15,12 +15,8 @@ import { isProduction } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
-<<<<<<< HEAD
 import { convertVipLevelResToCurrLevel } from "@/utils/profile";
-import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
-=======
 import { URL_GET_WVPC_PRICE_RATE_UPDATE } from "@/utils/url";
->>>>>>> master_fix/binh-change_current_price
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 
 const ProfileInitData = () => {
