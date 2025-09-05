@@ -17,7 +17,7 @@ import {
 } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
-import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
+import { URL_GET_WVPC_PRICE_RATE_UPDATE } from "@/utils/url";
 
 const HandleDataLayout = () => {
   const { setGiftboxProps } = useBoundActions();
@@ -36,11 +36,13 @@ const HandleDataLayout = () => {
 
   const handleGetWvpcPriceRate = async () => {
     try {
-      const data = await axios.get(URL_GET_WVPC_PRICE_RATE);
+      const response = await axios.get(URL_GET_WVPC_PRICE_RATE_UPDATE);
 
-      if (data.status) {
+      if (response.status) {
+        const usd_price_latest = response.data.data;
+
         setGiftboxProps({
-          wvpcPriceRate: data.data.summary.usd_price_latest,
+          wvpcPriceRate: usd_price_latest,
         });
       }
     } catch (error) {

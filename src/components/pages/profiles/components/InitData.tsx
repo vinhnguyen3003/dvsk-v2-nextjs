@@ -15,8 +15,12 @@ import { isProduction } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
+<<<<<<< HEAD
 import { convertVipLevelResToCurrLevel } from "@/utils/profile";
 import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
+=======
+import { URL_GET_WVPC_PRICE_RATE_UPDATE } from "@/utils/url";
+>>>>>>> master_fix/binh-change_current_price
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 
 const ProfileInitData = () => {
@@ -38,11 +42,13 @@ const ProfileInitData = () => {
 
   const handleGetWvpcPriceRate = async () => {
     try {
-      const data = await axios.get(URL_GET_WVPC_PRICE_RATE);
+      const response = await axios.get(URL_GET_WVPC_PRICE_RATE_UPDATE);
 
-      if (data?.status) {
+      if (response.status) {
+        const usd_price_latest = response.data.data;
+
         setProfileProps({
-          wvpcToRubyRate: data.data.summary.usd_price_latest,
+          wvpcToRubyRate: usd_price_latest,
         });
       } else {
         setProfileProps({
