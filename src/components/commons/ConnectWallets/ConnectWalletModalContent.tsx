@@ -5,14 +5,14 @@ import Cookie from "js-cookie";
 import { LoaderCircle } from "lucide-react";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useState } from "react";
-import { useAccount, useConnect, useSignMessage } from "wagmi";
+import { useAccount, useConnect, useSignMessage, useSwitchChain } from "wagmi";
 
 import { getMyReferralInfo } from "@/apis/marketPlace.api";
 import { Button } from "@/components/ui/Button";
 import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
 import { isProduction } from "@/constants/commons";
 import { WEB3_ERROR_PATTERN } from "@/constants/message";
-import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
+import { E_CONNECTOR_DISPLAY_NAMES, E_NETWORK_ID } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useDisconnectWallet } from "@/hooks/useDisconnectWallet";
@@ -20,6 +20,7 @@ import { toast } from "@/hooks/useToast";
 import { cn } from "@/utils";
 import { genConnectionRequestSign } from "@/utils/signature";
 import { config } from "@/wagmi/config";
+import { switchNetwork } from "@/utils/web3";
 
 const ConnectWalletModalContent = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -36,6 +37,8 @@ const ConnectWalletModalContent = () => {
     (state) => state.walletConnect.isShowSignAndConnect,
   );
   const [injectedConnector, walletConnectConnector] = connectors;
+  const { switchChainAsync } = useSwitchChain();
+  const currentChainId = E_NETWORK_ID.VINACHAIN;
 
   const handleConnectFail = () => {
     toast({
@@ -77,6 +80,7 @@ const ConnectWalletModalContent = () => {
   const handleSignConnectionMessage = async () => {
     setSignLoading(true);
     try {
+      await switchChainAsync({ chainId: currentChainId });
       const signature = await signMessageAsync({
         message: genConnectionRequestSign(address || ""),
         connector,
@@ -105,7 +109,6 @@ const ConnectWalletModalContent = () => {
     }
   };
 
-  /* eslint-disable */
   const activateConnector = async (
     walletSelected: E_CONNECTOR_DISPLAY_NAMES,
   ) => {
@@ -122,7 +125,11 @@ const ConnectWalletModalContent = () => {
         return;
       }
 
-      await connect(config, { connector: selectedConnector });
+      await switchNetwork(currentChainId);
+      await connect(config, {
+        connector: selectedConnector,
+        chainId: currentChainId,
+      });
       setWalletConnectProps({
         isOpenModalWalletTools: false,
         isShowSignAndConnect: true,
