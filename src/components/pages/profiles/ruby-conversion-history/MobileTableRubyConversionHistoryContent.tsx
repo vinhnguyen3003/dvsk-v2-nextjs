@@ -2,7 +2,7 @@ import { format } from "date-fns";
 import Image from "next/image";
 
 import CopyButton from "@/components/commons/CopyButton";
-import { GET_STATIC_IMAGE_URL, GET_STATIC_SCAN_URL } from "@/constants/commons";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { DD_MM_YYYY_HH_MM } from "@/constants/datetime";
 import { STATUS_MESSAGES } from "@/constants/message";
 import { getStatusClass } from "@/constants/profile";
@@ -10,6 +10,7 @@ import { IDepositRubyHistoryResponse } from "@/types/profile";
 import { cn } from "@/utils";
 import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
 import Link from "next/link";
+import { generateScanUrl } from "@/utils/web3";
 
 const MobileTableRubyConversionHistoryContent = ({
   txHash,
@@ -23,6 +24,7 @@ const MobileTableRubyConversionHistoryContent = ({
   const amountWVPCFormatted = formatCommaAndDotForBalance(amount);
   const amountTopUpFormatted = formatCommaAndDotForBalance(topupAmount);
   const timeFormatted = format(new Date(createdAt), DD_MM_YYYY_HH_MM);
+  const scanUrl = generateScanUrl(fromNetwork, txHash);
 
   return (
     <div className="rounded-lg border bg-white p-2">
@@ -62,7 +64,7 @@ const MobileTableRubyConversionHistoryContent = ({
       </div>
       <div className="mt-1 flex items-center justify-between">
         <Link
-          href={`${GET_STATIC_SCAN_URL}/${txHash}`}
+          href={scanUrl}
           target="_blank"
           rel="noreferrer noopener"
           className="uppercase text-blue-500 underline"
