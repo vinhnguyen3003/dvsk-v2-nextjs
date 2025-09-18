@@ -12,20 +12,19 @@ import { getMyReferralInfo, getMyReferralReward } from "@/apis/marketPlace.api";
 import { isProduction } from "@/constants/commons";
 import { getGiftboxStatus } from "@/apis/giftbox.api";
 import { config } from "@/wagmi/config";
-import {
-  CONTRACT_ADDRESS,
-  DEFAULT_DECIMAL,
-  E_NETWORK_ID,
-} from "@/constants/web3";
+import { CONTRACT_ADDRESS, DEFAULT_DECIMAL } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
 
 const HandleDataLayout = () => {
   const { setMarketPlaceProps, setGiftboxProps } = useBoundActions();
   const { executeRecaptcha, loaded } = useReCaptcha();
-  const { address, chainId } = useAccount();
+  const { address } = useAccount();
   const selectedCurrency = useAppSelector(
     (state) => state.marketPlace.selectedCurrency,
+  );
+  const selectedChainId = useAppSelector(
+    (state) => state.walletConnect.selectedChainId,
   );
   const isConnectedWallet = useAppSelector(
     (state) =>
@@ -93,12 +92,22 @@ const HandleDataLayout = () => {
   const handleGetWalletBalance = async () => {
     try {
       const parseToken = parseCurrencyToEToken(selectedCurrency);
+
+      const tokenAddress = CONTRACT_ADDRESS[parseToken][
+        selectedChainId
+      ] as `0x${string}`;
+
+      if (!tokenAddress) {
+        setMarketPlaceProps({
+          myWalletBalance: 0,
+        });
+        return;
+      }
+
       const balance = await getBalance(config, {
         address: address as `0x${string}`,
-        chainId: chainId as E_NETWORK_ID,
-        token: CONTRACT_ADDRESS[parseToken][
-          chainId as E_NETWORK_ID
-        ] as `0x${string}`,
+        chainId: selectedChainId,
+        token: tokenAddress,
       });
       const parseBalance = formatUnits(balance.value, DEFAULT_DECIMAL);
       if (parseBalance) {
@@ -112,10 +121,10 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!address || !isConnectedWallet || !chainId) return;
+    if (!address || !isConnectedWallet || !selectedChainId) return;
 
     handleGetWalletBalance();
-  }, [address, chainId, selectedCurrency, isConnectedWallet]);
+  }, [address, selectedChainId, selectedCurrency, isConnectedWallet]);
 
   useEffect(() => {
     if (!address || !isConnectedWallet || !loaded) return;

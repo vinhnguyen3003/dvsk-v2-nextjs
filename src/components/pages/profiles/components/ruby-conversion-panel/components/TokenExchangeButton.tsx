@@ -20,7 +20,6 @@ import {
 } from "@/constants/message";
 import {
   CONTRACT_ADDRESS,
-  E_NETWORK_ID,
   FUNCTION_NAME,
   MINIMUM_TX_CONFIRMATION,
 } from "@/constants/web3";
@@ -42,6 +41,9 @@ const TokenExchangeButton = () => {
   const { setProfileProps, updateSwapToRuby, setWalletConnectProps } =
     useBoundActions();
   const wvpcValue = useAppSelector((state) => state.profile.swapToRuby.vpc);
+  const currentChainId = useAppSelector(
+    (state) => state.walletConnect.selectedChainId,
+  );
   const swapRubyLoading = useAppSelector(
     (state) => state.profile.swapRubyLoading,
   );
@@ -54,7 +56,6 @@ const TokenExchangeButton = () => {
         (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
       )?.metadata?.depositEnabled === false,
   );
-  const currentChainId = E_NETWORK_ID.VINACHAIN;
 
   const handleDepositRuby = async () => {
     if (!loaded) return;
