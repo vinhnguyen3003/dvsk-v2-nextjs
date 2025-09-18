@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/Carousel";
 import { ALL_CHARACTER_LIST } from "@/constants/character";
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
-import { FUNCTION_NAME } from "@/constants/web3";
+import { CHAIN_ID, CONTRACT_ADDRESS, FUNCTION_NAME } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { StarFilterType } from "@/types/character";
@@ -27,9 +27,7 @@ import { config } from "@/wagmi/config";
 import NftCharacterCard from "./NftCharacterCard";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 import NoResultsDisplay from "@/components/pages/commons/NoResultsDisplay";
-
-export const ADDRESS_TOKEN = process.env
-  .NEXT_PUBLIC_NFT_ADDRESS as `0x${string}`;
+import { EToken } from "@/types/web3";
 
 const NftCharacterSlider = () => {
   const [mounted] = useCheckHydrationMismatch();
@@ -95,11 +93,13 @@ const NftCharacterSlider = () => {
   }, [listNftOwn]);
 
   const fetchUserNFT = async () => {
+    const nftAddress = CONTRACT_ADDRESS[EToken.NFT][CHAIN_ID] as `0x${string}`;
+
     const listBalanceOfUserNft = await Promise.all(
       ALL_CHARACTER_LIST.map((item) => {
         return readContract(config, {
           abi: nftAbi,
-          address: ADDRESS_TOKEN,
+          address: nftAddress,
           functionName: FUNCTION_NAME.BALANCE_OF,
           args: [address, item.id],
         });

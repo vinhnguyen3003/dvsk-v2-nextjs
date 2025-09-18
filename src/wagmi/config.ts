@@ -22,7 +22,7 @@ const vnc = defineChain({
   blockExplorers: {
     default: {
       name: "VncScan",
-      url: "https://beta0.vncscan.io",
+      url: "https://beta.vncscan.io",
     },
   },
 });

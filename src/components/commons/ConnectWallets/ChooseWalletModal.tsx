@@ -1,12 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect } from "react";
-import { useAccount, useSwitchChain } from "wagmi";
 
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/Dialog";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import { CHAIN_ID, E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
+import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useDisconnectWallet } from "@/hooks/useDisconnectWallet";
@@ -20,8 +18,6 @@ const ChooseWalletModal = () => {
   const isShowSignAndConnect = useAppSelector(
     (state) => state.walletConnect.isShowSignAndConnect,
   );
-  const { chain, address } = useAccount();
-  const { switchChain } = useSwitchChain();
   const handleDisconnect = useDisconnectWallet();
 
   const handleToggleModal = (open: boolean) => {
@@ -35,19 +31,6 @@ const ChooseWalletModal = () => {
       walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
     });
   };
-
-  const handleSwitchChain = async () => {
-    if (chain?.id !== CHAIN_ID) {
-      switchChain({
-        chainId: CHAIN_ID,
-      });
-    }
-  };
-
-  useEffect(() => {
-    if (!address) return;
-    handleSwitchChain();
-  }, [address]);
 
   return (
     <Dialog open={isOpenModalConnectWallet} onOpenChange={handleToggleModal}>

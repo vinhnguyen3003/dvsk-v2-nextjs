@@ -7,7 +7,7 @@ import {
 } from "@wagmi/core";
 import { Loader2 } from "lucide-react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { parseUnits } from "viem";
+import { Address, parseUnits } from "viem";
 import { useAccount, useSwitchChain } from "wagmi";
 
 import { depositRuby } from "@/apis/swapRuby.api";
@@ -20,7 +20,6 @@ import {
 } from "@/constants/message";
 import {
   CONTRACT_ADDRESS,
-  E_NETWORK_ID,
   FUNCTION_NAME,
   MINIMUM_TX_CONFIRMATION,
 } from "@/constants/web3";
@@ -42,6 +41,9 @@ const TokenExchangeButton = () => {
   const { setProfileProps, updateSwapToRuby, setWalletConnectProps } =
     useBoundActions();
   const wvpcValue = useAppSelector((state) => state.profile.swapToRuby.vpc);
+  const currentChainId = useAppSelector(
+    (state) => state.walletConnect.selectedChainId,
+  );
   const swapRubyLoading = useAppSelector(
     (state) => state.profile.swapRubyLoading,
   );
@@ -54,7 +56,6 @@ const TokenExchangeButton = () => {
         (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
       )?.metadata?.depositEnabled === false,
   );
-  const currentChainId = E_NETWORK_ID.VINACHAIN;
 
   const handleDepositRuby = async () => {
     if (!loaded) return;
@@ -83,7 +84,7 @@ const TokenExchangeButton = () => {
       await switchChainAsync({ chainId: currentChainId });
       const hash = await writeContract(config, {
         abi: abiUsdtToken,
-        address: CONTRACT_ADDRESS[EToken.WVPC][currentChainId] as `0x${string}`,
+        address: CONTRACT_ADDRESS[EToken.WVPC][currentChainId] as Address,
         functionName: FUNCTION_NAME.TRANSFER,
         chainId: currentChainId,
         args: [

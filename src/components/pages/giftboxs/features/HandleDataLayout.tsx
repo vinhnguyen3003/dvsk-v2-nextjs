@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { formatUnits } from "viem";
+import { Address, formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import axios from "axios";
 import { getBalance } from "@wagmi/core";
@@ -10,11 +10,7 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { isProduction } from "@/constants/commons";
 import { getGiftboxStatus } from "@/apis/giftbox.api";
 import { config } from "@/wagmi/config";
-import {
-  CONTRACT_ADDRESS,
-  DEFAULT_DECIMAL,
-  E_NETWORK_ID,
-} from "@/constants/web3";
+import { CONTRACT_ADDRESS, DEFAULT_DECIMAL } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
 import { URL_GET_WVPC_PRICE_RATE_UPDATE } from "@/utils/url";
@@ -22,9 +18,12 @@ import { URL_GET_WVPC_PRICE_RATE_UPDATE } from "@/utils/url";
 const HandleDataLayout = () => {
   const { setGiftboxProps } = useBoundActions();
   const { executeRecaptcha, loaded } = useReCaptcha();
-  const { address, chainId } = useAccount();
+  const { address } = useAccount();
   const selectedCurrency = useAppSelector(
     (state) => state.giftbox.selectedCurrency,
+  );
+  const selectedChainId = useAppSelector(
+    (state) => state.walletConnect.selectedChainId,
   );
   const triggerReloadGiftboxData = useAppSelector(
     (state) => state.giftbox.triggerReloadGiftboxData,
@@ -67,12 +66,21 @@ const HandleDataLayout = () => {
   const handleGetWalletBalance = async () => {
     try {
       const parseToken = parseCurrencyToEToken(selectedCurrency);
+      const tokenAddress = CONTRACT_ADDRESS[parseToken][
+        selectedChainId
+      ] as Address;
+
+      if (!tokenAddress) {
+        setGiftboxProps({
+          myWalletBalance: 0,
+        });
+        return;
+      }
+
       const balance = await getBalance(config, {
         address: address as `0x${string}`,
-        chainId: chainId as E_NETWORK_ID,
-        token: CONTRACT_ADDRESS[parseToken][
-          chainId as E_NETWORK_ID
-        ] as `0x${string}`,
+        chainId: selectedChainId,
+        token: tokenAddress,
       });
       const parseBalance = formatUnits(balance.value, DEFAULT_DECIMAL);
       if (parseBalance) {
@@ -86,10 +94,10 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!address || !isConnectedWallet || !chainId) return;
+    if (!address || !isConnectedWallet || !selectedChainId) return;
 
     handleGetWalletBalance();
-  }, [address, chainId, selectedCurrency, isConnectedWallet]);
+  }, [address, selectedChainId, selectedCurrency, isConnectedWallet]);
 
   useEffect(() => {
     if (!address || !isConnectedWallet || !loaded) return;
