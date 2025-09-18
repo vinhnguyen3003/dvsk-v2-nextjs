@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
 import { isProduction } from "@/constants/commons";
 import { WEB3_ERROR_PATTERN } from "@/constants/message";
-import { E_CONNECTOR_DISPLAY_NAMES, E_NETWORK_ID } from "@/constants/web3";
+import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useDisconnectWallet } from "@/hooks/useDisconnectWallet";
@@ -38,7 +38,9 @@ const ConnectWalletModalContent = () => {
   );
   const [injectedConnector, walletConnectConnector] = connectors;
   const { switchChainAsync } = useSwitchChain();
-  const currentChainId = E_NETWORK_ID.VINACHAIN;
+  const currentChainId = useAppSelector(
+    (state) => state.walletConnect.selectedChainId,
+  );
 
   const handleConnectFail = () => {
     toast({
