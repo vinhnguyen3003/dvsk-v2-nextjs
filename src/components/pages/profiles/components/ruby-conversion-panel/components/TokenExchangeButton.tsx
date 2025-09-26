@@ -7,8 +7,8 @@ import {
 } from "@wagmi/core";
 import { Loader2 } from "lucide-react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { parseUnits } from "viem";
-import { useAccount } from "wagmi";
+import { Address, parseUnits } from "viem";
+import { useAccount, useSwitchChain } from "wagmi";
 
 import { depositRuby } from "@/apis/swapRuby.api";
 import { Button } from "@/components/ui/Button";
@@ -20,7 +20,6 @@ import {
 } from "@/constants/message";
 import {
   CONTRACT_ADDRESS,
-  E_NETWORK_ID,
   FUNCTION_NAME,
   MINIMUM_TX_CONFIRMATION,
 } from "@/constants/web3";
@@ -35,12 +34,16 @@ import { config } from "@/wagmi/config";
 import { SYSTEM_CONFIG } from "@/types/profile";
 
 const TokenExchangeButton = () => {
-  const { address, chainId } = useAccount();
+  const { address } = useAccount();
+  const { switchChainAsync } = useSwitchChain();
   const { executeRecaptcha, loaded } = useReCaptcha();
   // Redux
   const { setProfileProps, updateSwapToRuby, setWalletConnectProps } =
     useBoundActions();
   const wvpcValue = useAppSelector((state) => state.profile.swapToRuby.vpc);
+  const currentChainId = useAppSelector(
+    (state) => state.walletConnect.selectedChainId,
+  );
   const swapRubyLoading = useAppSelector(
     (state) => state.profile.swapRubyLoading,
   );
@@ -78,16 +81,14 @@ const TokenExchangeButton = () => {
         status: "info",
         duration: 100000,
       });
-
+      await switchChainAsync({ chainId: currentChainId });
       const hash = await writeContract(config, {
         abi: abiUsdtToken,
-        address: CONTRACT_ADDRESS[EToken.WVPC][
-          chainId as E_NETWORK_ID
-        ] as `0x${string}`,
+        address: CONTRACT_ADDRESS[EToken.WVPC][currentChainId] as Address,
         functionName: FUNCTION_NAME.TRANSFER,
-        chainId: chainId as E_NETWORK_ID,
+        chainId: currentChainId,
         args: [
-          CONTRACT_ADDRESS.DVSK[chainId as E_NETWORK_ID],
+          CONTRACT_ADDRESS.DVSK[currentChainId],
           parseUnits(String(wvpcValue), 18),
         ],
       });
