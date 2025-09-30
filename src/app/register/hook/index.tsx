@@ -25,16 +25,20 @@ export const useSignUpForm = () => {
   };
 
   const handleSignUp = async () => {
-    setSignUpFields({
-      loading: true,
-    });
+    dispatch(
+      setSignUpFields({
+        loading: true,
+      }),
+    );
     if (password !== comfirmPassword) {
       showErrorMessage({
         description: "Password not match",
       });
-      setSignUpFields({
-        loading: false,
-      });
+      dispatch(
+        setSignUpFields({
+          loading: false,
+        }),
+      );
       return;
     }
 
@@ -51,9 +55,11 @@ export const useSignUpForm = () => {
         errorCode: res.code,
       });
     }
-    setSignUpFields({
-      loading: false,
-    });
+    dispatch(
+      setSignUpFields({
+        loading: false,
+      }),
+    );
   };
 
   return {

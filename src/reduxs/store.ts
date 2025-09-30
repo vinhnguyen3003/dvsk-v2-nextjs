@@ -10,6 +10,7 @@ import {
   REGISTER,
   persistStore,
 } from "redux-persist";
+import WalletSlice from "./WalletSlice";
 import AuthenticationSlice from "./AuthenticationSlice";
 import HeaderSlice from "./HeaderSlice";
 import CharacterSlice from "./CharacterSlice";
@@ -41,6 +42,7 @@ const rootReducer = combineReducers({
   landingPage: LandingPageSlice,
   store: StoreSlice,
   home: HomeSlice,
+  wallet: WalletSlice,
 });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 

@@ -1,6 +1,8 @@
+import { setCookie } from "cookies-next/client";
 import { ChangeEvent, useState } from "react";
 
 import { signIn } from "@/apis/authentication.api";
+import { ACCESS_TOKEN } from "@/constants/auth";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 
@@ -29,12 +31,14 @@ export const useSignInForm = () => {
       password,
     });
     if (res.success) {
+      const accessToken = res.data?.access_token;
       showSuccessMessage({
         description: "Login success",
       });
       setAuthenticationProps({
         isLoggedIn: true,
       });
+      setCookie(ACCESS_TOKEN, accessToken);
     } else {
       showErrorMessage({
         errorCode: res.code,

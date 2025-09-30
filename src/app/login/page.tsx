@@ -1,7 +1,13 @@
 import FormLogin from "./components/FormLogin";
+import LinkWallet from "./components/LinkWallet";
 
 const LoginPage = () => {
-  return <FormLogin />;
+  return (
+    <>
+      <FormLogin />
+      <LinkWallet />
+    </>
+  );
 };
 
 export default LoginPage;

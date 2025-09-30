@@ -33,3 +33,9 @@ export interface IAuthenticationState {
   isLoggedIn: boolean;
   externalAuthLoading: boolean;
 }
+
+export interface IWalletState {
+  walletAddress: string;
+  loading: boolean;
+  linked: boolean;
+}
