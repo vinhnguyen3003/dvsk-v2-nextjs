@@ -10,6 +10,7 @@ import {
   REGISTER,
   persistStore,
 } from "redux-persist";
+import AuthenticationSlice from "./AuthenticationSlice";
 import HeaderSlice from "./HeaderSlice";
 import CharacterSlice from "./CharacterSlice";
 import WalletConnectSlice from "./WalletConnectSlice";
@@ -28,6 +29,7 @@ const persistConfig = {
   whitelist: [""],
 };
 const rootReducer = combineReducers({
+  authentication: AuthenticationSlice,
   header: HeaderSlice,
   character: CharacterSlice,
   walletConnect: WalletConnectSlice,
