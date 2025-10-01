@@ -1,4 +1,4 @@
-import { signUp } from "@/apis/authentication.api";
+import { signUp, signUpWithWallet } from "@/apis/authentication.api";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 import { setSignUpFields } from "@/reduxs/AuthenticationSlice";
 import { useAppDispatch, useAppSelector } from "@/hooks/store";
@@ -13,6 +13,8 @@ export const useSignUpForm = () => {
   const { email, password, comfirmPassword } = useAppSelector(
     (state) => state.authentication.signUpFields,
   );
+
+  const { userWallet } = useAppSelector((state) => state.walletConnect);
 
   const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
     const email = e.target.value.trim();
@@ -62,6 +64,47 @@ export const useSignUpForm = () => {
     );
   };
 
+  const handleSignUpWithWallet = async () => {
+    dispatch(
+      setSignUpFields({
+        loading: true,
+      }),
+    );
+    if (password !== comfirmPassword) {
+      showErrorMessage({
+        description: "Password not match",
+      });
+      dispatch(
+        setSignUpFields({
+          loading: false,
+        }),
+      );
+      return;
+    }
+
+    const res = await signUpWithWallet(
+      {
+        email,
+        password,
+      },
+      userWallet,
+    );
+    if (res.success) {
+      showSuccessMessage({
+        description: "Update account success",
+      });
+    } else {
+      showErrorMessage({
+        errorCode: res.code,
+      });
+    }
+    dispatch(
+      setSignUpFields({
+        loading: false,
+      }),
+    );
+  };
+
   return {
     email,
     password,
@@ -70,5 +113,6 @@ export const useSignUpForm = () => {
     handleChangeEmail,
     handleChangePassword,
     handleSignUp,
+    handleSignUpWithWallet,
   };
 };

@@ -25,3 +25,17 @@ export const signUp = async (params: ISignUpRequest) => {
 
   return data;
 };
+
+export const signUpWithWallet = async (
+  params: ISignUpRequest,
+  walletAddress: string,
+) => {
+  const { data } = await restConnector().put(
+    `/user-referrals/walletAddress/${walletAddress}`,
+    {
+      ...params,
+    },
+  );
+
+  return data;
+};

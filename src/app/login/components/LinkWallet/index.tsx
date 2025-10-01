@@ -9,8 +9,11 @@ export default function LinkWallet() {
     walletAddress,
     loading,
     linked,
+    userId,
+    code,
     handleChangeWalletAddress,
     handleLinkWallet,
+    handleGetLinkWalletAccountProfile,
   } = useLinkWallet();
 
   return (
@@ -33,6 +36,25 @@ export default function LinkWallet() {
         >
           {linked ? "Wallet Linked ✅" : "Link Wallet"}
         </Button>
+
+        <Button
+          onClick={handleGetLinkWalletAccountProfile}
+          loading={loading}
+          className="w-full rounded-full bg-green-500 py-6 text-base text-white hover:bg-green-400"
+        >
+          Get Wallet Account Profile
+        </Button>
+
+        {userId && code && (
+          <div className="mt-4 w-full rounded-lg bg-gray-50 p-4 text-sm text-gray-700">
+            <p>
+              <strong>User ID:</strong> {userId}
+            </p>
+            <p>
+              <strong>Code:</strong> {code}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

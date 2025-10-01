@@ -5,6 +5,10 @@ const initialState: IWalletState = {
   walletAddress: "",
   loading: false,
   linked: false,
+  userId: null,
+  code: null,
+  referrerCode: null,
+  origin: null,
 };
 
 const slice = createSlice({
