@@ -14,6 +14,7 @@ export type SignInFields = {
 export type ForgotPasswordFields = {
   email: string;
   loading: boolean;
+  isSubmitted: boolean;
 };
 
 export interface IAuthenticationState {

@@ -21,6 +21,7 @@ const initialState: IAuthenticationState = {
   forgotPasswordFields: {
     email: "",
     loading: false,
+    isSubmitted: false,
   },
   isLoggedIn: false,
   externalAuthLoading: false,

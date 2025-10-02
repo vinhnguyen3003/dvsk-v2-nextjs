@@ -5,6 +5,7 @@ import { cn } from "@/utils";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useForgotPasswordForm } from "../../hook";
+import { FormMessage } from "./FormMessage";
 
 export const FormForgotPassword = () => {
   const {
@@ -12,11 +13,16 @@ export const FormForgotPassword = () => {
     handleChangeEmail,
     handleForgotPassword,
     forgotPasswordLoading,
+    isSubmitted,
     isEmailValid,
     errorEmailMessage,
   } = useForgotPasswordForm();
 
   const isDisabled = !email || !isEmailValid;
+
+  if (isSubmitted) {
+    return <FormMessage />;
+  }
 
   return (
     <section>

@@ -10,7 +10,7 @@ export default function ForgotPasswordPage() {
     <>
       <div className="lg:hidden">
         <MainHeader />
-        <div className="flex items-center justify-center lg:hidden">
+        <div className="flex min-h-screen justify-center lg:hidden">
           <LayoutAuthForm
             header={
               <HeaderAuth

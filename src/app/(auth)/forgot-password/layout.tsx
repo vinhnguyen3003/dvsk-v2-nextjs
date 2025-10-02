@@ -3,5 +3,5 @@ export default async function ForgotPasswordLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="min-h-screen w-full bg-white">{children}</div>;
+  return <div className="h-full w-full">{children}</div>;
 }

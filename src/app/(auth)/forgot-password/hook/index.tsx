@@ -20,6 +20,10 @@ export const useForgotPasswordForm = () => {
     (state) => state.authentication.forgotPasswordFields.email,
   );
 
+  const isSubmitted = useAppSelector(
+    (state) => state.authentication.forgotPasswordFields.isSubmitted,
+  );
+
   const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
     const email = e.target.value.trim();
     setForgotPasswordFields({ email });
@@ -35,6 +39,7 @@ export const useForgotPasswordForm = () => {
 
     setForgotPasswordFields({
       loading: false,
+      isSubmitted: true,
     });
   };
 
@@ -43,6 +48,7 @@ export const useForgotPasswordForm = () => {
     handleChangeEmail,
     handleForgotPassword,
     isEmailValid,
+    isSubmitted,
     errorEmailMessage,
     forgotPasswordLoading,
   };
