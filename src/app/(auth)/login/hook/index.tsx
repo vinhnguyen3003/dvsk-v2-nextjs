@@ -1,3 +1,5 @@
+"use client";
+
 import { signIn } from "@/apis/authentication.api";
 import { ACCESS_TOKEN } from "@/constants/auth";
 import { useAppSelector } from "@/hooks/store";

@@ -33,11 +33,11 @@ export const FormRegister = () => {
 
   return (
     <section>
-      <p className={cn("mb-4 text-lg font-medium")}>
+      <p className="mb-4 text-lg font-medium">
         Đăng ký lập danh — thời cơ dựng nghiệp bá vương
       </p>
 
-      <div className={cn("mb-10 flex w-full flex-col gap-4")}>
+      <div className="mb-10 flex w-full flex-col gap-4">
         <div>
           <Input
             name="email"
