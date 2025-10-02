@@ -2,14 +2,17 @@
 
 import { useRouter } from "next/navigation";
 
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { cn } from "@/utils";
 import { MousePointer2 } from "lucide-react";
 import Image from "next/image";
 
-export const HeaderAuth = () => {
+interface Props {
+  srcImage: string;
+}
+
+export const HeaderAuth = (props: Props) => {
+  const { srcImage } = props;
   const router = useRouter();
-  const themeLogo = `${GET_STATIC_IMAGE_URL}/assets/images/logo.png`;
 
   return (
     <div className={cn("mb-10 w-full", "sm:mb-6")}>
@@ -22,7 +25,7 @@ export const HeaderAuth = () => {
             )}
           >
             <Image
-              src={themeLogo}
+              src={srcImage}
               alt="Logo"
               width={10}
               height={10}

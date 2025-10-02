@@ -10,31 +10,25 @@ interface ISignUpRequest {
   password: string;
 }
 
-export const signIn = async (params: ISignInRequest) => {
-  const { data } = await restConnector().post("/auth/login", {
-    ...params,
-  });
+export const signIn = async (formData: ISignInRequest) => {
+  const { data } = await restConnector().post("/auth/login", formData);
 
   return data;
 };
 
-export const signUp = async (params: ISignUpRequest) => {
-  const { data } = await restConnector().post("/auth/register", {
-    ...params,
-  });
+export const signUp = async (formData: ISignUpRequest) => {
+  const { data } = await restConnector().post("/auth/register", formData);
 
   return data;
 };
 
 export const signUpWithWallet = async (
-  params: ISignUpRequest,
+  formData: ISignUpRequest,
   walletAddress: string,
 ) => {
   const { data } = await restConnector().put(
     `/user-referrals/walletAddress/${walletAddress}`,
-    {
-      ...params,
-    },
+    formData,
   );
 
   return data;

@@ -11,7 +11,14 @@ export default function RegisterPage() {
       <div className="lg:hidden">
         <MainHeader />
         <div className="mt-20 flex items-center justify-center lg:hidden">
-          <LayoutAuthForm header={<HeaderAuth />} body={<FormRegister />} />
+          <LayoutAuthForm
+            header={
+              <HeaderAuth
+                srcImage={`${GET_STATIC_IMAGE_URL}/assets/images/logo.png`}
+              />
+            }
+            body={<FormRegister />}
+          />
         </div>
       </div>
 
@@ -19,7 +26,14 @@ export default function RegisterPage() {
         urlBackground={`url(${GET_STATIC_IMAGE_URL}assets/images/auth/register-dvsk-bg.png)`}
         layoutTitle={"Xưng danh tướng sĩ — đăng ký ngay để nhập doanh"}
         renderLayoutForm={
-          <LayoutAuthForm header={<HeaderAuth />} body={<FormRegister />} />
+          <LayoutAuthForm
+            header={
+              <HeaderAuth
+                srcImage={`${GET_STATIC_IMAGE_URL}/assets/images/logo.png`}
+              />
+            }
+            body={<FormRegister />}
+          />
         }
       />
     </>
