@@ -59,9 +59,12 @@ export const FormLogin = () => {
         </div>
 
         <div className="flex justify-end">
-          <p className="cursor-pointer text-neutral-500 underline">
+          <Link
+            href="/forgot-password"
+            className="text-sm font-medium text-neutral-500 underline"
+          >
             Quên mật khẩu
-          </p>
+          </Link>
         </div>
       </div>
       <div className="mt-40 flex flex-col gap-10 lg:mt-0">
