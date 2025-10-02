@@ -1,4 +1,8 @@
-import { IAuthenticationState, SignUpFields } from "@/types/authentication";
+import {
+  IAuthenticationState,
+  SignInFields,
+  SignUpFields,
+} from "@/types/authentication";
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 const initialState: IAuthenticationState = {
@@ -6,6 +10,11 @@ const initialState: IAuthenticationState = {
     email: "",
     password: "",
     confirmPassword: "",
+    loading: false,
+  },
+  signInFields: {
+    email: "",
+    password: "",
     loading: false,
   },
   isLoggedIn: false,
@@ -28,6 +37,12 @@ const slice = createSlice({
         ...action.payload,
       };
     },
+    setSignInFields(state, action: PayloadAction<Partial<SignInFields>>) {
+      state.signInFields = {
+        ...state.signInFields,
+        ...action.payload,
+      };
+    },
     clearAuthenticationProps() {
       return initialState;
     },
@@ -41,6 +56,7 @@ const slice = createSlice({
 export const {
   setAuthenticationProps,
   setSignUpFields,
+  setSignInFields,
   clearAuthenticationProps,
   resetSignUpForm,
 } = slice.actions;

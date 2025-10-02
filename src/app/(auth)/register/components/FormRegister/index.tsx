@@ -94,7 +94,7 @@ export const FormRegister = () => {
           </Label>
         </div> */}
       </div>
-      <div className="flex flex-col gap-10">
+      <div className="mt-40 flex flex-col gap-10 lg:mt-0">
         <Button
           className="w-full bg-neutral-100 py-8 text-base text-neutral-500 shadow-none hover:bg-neutral-200"
           onClick={handleSignUp}
