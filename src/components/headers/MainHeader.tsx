@@ -9,6 +9,7 @@ import MobileSidebarMenu from "./mobiles/sidebar-menus/MobileSidebarMenu";
 import ConnectWalletBtn from "./tools/ConnectWalletBtn";
 import { cn } from "@/utils";
 import LoginBtn from "./tools/LoginBtn";
+// import ProfileBtn from "./tools/ProfileBtn";
 
 const MainHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -46,6 +47,7 @@ const MainHeader = () => {
         <div className="flex items-center gap-4">
           <ConnectWalletBtn />
           <LoginBtn />
+          {/* <ProfileBtn /> */}
           <MobileSidebarMenu />
         </div>
       </div>
