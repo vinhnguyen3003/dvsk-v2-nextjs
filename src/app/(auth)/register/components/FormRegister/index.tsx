@@ -47,7 +47,7 @@ export const FormRegister = () => {
             className="border-none bg-neutral-100 py-8"
           />
           {errorEmailMessage && (
-            <p className="text-red-500">{errorEmailMessage}</p>
+            <p className="text-red-700">{errorEmailMessage}</p>
           )}
         </div>
 
@@ -61,7 +61,7 @@ export const FormRegister = () => {
             className="border-none bg-neutral-100 py-8"
           />
           {!isPasswordValid && password && (
-            <ul className="mt-2 text-sm text-red-500">
+            <ul className="mt-2 text-sm text-red-700">
               {getInvalidRules().map((msg, idx) => (
                 <li key={idx}>• {msg}</li>
               ))}
@@ -78,7 +78,7 @@ export const FormRegister = () => {
           className="border-none bg-neutral-100 py-8"
         />
         {confirmPassword && confirmPassword !== password && (
-          <p className="text-red-500">Passwords do not match</p>
+          <p className="text-red-700">Passwords do not match</p>
         )}
 
         {/* <Input
@@ -96,7 +96,12 @@ export const FormRegister = () => {
       </div>
       <div className="mt-40 flex flex-col gap-10 lg:mt-0">
         <Button
-          className="w-full bg-neutral-100 py-8 text-base text-neutral-500 shadow-none hover:bg-neutral-200"
+          className={cn(
+            "h-full rounded-lg px-6 py-4 text-base font-semibold",
+            isDisabled
+              ? "cursor-not-allowed bg-neutral-100 text-neutral-300"
+              : "bg-red-700 text-neutral-100 hover:bg-red-800",
+          )}
           onClick={handleSignUp}
           loading={signUpLoading}
           disabled={isDisabled}
@@ -106,7 +111,7 @@ export const FormRegister = () => {
 
         <p className="text-sm text-neutral-700">
           Đã có tài khoản?{" "}
-          <Link href="/login" className="text-red-500">
+          <Link href="/login" className="text-red-700">
             Đăng nhập ngay
           </Link>
         </p>

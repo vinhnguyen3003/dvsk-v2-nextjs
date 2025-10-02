@@ -1,8 +1,10 @@
 import { signIn } from "@/apis/authentication.api";
+import { ACCESS_TOKEN } from "@/constants/auth";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
+import Cookie from "js-cookie";
 
 export const useSignInForm = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
@@ -43,12 +45,14 @@ export const useSignInForm = () => {
       password,
     });
     if (res.success) {
+      const accessToken = res.data?.access_token;
       showSuccessMessage({
         description: "Login success",
       });
       setAuthenticationProps({
         isLoggedIn: true,
       });
+      Cookie.set(ACCESS_TOKEN, accessToken);
     } else {
       showErrorMessage({
         errorCode: res.message,

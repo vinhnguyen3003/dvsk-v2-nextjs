@@ -40,7 +40,7 @@ export const FormLogin = () => {
             className="border-none bg-neutral-100 py-8"
           />
           {errorEmailMessage && (
-            <p className="text-red-500">{errorEmailMessage}</p>
+            <p className="text-red-700">{errorEmailMessage}</p>
           )}
         </div>
 
@@ -54,7 +54,7 @@ export const FormLogin = () => {
             className="border-none bg-neutral-100 py-8"
           />
           {!isPasswordValid && password && (
-            <p className="text-red-500">Wrong password</p>
+            <p className="text-red-700">Wrong password</p>
           )}
         </div>
 
@@ -66,7 +66,12 @@ export const FormLogin = () => {
       </div>
       <div className="mt-40 flex flex-col gap-10 lg:mt-0">
         <Button
-          className="w-full bg-neutral-100 py-8 text-base text-neutral-500 shadow-none hover:bg-neutral-200"
+          className={cn(
+            "h-full rounded-lg px-6 py-4 text-base font-semibold",
+            isDisabled
+              ? "cursor-not-allowed bg-neutral-100 text-neutral-300"
+              : "bg-red-700 text-neutral-100 hover:bg-red-800",
+          )}
           onClick={handleSignIn}
           loading={signInLoading}
           disabled={isDisabled}
@@ -76,7 +81,7 @@ export const FormLogin = () => {
 
         <p className="text-sm text-neutral-700">
           Nhanh tay , chiêu mộ sắp đủ{" "}
-          <Link href="/register" className="text-red-500">
+          <Link href="/register" className="text-red-700">
             Tạo tài khoản ngay
           </Link>
         </p>
