@@ -1,4 +1,5 @@
 import {
+  ForgotPasswordFields,
   IAuthenticationState,
   SignInFields,
   SignUpFields,
@@ -17,6 +18,10 @@ const initialState: IAuthenticationState = {
     password: "",
     loading: false,
   },
+  forgotPasswordFields: {
+    email: "",
+    loading: false,
+  },
   isLoggedIn: false,
   externalAuthLoading: false,
 };
@@ -31,18 +36,31 @@ const slice = createSlice({
     ) {
       return { ...state, ...action.payload };
     },
+
     setSignUpFields(state, action: PayloadAction<Partial<SignUpFields>>) {
       state.signUpFields = {
         ...state.signUpFields,
         ...action.payload,
       };
     },
+
     setSignInFields(state, action: PayloadAction<Partial<SignInFields>>) {
       state.signInFields = {
         ...state.signInFields,
         ...action.payload,
       };
     },
+
+    setForgotPasswordFields(
+      state,
+      action: PayloadAction<Partial<ForgotPasswordFields>>,
+    ) {
+      state.forgotPasswordFields = {
+        ...state.forgotPasswordFields,
+        ...action.payload,
+      };
+    },
+
     clearAuthenticationProps() {
       return initialState;
     },
@@ -57,6 +75,7 @@ export const {
   setAuthenticationProps,
   setSignUpFields,
   setSignInFields,
+  setForgotPasswordFields,
   clearAuthenticationProps,
   resetSignUpForm,
 } = slice.actions;

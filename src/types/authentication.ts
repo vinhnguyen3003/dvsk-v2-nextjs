@@ -11,9 +11,15 @@ export type SignInFields = {
   loading: boolean;
 };
 
+export type ForgotPasswordFields = {
+  email: string;
+  loading: boolean;
+};
+
 export interface IAuthenticationState {
   signUpFields: SignUpFields;
   signInFields: SignInFields;
+  forgotPasswordFields: ForgotPasswordFields;
   isLoggedIn: boolean;
   externalAuthLoading: boolean;
 }
