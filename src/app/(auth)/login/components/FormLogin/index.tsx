@@ -53,6 +53,7 @@ export const FormLogin = () => {
             placeholder="Nhập mật khẩu"
             className="border-none bg-neutral-100 py-8"
           />
+
           {!isPasswordValid && password && (
             <p className="text-red-700">Wrong password</p>
           )}
@@ -67,6 +68,7 @@ export const FormLogin = () => {
           </Link>
         </div>
       </div>
+
       <div className="mt-40 flex flex-col gap-10 lg:mt-0">
         <Button
           className={cn(
