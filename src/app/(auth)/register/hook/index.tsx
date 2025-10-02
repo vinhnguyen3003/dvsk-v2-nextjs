@@ -1,3 +1,5 @@
+"use client";
+
 import { signUp } from "@/apis/authentication.api";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";

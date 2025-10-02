@@ -41,6 +41,7 @@ import {
   resetSignUpForm,
   setAuthenticationProps,
   setSignUpFields,
+  setSignInFields,
 } from "@/reduxs/AuthenticationSlice";
 
 export const useBoundActions = () => {
@@ -91,6 +92,7 @@ export const useBoundActions = () => {
       //Authentication
       setAuthenticationProps,
       setSignUpFields,
+      setSignInFields,
       clearAuthenticationProps,
       resetSignUpForm,
     },

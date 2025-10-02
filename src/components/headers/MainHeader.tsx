@@ -8,6 +8,7 @@ import DesktopHeaderNavbar from "./desktops/navbars/DesktopHeaderNavbar";
 import MobileSidebarMenu from "./mobiles/sidebar-menus/MobileSidebarMenu";
 import ConnectWalletBtn from "./tools/ConnectWalletBtn";
 import { cn } from "@/utils";
+import LoginBtn from "./tools/LoginBtn";
 
 const MainHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -44,6 +45,7 @@ const MainHeader = () => {
         <DesktopHeaderNavbar />
         <div className="flex items-center gap-4">
           <ConnectWalletBtn />
+          <LoginBtn />
           <MobileSidebarMenu />
         </div>
       </div>

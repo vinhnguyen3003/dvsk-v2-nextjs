@@ -10,7 +10,7 @@ export default function RegisterPage() {
     <>
       <div className="lg:hidden">
         <MainHeader />
-        <div className="mt-20 flex items-center justify-center lg:hidden">
+        <div className="flex items-center justify-center lg:hidden">
           <LayoutAuthForm
             header={
               <HeaderAuth
