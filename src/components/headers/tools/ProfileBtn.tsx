@@ -9,9 +9,31 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu";
+import { useRouter } from "next/navigation";
+import { MENU_ITEMS } from "@/constants/profileMenu";
 
 const ProfileBtn = () => {
   const [openDropdownMenu, setOpenDropdownMenu] = useState(false);
+  const router = useRouter();
+
+  const handleClick = (alias: string) => {
+    switch (alias) {
+      case "linkWallet":
+        router.push("#");
+        break;
+      case "viewProfile":
+        router.push("#");
+        break;
+      case "changePassword":
+        router.push("#");
+        break;
+      case "logout":
+        router.push("#");
+        break;
+      default:
+        break;
+    }
+  };
 
   return (
     <DropdownMenu open={openDropdownMenu} onOpenChange={setOpenDropdownMenu}>
@@ -24,29 +46,18 @@ const ProfileBtn = () => {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="w-full border-[2px] border-solid border-[#E5BA54] !bg-[#2B0600] shadow-[0_0_10px_0_#FDCB5A66] xl:w-[270px]">
-        <DropdownMenuItem>
-          <Button variant="shadow" size="auto" className="w-full">
-            Liên kết ví
-          </Button>
-        </DropdownMenuItem>
-
-        <DropdownMenuItem>
-          <Button variant="shadow" size="auto" className="w-full">
-            Xem profile
-          </Button>
-        </DropdownMenuItem>
-
-        <DropdownMenuItem>
-          <Button variant="shadow" size="auto" className="w-full">
-            Đổi mật khẩu
-          </Button>
-        </DropdownMenuItem>
-
-        <DropdownMenuItem>
-          <Button variant="shadow" size="auto" className="w-full">
-            Đăng xuất
-          </Button>
-        </DropdownMenuItem>
+        {MENU_ITEMS.map((item) => (
+          <DropdownMenuItem key={item.alias}>
+            <Button
+              variant="shadow"
+              size="auto"
+              className="w-full"
+              onClick={() => handleClick(item.alias)}
+            >
+              {item.title}
+            </Button>
+          </DropdownMenuItem>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );
