@@ -12,12 +12,14 @@ import {
 import { useRouter } from "next/navigation";
 import { MENU_ITEMS } from "@/constants/profileMenu";
 import { useAppSelector } from "@/hooks/store";
+import useHandleLogOut from "@/hooks/useHandleLogout";
 
 const ProfileBtn = () => {
   const [openDropdownMenu, setOpenDropdownMenu] = useState(false);
   const router = useRouter();
 
   const email = useAppSelector((state) => state.authentication.profile.email);
+  const handleLogout = useHandleLogOut();
 
   const handleClick = (alias: string) => {
     switch (alias) {
@@ -31,7 +33,7 @@ const ProfileBtn = () => {
         router.push("#");
         break;
       case "logout":
-        router.push("#");
+        handleLogout();
         break;
       default:
         break;

@@ -1,4 +1,6 @@
 import restConnector from "@/connectors/AxiosRestConnector";
+import { ACCESS_TOKEN } from "@/constants/auth";
+import Cookie from "js-cookie";
 
 interface ISignInRequest {
   email: string;
@@ -23,6 +25,9 @@ export const signUp = async (formData: ISignUpRequest) => {
 };
 
 export const getProfile = async () => {
+  const accessToken = Cookie.get(ACCESS_TOKEN);
+  if (!accessToken) return null;
+
   const { data } = await restConnector().get("/user-referrals/whoami");
 
   return data;

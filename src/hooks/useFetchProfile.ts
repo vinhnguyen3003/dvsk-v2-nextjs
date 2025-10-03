@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useBoundActions } from "./useBoundActions";
 import { getProfile } from "@/apis/authentication.api";
+import { isProduction } from "@/constants/commons";
 
 export const useFetchProfile = () => {
   const { setAuthenticationProps, setProfile } = useBoundActions();
@@ -23,7 +24,7 @@ export const useFetchProfile = () => {
         setAuthenticationProps({ isLoggedIn: false });
       }
     } catch (error) {
-      console.log(error);
+      if (!isProduction) console.log(error);
       setAuthenticationProps({ isLoggedIn: false });
     } finally {
       setIsLoading(false);
