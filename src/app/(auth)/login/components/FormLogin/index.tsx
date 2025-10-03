@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/Input";
 import { usePasswordValidation } from "@/hooks/usePasswordValidation";
 import Link from "next/link";
 import { useSignInForm } from "../../hook";
+import { InputPassword } from "@/components/commons/InputPassword";
 
 export const FormLogin = () => {
   const {
@@ -45,11 +46,10 @@ export const FormLogin = () => {
         </div>
 
         <div>
-          <Input
+          <InputPassword
             name="password"
             value={password}
             onChange={handleChangePassword}
-            type="password"
             placeholder="Nhập mật khẩu"
             className="border-none bg-neutral-100 py-8"
           />
