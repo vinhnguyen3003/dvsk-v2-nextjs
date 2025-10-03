@@ -30,7 +30,7 @@ const ProfileBtn = () => {
         router.push("#");
         break;
       case "changePassword":
-        router.push("#");
+        router.push("/change-password");
         break;
       case "logout":
         handleLogout();

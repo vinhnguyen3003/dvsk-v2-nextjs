@@ -26,10 +26,18 @@ export type UserProfile = {
   origin: string;
 };
 
+export type ChangePasswordFields = {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+  loading: boolean;
+};
+
 export interface IAuthenticationState {
   signUpFields: SignUpFields;
   signInFields: SignInFields;
   forgotPasswordFields: ForgotPasswordFields;
+  changePasswordFields: ChangePasswordFields;
   profile: UserProfile;
   isLoggedIn: boolean;
   externalAuthLoading: boolean;
