@@ -17,10 +17,20 @@ export type ForgotPasswordFields = {
   isSubmitted: boolean;
 };
 
+export type UserProfile = {
+  id: number;
+  userId: string;
+  code: string;
+  email: string;
+  referrerCode?: string | null;
+  origin: string;
+};
+
 export interface IAuthenticationState {
   signUpFields: SignUpFields;
   signInFields: SignInFields;
   forgotPasswordFields: ForgotPasswordFields;
+  profile: UserProfile;
   isLoggedIn: boolean;
   externalAuthLoading: boolean;
 }

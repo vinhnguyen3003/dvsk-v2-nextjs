@@ -5,11 +5,17 @@ import { ACCESS_TOKEN } from "@/constants/auth";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
+import { useFetchProfile } from "@/hooks/useFetchProfile";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 import Cookie from "js-cookie";
+import { useRouter } from "next/navigation";
 
 export const useSignInForm = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
+
+  const { handleFetchProfile } = useFetchProfile();
+
+  const router = useRouter();
 
   const {
     isValid: isEmailValid,
@@ -54,7 +60,11 @@ export const useSignInForm = () => {
       setAuthenticationProps({
         isLoggedIn: true,
       });
+
       Cookie.set(ACCESS_TOKEN, accessToken);
+
+      router.push("/home");
+      handleFetchProfile();
     } else {
       showErrorMessage({
         errorCode: res.message,

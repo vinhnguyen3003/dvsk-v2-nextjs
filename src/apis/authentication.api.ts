@@ -22,6 +22,12 @@ export const signUp = async (formData: ISignUpRequest) => {
   return data;
 };
 
+export const getProfile = async () => {
+  const { data } = await restConnector().get("/user-referrals/whoami");
+
+  return data;
+};
+
 export const signUpWithWallet = async (
   formData: ISignUpRequest,
   walletAddress: string,

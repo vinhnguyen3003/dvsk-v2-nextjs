@@ -11,10 +11,13 @@ import {
 } from "@/components/ui/DropdownMenu";
 import { useRouter } from "next/navigation";
 import { MENU_ITEMS } from "@/constants/profileMenu";
+import { useAppSelector } from "@/hooks/store";
 
 const ProfileBtn = () => {
   const [openDropdownMenu, setOpenDropdownMenu] = useState(false);
   const router = useRouter();
+
+  const email = useAppSelector((state) => state.authentication.profile.email);
 
   const handleClick = (alias: string) => {
     switch (alias) {
@@ -39,7 +42,7 @@ const ProfileBtn = () => {
     <DropdownMenu open={openDropdownMenu} onOpenChange={setOpenDropdownMenu}>
       <DropdownMenuTrigger asChild>
         <Button variant="shadow" size="default" className="px-2 xl:w-[270px]">
-          <p className="text-xl font-bold">Abc@gmail.com</p>
+          <p className="text-xl font-bold">{email}</p>
 
           <ChevronDown />
         </Button>
