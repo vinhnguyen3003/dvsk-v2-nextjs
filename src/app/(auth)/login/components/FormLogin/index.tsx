@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/Input";
 import { usePasswordValidation } from "@/hooks/usePasswordValidation";
 import Link from "next/link";
 import { useSignInForm } from "../../hook";
-import { InputPassword } from "@/components/commons/InputPassword";
+import { InputPassword } from "@/components/commons/form/input/InputPassword";
 
 export const FormLogin = () => {
   const {
