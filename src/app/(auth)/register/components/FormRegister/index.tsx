@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/Input";
 import Link from "next/link";
 import { useSignUpForm } from "../../hook";
 import { usePasswordValidation } from "@/hooks/usePasswordValidation";
-import { InputPassword } from "@/components/commons/InputPassword";
+import { InputPassword } from "@/components/commons/form/input/InputPassword";
 import { PasswordValidation } from "@/app/(auth)/components/PasswordValidation";
 
 export const FormRegister = () => {

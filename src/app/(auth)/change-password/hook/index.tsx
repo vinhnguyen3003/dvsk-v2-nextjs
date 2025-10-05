@@ -36,8 +36,6 @@ export const useChangePasswordForm = () => {
       return;
     }
 
-    console.log(currentPassword);
-
     setChangePasswordFields({
       loading: false,
     });

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useChangePasswordForm } from "../../hook";
 import { usePasswordValidation } from "@/hooks/usePasswordValidation";
-import { InputPassword } from "@/components/commons/InputPassword";
+import { InputPassword } from "@/components/commons/form/input/InputPassword";
 import { PasswordValidation } from "@/app/(auth)/components/PasswordValidation";
 
 export const FormChangePassword = () => {
