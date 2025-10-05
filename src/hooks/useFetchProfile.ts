@@ -20,9 +20,10 @@ export const useFetchProfile = () => {
         setProfile({
           ...res.data,
         });
-      } else {
-        setAuthenticationProps({ isLoggedIn: false });
+        return;
       }
+
+      setAuthenticationProps({ isLoggedIn: false });
     } catch (error) {
       if (!isProduction) console.log(error);
       setAuthenticationProps({ isLoggedIn: false });

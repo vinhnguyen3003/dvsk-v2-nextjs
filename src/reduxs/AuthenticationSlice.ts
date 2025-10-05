@@ -72,9 +72,7 @@ const slice = createSlice({
     },
 
     setProfile(state, action: PayloadAction<Partial<UserProfile>>) {
-      if (state.profile) {
-        state.profile = { ...state.profile, ...action.payload };
-      }
+      state.profile = { ...state.profile, ...action.payload };
     },
 
     clearAuthenticationProps() {
