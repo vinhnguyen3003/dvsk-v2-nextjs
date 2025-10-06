@@ -8,10 +8,12 @@ import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useDisconnectWallet } from "@/hooks/useDisconnectWallet";
 import { checkIsValidAuth } from "@/utils/auth";
+import { useFetchProfile } from "@/hooks/useFetchProfile";
 
 const HandleAuthLayout = () => {
   const { address } = useAccount();
   const handleDisconnect = useDisconnectWallet();
+  const { handleFetchProfile } = useFetchProfile();
   const { setWalletConnectProps } = useBoundActions();
   const isOpenModalConnectWallet = useAppSelector(
     (state) => state.walletConnect.isOpenModalConnectWallet,
@@ -32,6 +34,10 @@ const HandleAuthLayout = () => {
   useEffect(() => {
     checkConnection();
   }, [address]);
+
+  useEffect(() => {
+    handleFetchProfile();
+  }, []);
 
   useEffect(() => {
     if (!checkIsValidAuth()) {

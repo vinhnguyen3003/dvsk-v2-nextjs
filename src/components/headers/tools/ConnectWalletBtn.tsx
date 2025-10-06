@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/DropdownMenu";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { formatTrxId } from "@/utils/format";
+import LoginBtn from "./LoginBtn";
 
 const ConnectWalletBtn = () => {
   const { setWalletConnectProps } = useBoundActions();
@@ -55,9 +56,16 @@ const ConnectWalletBtn = () => {
       </DropdownMenuContent>
     </DropdownMenu>
   ) : (
-    <Button onClick={handleOpenConnectWalletModal} variant="shadow" size="auto">
-      Liên kết ví
-    </Button>
+    <>
+      <Button
+        onClick={handleOpenConnectWalletModal}
+        variant="shadow"
+        size="auto"
+      >
+        Liên kết ví
+      </Button>
+      <LoginBtn />
+    </>
   );
 };
 

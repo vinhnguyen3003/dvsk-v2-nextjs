@@ -8,11 +8,14 @@ import DesktopHeaderNavbar from "./desktops/navbars/DesktopHeaderNavbar";
 import MobileSidebarMenu from "./mobiles/sidebar-menus/MobileSidebarMenu";
 import ConnectWalletBtn from "./tools/ConnectWalletBtn";
 import { cn } from "@/utils";
-import LoginBtn from "./tools/LoginBtn";
+import { useAppSelector } from "@/hooks/store";
+import ProfileBtn from "./tools/ProfileBtn";
 // import ProfileBtn from "./tools/ProfileBtn";
 
 const MainHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const isLoggedIn = useAppSelector((state) => state.authentication.isLoggedIn);
 
   const handleScroll = () => {
     if (window.scrollY > 0) {
@@ -45,9 +48,7 @@ const MainHeader = () => {
         </div>
         <DesktopHeaderNavbar />
         <div className="flex items-center gap-4">
-          <ConnectWalletBtn />
-          <LoginBtn />
-          {/* <ProfileBtn /> */}
+          {isLoggedIn ? <ProfileBtn /> : <ConnectWalletBtn />}
           <MobileSidebarMenu />
         </div>
       </div>

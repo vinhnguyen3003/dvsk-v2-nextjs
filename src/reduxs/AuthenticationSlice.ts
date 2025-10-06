@@ -3,6 +3,7 @@ import {
   IAuthenticationState,
   SignInFields,
   SignUpFields,
+  UserProfile,
 } from "@/types/authentication";
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
@@ -22,6 +23,14 @@ const initialState: IAuthenticationState = {
     email: "",
     loading: false,
     isSubmitted: false,
+  },
+  profile: {
+    id: 0,
+    userId: "",
+    code: "",
+    email: "",
+    referrerCode: null,
+    origin: "",
   },
   isLoggedIn: false,
   externalAuthLoading: false,
@@ -62,6 +71,10 @@ const slice = createSlice({
       };
     },
 
+    setProfile(state, action: PayloadAction<Partial<UserProfile>>) {
+      state.profile = { ...state.profile, ...action.payload };
+    },
+
     clearAuthenticationProps() {
       return initialState;
     },
@@ -77,6 +90,7 @@ export const {
   setSignUpFields,
   setSignInFields,
   setForgotPasswordFields,
+  setProfile,
   clearAuthenticationProps,
   resetSignUpForm,
 } = slice.actions;
