@@ -6,6 +6,7 @@ import useHandleLogOut from "@/hooks/useHandleLogout";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { HeaderDropdown } from "./HeaderDropdown";
 import { useState } from "react";
+import { formatTrxId } from "@/utils/format";
 
 const MENU_ITEMS = [
   {
@@ -38,9 +39,13 @@ const ProfileBtn = () => {
   const handleClick = (alias: string) => {
     switch (alias) {
       case "linkWallet":
+        if (walletAddress) break;
         setWalletConnectProps({ isOpenModalConnectWallet: true });
         setOpenDropdownMenu(false);
         break;
+      case "disconnectWallet":
+        setOpenDropdownMenu(false);
+        setWalletConnectProps({ isOpenModalWalletTools: true });
       case "viewProfile":
         router.push("#");
         break;
