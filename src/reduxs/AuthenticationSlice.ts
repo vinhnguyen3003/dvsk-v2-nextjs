@@ -1,4 +1,5 @@
 import {
+  ChangePasswordFields,
   ForgotPasswordFields,
   IAuthenticationState,
   SignInFields,
@@ -23,6 +24,12 @@ const initialState: IAuthenticationState = {
     email: "",
     loading: false,
     isSubmitted: false,
+  },
+  changePasswordFields: {
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+    loading: false,
   },
   profile: {
     id: 0,
@@ -71,6 +78,16 @@ const slice = createSlice({
       };
     },
 
+    setChangePasswordFields(
+      state,
+      action: PayloadAction<Partial<ChangePasswordFields>>,
+    ) {
+      state.changePasswordFields = {
+        ...state.changePasswordFields,
+        ...action.payload,
+      };
+    },
+
     setProfile(state, action: PayloadAction<Partial<UserProfile>>) {
       state.profile = { ...state.profile, ...action.payload };
     },
@@ -90,6 +107,7 @@ export const {
   setSignUpFields,
   setSignInFields,
   setForgotPasswordFields,
+  setChangePasswordFields,
   setProfile,
   clearAuthenticationProps,
   resetSignUpForm,
