@@ -46,8 +46,9 @@ const ProfileBtn = () => {
       case "disconnectWallet":
         setOpenDropdownMenu(false);
         setWalletConnectProps({ isOpenModalWalletTools: true });
+        break;
       case "viewProfile":
-        router.push("#");
+        router.push("/profile");
         break;
       case "changePassword":
         router.push("/change-password");
