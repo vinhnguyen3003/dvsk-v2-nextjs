@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/Input";
 import Link from "next/link";
 import { useSignUpForm } from "../../hook";
 import { usePasswordValidation } from "@/hooks/usePasswordValidation";
+import { InputPassword } from "@/components/commons/form/input/InputPassword";
+import { Dot } from "lucide-react";
 
 export const FormRegister = () => {
   const {
@@ -21,7 +23,8 @@ export const FormRegister = () => {
     errorEmailMessage,
   } = useSignUpForm();
 
-  const { isPasswordValid, getInvalidRules } = usePasswordValidation(password);
+  const { isPasswordValid, passwordValidation } =
+    usePasswordValidation(password);
 
   const isDisabled =
     !email ||
@@ -52,28 +55,46 @@ export const FormRegister = () => {
         </div>
 
         <div>
-          <Input
+          <InputPassword
             name="password"
             value={password}
             onChange={handleChangePassword}
-            type="password"
             placeholder="Nhập mật khẩu"
             className="border-none bg-neutral-100 py-8"
           />
-          {!isPasswordValid && password && (
-            <ul className="mt-2 text-sm text-red-700">
-              {getInvalidRules().map((msg, idx) => (
-                <li key={idx}>• {msg}</li>
-              ))}
-            </ul>
+
+          {password && (
+            <div
+              className={`mt-3 rounded-md border border-solid bg-neutral-100 px-4 py-2 ${
+                passwordValidation.every((rule) => rule.valid)
+                  ? "border-green-500"
+                  : "border-red-500"
+              }`}
+            >
+              <p className="mb-2">Yêu cầu mật khẩu</p>
+              <ul className="grid grid-cols-1 gap-x-1 gap-y-1 text-sm font-semibold lg:grid-cols-2">
+                {passwordValidation.map((rule, idx) => {
+                  return (
+                    <li
+                      key={idx}
+                      className={`flex items-center ${
+                        rule.valid ? "text-green-600" : "text-red-600"
+                      }`}
+                    >
+                      <Dot size={20} />
+                      <p className="flex-1 text-sm">{rule.message}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           )}
         </div>
 
-        <Input
+        <InputPassword
           name="confirmPassword"
           value={confirmPassword}
           onChange={handleChangePassword}
-          type="password"
           placeholder="Nhập lại mật khẩu"
           className="border-none bg-neutral-100 py-8"
         />

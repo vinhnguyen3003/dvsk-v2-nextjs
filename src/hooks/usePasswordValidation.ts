@@ -16,27 +16,27 @@ export const usePasswordValidation = (password: string) => {
       {
         regex: passwordLengthRegex,
         valid: password ? passwordLengthRegex.test(password) : false,
-        message: "Password must be 8-16 characters",
+        message: "8–16 kí tự",
       },
       {
         regex: passwordUppercaseRegex,
         valid: password ? passwordUppercaseRegex.test(password) : false,
-        message: "Password must have at least one uppercase",
+        message: "Ít nhất 1 chữ cái viết hoa (A–Z)",
       },
       {
         regex: passwordLowercaseRegex,
         valid: password ? passwordLowercaseRegex.test(password) : false,
-        message: "Password must have at least one lowercase",
+        message: "Ít nhất 1 chữ cái viết thường (a–z)",
       },
       {
         regex: passwordNumberRegex,
         valid: password ? passwordNumberRegex.test(password) : false,
-        message: "Password must have at least one number",
+        message: "Ít nhất 1 chữ số (0–9)",
       },
       {
         regex: passwordSpecialCharRegex,
         valid: password ? passwordSpecialCharRegex.test(password) : false,
-        message: "Password must have at least one special character",
+        message: "Ít nhất 1 ký tự đặc biệt (!@#$%^&*+)",
       },
     ],
     [password],
