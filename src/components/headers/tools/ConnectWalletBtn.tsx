@@ -47,7 +47,7 @@ const ConnectWalletBtn = () => {
   const handleSelect = (alias: string) => {
     switch (alias) {
       case "updateInfo":
-        router.push("/login");
+        router.push("/update-account");
         break;
       case "viewProfile":
         router.push("/profile");
