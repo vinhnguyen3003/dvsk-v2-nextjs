@@ -11,7 +11,7 @@ import { PasswordValidation } from "@/app/(auth)/components/PasswordValidation";
 
 export const FormChangePassword = () => {
   const {
-    currentPassword,
+    oldPassword,
     newPassword,
     confirmPassword,
     loading,
@@ -23,7 +23,7 @@ export const FormChangePassword = () => {
     usePasswordValidation(confirmPassword);
 
   const isDisabled =
-    !currentPassword || !newPassword || !confirmPassword || !isPasswordValid;
+    !oldPassword || !newPassword || !confirmPassword || !isPasswordValid;
 
   return (
     <section>
@@ -34,8 +34,8 @@ export const FormChangePassword = () => {
       <div className="mb-10 flex w-full flex-col gap-4">
         <div>
           <Input
-            name="currentPassword"
-            value={currentPassword}
+            name="oldPassword"
+            value={oldPassword}
             onChange={handleChangePassword}
             placeholder="Nhập mật khẩu hiện tại"
             className="border-none bg-neutral-100 py-8"

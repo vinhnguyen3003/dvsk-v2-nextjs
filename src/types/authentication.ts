@@ -27,7 +27,7 @@ export type UserProfile = {
 };
 
 export type ChangePasswordFields = {
-  currentPassword: string;
+  oldPassword: string;
   newPassword: string;
   confirmPassword: string;
   loading: boolean;

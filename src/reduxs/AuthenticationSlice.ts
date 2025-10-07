@@ -26,7 +26,7 @@ const initialState: IAuthenticationState = {
     isSubmitted: false,
   },
   changePasswordFields: {
-    currentPassword: "",
+    oldPassword: "",
     newPassword: "",
     confirmPassword: "",
     loading: false,
