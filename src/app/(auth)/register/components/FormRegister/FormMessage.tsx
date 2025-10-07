@@ -1,0 +1,41 @@
+import { useRouter } from "next/navigation";
+
+import { cn } from "@/utils";
+import { Button } from "@/components/ui/Button";
+
+export const FormMessage = () => {
+  const router = useRouter();
+
+  return (
+    <section className="flex flex-col gap-20">
+      <div className="flex flex-col gap-2">
+        <h2 className="text-xl font-semibold">
+          Chào mừng tới Đại Việt Sử Ký - Tài khoản của bạn đã sẵn sàng
+        </h2>
+
+        <div>
+          <p className="text-base">
+            Vui lòng kiểm tra email của bạn để xác minh tài khoản và mở khóa
+            quyền truy cập vào các cơ hội đầu tư.
+          </p>
+
+          <p className="text-base">
+            Sau khi xác minh thành công, bạn có thể đăng nhập và bắt đầu khám
+            phá những dự án bất động sản cao cấp được tuyển chọn dành riêng cho
+            cộng đồng nhà đầu tư của chúng tôi.
+          </p>
+        </div>
+      </div>
+
+      <Button
+        onClick={() => router.push("/login")}
+        className={cn(
+          "h-full rounded-lg px-6 py-4 text-base font-semibold",
+          "bg-red-700 text-neutral-100 hover:bg-red-800",
+        )}
+      >
+        Trở lại đăng nhập
+      </Button>
+    </section>
+  );
+};

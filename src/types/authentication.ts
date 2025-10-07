@@ -3,6 +3,7 @@ export type SignUpFields = {
   password: string;
   confirmPassword: string;
   loading: boolean;
+  isSubmitted: boolean;
 };
 
 export type SignInFields = {

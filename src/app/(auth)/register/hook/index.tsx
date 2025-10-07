@@ -20,7 +20,7 @@ export const useSignUpForm = () => {
   const signUpLoading = useAppSelector(
     (state) => state.authentication.signUpFields.loading,
   );
-  const { email, password, confirmPassword } = useAppSelector(
+  const { email, password, confirmPassword, isSubmitted } = useAppSelector(
     (state) => state.authentication.signUpFields,
   );
 
@@ -58,6 +58,9 @@ export const useSignUpForm = () => {
       showSuccessMessage({
         description: "Register success",
       });
+      setSignUpFields({
+        isSubmitted: true,
+      });
     } else {
       showErrorMessage({
         errorCode: res.code,
@@ -74,6 +77,7 @@ export const useSignUpForm = () => {
     password,
     confirmPassword,
     signUpLoading,
+    isSubmitted,
     handleChangeEmail,
     handleChangePassword,
     handleSignUp,

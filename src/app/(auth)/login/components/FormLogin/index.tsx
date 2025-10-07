@@ -74,7 +74,7 @@ export const FormLogin = () => {
           className={cn(
             "h-full rounded-lg px-6 py-4 text-base font-semibold",
             isDisabled
-              ? "cursor-not-allowed bg-neutral-100 text-neutral-300"
+              ? "cursor-not-allowed bg-neutral-200 text-neutral-400"
               : "bg-red-700 text-neutral-100 hover:bg-red-800",
           )}
           onClick={handleSignIn}

@@ -14,6 +14,7 @@ const initialState: IAuthenticationState = {
     password: "",
     confirmPassword: "",
     loading: false,
+    isSubmitted: false,
   },
   signInFields: {
     email: "",

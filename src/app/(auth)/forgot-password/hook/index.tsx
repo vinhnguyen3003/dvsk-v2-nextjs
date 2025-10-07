@@ -44,6 +44,9 @@ export const useForgotPasswordForm = () => {
       showSuccessMessage({
         description: "Sent verify email",
       });
+      setForgotPasswordFields({
+        isSubmitted: true,
+      });
     } else {
       showErrorMessage({
         errorCode: res.code,
@@ -52,7 +55,6 @@ export const useForgotPasswordForm = () => {
 
     setForgotPasswordFields({
       loading: false,
-      isSubmitted: true,
     });
   };
 
