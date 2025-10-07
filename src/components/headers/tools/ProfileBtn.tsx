@@ -13,8 +13,10 @@ import { useRouter } from "next/navigation";
 import { MENU_ITEMS } from "@/constants/profileMenu";
 import { useAppSelector } from "@/hooks/store";
 import useHandleLogOut from "@/hooks/useHandleLogout";
+import { useBoundActions } from "@/hooks/useBoundActions";
 
 const ProfileBtn = () => {
+  const { setWalletConnectProps } = useBoundActions();
   const [openDropdownMenu, setOpenDropdownMenu] = useState(false);
   const router = useRouter();
 
@@ -24,7 +26,7 @@ const ProfileBtn = () => {
   const handleClick = (alias: string) => {
     switch (alias) {
       case "linkWallet":
-        router.push("#");
+        setWalletConnectProps({ isOpenModalConnectWallet: true });
         break;
       case "viewProfile":
         router.push("#");
