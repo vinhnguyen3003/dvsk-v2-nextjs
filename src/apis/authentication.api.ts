@@ -44,3 +44,11 @@ export const signUpWithWallet = async (
 
   return data;
 };
+
+export const forgotPassword = async (email: string) => {
+  const { data } = await restConnector().post("/auth/forgot-password", {
+    email,
+  });
+
+  return data;
+};
