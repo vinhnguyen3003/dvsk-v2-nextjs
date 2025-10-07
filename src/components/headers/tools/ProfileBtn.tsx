@@ -7,25 +7,26 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { HeaderDropdown } from "./HeaderDropdown";
 import { useState } from "react";
 
+const MENU_ITEMS = [
+  {
+    title: "Liên kết ví",
+    alias: "linkWallet",
+    prefixIcon: <Wallet size={30} />,
+  },
+  {
+    title: "Xem profile",
+    alias: "viewProfile",
+    prefixIcon: <CircleUser size={30} />,
+  },
+  {
+    title: "Đổi mật khẩu",
+    alias: "changePassword",
+    prefixIcon: <Lock size={30} />,
+  },
+  { title: "Đăng xuất", alias: "logout", prefixIcon: <LogOut size={30} /> },
+];
+
 const ProfileBtn = () => {
-  const MENU_ITEMS = [
-    {
-      title: "Liên kết ví",
-      alias: "linkWallet",
-      prefixIcon: <Wallet size={30} />,
-    },
-    {
-      title: "Xem profile",
-      alias: "viewProfile",
-      prefixIcon: <CircleUser size={30} />,
-    },
-    {
-      title: "Đổi mật khẩu",
-      alias: "changePassword",
-      prefixIcon: <Lock size={30} />,
-    },
-    { title: "Đăng xuất", alias: "logout", prefixIcon: <LogOut size={30} /> },
-  ];
   const { setWalletConnectProps } = useBoundActions();
   const router = useRouter();
 

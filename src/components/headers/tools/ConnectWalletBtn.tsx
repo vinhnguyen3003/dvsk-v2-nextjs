@@ -11,24 +11,24 @@ import LoginBtn from "./LoginBtn";
 import { HeaderDropdown } from "./HeaderDropdown";
 import { useRouter } from "next/navigation";
 
-const ConnectWalletBtn = () => {
-  const MENU_ITEMS = [
-    {
-      title: "Cập nhật thông tin",
-      alias: "updateInfo",
-    },
-    {
-      title: "Xem profile",
-      alias: "viewProfile",
-      prefixIcon: <CircleUser size={30} />,
-    },
-    {
-      title: "Ngắt kết nối ví",
-      alias: "disconnectWallet",
-      prefixIcon: <Wallet size={30} />,
-    },
-  ];
+const MENU_ITEMS = [
+  {
+    title: "Cập nhật thông tin",
+    alias: "updateInfo",
+  },
+  {
+    title: "Xem profile",
+    alias: "viewProfile",
+    prefixIcon: <CircleUser size={30} />,
+  },
+  {
+    title: "Ngắt kết nối ví",
+    alias: "disconnectWallet",
+    prefixIcon: <Wallet size={30} />,
+  },
+];
 
+const ConnectWalletBtn = () => {
   const router = useRouter();
 
   const { setWalletConnectProps } = useBoundActions();
