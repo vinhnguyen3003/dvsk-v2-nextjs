@@ -95,12 +95,12 @@ const ConnectWalletModalContent = () => {
           isOpenModalConnectWallet: false,
           isOpenModalWalletTools: false,
         });
-      } else {
-        toast({
-          description: res.message || "Liên kết ví thất bại.",
-          status: "error",
-        });
+        return;
       }
+      toast({
+        description: res.message || "Liên kết ví thất bại.",
+        status: "error",
+      });
     } catch (error) {
       if (!isProduction) console.error(error);
       toast({
@@ -136,9 +136,8 @@ const ConnectWalletModalContent = () => {
 
       if (isLoggedIn) {
         await handleLinkWalletForLoggedInUser(address || "");
-      } else {
-        await handleGetMyReferralInfo(address || "", signature);
       }
+      await handleGetMyReferralInfo(address || "", signature);
     } catch (error) {
       if (!isProduction) console.log(error);
       handleConnectFail();
