@@ -27,9 +27,7 @@ export const PasswordValidation = (props: PasswordRulesProps) => {
         {rules.map((rule, idx) => (
           <li
             key={idx}
-            className={`flex items-center ${
-              rule.valid ? "text-green-600" : "text-red-600"
-            }`}
+            className={`flex ${rule.valid ? "text-green-600" : "text-red-600"}`}
           >
             <Dot size={20} />
             <p className="flex-1 text-sm">{rule.message}</p>

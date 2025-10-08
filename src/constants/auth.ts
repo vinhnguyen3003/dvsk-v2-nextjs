@@ -6,3 +6,14 @@ export const X_USER_WALLET_HEADER_KEY = "X-User-Wallet";
 export const X_USER_SIGNATURE_HEADER_KEY = "X-Trace-Signature";
 
 export const VERIFICATION_TOKEN_KEY = "token";
+
+export const responseAuthError = [
+  {
+    errorCode: "password_same_as_old",
+    message: "Mật khẩu mới phải khác với mật khẩu cũ",
+  },
+  {
+    errorCode: "old_password_incorrect",
+    message: "Mật khẩu cũ không đúng. Vui lòng kiểm tra lại!",
+  },
+];
