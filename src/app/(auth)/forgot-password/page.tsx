@@ -23,7 +23,7 @@ export default function ForgotPasswordPage() {
       </div>
 
       <LayoutAuth
-        urlBackground={`url(${GET_STATIC_IMAGE_URL}assets/images/auth/forget-password-bg.png)`}
+        urlBackground={`url(${GET_STATIC_IMAGE_URL}/assets/images/auth/forget-password-bg.png)`}
         layoutTitle={"Đừng lo — chúng tôi sẽ giúp bạn khôi phục"}
         renderLayoutForm={
           <LayoutAuthForm

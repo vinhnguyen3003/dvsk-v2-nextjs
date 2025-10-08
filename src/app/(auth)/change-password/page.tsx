@@ -23,7 +23,7 @@ export default function ChangePasswordPage() {
       </div>
 
       <LayoutAuth
-        urlBackground={`url(${GET_STATIC_IMAGE_URL}assets/images/auth/register-dvsk-bg.png)`}
+        urlBackground={`url(${GET_STATIC_IMAGE_URL}/assets/images/auth/register-dvsk-bg.png)`}
         layoutTitle={"Đổi mật khẩu mọi lúc để bảo vệ tài khoản an toàn"}
         renderLayoutForm={
           <LayoutAuthForm

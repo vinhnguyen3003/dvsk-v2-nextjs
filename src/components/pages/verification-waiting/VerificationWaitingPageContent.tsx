@@ -52,7 +52,7 @@ const VerificationWaitingPageContent = () => {
         "lg:flex lg:flex-row",
       )}
       style={{
-        backgroundImage: `url(${GET_STATIC_IMAGE_URL}assets/images/auth/login-dvsk-bg.png)`,
+        backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/auth/login-dvsk-bg.png)`,
         backgroundPosition: "center",
         backgroundSize: "cover",
       }}

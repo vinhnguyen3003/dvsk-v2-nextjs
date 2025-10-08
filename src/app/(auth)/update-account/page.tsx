@@ -23,7 +23,7 @@ export default function UpdateAccountPage() {
       </div>
 
       <LayoutAuth
-        urlBackground={`url(${GET_STATIC_IMAGE_URL}assets/images/auth/register-dvsk-bg.png)`}
+        urlBackground={`url(${GET_STATIC_IMAGE_URL}/assets/images/auth/register-dvsk-bg.png)`}
         layoutTitle={"Chiêu mộ tướng tài — ghi danh ngay hôm nay"}
         renderLayoutForm={
           <LayoutAuthForm
