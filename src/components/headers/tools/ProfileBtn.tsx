@@ -31,7 +31,7 @@ const getWalletMenuItems = (walletAddress?: string) => {
 
 const getBaseMenuItems = () => [
   {
-    title: "Xem profile",
+    title: "Xem thông tin",
     alias: "viewProfile",
     prefixIcon: <CircleUser size={30} />,
   },

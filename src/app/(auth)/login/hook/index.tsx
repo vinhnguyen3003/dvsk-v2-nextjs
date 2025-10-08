@@ -9,6 +9,7 @@ import { useFetchProfile } from "@/hooks/useFetchProfile";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 import Cookie from "js-cookie";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export const useSignInForm = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
@@ -23,7 +24,8 @@ export const useSignInForm = () => {
     validate,
   } = useEmailValidation();
 
-  const { setSignInFields, setAuthenticationProps } = useBoundActions();
+  const { setSignInFields, setAuthenticationProps, resetSignInForm } =
+    useBoundActions();
 
   const signInLoading = useAppSelector(
     (state) => state.authentication.signInFields.loading,
@@ -31,6 +33,10 @@ export const useSignInForm = () => {
   const { email, password } = useAppSelector(
     (state) => state.authentication.signInFields,
   );
+
+  useEffect(() => {
+    resetSignInForm();
+  }, []);
 
   const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
     const email = e.target.value.trim();

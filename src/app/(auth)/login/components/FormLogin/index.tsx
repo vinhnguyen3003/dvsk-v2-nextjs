@@ -4,7 +4,6 @@ import { cn } from "@/utils";
 
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { usePasswordValidation } from "@/hooks/usePasswordValidation";
 import Link from "next/link";
 import { useSignInForm } from "../../hook";
 import { InputPassword } from "@/components/commons/form/input/InputPassword";
@@ -21,9 +20,7 @@ export const FormLogin = () => {
     errorEmailMessage,
   } = useSignInForm();
 
-  const { isPasswordValid } = usePasswordValidation(password);
-
-  const isDisabled = !email || !isEmailValid || !password || !isPasswordValid;
+  const isDisabled = !email || !isEmailValid || !password;
 
   return (
     <section>
@@ -53,10 +50,6 @@ export const FormLogin = () => {
             placeholder="Nhập mật khẩu"
             className="border-none bg-neutral-100 py-8"
           />
-
-          {!isPasswordValid && password && (
-            <p className="text-red-700">Wrong password</p>
-          )}
         </div>
 
         <div className="flex justify-end">

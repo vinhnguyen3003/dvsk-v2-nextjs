@@ -5,6 +5,7 @@ import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
+import { useEffect } from "react";
 
 export const useSignUpForm = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
@@ -15,7 +16,7 @@ export const useSignUpForm = () => {
     validate,
   } = useEmailValidation();
 
-  const { setSignUpFields } = useBoundActions();
+  const { setSignUpFields, resetSignUpForm } = useBoundActions();
 
   const signUpLoading = useAppSelector(
     (state) => state.authentication.signUpFields.loading,
@@ -23,6 +24,10 @@ export const useSignUpForm = () => {
   const { email, password, confirmPassword, isSubmitted } = useAppSelector(
     (state) => state.authentication.signUpFields,
   );
+
+  useEffect(() => {
+    resetSignUpForm();
+  }, []);
 
   const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
     const email = e.target.value.trim();
