@@ -68,8 +68,6 @@ export const FormRegister = () => {
             placeholder="Nhập mật khẩu"
             className="border-none bg-neutral-100 py-8"
           />
-
-          {password && <PasswordValidation rules={passwordValidation} />}
         </div>
 
         <InputPassword
@@ -79,9 +77,14 @@ export const FormRegister = () => {
           placeholder="Nhập lại mật khẩu"
           className="border-none bg-neutral-100 py-8"
         />
+
         {confirmPassword && confirmPassword !== password && (
-          <p className="text-red-700">Passwords do not match</p>
+          <p className="text-red-700">
+            Mật khẩu không khớp. Vui lòng kiểm tra lại!
+          </p>
         )}
+
+        <PasswordValidation rules={passwordValidation} />
 
         {/* <Input
           name="refferalCode"

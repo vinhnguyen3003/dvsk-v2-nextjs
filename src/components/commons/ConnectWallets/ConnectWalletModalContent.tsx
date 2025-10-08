@@ -22,6 +22,7 @@ import { genConnectionRequestSign } from "@/utils/signature";
 import { config } from "@/wagmi/config";
 import { switchNetwork } from "@/utils/web3";
 import { linkWallet } from "@/apis/wallet.api";
+import { useFetchProfile } from "@/hooks/useFetchProfile";
 
 const ConnectWalletModalContent = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -44,6 +45,8 @@ const ConnectWalletModalContent = () => {
   );
 
   const isLoggedIn = useAppSelector((state) => state.authentication.isLoggedIn);
+  const profile = useAppSelector((state) => state.authentication.profile);
+  const { handleFetchProfile } = useFetchProfile();
 
   const handleConnectFail = () => {
     toast({
@@ -134,8 +137,9 @@ const ConnectWalletModalContent = () => {
         isConnecting: false,
       });
 
-      if (isLoggedIn) {
+      if (isLoggedIn && !profile.userId) {
         await handleLinkWalletForLoggedInUser(address || "");
+        handleFetchProfile();
       }
       await handleGetMyReferralInfo(address || "", signature);
     } catch (error) {
