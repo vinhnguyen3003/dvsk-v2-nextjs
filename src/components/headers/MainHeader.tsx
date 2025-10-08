@@ -16,6 +16,7 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { Address } from "viem";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { IMyReferralInfoItem } from "@/types/marketPlace";
+import { useLinkWalletForLoggedInUser } from "@/hooks/useLinkWalletForLoggedInUser";
 // import ProfileBtn from "./tools/ProfileBtn";
 
 const MainHeader = () => {
@@ -35,6 +36,10 @@ const MainHeader = () => {
       state.walletConnect.userWallet && state.walletConnect.userSignature,
   );
 
+  const profile = useAppSelector((state) => state.authentication.profile);
+
+  const { handleLinkWalletForLoggedInUser } = useLinkWalletForLoggedInUser();
+
   const handleUpdateProfileData = (data: IMyReferralInfoItem) => {
     if (!data.email) return;
 
@@ -47,6 +52,9 @@ const MainHeader = () => {
 
   const handleGetMyReferralInfo = async () => {
     try {
+      if (!profile.userId) {
+        await handleLinkWalletForLoggedInUser(address as string);
+      }
       const token = await executeRecaptcha("get_my_ref_info");
       const data = await getMyReferralInfo(address as Address, token);
       if (data.success) {
