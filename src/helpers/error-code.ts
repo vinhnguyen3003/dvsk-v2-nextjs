@@ -1,7 +1,7 @@
-import { responseAuthError } from "@/constants/auth";
+import { responseError } from "@/constants/auth";
 
 export const handleShowMessage = (errorCode: string) => {
-  const findErrorCode = responseAuthError.find(
+  const findErrorCode = responseError.find(
     (item) => item.errorCode === errorCode,
   );
 
