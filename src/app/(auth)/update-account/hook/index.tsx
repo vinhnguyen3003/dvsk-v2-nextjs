@@ -5,9 +5,11 @@ import { USER_WALLET_KEY } from "@/constants/auth";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
+import { useFetchProfile } from "@/hooks/useFetchProfile";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 import Cookie from "js-cookie";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export const useUpdateAccountForm = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
@@ -20,7 +22,8 @@ export const useUpdateAccountForm = () => {
     validate,
   } = useEmailValidation();
 
-  const { setSignUpFields } = useBoundActions();
+  const { setSignUpFields, resetSignUpForm } = useBoundActions();
+  const { handleFetchProfile } = useFetchProfile();
 
   const walletAddress = Cookie.get(USER_WALLET_KEY);
 
@@ -30,6 +33,10 @@ export const useUpdateAccountForm = () => {
   const { email, password, confirmPassword } = useAppSelector(
     (state) => state.authentication.signUpFields,
   );
+
+  useEffect(() => {
+    resetSignUpForm();
+  }, []);
 
   const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
     const email = e.target.value.trim();
@@ -49,7 +56,7 @@ export const useUpdateAccountForm = () => {
 
     if (password !== confirmPassword) {
       showErrorMessage({
-        description: "Password not match",
+        description: "Mật khẩu không khớp. Vui lòng kiểm tra lại",
       });
       setSignUpFields({
         loading: false,
@@ -58,7 +65,7 @@ export const useUpdateAccountForm = () => {
     }
 
     if (!walletAddress) {
-      showErrorMessage({ description: "Wallet address is required" });
+      showErrorMessage({ description: "Vui lòng liên kết ví!" });
       setSignUpFields({ loading: false });
       return;
     }
@@ -76,6 +83,7 @@ export const useUpdateAccountForm = () => {
       });
 
       router.push("/home");
+      handleFetchProfile();
     } else {
       showErrorMessage({
         errorCode: res.message,

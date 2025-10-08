@@ -66,3 +66,11 @@ export const changePassword = async (formData: IChangePassword) => {
 
   return data;
 };
+
+export const verifyEmail = async (token: string) => {
+  const { data } = await restConnector().post("/auth/verify-email", {
+    token,
+  });
+
+  return data;
+};

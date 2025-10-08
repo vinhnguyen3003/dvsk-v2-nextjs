@@ -70,7 +70,8 @@ export const FormUpdateAccount = () => {
           placeholder="Nhập lại mật khẩu"
           className="border-none bg-neutral-100 py-8"
         />
-        {confirmPassword && <PasswordValidation rules={passwordValidation} />}
+
+        <PasswordValidation rules={passwordValidation} />
       </div>
 
       <div className="mt-40 flex flex-col gap-10 lg:mt-0">

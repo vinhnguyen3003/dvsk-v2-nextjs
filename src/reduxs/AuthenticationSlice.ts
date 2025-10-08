@@ -97,8 +97,16 @@ const slice = createSlice({
       return initialState;
     },
 
+    resetSignInForm(state) {
+      state.signInFields = initialState.signInFields;
+    },
+
     resetSignUpForm(state) {
       state.signUpFields = initialState.signUpFields;
+    },
+
+    resetChangePasswordFields(state) {
+      state.changePasswordFields = initialState.changePasswordFields;
     },
   },
 });
@@ -112,6 +120,8 @@ export const {
   setProfile,
   clearAuthenticationProps,
   resetSignUpForm,
+  resetChangePasswordFields,
+  resetSignInForm,
 } = slice.actions;
 
 export default slice.reducer;

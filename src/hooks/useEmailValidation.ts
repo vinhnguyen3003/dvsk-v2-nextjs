@@ -14,12 +14,12 @@ export const useEmailValidation = (): EmailValidationResult => {
   const validate = useCallback((email: string): boolean => {
     if (!email) {
       setIsValid(false);
-      setError("Email is required");
+      setError("Email là bắt buộc");
       return false;
     }
     if (!emailRegex.test(email)) {
       setIsValid(false);
-      setError("Email is not valid");
+      setError("Email không hợp lệ");
       return false;
     }
     setIsValid(true);

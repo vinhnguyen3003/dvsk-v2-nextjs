@@ -3,7 +3,6 @@
 import { cn } from "@/utils";
 
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
 import { useChangePasswordForm } from "../../hook";
 import { usePasswordValidation } from "@/hooks/usePasswordValidation";
 import { InputPassword } from "@/components/commons/form/input/InputPassword";
@@ -33,7 +32,7 @@ export const FormChangePassword = () => {
 
       <div className="mb-10 flex w-full flex-col gap-4">
         <div>
-          <Input
+          <InputPassword
             name="oldPassword"
             value={oldPassword}
             onChange={handleChangePassword}
@@ -60,7 +59,7 @@ export const FormChangePassword = () => {
           className="border-none bg-neutral-100 py-8"
         />
 
-        {confirmPassword && <PasswordValidation rules={passwordValidation} />}
+        <PasswordValidation rules={passwordValidation} />
       </div>
 
       <div className="mt-10 flex flex-row gap-2">

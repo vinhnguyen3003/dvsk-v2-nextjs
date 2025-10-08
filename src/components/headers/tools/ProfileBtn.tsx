@@ -7,6 +7,7 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { HeaderDropdown } from "./HeaderDropdown";
 import { useState } from "react";
 import { formatTrxId } from "@/utils/format";
+import { useAccount } from "wagmi";
 
 const getWalletMenuItems = (walletAddress?: string) => {
   const items = [
@@ -30,7 +31,7 @@ const getWalletMenuItems = (walletAddress?: string) => {
 
 const getBaseMenuItems = () => [
   {
-    title: "Xem profile",
+    title: "Xem thông tin",
     alias: "viewProfile",
     prefixIcon: <CircleUser size={30} />,
   },
@@ -52,24 +53,22 @@ const buildMenuItems = (walletAddress?: string) => [
 ];
 
 const ProfileBtn = () => {
+  const { address } = useAccount();
+
   const { setWalletConnectProps } = useBoundActions();
   const router = useRouter();
 
   const [openDropdownMenu, setOpenDropdownMenu] = useState(false);
 
-  // const { address } = useAccount();
-  const walletAddress = useAppSelector(
-    (state) => state.authentication.profile.userId,
-  );
   const email = useAppSelector((state) => state.authentication.profile.email);
   const handleLogout = useHandleLogOut();
 
-  const MENU_ITEMS = buildMenuItems(walletAddress);
+  const MENU_ITEMS = buildMenuItems(address);
 
   const handleClick = (alias: string) => {
     switch (alias) {
       case "linkWallet":
-        if (walletAddress) break;
+        if (address) break;
         setWalletConnectProps({ isOpenModalConnectWallet: true });
         setOpenDropdownMenu(false);
         break;

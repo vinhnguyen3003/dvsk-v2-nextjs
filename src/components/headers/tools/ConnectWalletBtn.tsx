@@ -17,7 +17,7 @@ const MENU_ITEMS = [
     alias: "updateInfo",
   },
   {
-    title: "Xem profile",
+    title: "Xem thông tin",
     alias: "viewProfile",
     prefixIcon: <CircleUser size={30} />,
   },
