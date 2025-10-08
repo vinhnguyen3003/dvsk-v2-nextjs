@@ -13,7 +13,7 @@ type ToasterToast = ToastProps & {
   title?: React.ReactNode;
   description?: React.ReactNode;
   action?: ToastActionElement;
-  status?: "success" | "error" | "info" | "message";
+  status?: "success" | "error" | "info" | "message" | "warning";
   isHideCloseToast?: boolean;
 };
 

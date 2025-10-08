@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { formatUnits } from "viem";
+import { Address, formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import axios from "axios";
 import { getBalance } from "@wagmi/core";
@@ -68,7 +68,7 @@ const HandleDataLayout = () => {
       const parseToken = parseCurrencyToEToken(selectedCurrency);
       const tokenAddress = CONTRACT_ADDRESS[parseToken][
         selectedChainId
-      ] as `0x${string}`;
+      ] as Address;
 
       if (!tokenAddress) {
         setGiftboxProps({

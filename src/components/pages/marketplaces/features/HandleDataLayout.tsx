@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import axios from "axios";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { formatUnits } from "viem";
+import { Address, formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import { getBalance } from "@wagmi/core";
 import { useBoundActions } from "@/hooks/useBoundActions";
@@ -49,8 +49,8 @@ const HandleDataLayout = () => {
 
   const handleGetMyReferralInfo = async () => {
     try {
-      const token = await executeRecaptcha("form_submit");
-      const data = await getMyReferralInfo(address as string, token);
+      const token = await executeRecaptcha("get_my_ref_info");
+      const data = await getMyReferralInfo(address as Address, token);
       if (data.success) {
         setMarketPlaceProps({
           myReferralInfo: data.data,
@@ -63,8 +63,8 @@ const HandleDataLayout = () => {
 
   const handleGetMyReferralReward = async () => {
     try {
-      const token = await executeRecaptcha("form_submit");
-      const data = await getMyReferralReward(address as string, token);
+      const token = await executeRecaptcha("get_my_ref_reward");
+      const data = await getMyReferralReward(address as Address, token);
       if (data.success) {
         setMarketPlaceProps({
           myReferralReward: data.data,
@@ -77,8 +77,8 @@ const HandleDataLayout = () => {
 
   const handleGetGiftboxStatus = async () => {
     try {
-      const token = await executeRecaptcha("form_submit");
-      const data = await getGiftboxStatus(address as string, token);
+      const token = await executeRecaptcha("get_giftbox_status");
+      const data = await getGiftboxStatus(address as Address, token);
       if (data.success) {
         setGiftboxProps({
           giftboxData: data.data,
@@ -95,7 +95,7 @@ const HandleDataLayout = () => {
 
       const tokenAddress = CONTRACT_ADDRESS[parseToken][
         selectedChainId
-      ] as `0x${string}`;
+      ] as Address;
 
       if (!tokenAddress) {
         setMarketPlaceProps({
@@ -105,7 +105,7 @@ const HandleDataLayout = () => {
       }
 
       const balance = await getBalance(config, {
-        address: address as `0x${string}`,
+        address: address as Address,
         chainId: selectedChainId,
         token: tokenAddress,
       });

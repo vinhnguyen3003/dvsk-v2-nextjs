@@ -7,7 +7,7 @@ import {
 } from "@wagmi/core";
 import { Loader2 } from "lucide-react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { parseUnits } from "viem";
+import { Address, parseUnits } from "viem";
 import { useAccount, useSwitchChain } from "wagmi";
 
 import { depositRuby } from "@/apis/swapRuby.api";
@@ -84,7 +84,7 @@ const TokenExchangeButton = () => {
       await switchChainAsync({ chainId: currentChainId });
       const hash = await writeContract(config, {
         abi: abiUsdtToken,
-        address: CONTRACT_ADDRESS[EToken.WVPC][currentChainId] as `0x${string}`,
+        address: CONTRACT_ADDRESS[EToken.WVPC][currentChainId] as Address,
         functionName: FUNCTION_NAME.TRANSFER,
         chainId: currentChainId,
         args: [

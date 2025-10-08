@@ -21,6 +21,8 @@ import { cn } from "@/utils";
 import { genConnectionRequestSign } from "@/utils/signature";
 import { config } from "@/wagmi/config";
 import { switchNetwork } from "@/utils/web3";
+import { linkWallet } from "@/apis/wallet.api";
+import { useFetchProfile } from "@/hooks/useFetchProfile";
 
 const ConnectWalletModalContent = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -41,6 +43,10 @@ const ConnectWalletModalContent = () => {
   const currentChainId = useAppSelector(
     (state) => state.walletConnect.selectedChainId,
   );
+
+  const isLoggedIn = useAppSelector((state) => state.authentication.isLoggedIn);
+  const profile = useAppSelector((state) => state.authentication.profile);
+  const { handleFetchProfile } = useFetchProfile();
 
   const handleConnectFail = () => {
     toast({
@@ -79,6 +85,34 @@ const ConnectWalletModalContent = () => {
     handleConnectFail();
   };
 
+  const handleLinkWalletForLoggedInUser = async (walletAddress: string) => {
+    try {
+      const res = await linkWallet(walletAddress);
+      if (res.success) {
+        toast({
+          description: "Liên kết ví thành công!",
+          status: "success",
+        });
+        setWalletConnectProps({
+          isConnecting: false,
+          isOpenModalConnectWallet: false,
+          isOpenModalWalletTools: false,
+        });
+        return;
+      }
+      toast({
+        description: res.message || "Liên kết ví thất bại.",
+        status: "error",
+      });
+    } catch (error) {
+      if (!isProduction) console.error(error);
+      toast({
+        description: "Liên kết ví thất bại, vui lòng thử lại.",
+        status: "error",
+      });
+    }
+  };
+
   const handleSignConnectionMessage = async () => {
     setSignLoading(true);
     try {
@@ -102,6 +136,11 @@ const ConnectWalletModalContent = () => {
         walletSelected: E_CONNECTOR_DISPLAY_NAMES.UNKNOWN,
         isConnecting: false,
       });
+
+      if (isLoggedIn && !profile.userId) {
+        await handleLinkWalletForLoggedInUser(address || "");
+        handleFetchProfile();
+      }
       await handleGetMyReferralInfo(address || "", signature);
     } catch (error) {
       if (!isProduction) console.log(error);
