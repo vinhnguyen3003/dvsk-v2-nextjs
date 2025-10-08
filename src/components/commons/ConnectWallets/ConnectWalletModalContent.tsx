@@ -89,15 +89,6 @@ const ConnectWalletModalContent = () => {
     try {
       const res = await linkWallet(walletAddress);
       if (res.success) {
-        toast({
-          description: "Liên kết ví thành công!",
-          status: "success",
-        });
-        setWalletConnectProps({
-          isConnecting: false,
-          isOpenModalConnectWallet: false,
-          isOpenModalWalletTools: false,
-        });
         return;
       }
       toast({
@@ -139,7 +130,7 @@ const ConnectWalletModalContent = () => {
 
       if (isLoggedIn && !profile.userId) {
         await handleLinkWalletForLoggedInUser(address || "");
-        handleFetchProfile();
+        await handleFetchProfile();
       }
       await handleGetMyReferralInfo(address || "", signature);
     } catch (error) {
