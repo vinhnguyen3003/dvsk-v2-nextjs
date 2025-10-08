@@ -3,6 +3,7 @@ export type SignUpFields = {
   password: string;
   confirmPassword: string;
   loading: boolean;
+  isSubmitted: boolean;
 };
 
 export type SignInFields = {
@@ -27,7 +28,7 @@ export type UserProfile = {
 };
 
 export type ChangePasswordFields = {
-  currentPassword: string;
+  oldPassword: string;
   newPassword: string;
   confirmPassword: string;
   loading: boolean;

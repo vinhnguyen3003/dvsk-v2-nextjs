@@ -17,7 +17,6 @@ const useShowToastMessage = () => {
     status: "error" | "success" | "info" | "message" | "warning" = "error",
   ) => {
     return toast({
-      title: "error",
       description: errorCode ? errorCode : "something_went_wrong",
       ...toastProps,
       status,
@@ -29,7 +28,6 @@ const useShowToastMessage = () => {
     status: "success" | "error" | "info" | "message" | "warning" = "success",
   ) => {
     return toast({
-      title: "success",
       ...toastProps,
       status,
     });
@@ -40,7 +38,6 @@ const useShowToastMessage = () => {
     status: "info" | "success" | "error" | "message" | "warning" = "info",
   ) => {
     return toast({
-      title: "loading",
       ...toastProps,
       status,
     });
@@ -51,7 +48,6 @@ const useShowToastMessage = () => {
     status: "warning" | "success" | "error" | "info" | "message" = "warning",
   ) => {
     return toast({
-      title: "warning",
       ...toastProps,
       status,
     });

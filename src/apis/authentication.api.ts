@@ -12,6 +12,11 @@ interface ISignUpRequest {
   password: string;
 }
 
+interface IChangePassword {
+  oldPassword: string;
+  newPassword: string;
+}
+
 export const signIn = async (formData: ISignInRequest) => {
   const { data } = await restConnector().post("/auth/login", formData);
 
@@ -39,6 +44,23 @@ export const signUpWithWallet = async (
 ) => {
   const { data } = await restConnector().put(
     `/user-referrals/walletAddress/${walletAddress}`,
+    formData,
+  );
+
+  return data;
+};
+
+export const forgotPassword = async (email: string) => {
+  const { data } = await restConnector().post("/auth/forgot-password", {
+    email,
+  });
+
+  return data;
+};
+
+export const changePassword = async (formData: IChangePassword) => {
+  const { data } = await restConnector().post(
+    "/auth/change-password",
     formData,
   );
 

@@ -1,10 +1,14 @@
 "use client";
 
+import { forgotPassword } from "@/apis/authentication.api";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
+import useShowToastMessage from "@/hooks/useShowToastMessage";
 
 export const useForgotPasswordForm = () => {
+  const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
+
   const {
     isValid: isEmailValid,
     error: errorEmailMessage,
@@ -35,11 +39,22 @@ export const useForgotPasswordForm = () => {
       loading: true,
     });
 
-    console.log(email);
+    const res = await forgotPassword(email);
+    if (res.success) {
+      showSuccessMessage({
+        description: "Sent verify email",
+      });
+      setForgotPasswordFields({
+        isSubmitted: true,
+      });
+    } else {
+      showErrorMessage({
+        errorCode: res.code,
+      });
+    }
 
     setForgotPasswordFields({
       loading: false,
-      isSubmitted: true,
     });
   };
 

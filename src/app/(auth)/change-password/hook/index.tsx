@@ -1,18 +1,21 @@
 "use client";
 
+import { changePassword } from "@/apis/authentication.api";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
+import { useRouter } from "next/navigation";
 
 export const useChangePasswordForm = () => {
-  const { showErrorMessage } = useShowToastMessage();
+  const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
 
+  const router = useRouter();
   const { setChangePasswordFields } = useBoundActions();
 
   const loading = useAppSelector(
     (state) => state.authentication.changePasswordFields.loading,
   );
-  const { currentPassword, newPassword, confirmPassword } = useAppSelector(
+  const { oldPassword, newPassword, confirmPassword } = useAppSelector(
     (state) => state.authentication.changePasswordFields,
   );
 
@@ -36,13 +39,28 @@ export const useChangePasswordForm = () => {
       return;
     }
 
+    const res = await changePassword({
+      oldPassword,
+      newPassword,
+    });
+    if (res.success) {
+      showSuccessMessage({
+        description: "Change password success",
+      });
+    } else {
+      showErrorMessage({
+        errorCode: res.code,
+      });
+    }
+
+    router.push("/home");
     setChangePasswordFields({
       loading: false,
     });
   };
 
   return {
-    currentPassword,
+    oldPassword,
     newPassword,
     confirmPassword,
     loading,

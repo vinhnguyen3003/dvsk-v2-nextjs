@@ -14,6 +14,7 @@ const initialState: IAuthenticationState = {
     password: "",
     confirmPassword: "",
     loading: false,
+    isSubmitted: false,
   },
   signInFields: {
     email: "",
@@ -26,7 +27,7 @@ const initialState: IAuthenticationState = {
     isSubmitted: false,
   },
   changePasswordFields: {
-    currentPassword: "",
+    oldPassword: "",
     newPassword: "",
     confirmPassword: "",
     loading: false,
