@@ -1,6 +1,12 @@
 "use client";
 
-import { CircleCheck, CircleX, Info, MessageSquare } from "lucide-react";
+import {
+  AlertTriangle,
+  CircleCheck,
+  CircleX,
+  Info,
+  MessageSquare,
+} from "lucide-react";
 
 import {
   Toast,
@@ -45,6 +51,13 @@ export function Toaster() {
                   className="text-whiteBase"
                 />
               </div>
+            ),
+            warning: (
+              <AlertTriangle
+                width={28}
+                height={28}
+                className="text-yellowBase"
+              />
             ),
           };
           const icon = iconMap[status ?? "info"];
