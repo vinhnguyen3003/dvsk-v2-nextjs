@@ -13,14 +13,21 @@ import {
 } from "@/components/ui/DropdownMenu";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { formatTrxId } from "@/utils/format";
+import { useRouter } from "next/navigation";
 
 const LandingPageConnectWalletBtn = () => {
+  const router = useRouter();
+
   const { setWalletConnectProps } = useBoundActions();
   const { address } = useAccount();
   const [openDropdownMenu, setOpenDropdownMenu] = useState(false);
 
   const handleOpenConnectWalletModal = () => {
     setWalletConnectProps({ isOpenModalConnectWallet: true });
+  };
+
+  const handleLogin = () => {
+    router.push("/login");
   };
 
   const handleOpenModalWalletTools = () => {
@@ -58,13 +65,23 @@ const LandingPageConnectWalletBtn = () => {
       </DropdownMenuContent>
     </DropdownMenu>
   ) : (
-    <Button
-      onClick={handleOpenConnectWalletModal}
-      size="auto"
-      className="bg-[#082C66] text-[#F4F4ED]"
-    >
-      Liên kết ví
-    </Button>
+    <div className="flex gap-2">
+      <Button
+        onClick={handleOpenConnectWalletModal}
+        size="auto"
+        className="bg-[#082C66] text-[#F4F4ED]"
+      >
+        Liên kết ví
+      </Button>
+
+      <Button
+        onClick={handleLogin}
+        size="auto"
+        className="bg-[#082C66] text-[#F4F4ED]"
+      >
+        Đăng nhập
+      </Button>
+    </div>
   );
 };
 

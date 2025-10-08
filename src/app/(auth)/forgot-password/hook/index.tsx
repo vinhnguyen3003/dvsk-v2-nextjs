@@ -42,7 +42,7 @@ export const useForgotPasswordForm = () => {
     const res = await forgotPassword(email);
     if (res.success) {
       showSuccessMessage({
-        description: "Sent verify email",
+        description: "Đã gửi mail xác minh. Vui lòng kiểm tra email của bạn!",
       });
       setForgotPasswordFields({
         isSubmitted: true,

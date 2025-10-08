@@ -42,7 +42,7 @@ export const useSignUpForm = () => {
 
     if (password !== confirmPassword) {
       showErrorMessage({
-        description: "Password not match",
+        description: "Mật khẩu không khớp. Vui lòng kiểm tra lại!",
       });
       setSignUpFields({
         loading: false,
@@ -56,7 +56,7 @@ export const useSignUpForm = () => {
     });
     if (res.success) {
       showSuccessMessage({
-        description: "Register success",
+        description: "Đăng kí thành công!",
       });
       setSignUpFields({
         isSubmitted: true,

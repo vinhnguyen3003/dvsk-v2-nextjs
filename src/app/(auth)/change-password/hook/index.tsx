@@ -31,7 +31,7 @@ export const useChangePasswordForm = () => {
 
     if (newPassword !== confirmPassword) {
       showErrorMessage({
-        description: "Password not match",
+        description: "Mật khẩu không khớp. Vui lòng kiểm tra lại!",
       });
       setChangePasswordFields({
         loading: false,
@@ -45,7 +45,7 @@ export const useChangePasswordForm = () => {
     });
     if (res.success) {
       showSuccessMessage({
-        description: "Change password success",
+        description: "Đổi mật khẩu thành công!",
       });
     } else {
       showErrorMessage({
