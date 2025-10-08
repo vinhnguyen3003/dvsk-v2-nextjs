@@ -1,6 +1,7 @@
 "use client";
 
 import { signUp } from "@/apis/authentication.api";
+import { handleShowMessage } from "@/helpers/error-code";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
@@ -68,7 +69,7 @@ export const useSignUpForm = () => {
       });
     } else {
       showErrorMessage({
-        errorCode: res.code,
+        errorCode: handleShowMessage(res.code),
       });
     }
 

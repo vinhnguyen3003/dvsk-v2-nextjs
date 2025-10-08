@@ -1,7 +1,7 @@
 "use client";
 
 import { changePassword } from "@/apis/authentication.api";
-import { responseAuthError } from "@/constants/auth";
+import { handleShowMessage } from "@/helpers/error-code";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
@@ -24,17 +24,6 @@ export const useChangePasswordForm = () => {
   const handleChangePassword = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setChangePasswordFields({ [name]: value });
-  };
-
-  const handleShowMessage = (errorCode: string) => {
-    const findErrorCode = responseAuthError.find(
-      (item) => item.errorCode === errorCode,
-    );
-
-    if (!findErrorCode)
-      return "Đã xảy ra lỗi, xin vui lòng kiểm tra các điều kiện mật khẩu!";
-
-    return findErrorCode.message;
   };
 
   const handleSubmit = async () => {
@@ -65,7 +54,7 @@ export const useChangePasswordForm = () => {
       router.push("/home");
     } else {
       showErrorMessage({
-        errorCode: handleShowMessage(res.data),
+        errorCode: handleShowMessage(res.code),
       });
     }
 
