@@ -23,7 +23,7 @@ export default function LoginPage() {
       </div>
 
       <LayoutAuth
-        urlBackground={`url(${GET_STATIC_IMAGE_URL}assets/images/auth/login-dvsk-bg.png)`}
+        urlBackground={`url(${GET_STATIC_IMAGE_URL}/assets/images/auth/login-dvsk-bg.png)`}
         layoutTitle={"Đăng nhập ngay — Mở cổng thành, nhập doanh trại"}
         renderLayoutForm={
           <LayoutAuthForm
