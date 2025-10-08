@@ -2,6 +2,7 @@
 
 import { signIn } from "@/apis/authentication.api";
 import { ACCESS_TOKEN } from "@/constants/auth";
+import { handleShowMessage } from "@/helpers/error-code";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
@@ -61,7 +62,7 @@ export const useSignInForm = () => {
     if (res.success) {
       const accessToken = res.data?.access_token;
       showSuccessMessage({
-        description: "Login success",
+        description: "Đăng nhập thành công!",
       });
       setAuthenticationProps({
         isLoggedIn: true,
@@ -73,7 +74,7 @@ export const useSignInForm = () => {
       handleFetchProfile();
     } else {
       showErrorMessage({
-        errorCode: res.message,
+        errorCode: handleShowMessage(res.code),
       });
     }
 

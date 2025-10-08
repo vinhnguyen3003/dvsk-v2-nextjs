@@ -2,9 +2,36 @@ import { useRouter } from "next/navigation";
 
 import { cn } from "@/utils";
 import { Button } from "@/components/ui/Button";
+import { CountdownResend } from "@/components/commons/CountdownResend";
+import { resendEmail } from "@/apis/authentication.api";
+import { handleShowMessage } from "@/helpers/error-code";
+import useShowToastMessage from "@/hooks/useShowToastMessage";
 
-export const FormMessage = () => {
+interface Props {
+  email: string;
+}
+
+export const FormMessage = (props: Props) => {
+  const { email } = props;
+
   const router = useRouter();
+
+  const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
+
+  const handleResendEmail = async () => {
+    const res = await resendEmail(email);
+
+    if (!res.success) {
+      showErrorMessage({
+        errorCode: handleShowMessage(res.code),
+      });
+      return;
+    }
+
+    showSuccessMessage({
+      description: "Mail xác minh đã được gửi, vui lòng kiểm tra email!",
+    });
+  };
 
   return (
     <section className="flex flex-col gap-20">
@@ -25,6 +52,8 @@ export const FormMessage = () => {
             cộng đồng nhà đầu tư của chúng tôi.
           </p>
         </div>
+
+        <CountdownResend onResend={handleResendEmail} />
       </div>
 
       <Button

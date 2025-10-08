@@ -9,6 +9,7 @@ import { usePasswordValidation } from "@/hooks/usePasswordValidation";
 import { InputPassword } from "@/components/commons/form/input/InputPassword";
 import { PasswordValidation } from "@/app/(auth)/components/PasswordValidation";
 import { useUpdateAccountForm } from "../../hook";
+import { FormMessage } from "@/app/(auth)/register/components/FormRegister/FormMessage";
 
 export const FormUpdateAccount = () => {
   const {
@@ -21,6 +22,7 @@ export const FormUpdateAccount = () => {
     signUpLoading,
     isEmailValid,
     errorEmailMessage,
+    isSubmitted,
   } = useUpdateAccountForm();
 
   const { isPasswordValid, passwordValidation } =
@@ -32,6 +34,10 @@ export const FormUpdateAccount = () => {
     !password ||
     !confirmPassword ||
     !isPasswordValid;
+
+  if (isSubmitted) {
+    return <FormMessage email={email} />;
+  }
 
   return (
     <section>

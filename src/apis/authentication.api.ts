@@ -74,3 +74,11 @@ export const verifyEmail = async (token: string) => {
 
   return data;
 };
+
+export const resendEmail = async (email: string) => {
+  const { data } = await restConnector().post("/auth/resend-email", {
+    email,
+  });
+
+  return data;
+};
