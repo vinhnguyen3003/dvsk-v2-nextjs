@@ -17,7 +17,7 @@ const useHandleLogOut = () => {
       Cookie.remove(ACCESS_TOKEN);
       clearAuthenticationProps();
       router.push("/home");
-      window.location.reload();
+      // window.location.reload();
     } catch (error) {
       if (!isProduction) console.log(error);
     }
