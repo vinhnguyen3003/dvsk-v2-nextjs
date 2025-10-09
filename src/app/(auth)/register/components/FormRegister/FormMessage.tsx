@@ -6,13 +6,15 @@ import { CountdownResend } from "@/components/commons/CountdownResend";
 import { resendEmail } from "@/apis/authentication.api";
 import { handleShowMessage } from "@/helpers/error-code";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
+import { ReactNode } from "react";
 
 interface Props {
   email: string;
+  renderButton?: ReactNode;
 }
 
 export const FormMessage = (props: Props) => {
-  const { email } = props;
+  const { email, renderButton } = props;
 
   const router = useRouter();
 
@@ -56,15 +58,19 @@ export const FormMessage = (props: Props) => {
         <CountdownResend onResend={handleResendEmail} />
       </div>
 
-      <Button
-        onClick={() => router.push("/login")}
-        className={cn(
-          "h-full rounded-lg px-6 py-4 text-base font-semibold",
-          "bg-red-700 text-neutral-100 hover:bg-red-800",
-        )}
-      >
-        Trở lại đăng nhập
-      </Button>
+      {renderButton ? (
+        renderButton
+      ) : (
+        <Button
+          onClick={() => router.push("/login")}
+          className={cn(
+            "h-full rounded-lg px-6 py-4 text-base font-semibold",
+            "bg-red-700 text-neutral-100 hover:bg-red-800",
+          )}
+        >
+          Trở lại đăng nhập
+        </Button>
+      )}
     </section>
   );
 };

@@ -54,7 +54,7 @@ const HandleDataLayout = () => {
 
   const handleGetMyReferralInfo = async () => {
     try {
-      if (!profile.userId) {
+      if (!profile.userId && profile.email) {
         await handleLinkWalletForLoggedInUser(address as string);
       }
       const token = await executeRecaptcha("get_my_ref_info");
