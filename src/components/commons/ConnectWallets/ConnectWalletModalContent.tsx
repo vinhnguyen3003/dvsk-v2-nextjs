@@ -128,7 +128,7 @@ const ConnectWalletModalContent = () => {
         isConnecting: false,
       });
 
-      if (isLoggedIn && !profile.userId) {
+      if (isLoggedIn && !profile.userId && profile.email) {
         await handleLinkWalletForLoggedInUser(address || "");
         await handleFetchProfile();
       }

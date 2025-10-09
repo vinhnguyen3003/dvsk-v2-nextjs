@@ -2,9 +2,9 @@
 
 import { cn } from "@/utils";
 
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import Link from "next/link";
 import { usePasswordValidation } from "@/hooks/usePasswordValidation";
 import { InputPassword } from "@/components/commons/form/input/InputPassword";
 import { PasswordValidation } from "@/app/(auth)/components/PasswordValidation";
@@ -25,6 +25,8 @@ export const FormUpdateAccount = () => {
     isSubmitted,
   } = useUpdateAccountForm();
 
+  const router = useRouter();
+
   const { isPasswordValid, passwordValidation } =
     usePasswordValidation(confirmPassword);
 
@@ -36,7 +38,24 @@ export const FormUpdateAccount = () => {
     !isPasswordValid;
 
   if (isSubmitted) {
-    return <FormMessage email={email} />;
+    return (
+      <FormMessage
+        email={email}
+        renderButton={
+          <>
+            <Button
+              onClick={() => router.push("/")}
+              className={cn(
+                "h-full rounded-lg px-6 py-4 text-base font-semibold",
+                "bg-red-700 text-neutral-100 hover:bg-red-800",
+              )}
+            >
+              Trở lại trang chủ
+            </Button>
+          </>
+        }
+      />
+    );
   }
 
   return (
@@ -94,13 +113,6 @@ export const FormUpdateAccount = () => {
         >
           Cập nhật thông tin
         </Button>
-
-        <p className="text-sm text-neutral-700">
-          Đã có tài khoản?{" "}
-          <Link href="/login" className="text-red-700">
-            Đăng nhập ngay
-          </Link>
-        </p>
       </div>
     </section>
   );

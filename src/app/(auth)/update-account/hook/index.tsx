@@ -76,7 +76,7 @@ export const useUpdateAccountForm = () => {
     );
     if (res.success) {
       showSuccessMessage({
-        description: "Update account success",
+        description: "Cập nhật tài khoản thành công!",
       });
 
       setSignUpFields({
