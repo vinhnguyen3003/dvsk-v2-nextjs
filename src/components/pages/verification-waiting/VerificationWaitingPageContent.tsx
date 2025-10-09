@@ -1,12 +1,11 @@
 "use client";
 
-import { useDeleteCookie } from "cookies-next";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
 
 import { verifyEmail } from "@/apis/authentication.api";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
-import { ACCESS_TOKEN, VERIFICATION_TOKEN_KEY } from "@/constants/auth";
+import { VERIFICATION_TOKEN_KEY } from "@/constants/auth";
 import DoubleCycleLoading from "@/components/commons/DoubleCycleLoading";
 import { cn } from "@/utils";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
@@ -15,7 +14,7 @@ const VerificationWaitingPageContent = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
-  const handleDeleteCookie = useDeleteCookie();
+  // const handleDeleteCookie = useDeleteCookie();
 
   const token = useMemo(
     () => searchParams.get(VERIFICATION_TOKEN_KEY),
@@ -42,7 +41,7 @@ const VerificationWaitingPageContent = () => {
     if (token) {
       handleVerifyEmail(token);
     }
-    handleDeleteCookie(ACCESS_TOKEN);
+    // handleDeleteCookie(ACCESS_TOKEN);
   }, []);
 
   return (
