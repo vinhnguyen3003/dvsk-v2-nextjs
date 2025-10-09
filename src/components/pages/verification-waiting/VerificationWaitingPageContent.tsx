@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
 
 import { verifyEmail } from "@/apis/authentication.api";
@@ -9,12 +9,12 @@ import { VERIFICATION_TOKEN_KEY } from "@/constants/auth";
 import DoubleCycleLoading from "@/components/commons/DoubleCycleLoading";
 import { cn } from "@/utils";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import useHandleLogOut from "@/hooks/useHandleLogout";
 
 const VerificationWaitingPageContent = () => {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
-  // const handleDeleteCookie = useDeleteCookie();
+  const handleLogout = useHandleLogOut();
 
   const token = useMemo(
     () => searchParams.get(VERIFICATION_TOKEN_KEY),
@@ -27,21 +27,20 @@ const VerificationWaitingPageContent = () => {
     if (res.success) {
       showSuccessMessage({
         description:
-          "Email của bạn đã được xác minh thành công. Bạn có thể đăng nhập vào tài khoản của mình.",
+          "Email của bạn đã được xác minh thành công. Vui lòng đăng nhập vào tài khoản của mình!",
       });
     } else {
       showErrorMessage({
         errorCode: res.code,
       });
     }
-    router.push(`/`);
+    handleLogout();
   };
 
   useEffect(() => {
     if (token) {
       handleVerifyEmail(token);
     }
-    // handleDeleteCookie(ACCESS_TOKEN);
   }, []);
 
   return (
