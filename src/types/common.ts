@@ -4,3 +4,8 @@ export interface IDefaultTableResponse<T> {
   offset: number;
   limit: number;
 }
+
+export interface ErrorType {
+  message: string;
+  errorCode: string;
+}

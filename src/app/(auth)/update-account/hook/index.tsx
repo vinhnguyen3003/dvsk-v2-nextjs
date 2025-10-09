@@ -8,13 +8,10 @@ import { useEmailValidation } from "@/hooks/useEmailValidation";
 import { useFetchProfile } from "@/hooks/useFetchProfile";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 import Cookie from "js-cookie";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export const useUpdateAccountForm = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
-
-  const router = useRouter();
 
   const {
     isValid: isEmailValid,
@@ -30,7 +27,7 @@ export const useUpdateAccountForm = () => {
   const signUpLoading = useAppSelector(
     (state) => state.authentication.signUpFields.loading,
   );
-  const { email, password, confirmPassword } = useAppSelector(
+  const { email, password, confirmPassword, isSubmitted } = useAppSelector(
     (state) => state.authentication.signUpFields,
   );
 
@@ -82,7 +79,10 @@ export const useUpdateAccountForm = () => {
         description: "Update account success",
       });
 
-      router.push("/home");
+      setSignUpFields({
+        isSubmitted: true,
+      });
+
       handleFetchProfile();
     } else {
       showErrorMessage({
@@ -105,5 +105,6 @@ export const useUpdateAccountForm = () => {
     handleSignUp,
     isEmailValid,
     errorEmailMessage,
+    isSubmitted,
   };
 };

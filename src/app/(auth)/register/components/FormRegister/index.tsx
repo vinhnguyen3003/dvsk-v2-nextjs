@@ -37,7 +37,7 @@ export const FormRegister = () => {
     password !== confirmPassword;
 
   if (isSubmitted) {
-    return <FormMessage />;
+    return <FormMessage email={email} />;
   }
 
   return (
