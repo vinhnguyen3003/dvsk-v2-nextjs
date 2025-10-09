@@ -44,7 +44,7 @@ export const FormUpdateAccount = () => {
         renderButton={
           <>
             <Button
-              onClick={() => router.push("/login")}
+              onClick={() => router.push("/")}
               className={cn(
                 "h-full rounded-lg px-6 py-4 text-base font-semibold",
                 "bg-red-700 text-neutral-100 hover:bg-red-800",
