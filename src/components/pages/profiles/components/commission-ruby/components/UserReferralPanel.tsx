@@ -48,7 +48,7 @@ const UserReferralPanel = () => {
   const fetchMyReferral = async () => {
     if (!address) return;
     try {
-      if (!profile.userId) {
+      if (!profile.userId && profile.email) {
         await handleLinkWalletForLoggedInUser(address as string);
       }
 
