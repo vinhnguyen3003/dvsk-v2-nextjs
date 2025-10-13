@@ -9,7 +9,11 @@ import { useAccount, useConnect, useSignMessage, useSwitchChain } from "wagmi";
 
 import { getMyReferralInfo } from "@/apis/marketPlace.api";
 import { Button } from "@/components/ui/Button";
-import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
+import {
+  ACCESS_TOKEN,
+  USER_SIGNATURE_KEY,
+  USER_WALLET_KEY,
+} from "@/constants/auth";
 import { isProduction } from "@/constants/commons";
 import { WEB3_ERROR_PATTERN } from "@/constants/message";
 import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
@@ -66,6 +70,9 @@ const ConnectWalletModalContent = () => {
     const data = await getMyReferralInfo(address, token, signature);
 
     if (data.success) {
+      if (data.data.access_token) {
+        Cookie.set(ACCESS_TOKEN, data.data.access_token);
+      }
       setWalletConnectProps({
         isConnecting: false,
         isOpenModalConnectWallet: false,
