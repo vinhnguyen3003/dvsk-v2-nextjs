@@ -15,7 +15,9 @@ export default function UpdateAccountPage() {
   const profile = useAppSelector((state) => state.authentication.profile);
 
   useEffect(() => {
-    if (!profile.email) return router.push("/home");
+    if (!profile.email) return;
+
+    router.push("/home");
   }, []);
 
   return (

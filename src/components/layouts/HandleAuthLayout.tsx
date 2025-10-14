@@ -37,7 +37,7 @@ const HandleAuthLayout = () => {
   }, [address]);
 
   useEffect(() => {
-    if (!profile.email) return;
+    // if (!profile.email) return;
     handleFetchProfile();
   }, []);
 

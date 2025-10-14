@@ -2,20 +2,23 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAppSelector } from "@/hooks/store";
+import Cookie from "js-cookie";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { HeaderAuth } from "../components/Header";
 import { LayoutAuth } from "../components/LayoutAuth";
 import { LayoutAuthForm } from "../components/LayoutAuthForm";
 import MainHeader from "@/components/headers/MainHeader";
 import { FormForgotPassword } from "./components/FormForgotPassword";
+import { ACCESS_TOKEN } from "@/constants/auth";
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
-  const profile = useAppSelector((state) => state.authentication.profile);
 
   useEffect(() => {
-    if (!profile.email) return router.push("/home");
+    const accessToken = Cookie.get(ACCESS_TOKEN);
+    if (!accessToken) return;
+
+    router.push("/home");
   }, []);
 
   return (
