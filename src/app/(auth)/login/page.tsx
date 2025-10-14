@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAppSelector } from "@/hooks/store";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { HeaderAuth } from "../components/Header";
 import { LayoutAuth } from "../components/LayoutAuth";
@@ -6,6 +11,13 @@ import MainHeader from "@/components/headers/MainHeader";
 import { FormLogin } from "./components/FormLogin";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const profile = useAppSelector((state) => state.authentication.profile);
+
+  useEffect(() => {
+    if (!profile.email) return router.replace("/home");
+  }, []);
+
   return (
     <>
       <div className="lg:hidden">
