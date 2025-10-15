@@ -8,21 +8,25 @@ import { useState } from "react";
 import { useAccount, useConnect, useSignMessage, useSwitchChain } from "wagmi";
 
 import { getMyReferralInfo } from "@/apis/marketPlace.api";
+import { linkWallet } from "@/apis/wallet.api";
 import { Button } from "@/components/ui/Button";
-import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
+import {
+  ACCESS_TOKEN,
+  USER_SIGNATURE_KEY,
+  USER_WALLET_KEY,
+} from "@/constants/auth";
 import { isProduction } from "@/constants/commons";
 import { WEB3_ERROR_PATTERN } from "@/constants/message";
 import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useDisconnectWallet } from "@/hooks/useDisconnectWallet";
+import { useFetchProfile } from "@/hooks/useFetchProfile";
 import { toast } from "@/hooks/useToast";
 import { cn } from "@/utils";
 import { genConnectionRequestSign } from "@/utils/signature";
-import { config } from "@/wagmi/config";
 import { switchNetwork } from "@/utils/web3";
-import { linkWallet } from "@/apis/wallet.api";
-import { useFetchProfile } from "@/hooks/useFetchProfile";
+import { config } from "@/wagmi/config";
 
 const ConnectWalletModalContent = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -56,6 +60,30 @@ const ConnectWalletModalContent = () => {
     handleDisconnect();
   };
 
+  const handleLoginSuccess = (
+    data: { access_token?: string },
+    address: string,
+    signature: string,
+  ) => {
+    if (data.access_token) {
+      Cookie.set(ACCESS_TOKEN, data.access_token);
+    }
+
+    setWalletConnectProps({
+      isConnecting: false,
+      isOpenModalConnectWallet: false,
+      isOpenModalWalletTools: false,
+      isShowSignAndConnect: false,
+      userSignature: signature,
+      userWallet: address,
+    });
+    toast({
+      description: "Kết nối ví thành công!",
+      status: "success",
+      duration: 2000,
+    });
+  };
+
   const handleGetMyReferralInfo = async (
     address: string,
     signature: string,
@@ -66,19 +94,7 @@ const ConnectWalletModalContent = () => {
     const data = await getMyReferralInfo(address, token, signature);
 
     if (data.success) {
-      setWalletConnectProps({
-        isConnecting: false,
-        isOpenModalConnectWallet: false,
-        isOpenModalWalletTools: false,
-        isShowSignAndConnect: false,
-        userSignature: signature,
-        userWallet: address,
-      });
-      toast({
-        description: "Kết nối ví thành công!",
-        status: "success",
-        duration: 2000,
-      });
+      handleLoginSuccess(data.data, address, signature);
       return;
     }
 
