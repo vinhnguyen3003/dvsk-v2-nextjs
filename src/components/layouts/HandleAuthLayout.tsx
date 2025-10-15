@@ -21,7 +21,6 @@ const HandleAuthLayout = () => {
   const isConnecting = useAppSelector(
     (state) => state.walletConnect.isConnecting,
   );
-  const profile = useAppSelector((state) => state.authentication.profile);
 
   const checkConnection = async () => {
     if (!address || isOpenModalConnectWallet || isConnecting) return;
