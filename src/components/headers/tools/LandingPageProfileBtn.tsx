@@ -86,7 +86,7 @@ const LandingPageProfileBtn = () => {
 
   return (
     <LandingPageHeaderDropdown
-      title={email}
+      title={email.length > 20 ? formatTrxId(email, 10) : email}
       menuItems={MENU_ITEMS}
       onSelect={handleClick}
       open={openDropdownMenu}

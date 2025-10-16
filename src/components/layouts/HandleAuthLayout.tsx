@@ -15,6 +15,7 @@ const HandleAuthLayout = () => {
   const handleDisconnect = useDisconnectWallet();
   const { handleFetchProfile } = useFetchProfile();
   const { setWalletConnectProps } = useBoundActions();
+
   const isOpenModalConnectWallet = useAppSelector(
     (state) => state.walletConnect.isOpenModalConnectWallet,
   );
@@ -36,7 +37,6 @@ const HandleAuthLayout = () => {
   }, [address]);
 
   useEffect(() => {
-    // if (!profile.email) return;
     handleFetchProfile();
   }, []);
 
