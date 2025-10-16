@@ -77,7 +77,7 @@ const LandingPageHeader = () => {
         </div>
         <LandingPageHeaderNavbar />
         <div className="flex items-center gap-4">
-          {isLoggedIn ? (
+          {isLoggedIn && profile.email ? (
             <LandingPageProfileBtn />
           ) : (
             <LandingPageConnectWalletBtn />

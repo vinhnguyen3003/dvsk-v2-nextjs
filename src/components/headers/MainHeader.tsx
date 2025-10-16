@@ -106,7 +106,7 @@ const MainHeader = () => {
         </div>
         <DesktopHeaderNavbar />
         <div className="flex items-center gap-4">
-          {isLoggedIn ? <ProfileBtn /> : <ConnectWalletBtn />}
+          {isLoggedIn && profile.email ? <ProfileBtn /> : <ConnectWalletBtn />}
           <MobileSidebarMenu />
         </div>
       </div>
