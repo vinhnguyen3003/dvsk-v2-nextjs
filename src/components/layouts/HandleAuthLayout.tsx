@@ -15,6 +15,7 @@ const HandleAuthLayout = () => {
   const handleDisconnect = useDisconnectWallet();
   const { handleFetchProfile } = useFetchProfile();
   const { setWalletConnectProps } = useBoundActions();
+
   const isOpenModalConnectWallet = useAppSelector(
     (state) => state.walletConnect.isOpenModalConnectWallet,
   );

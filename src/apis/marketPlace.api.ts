@@ -15,6 +15,7 @@ export const getMyReferralInfo = async (
     },
     ...genCaptchaHeader(token),
   });
+
   return data;
 };
 
