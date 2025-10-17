@@ -4,8 +4,14 @@ import { connect } from "@wagmi/core";
 import Cookie from "js-cookie";
 import { LoaderCircle } from "lucide-react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { useState } from "react";
-import { useAccount, useConnect, useSignMessage, useSwitchChain } from "wagmi";
+import { useEffect, useState } from "react";
+import {
+  useAccount,
+  useConnect,
+  useReconnect,
+  useSignMessage,
+  useSwitchChain,
+} from "wagmi";
 
 import { getMyReferralInfo } from "@/apis/marketPlace.api";
 import { linkWallet } from "@/apis/wallet.api";
@@ -32,6 +38,8 @@ const ConnectWalletModalContent = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
   const { setWalletConnectProps } = useBoundActions();
   const { address, connector } = useAccount();
+  const [isReconnected, setIsReconnected] = useState(false);
+  const { reconnect } = useReconnect();
 
   console.log("address 36: ", address);
   const { connectors } = useConnect();
@@ -53,6 +61,19 @@ const ConnectWalletModalContent = () => {
   const isLoggedIn = useAppSelector((state) => state.authentication.isLoggedIn);
   const profile = useAppSelector((state) => state.authentication.profile);
   const { handleFetchProfile } = useFetchProfile();
+
+  useEffect(() => {
+    const fetchReconnect = async () => {
+      try {
+        await reconnect();
+      } catch (err) {
+        console.log("Reconnect error:", err);
+      } finally {
+        setIsReconnected(true);
+      }
+    };
+    fetchReconnect();
+  }, []);
 
   const handleConnectFail = () => {
     toast({
@@ -238,7 +259,7 @@ const ConnectWalletModalContent = () => {
 
   return (
     <div className="flex w-full flex-col gap-2">
-      {isShowSignAndConnect ? (
+      {isReconnected && isShowSignAndConnect ? (
         <Button
           disabled={signLoading}
           className="h-12 justify-between gap-2 rounded-[4px] border border-solid border-[#D39400] bg-transparent text-center"
