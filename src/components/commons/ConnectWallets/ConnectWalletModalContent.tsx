@@ -32,6 +32,8 @@ const ConnectWalletModalContent = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
   const { setWalletConnectProps } = useBoundActions();
   const { address, connector } = useAccount();
+
+  console.log("address 36: ", address);
   const { connectors } = useConnect();
   const { signMessageAsync } = useSignMessage();
   const handleDisconnect = useDisconnectWallet();
@@ -124,6 +126,8 @@ const ConnectWalletModalContent = () => {
     setSignLoading(true);
     try {
       await switchChainAsync({ chainId: currentChainId });
+
+      console.log("address 128: ", address);
       const signature = await signMessageAsync({
         message: genConnectionRequestSign(address || ""),
         connector,
