@@ -37,9 +37,12 @@ import { config } from "@/wagmi/config";
 const ConnectWalletModalContent = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
   const { setWalletConnectProps } = useBoundActions();
-  const { address, connector } = useAccount();
+  const { address, connector, isConnected } = useAccount();
   const [isReconnected, setIsReconnected] = useState(false);
   const { reconnect } = useReconnect();
+
+  console.log("Connected:", isConnected);
+  console.log("Connector:", connector);
 
   console.log("address 36: ", address);
   const { connectors } = useConnect();
