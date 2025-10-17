@@ -173,8 +173,9 @@ const ConnectWalletModalContent = () => {
           ? injectedConnector
           : walletConnectConnector;
 
+      console.log("selectedConnector: ", selectedConnector);
       if (!selectedConnector) {
-        console.log(selectedConnector);
+        console.log("selectedConnector fail: ", selectedConnector);
         handleConnectFail();
         return;
       }
