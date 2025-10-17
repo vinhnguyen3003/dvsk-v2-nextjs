@@ -128,7 +128,10 @@ const ConnectWalletModalContent = () => {
         message: genConnectionRequestSign(address || ""),
         connector,
       });
+
+      console.log("signature: ", signature);
       if (!signature) {
+        console.log("không có signature");
         handleConnectFail();
         return;
       }
@@ -151,6 +154,8 @@ const ConnectWalletModalContent = () => {
       await handleGetMyReferralInfo(address || "", signature);
     } catch (error) {
       if (!isProduction) console.log(error);
+
+      console.log("error 158: ", error);
       handleConnectFail();
     } finally {
       setSignLoading(false);
@@ -169,6 +174,7 @@ const ConnectWalletModalContent = () => {
           : walletConnectConnector;
 
       if (!selectedConnector) {
+        console.log(selectedConnector);
         handleConnectFail();
         return;
       }
@@ -187,6 +193,7 @@ const ConnectWalletModalContent = () => {
 
       /* eslint-disable */
     } catch (error: any) {
+      console.log("error: ", error);
       handleDisconnect();
       if (!isProduction) console.log(error);
 
