@@ -4,14 +4,8 @@ import { connect } from "@wagmi/core";
 import Cookie from "js-cookie";
 import { LoaderCircle } from "lucide-react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { useEffect, useState } from "react";
-import {
-  useAccount,
-  useConnect,
-  useReconnect,
-  useSignMessage,
-  useSwitchChain,
-} from "wagmi";
+import { useState } from "react";
+import { useAccount, useConnect, useSignMessage, useSwitchChain } from "wagmi";
 
 import { getMyReferralInfo } from "@/apis/marketPlace.api";
 import { linkWallet } from "@/apis/wallet.api";
@@ -37,14 +31,7 @@ import { config } from "@/wagmi/config";
 const ConnectWalletModalContent = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
   const { setWalletConnectProps } = useBoundActions();
-  const { address, connector, isConnected } = useAccount();
-  const [isReconnected, setIsReconnected] = useState(false);
-  const { reconnect } = useReconnect();
-
-  console.log("Connected:", isConnected);
-  console.log("Connector:", connector);
-
-  console.log("address 36: ", address);
+  const { address, connector } = useAccount();
   const { connectors } = useConnect();
   const { signMessageAsync } = useSignMessage();
   const handleDisconnect = useDisconnectWallet();
@@ -64,19 +51,6 @@ const ConnectWalletModalContent = () => {
   const isLoggedIn = useAppSelector((state) => state.authentication.isLoggedIn);
   const profile = useAppSelector((state) => state.authentication.profile);
   const { handleFetchProfile } = useFetchProfile();
-
-  useEffect(() => {
-    const fetchReconnect = async () => {
-      try {
-        await reconnect();
-      } catch (err) {
-        console.log("Reconnect error:", err);
-      } finally {
-        setIsReconnected(true);
-      }
-    };
-    fetchReconnect();
-  }, []);
 
   const handleConnectFail = () => {
     toast({
@@ -150,16 +124,11 @@ const ConnectWalletModalContent = () => {
     setSignLoading(true);
     try {
       await switchChainAsync({ chainId: currentChainId });
-
-      console.log("address 128: ", address);
       const signature = await signMessageAsync({
         message: genConnectionRequestSign(address || ""),
         connector,
       });
-
-      console.log("signature: ", signature);
       if (!signature) {
-        console.log("không có signature");
         handleConnectFail();
         return;
       }
@@ -182,8 +151,6 @@ const ConnectWalletModalContent = () => {
       await handleGetMyReferralInfo(address || "", signature);
     } catch (error) {
       if (!isProduction) console.log(error);
-
-      console.log("error 158: ", error);
       handleConnectFail();
     } finally {
       setSignLoading(false);
@@ -201,9 +168,7 @@ const ConnectWalletModalContent = () => {
           ? injectedConnector
           : walletConnectConnector;
 
-      console.log("selectedConnector: ", selectedConnector);
       if (!selectedConnector) {
-        console.log("selectedConnector fail: ", selectedConnector);
         handleConnectFail();
         return;
       }
@@ -222,7 +187,6 @@ const ConnectWalletModalContent = () => {
 
       /* eslint-disable */
     } catch (error: any) {
-      console.log("error: ", error);
       handleDisconnect();
       if (!isProduction) console.log(error);
 
@@ -262,7 +226,7 @@ const ConnectWalletModalContent = () => {
 
   return (
     <div className="flex w-full flex-col gap-2">
-      {isReconnected && isShowSignAndConnect ? (
+      {isShowSignAndConnect ? (
         <Button
           disabled={signLoading}
           className="h-12 justify-between gap-2 rounded-[4px] border border-solid border-[#D39400] bg-transparent text-center"
