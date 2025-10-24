@@ -28,7 +28,7 @@ export const generateScanUrl = (network: string, txHash: string) => {
       return `${GET_STATIC_SCAN_URL}/${txHash}`;
 
     case BLOCKCHAIN_NETWORK.VNC:
-      return `${GET_STATIC_VNC_SCAN_URL}/${txHash}`;
+      return `${GET_STATIC_VNC_SCAN_URL}/tx/${txHash}`;
     default:
       return "";
   }
