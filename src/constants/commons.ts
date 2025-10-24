@@ -1,6 +1,9 @@
 export const GET_STATIC_IMAGE_URL = process.env.NEXT_PUBLIC_STATIC_IMAGE_URL;
 export const GET_STATIC_SCAN_URL = process.env.NEXT_PUBLIC_SCAN_URL;
-export const GET_STATIC_VNC_SCAN_URL = process.env.NEXT_PUBLIC_VNC_SCAN_URL;
+export const GET_STATIC_VNC_SCAN_URL = process.env
+  .NEXT_PUBLIC_VNC_SCAN_URL as string;
+export const GET_STATIC_VNC_RPC_URL = process.env
+  .NEXT_PUBLIC_VNC_RPC_URL as string;
 export const isProduction = process.env.NEXT_PUBLIC_DEV === "production";
 
 export const MEDIA_QUERY = {
