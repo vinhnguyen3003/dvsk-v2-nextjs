@@ -36,6 +36,18 @@ import {
 } from "@/reduxs/LandingPageSlice";
 import { clearStoreProps, setStoreProps } from "@/reduxs/StoreSlice";
 import { clearHomeProps, setHomeProps } from "@/reduxs/HomeSlice";
+import {
+  clearAuthenticationProps,
+  resetSignUpForm,
+  setAuthenticationProps,
+  setSignUpFields,
+  setSignInFields,
+  setForgotPasswordFields,
+  setProfile,
+  setChangePasswordFields,
+  resetChangePasswordFields,
+  resetSignInForm,
+} from "@/reduxs/AuthenticationSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -82,6 +94,17 @@ export const useBoundActions = () => {
       //Home
       setHomeProps,
       clearHomeProps,
+      //Authentication
+      setAuthenticationProps,
+      setSignUpFields,
+      setSignInFields,
+      resetSignInForm,
+      setForgotPasswordFields,
+      setChangePasswordFields,
+      setProfile,
+      clearAuthenticationProps,
+      resetSignUpForm,
+      resetChangePasswordFields,
     },
     dispatch,
   );

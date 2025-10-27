@@ -2,6 +2,7 @@ import axios from "axios";
 import Cookie from "js-cookie";
 
 import {
+  ACCESS_TOKEN,
   USER_SIGNATURE_KEY,
   USER_WALLET_KEY,
   X_USER_SIGNATURE_HEADER_KEY,
@@ -24,6 +25,7 @@ const restConnector = (restConnectorParams?: {
       [X_USER_WALLET_HEADER_KEY]: userWallet || Cookie.get(USER_WALLET_KEY),
       [X_USER_SIGNATURE_HEADER_KEY]:
         userSignature || Cookie.get(USER_SIGNATURE_KEY),
+      Authorization: `Bearer ${Cookie.get(ACCESS_TOKEN)}`,
     },
   });
 

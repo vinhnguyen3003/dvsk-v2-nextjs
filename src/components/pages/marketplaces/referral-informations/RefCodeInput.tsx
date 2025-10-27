@@ -19,6 +19,7 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { cn } from "@/utils";
 import { genApplyReferralSign } from "@/utils/signature";
+import { useLinkWalletForLoggedInUser } from "@/hooks/useLinkWalletForLoggedInUser";
 
 const RefCodeInput = () => {
   const { address } = useAccount();
@@ -31,6 +32,10 @@ const RefCodeInput = () => {
   const { setMarketPlaceProps } = useBoundActions();
   const refCode = useAppSelector((state) => state.marketPlace.refCode);
 
+  const profile = useAppSelector((state) => state.authentication.profile);
+
+  const { handleLinkWalletForLoggedInUser } = useLinkWalletForLoggedInUser();
+
   const handleChangeInput = (e: ChangeEvent<HTMLInputElement>) => {
     setReferralCodeInput(e.target.value);
   };
@@ -38,6 +43,10 @@ const RefCodeInput = () => {
   const fetchMyReferral = async () => {
     if (!address) return;
     try {
+      if (!profile.userId && profile.email) {
+        await handleLinkWalletForLoggedInUser(address as string);
+      }
+
       const tokenRecaptcha = await executeRecaptcha("fetch_referral_code");
 
       const response = await getMyReferralInfo(address, tokenRecaptcha);

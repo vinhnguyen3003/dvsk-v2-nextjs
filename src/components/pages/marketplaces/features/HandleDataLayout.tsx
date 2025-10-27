@@ -15,6 +15,7 @@ import { config } from "@/wagmi/config";
 import { CONTRACT_ADDRESS, DEFAULT_DECIMAL } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
+import { useLinkWalletForLoggedInUser } from "@/hooks/useLinkWalletForLoggedInUser";
 
 const HandleDataLayout = () => {
   const { setMarketPlaceProps, setGiftboxProps } = useBoundActions();
@@ -30,6 +31,10 @@ const HandleDataLayout = () => {
     (state) =>
       state.walletConnect.userWallet && state.walletConnect.userSignature,
   );
+
+  const profile = useAppSelector((state) => state.authentication.profile);
+
+  const { handleLinkWalletForLoggedInUser } = useLinkWalletForLoggedInUser();
 
   const handleGetWvpcPriceRate = async () => {
     try {
@@ -49,6 +54,9 @@ const HandleDataLayout = () => {
 
   const handleGetMyReferralInfo = async () => {
     try {
+      if (!profile.userId && profile.email) {
+        await handleLinkWalletForLoggedInUser(address as string);
+      }
       const token = await executeRecaptcha("get_my_ref_info");
       const data = await getMyReferralInfo(address as Address, token);
       if (data.success) {

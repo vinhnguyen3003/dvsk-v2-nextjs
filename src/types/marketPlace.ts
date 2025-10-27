@@ -22,6 +22,7 @@ export interface IMyReferralInfoItem {
   code: string;
   referrerCode: string;
   userId: string;
+  email?: string;
 }
 
 export enum MarketPlaceCurrency {
