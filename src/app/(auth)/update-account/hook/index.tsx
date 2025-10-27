@@ -8,10 +8,13 @@ import { useEmailValidation } from "@/hooks/useEmailValidation";
 import { useFetchProfile } from "@/hooks/useFetchProfile";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 import Cookie from "js-cookie";
+import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect } from "react";
 
 export const useUpdateAccountForm = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
+
+  const { executeRecaptcha } = useReCaptcha();
 
   const {
     isValid: isEmailValid,
@@ -67,13 +70,17 @@ export const useUpdateAccountForm = () => {
       return;
     }
 
+    const token = await executeRecaptcha("sign_up_with_wallet");
+
     const res = await signUpWithWallet(
       {
         email,
         password,
       },
       walletAddress,
+      token,
     );
+
     if (res.success) {
       showSuccessMessage({
         description: "Cập nhật tài khoản thành công!",

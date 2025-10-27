@@ -103,7 +103,9 @@ const ConnectWalletModalContent = () => {
 
   const handleLinkWalletForLoggedInUser = async (walletAddress: string) => {
     try {
-      const res = await linkWallet(walletAddress);
+      const token = await executeRecaptcha("link_wallet");
+
+      const res = await linkWallet(walletAddress, token);
       if (res.success) {
         return;
       }

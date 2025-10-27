@@ -7,6 +7,7 @@ import { resendEmail } from "@/apis/authentication.api";
 import { handleShowMessage } from "@/helpers/error-code";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 import { ReactNode } from "react";
+import { useReCaptcha } from "next-recaptcha-v3";
 
 interface Props {
   email: string;
@@ -16,12 +17,16 @@ interface Props {
 export const FormMessage = (props: Props) => {
   const { email, renderButton } = props;
 
+  const { executeRecaptcha } = useReCaptcha();
+
   const router = useRouter();
 
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
 
   const handleResendEmail = async () => {
-    const res = await resendEmail(email);
+    const token = await executeRecaptcha("resend_email");
+
+    const res = await resendEmail(email, token);
 
     if (!res.success) {
       showErrorMessage({

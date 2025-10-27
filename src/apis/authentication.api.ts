@@ -1,5 +1,6 @@
 import restConnector from "@/connectors/AxiosRestConnector";
 import { ACCESS_TOKEN } from "@/constants/auth";
+import { genCaptchaHeader } from "@/utils/captcha";
 import Cookie from "js-cookie";
 
 interface ISignInRequest {
@@ -17,23 +18,33 @@ interface IChangePassword {
   newPassword: string;
 }
 
-export const signIn = async (formData: ISignInRequest) => {
-  const { data } = await restConnector().post("/auth/login", formData);
+export const signIn = async (formData: ISignInRequest, token: string) => {
+  const { data } = await restConnector().post(
+    "/auth/login",
+    formData,
+    genCaptchaHeader(token),
+  );
 
   return data;
 };
 
-export const signUp = async (formData: ISignUpRequest) => {
-  const { data } = await restConnector().post("/auth/register", formData);
+export const signUp = async (formData: ISignUpRequest, token: string) => {
+  const { data } = await restConnector().post(
+    "/auth/register",
+    formData,
+    genCaptchaHeader(token),
+  );
 
   return data;
 };
 
-export const getProfile = async () => {
+export const getProfile = async (token: string) => {
   const accessToken = Cookie.get(ACCESS_TOKEN);
   if (!accessToken) return null;
 
-  const { data } = await restConnector().get("/user-referrals/whoami");
+  const { data } = await restConnector().get("/user-referrals/whoami", {
+    ...genCaptchaHeader(token),
+  });
 
   return data;
 };
@@ -41,44 +52,62 @@ export const getProfile = async () => {
 export const signUpWithWallet = async (
   formData: ISignUpRequest,
   walletAddress: string,
+  token: string,
 ) => {
   const { data } = await restConnector().put(
     `/user-referrals/walletAddress/${walletAddress}`,
     formData,
+    genCaptchaHeader(token),
   );
 
   return data;
 };
 
-export const forgotPassword = async (email: string) => {
-  const { data } = await restConnector().post("/auth/forgot-password", {
-    email,
-  });
+export const forgotPassword = async (email: string, token: string) => {
+  const { data } = await restConnector().post(
+    "/auth/forgot-password",
+    {
+      email,
+    },
+    genCaptchaHeader(token),
+  );
 
   return data;
 };
 
-export const changePassword = async (formData: IChangePassword) => {
+export const changePassword = async (
+  formData: IChangePassword,
+  token: string,
+) => {
   const { data } = await restConnector().post(
     "/auth/change-password",
     formData,
+    genCaptchaHeader(token),
   );
 
   return data;
 };
 
-export const verifyEmail = async (token: string) => {
-  const { data } = await restConnector().post("/auth/verify-email", {
-    token,
-  });
+export const verifyEmail = async (token: string, captchaToken: string) => {
+  const { data } = await restConnector().post(
+    "/auth/verify-email",
+    {
+      token,
+    },
+    genCaptchaHeader(captchaToken),
+  );
 
   return data;
 };
 
-export const resendEmail = async (email: string) => {
-  const { data } = await restConnector().post("/auth/resend-email", {
-    email,
-  });
+export const resendEmail = async (email: string, token: string) => {
+  const { data } = await restConnector().post(
+    "/auth/resend-email",
+    {
+      email,
+    },
+    genCaptchaHeader(token),
+  );
 
   return data;
 };
