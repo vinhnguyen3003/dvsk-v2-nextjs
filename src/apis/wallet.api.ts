@@ -7,9 +7,7 @@ export const linkWallet = async (walletAddress: string, token: string) => {
     {
       walletAddress,
     },
-    {
-      ...genCaptchaHeader(token),
-    },
+    genCaptchaHeader(token),
   );
 
   return data;

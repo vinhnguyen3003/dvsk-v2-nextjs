@@ -10,9 +10,11 @@ import DoubleCycleLoading from "@/components/commons/DoubleCycleLoading";
 import { cn } from "@/utils";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import useHandleLogOut from "@/hooks/useHandleLogout";
+import { useReCaptcha } from "next-recaptcha-v3";
 
 const VerificationWaitingPageContent = () => {
   const searchParams = useSearchParams();
+  const { executeRecaptcha } = useReCaptcha();
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
   const handleLogout = useHandleLogOut();
 
@@ -22,7 +24,9 @@ const VerificationWaitingPageContent = () => {
   );
 
   const handleVerifyEmail = async (token: string) => {
-    const res = await verifyEmail(token);
+    const recaptchaToken = await executeRecaptcha("verify_email");
+
+    const res = await verifyEmail(token, recaptchaToken);
 
     if (res.success) {
       showSuccessMessage({

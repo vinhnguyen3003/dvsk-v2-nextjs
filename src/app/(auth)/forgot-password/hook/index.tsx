@@ -6,9 +6,12 @@ import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
+import { useReCaptcha } from "next-recaptcha-v3";
 
 export const useForgotPasswordForm = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
+
+  const { executeRecaptcha } = useReCaptcha();
 
   const {
     isValid: isEmailValid,
@@ -40,7 +43,9 @@ export const useForgotPasswordForm = () => {
       loading: true,
     });
 
-    const res = await forgotPassword(email);
+    const token = await executeRecaptcha("forgot_password");
+
+    const res = await forgotPassword(email, token);
     if (res.success) {
       showSuccessMessage({
         description: "Đã gửi mail xác minh. Vui lòng kiểm tra email của bạn!",

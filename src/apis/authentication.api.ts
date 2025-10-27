@@ -19,17 +19,21 @@ interface IChangePassword {
 }
 
 export const signIn = async (formData: ISignInRequest, token: string) => {
-  const { data } = await restConnector().post("/auth/login", formData, {
-    ...genCaptchaHeader(token),
-  });
+  const { data } = await restConnector().post(
+    "/auth/login",
+    formData,
+    genCaptchaHeader(token),
+  );
 
   return data;
 };
 
 export const signUp = async (formData: ISignUpRequest, token: string) => {
-  const { data } = await restConnector().post("/auth/register", formData, {
-    ...genCaptchaHeader(token),
-  });
+  const { data } = await restConnector().post(
+    "/auth/register",
+    formData,
+    genCaptchaHeader(token),
+  );
 
   return data;
 };
@@ -53,9 +57,7 @@ export const signUpWithWallet = async (
   const { data } = await restConnector().put(
     `/user-referrals/walletAddress/${walletAddress}`,
     formData,
-    {
-      ...genCaptchaHeader(token),
-    },
+    genCaptchaHeader(token),
   );
 
   return data;
@@ -67,9 +69,7 @@ export const forgotPassword = async (email: string, token: string) => {
     {
       email,
     },
-    {
-      ...genCaptchaHeader(token),
-    },
+    genCaptchaHeader(token),
   );
 
   return data;
@@ -82,9 +82,7 @@ export const changePassword = async (
   const { data } = await restConnector().post(
     "/auth/change-password",
     formData,
-    {
-      ...genCaptchaHeader(token),
-    },
+    genCaptchaHeader(token),
   );
 
   return data;
@@ -96,9 +94,7 @@ export const verifyEmail = async (token: string, captchaToken: string) => {
     {
       token,
     },
-    {
-      ...genCaptchaHeader(captchaToken),
-    },
+    genCaptchaHeader(captchaToken),
   );
 
   return data;
@@ -110,9 +106,7 @@ export const resendEmail = async (email: string, token: string) => {
     {
       email,
     },
-    {
-      ...genCaptchaHeader(token),
-    },
+    genCaptchaHeader(token),
   );
 
   return data;

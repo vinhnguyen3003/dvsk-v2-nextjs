@@ -5,10 +5,13 @@ import { handleShowMessage } from "@/helpers/error-code";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
+import { useReCaptcha } from "next-recaptcha-v3";
 import { useRouter } from "next/navigation";
 
 export const useChangePasswordForm = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
+
+  const { executeRecaptcha } = useReCaptcha();
 
   const router = useRouter();
   const { setChangePasswordFields, resetChangePasswordFields } =
@@ -41,10 +44,15 @@ export const useChangePasswordForm = () => {
       return;
     }
 
-    const res = await changePassword({
-      oldPassword,
-      newPassword,
-    });
+    const token = await executeRecaptcha("change_password");
+
+    const res = await changePassword(
+      {
+        oldPassword,
+        newPassword,
+      },
+      token,
+    );
     if (res.success) {
       showSuccessMessage({
         description: "Đổi mật khẩu thành công!",
