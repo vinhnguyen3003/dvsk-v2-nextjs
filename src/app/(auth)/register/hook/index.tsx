@@ -6,10 +6,13 @@ import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
+import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect } from "react";
 
 export const useSignUpForm = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
+
+  const { executeRecaptcha } = useReCaptcha();
 
   const {
     isValid: isEmailValid,
@@ -56,10 +59,16 @@ export const useSignUpForm = () => {
       return;
     }
 
-    const res = await signUp({
-      email,
-      password,
-    });
+    const token = await executeRecaptcha("register");
+
+    const res = await signUp(
+      {
+        email,
+        password,
+      },
+      token,
+    );
+
     if (res.success) {
       showSuccessMessage({
         description: "Đăng kí thành công!",
