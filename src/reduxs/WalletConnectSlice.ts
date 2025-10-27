@@ -1,4 +1,4 @@
-import { E_CONNECTOR_DISPLAY_NAMES } from "@/constants/web3";
+import { E_CONNECTOR_DISPLAY_NAMES, E_NETWORK_ID } from "@/constants/web3";
 import type {
   IWalletConnectState,
   IWalletConnectStateForData,
@@ -13,6 +13,7 @@ const initialState: IWalletConnectState = {
   userSignature: "",
   isShowSignAndConnect: false,
   isConnecting: false,
+  selectedChainId: E_NETWORK_ID.VINACHAIN,
 };
 
 const slice = createSlice({

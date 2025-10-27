@@ -11,7 +11,6 @@ import WagmiProviders from "@/providers/WagmiProviders";
 import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsModal";
 import { Toaster } from "@/components/ui/Toaster";
 import HandleAuthLayout from "@/components/layouts/HandleAuthLayout";
-import Couplet from "@/components/commons/Couplet";
 
 export const metadata: Metadata = {
   title: "Đại việt sử ký",
@@ -50,7 +49,6 @@ export default function RootLayout({
         >
           <WagmiProviders>
             <ReduxProvider>
-              <Couplet />
               <div className="mx-auto min-[1920px]:max-w-[1920px]">
                 {children}
               </div>

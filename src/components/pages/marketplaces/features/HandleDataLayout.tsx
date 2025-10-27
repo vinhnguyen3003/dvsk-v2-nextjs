@@ -3,42 +3,48 @@
 import { useEffect } from "react";
 import axios from "axios";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { formatUnits } from "viem";
+import { Address, formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import { getBalance } from "@wagmi/core";
 import { useBoundActions } from "@/hooks/useBoundActions";
-import { URL_GET_WVPC_PRICE_RATE } from "@/utils/url";
+import { URL_GET_WVPC_PRICE_RATE_UPDATE } from "@/utils/url";
 import { getMyReferralInfo, getMyReferralReward } from "@/apis/marketPlace.api";
 import { isProduction } from "@/constants/commons";
 import { getGiftboxStatus } from "@/apis/giftbox.api";
 import { config } from "@/wagmi/config";
-import {
-  CONTRACT_ADDRESS,
-  DEFAULT_DECIMAL,
-  E_NETWORK_ID,
-} from "@/constants/web3";
+import { CONTRACT_ADDRESS, DEFAULT_DECIMAL } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { parseCurrencyToEToken } from "@/utils/marketPlace";
+import { useLinkWalletForLoggedInUser } from "@/hooks/useLinkWalletForLoggedInUser";
 
 const HandleDataLayout = () => {
   const { setMarketPlaceProps, setGiftboxProps } = useBoundActions();
   const { executeRecaptcha, loaded } = useReCaptcha();
-  const { address, chainId } = useAccount();
+  const { address } = useAccount();
   const selectedCurrency = useAppSelector(
     (state) => state.marketPlace.selectedCurrency,
+  );
+  const selectedChainId = useAppSelector(
+    (state) => state.walletConnect.selectedChainId,
   );
   const isConnectedWallet = useAppSelector(
     (state) =>
       state.walletConnect.userWallet && state.walletConnect.userSignature,
   );
 
+  const profile = useAppSelector((state) => state.authentication.profile);
+
+  const { handleLinkWalletForLoggedInUser } = useLinkWalletForLoggedInUser();
+
   const handleGetWvpcPriceRate = async () => {
     try {
-      const data = await axios.get(URL_GET_WVPC_PRICE_RATE);
+      const response = await axios.get(URL_GET_WVPC_PRICE_RATE_UPDATE);
 
-      if (data.status) {
+      if (response.status) {
+        const usd_price_latest = response.data.data;
+
         setMarketPlaceProps({
-          wvpcPriceRate: data.data.summary.usd_price_latest,
+          wvpcPriceRate: usd_price_latest,
         });
       }
     } catch (error) {
@@ -48,8 +54,11 @@ const HandleDataLayout = () => {
 
   const handleGetMyReferralInfo = async () => {
     try {
-      const token = await executeRecaptcha("form_submit");
-      const data = await getMyReferralInfo(address as string, token);
+      if (!profile.userId && profile.email) {
+        await handleLinkWalletForLoggedInUser(address as string);
+      }
+      const token = await executeRecaptcha("get_my_ref_info");
+      const data = await getMyReferralInfo(address as Address, token);
       if (data.success) {
         setMarketPlaceProps({
           myReferralInfo: data.data,
@@ -62,8 +71,8 @@ const HandleDataLayout = () => {
 
   const handleGetMyReferralReward = async () => {
     try {
-      const token = await executeRecaptcha("form_submit");
-      const data = await getMyReferralReward(address as string, token);
+      const token = await executeRecaptcha("get_my_ref_reward");
+      const data = await getMyReferralReward(address as Address, token);
       if (data.success) {
         setMarketPlaceProps({
           myReferralReward: data.data,
@@ -76,8 +85,8 @@ const HandleDataLayout = () => {
 
   const handleGetGiftboxStatus = async () => {
     try {
-      const token = await executeRecaptcha("form_submit");
-      const data = await getGiftboxStatus(address as string, token);
+      const token = await executeRecaptcha("get_giftbox_status");
+      const data = await getGiftboxStatus(address as Address, token);
       if (data.success) {
         setGiftboxProps({
           giftboxData: data.data,
@@ -91,12 +100,22 @@ const HandleDataLayout = () => {
   const handleGetWalletBalance = async () => {
     try {
       const parseToken = parseCurrencyToEToken(selectedCurrency);
+
+      const tokenAddress = CONTRACT_ADDRESS[parseToken][
+        selectedChainId
+      ] as Address;
+
+      if (!tokenAddress) {
+        setMarketPlaceProps({
+          myWalletBalance: 0,
+        });
+        return;
+      }
+
       const balance = await getBalance(config, {
-        address: address as `0x${string}`,
-        chainId: chainId as E_NETWORK_ID,
-        token: CONTRACT_ADDRESS[parseToken][
-          chainId as E_NETWORK_ID
-        ] as `0x${string}`,
+        address: address as Address,
+        chainId: selectedChainId,
+        token: tokenAddress,
       });
       const parseBalance = formatUnits(balance.value, DEFAULT_DECIMAL);
       if (parseBalance) {
@@ -110,10 +129,10 @@ const HandleDataLayout = () => {
   };
 
   useEffect(() => {
-    if (!address || !isConnectedWallet || !chainId) return;
+    if (!address || !isConnectedWallet || !selectedChainId) return;
 
     handleGetWalletBalance();
-  }, [address, chainId, selectedCurrency, isConnectedWallet]);
+  }, [address, selectedChainId, selectedCurrency, isConnectedWallet]);
 
   useEffect(() => {
     if (!address || !isConnectedWallet || !loaded) return;

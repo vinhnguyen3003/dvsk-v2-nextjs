@@ -15,6 +15,7 @@ import { toast } from "@/hooks/useToast";
 import { cn } from "@/utils";
 import { genApplyReferralSign } from "@/utils/signature";
 import { useAppSelector } from "@/hooks/store";
+import { useLinkWalletForLoggedInUser } from "@/hooks/useLinkWalletForLoggedInUser";
 
 const UserReferralPanel = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -35,6 +36,10 @@ const UserReferralPanel = () => {
       state.walletConnect.userWallet && state.walletConnect.userSignature,
   );
 
+  const profile = useAppSelector((state) => state.authentication.profile);
+
+  const { handleLinkWalletForLoggedInUser } = useLinkWalletForLoggedInUser();
+
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const inputValue = event.target.value;
     setReferrerInput(inputValue);
@@ -43,6 +48,10 @@ const UserReferralPanel = () => {
   const fetchMyReferral = async () => {
     if (!address) return;
     try {
+      if (!profile.userId && profile.email) {
+        await handleLinkWalletForLoggedInUser(address as string);
+      }
+
       const tokenRecaptcha = await executeRecaptcha("fetch_referral_code");
 
       const response = await getMyReferralInfo(address, tokenRecaptcha);
