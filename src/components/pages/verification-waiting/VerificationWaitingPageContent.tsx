@@ -14,7 +14,7 @@ import { useReCaptcha } from "next-recaptcha-v3";
 
 const VerificationWaitingPageContent = () => {
   const searchParams = useSearchParams();
-  const { executeRecaptcha } = useReCaptcha();
+  const { executeRecaptcha, loaded } = useReCaptcha();
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
   const handleLogout = useHandleLogOut();
 
@@ -42,10 +42,10 @@ const VerificationWaitingPageContent = () => {
   };
 
   useEffect(() => {
-    if (token) {
+    if (token && loaded) {
       handleVerifyEmail(token);
     }
-  }, []);
+  }, [loaded, token]);
 
   return (
     <div
