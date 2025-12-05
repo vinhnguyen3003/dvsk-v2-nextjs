@@ -7,6 +7,9 @@ import { useRouter } from "next/navigation";
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 import HomeBannerDownloadGame from "./HomeBannerDownloadGame";
+import { cn } from "@/utils";
+import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 
 const HomeBannerInfo = () => {
   const { push } = useRouter();
@@ -24,6 +27,35 @@ const HomeBannerInfo = () => {
 
   return (
     <div className="absolute bottom-32 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center justify-center">
+      <div
+        className={cn(
+          "mb-7",
+          "bg-white",
+          "rounded-lg border border-solid border-[#BF0D0D]",
+          "h-full w-full",
+        )}
+      >
+        <div className="flex h-full items-center">
+          <Input
+            name="email"
+            // value={email}
+            onChange={(e) => console.log(e.target.value)}
+            placeholder="Nhập email"
+            className={cn("border-none bg-white", "max-h-[40px]")}
+          />
+          <Button
+            className={cn(
+              "h-full w-full rounded-lg px-6 text-base font-semibold",
+              "rounded-none bg-[#BF0D0D]",
+              "max-h-[40px] max-w-[120px]",
+              "rounded-br-md rounded-tr-md",
+            )}
+          >
+            <p className={cn("text-base font-normal text-white")}>Gửi</p>
+          </Button>
+        </div>
+      </div>
+
       <p className="mb-8 inline-block w-full bg-gradient-to-r from-white to-[#EAC33A] bg-clip-text text-center text-xl italic text-transparent md:mb-6 md:max-w-[531px] md:text-2xl">
         Nền tảng NFT khơi dậy niềm tự hào lịch sử hào hùng dân tộc
       </p>
