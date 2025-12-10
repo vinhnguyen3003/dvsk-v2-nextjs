@@ -1,0 +1,119 @@
+"use client";
+
+import { postSubmission } from "@/apis/collect-email.api";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { handleShowMessage } from "@/helpers/error-code";
+import useShowToastMessage from "@/hooks/useShowToastMessage";
+import { SUBMISSION_ENUM } from "@/types/submission";
+import { cn } from "@/utils";
+import { emailRegex } from "@/utils/regex";
+import { useReCaptcha } from "next-recaptcha-v3";
+import { useState } from "react";
+
+export const HomeBannerEmail = () => {
+  const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
+
+  const { executeRecaptcha, loaded } = useReCaptcha();
+  const [email, setEmail] = useState<string>("");
+
+  const validate = (): boolean => {
+    if (!email) {
+      showErrorMessage({
+        description: "Email không được để trống!",
+      });
+      return false;
+    }
+    if (!emailRegex.test(email)) {
+      showErrorMessage({
+        description: "Email không đúng định dạng!",
+      });
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const email = e.target.value.trim();
+    setEmail(email);
+  };
+
+  const onSubmit = async () => {
+    if (!validate()) return;
+
+    try {
+      const captchaToken = await executeRecaptcha("submission");
+
+      const res = await postSubmission({
+        formData: {
+          email,
+          content: "test flight",
+          type: SUBMISSION_ENUM.COLLECT_EMAIL,
+        },
+        captchaToken,
+      });
+
+      if (!res.success) {
+        showErrorMessage({
+          errorCode: handleShowMessage(res.code),
+        });
+        return;
+      }
+
+      showSuccessMessage({
+        description: `Bạn đã gửi email ${email} đến hệ thống thành công!`,
+      });
+      setEmail("");
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  if (!loaded) return;
+
+  return (
+    <div
+      className={cn("px-4 py-3", "mb-7", "h-full w-full", "relative")}
+      style={{
+        backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/home/bg-collect-email.png)`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      <div
+        className={cn(
+          "bg-white",
+          "rounded-lg border border-solid border-[#BF0D0D]",
+        )}
+      >
+        <div className="flex h-full items-center">
+          <Input
+            name="email"
+            value={email}
+            onChange={handleChangeEmail}
+            placeholder="Nhập email ở đây"
+            className={cn(
+              "border-none bg-white focus-visible:ring-0 focus-visible:ring-transparent",
+              "max-h-[40px]",
+            )}
+          />
+          <Button
+            className={cn(
+              "h-full w-full rounded-lg px-6 text-base font-semibold",
+              "rounded-none bg-[#BF0D0D]",
+              "max-h-[40px] max-w-[120px]",
+              "rounded-br-md rounded-tr-md",
+            )}
+            onClick={() => {
+              onSubmit();
+            }}
+          >
+            <p className={cn("text-base font-normal text-white")}>Gửi</p>
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};

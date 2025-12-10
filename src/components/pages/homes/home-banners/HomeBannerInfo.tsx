@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 import HomeBannerDownloadGame from "./HomeBannerDownloadGame";
+import { HomeBannerEmail } from "./HomeBannerEmail";
 
 const HomeBannerInfo = () => {
   const { push } = useRouter();
@@ -23,7 +24,9 @@ const HomeBannerInfo = () => {
   };
 
   return (
-    <div className="absolute bottom-32 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center justify-center">
+    <div className="absolute bottom-32 left-1/2 z-10 flex w-full -translate-x-1/2 flex-col items-center justify-center px-4 lg:w-auto lg:px-0">
+      <HomeBannerEmail />
+
       <p className="mb-8 inline-block w-full bg-gradient-to-r from-white to-[#EAC33A] bg-clip-text text-center text-xl italic text-transparent md:mb-6 md:max-w-[531px] md:text-2xl">
         Nền tảng NFT khơi dậy niềm tự hào lịch sử hào hùng dân tộc
       </p>
