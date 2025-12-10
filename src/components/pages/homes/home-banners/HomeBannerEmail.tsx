@@ -51,6 +51,7 @@ export const HomeBannerEmail = () => {
           email,
           content: "test flight",
           type: SUBMISSION_ENUM.COLLECT_EMAIL,
+          metadata: {},
         },
         captchaToken,
       });

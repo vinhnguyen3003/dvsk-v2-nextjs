@@ -11,10 +11,7 @@ export const postSubmission = async ({
 }) => {
   const { data } = await restConnector().post(
     "/submissions",
-    {
-      formData,
-      captchaToken,
-    },
+    formData,
     genCaptchaHeader(captchaToken),
   );
 
