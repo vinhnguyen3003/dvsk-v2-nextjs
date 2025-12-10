@@ -1,17 +1,18 @@
 import restConnector from "@/connectors/AxiosRestConnector";
+import { SubmissionPayload } from "@/types/submission";
 import { genCaptchaHeader } from "@/utils/captcha";
 
-export const postCollectEmail = async ({
-  email,
+export const postSubmission = async ({
+  formData,
   captchaToken,
 }: {
-  email: string;
+  formData: SubmissionPayload;
   captchaToken: string;
 }) => {
   const { data } = await restConnector().post(
-    "/collect-email",
+    "/submissions",
     {
-      email,
+      formData,
       captchaToken,
     },
     genCaptchaHeader(captchaToken),

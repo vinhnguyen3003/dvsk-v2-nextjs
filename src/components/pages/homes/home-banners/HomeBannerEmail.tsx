@@ -1,11 +1,12 @@
 "use client";
 
-import { postCollectEmail } from "@/apis/collect-email.api";
+import { postSubmission } from "@/apis/collect-email.api";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { handleShowMessage } from "@/helpers/error-code";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
+import { SUBMISSION_ENUM } from "@/types/submission";
 import { cn } from "@/utils";
 import { emailRegex } from "@/utils/regex";
 import { useReCaptcha } from "next-recaptcha-v3";
@@ -14,7 +15,7 @@ import { useState } from "react";
 export const HomeBannerEmail = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
 
-  const { executeRecaptcha } = useReCaptcha();
+  const { executeRecaptcha, loaded } = useReCaptcha();
   const [email, setEmail] = useState<string>("");
 
   const validate = (): boolean => {
@@ -43,9 +44,16 @@ export const HomeBannerEmail = () => {
     if (!validate()) return;
 
     try {
-      const captchaToken = await executeRecaptcha("collect_email");
+      const captchaToken = await executeRecaptcha("submission");
 
-      const res = await postCollectEmail({ email, captchaToken });
+      const res = await postSubmission({
+        formData: {
+          email,
+          content: "test flight",
+          type: SUBMISSION_ENUM.COLLECT_EMAIL,
+        },
+        captchaToken,
+      });
 
       if (!res.success) {
         showErrorMessage({
@@ -62,6 +70,8 @@ export const HomeBannerEmail = () => {
       console.log(error);
     }
   };
+
+  if (!loaded) return;
 
   return (
     <div
@@ -96,7 +106,9 @@ export const HomeBannerEmail = () => {
               "max-h-[40px] max-w-[120px]",
               "rounded-br-md rounded-tr-md",
             )}
-            onClick={onSubmit}
+            onClick={() => {
+              onSubmit();
+            }}
           >
             <p className={cn("text-base font-normal text-white")}>Gửi</p>
           </Button>
