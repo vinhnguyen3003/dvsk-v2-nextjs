@@ -109,3 +109,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .delay-\[450ms\] {
   animation-delay: 450ms;
 }
+
+.grecaptcha-badge {
+  display: none !important;
+}
