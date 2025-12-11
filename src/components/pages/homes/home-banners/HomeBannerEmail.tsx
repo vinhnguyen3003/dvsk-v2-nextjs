@@ -3,20 +3,29 @@
 import { postSubmission } from "@/apis/collect-email.api";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import { handleShowMessage } from "@/helpers/error-code";
+import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 import { SUBMISSION_ENUM } from "@/types/submission";
 import { cn } from "@/utils";
 import { emailRegex } from "@/utils/regex";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useState } from "react";
+import { useMediaQuery } from "react-responsive";
 
 export const HomeBannerEmail = () => {
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
 
-  const { executeRecaptcha, loaded } = useReCaptcha();
+  const [mounted] = useCheckHydrationMismatch();
+
+  const { executeRecaptcha } = useReCaptcha();
   const [email, setEmail] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const isTablet = useMediaQuery({
+    query: `(min-width: ${MEDIA_QUERY.MOBILE}px)`,
+  });
 
   const validate = (): boolean => {
     if (!email) {
@@ -44,6 +53,7 @@ export const HomeBannerEmail = () => {
     if (!validate()) return;
 
     try {
+      setIsLoading(true);
       const captchaToken = await executeRecaptcha("submission");
 
       const res = await postSubmission({
@@ -69,16 +79,24 @@ export const HomeBannerEmail = () => {
       setEmail("");
     } catch (error) {
       console.log(error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  if (!loaded) return;
+  if (!mounted) return;
 
   return (
     <div
-      className={cn("px-4 py-3", "mb-7", "h-full w-full", "relative")}
+      className={cn(
+        "px-4 py-3",
+        "mb-7",
+        "h-full w-full",
+        "relative",
+        "max-w-[343px] sm:max-w-[531px]",
+      )}
       style={{
-        backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/home/bg-collect-email.png)`,
+        backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/home/${isTablet ? "bg-collect-email.png" : "new-bg-collect-email-mobile.png"})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
@@ -107,11 +125,14 @@ export const HomeBannerEmail = () => {
               "max-h-[40px] max-w-[120px]",
               "rounded-br-md rounded-tr-md",
             )}
+            loading={isLoading}
             onClick={() => {
               onSubmit();
             }}
           >
-            <p className={cn("text-base font-normal text-white")}>Gửi</p>
+            {!isLoading && (
+              <p className={cn("text-base font-normal text-white")}>Gửi</p>
+            )}
           </Button>
         </div>
       </div>
