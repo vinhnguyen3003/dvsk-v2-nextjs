@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import { handleShowMessage } from "@/helpers/error-code";
+import { useAppSelector } from "@/hooks/store";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 import { SUBMISSION_ENUM } from "@/types/submission";
@@ -22,6 +23,9 @@ export const HomeBannerEmail = () => {
   const { executeRecaptcha } = useReCaptcha();
   const [email, setEmail] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const isLoggedIn = useAppSelector((state) => state.authentication.isLoggedIn);
+  const profile = useAppSelector((state) => state.authentication.profile);
 
   const isTablet = useMediaQuery({
     query: `(min-width: ${MEDIA_QUERY.MOBILE}px)`,
@@ -51,6 +55,21 @@ export const HomeBannerEmail = () => {
 
   const onSubmit = async () => {
     if (!validate()) return;
+
+    if (!isLoggedIn) {
+      showErrorMessage({
+        description: "Vui lòng đăng nhập để gửi email đến hệ thống!",
+      });
+      return;
+    }
+
+    if (!profile.email) {
+      showErrorMessage({
+        description:
+          "Vui lòng cập nhập tài khoản của bạn để có thể gửi email đến hệ thống!",
+      });
+      return;
+    }
 
     try {
       setIsLoading(true);
