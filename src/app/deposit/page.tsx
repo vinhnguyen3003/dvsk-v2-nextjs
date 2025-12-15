@@ -1,5 +1,4 @@
 import BackToButton from "@/components/commons/BackToButton";
-import { DepositQR } from "@/components/commons/ScanQR/deposit-qr/DepositQR";
 import ReceiveWalletAddressPanel from "@/components/commons/ScanQR/deposit-qr/receive-wallet-address-panels/ReceiveWalletAddressPanel";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { cn } from "@/utils";

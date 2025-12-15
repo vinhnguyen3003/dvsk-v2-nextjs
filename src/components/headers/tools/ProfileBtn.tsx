@@ -6,8 +6,9 @@ import useHandleLogOut from "@/hooks/useHandleLogout";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { HeaderDropdown } from "./HeaderDropdown";
 import { useState } from "react";
-import { formatTrxId } from "@/utils/format";
+import { formatEmail, formatTrxId } from "@/utils/format";
 import { useAccount } from "wagmi";
+import { cn } from "@/utils";
 
 const getBaseMenuItems = () => [
   {
@@ -68,13 +69,29 @@ const ProfileBtn = () => {
   };
 
   return (
-    <HeaderDropdown
-      title={email.length > 20 ? formatTrxId(email, 10) : email}
-      menuItems={MENU_ITEMS}
-      onSelect={handleClick}
-      open={openDropdownMenu}
-      onOpenChange={setOpenDropdownMenu}
-    />
+    <div className="flex items-center gap-2">
+      <div
+        className={cn(
+          "px-4 py-2",
+          "rounded-lg",
+          "border-danger300 border border-solid",
+          "bg-primary backdrop-blur-[8px]",
+          "shadow-[inset_0_0_10px_0_var(--danger-300,_#DB6C73),_0_0_10px_0_rgba(107,_14,_1,_0.40)]",
+        )}
+      >
+        <p className="text-base font-bold text-white [text-shadow:0_0_5px_rgba(253,_203,_90,_0.70)] lg:text-xl">
+          Nạp
+        </p>
+      </div>
+
+      <HeaderDropdown
+        title={email.length > 10 ? formatEmail(email, 3) : email}
+        menuItems={MENU_ITEMS}
+        onSelect={handleClick}
+        open={openDropdownMenu}
+        onOpenChange={setOpenDropdownMenu}
+      />
+    </div>
   );
 };
 
