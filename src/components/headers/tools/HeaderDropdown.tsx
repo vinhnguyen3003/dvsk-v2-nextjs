@@ -33,7 +33,7 @@ export const HeaderDropdown = (props: Props) => {
     <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger asChild>
         <Button variant="shadow" size="default" className="px-2 xl:w-[270px]">
-          <p className="truncate text-xl font-bold">{title}</p>
+          <p className="truncate text-base font-bold lg:text-xl">{title}</p>
           <ChevronDown className="ml-1" />
         </Button>
       </DropdownMenuTrigger>

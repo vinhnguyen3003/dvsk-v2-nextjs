@@ -9,6 +9,20 @@ export const formatTrxId = (trxId: string, length: number = 7) => {
   )}`;
 };
 
+export const formatEmail = (email: string, visibleLength: number = 3) => {
+  if (!email) return "";
+
+  const [localPart, domain] = email.split("@");
+
+  if (!localPart || !domain) return email;
+
+  if (localPart.length <= visibleLength) {
+    return `${localPart}@${domain}`;
+  }
+
+  return `${localPart.slice(0, visibleLength)}...@${domain}`;
+};
+
 export const formatDecimalNumber = (
   value: string | number,
   decimal: number = 2,

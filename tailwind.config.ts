@@ -61,6 +61,8 @@ export default {
         warning100: "#F6DFA9",
         warning500: "#D39400",
         warning600: "#A97600",
+
+        danger300: "#DB6C73",
       },
       keyframes: {
         "accordion-down": {
