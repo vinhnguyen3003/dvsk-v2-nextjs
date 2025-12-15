@@ -7,7 +7,7 @@ import { cn } from "@/utils";
 
 const ReceiveWalletAddressPanel = () => {
   return (
-    <div className={cn("flex flex-col gap-4", "bg-neutral900 p-6")}>
+    <div className={cn("flex flex-col gap-4", "bg-neutral900")}>
       <ReceiveWalletContent />
       <ReceiveWalletTool />
     </div>

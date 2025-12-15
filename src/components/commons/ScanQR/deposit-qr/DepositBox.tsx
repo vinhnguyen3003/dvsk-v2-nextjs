@@ -11,26 +11,30 @@ const DepositQRBox = () => {
     <div className="flex gap-2 lg:gap-4">
       <QRScan
         value={address}
-        className={cn("!bg-white", "border border-solid border-neutral-100")}
+        className={cn(
+          "!bg-white",
+          "border-primary border border-solid",
+          "rounded-sm",
+        )}
       />
 
       <div>
         <p className="text-neutral500 text-sm font-semibold lg:text-base">
-          Address
+          Địa chỉ ví
         </p>
         <div className="mb-3 mt-2 flex gap-1">
-          <p className="break-all text-sm font-medium leading-normal text-white lg:text-base">
+          <p className="break-all text-sm font-medium leading-normal text-black lg:text-base">
             {address}
           </p>
 
           <CopyButton
             value={address}
-            className="text-primary300 text-base lg:text-xl"
+            className="text-primary-300 text-base lg:text-xl"
           />
         </div>
-        <p className="text-xs font-medium leading-normal text-white lg:text-sm">
-          Contract address ending with....
-          <i className="text-primary300">{address.slice(-4)}</i>
+        <p className="text-xs font-medium leading-normal text-black lg:text-base">
+          Địa chỉ liên hệ kết thúc bằng...
+          <i className="text-primary-300">{address.slice(-4)}</i>
         </p>
       </div>
     </div>
