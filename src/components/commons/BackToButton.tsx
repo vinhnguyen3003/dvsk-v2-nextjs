@@ -7,9 +7,13 @@ import { cn } from "@/utils";
 const BackToButton = ({
   label = "Trở về",
   className,
+  classNameLabel,
+  classNameIcon,
 }: {
   label?: string;
   className?: string;
+  classNameLabel?: string;
+  classNameIcon?: string;
 }) => {
   const router = useRouter();
 
@@ -25,8 +29,18 @@ const BackToButton = ({
         className,
       )}
     >
-      <MousePointer2 className="h-9 w-9 rotate-[-45deg] fill-[#D39400] text-[#D39400]" />
-      <span className="hidden text-2xl font-semibold text-[#D39400] md:block">
+      <MousePointer2
+        className={cn(
+          "h-9 w-9 rotate-[-45deg] fill-[#D39400] text-[#D39400]",
+          classNameIcon,
+        )}
+      />
+      <span
+        className={cn(
+          "hidden text-2xl font-semibold text-[#D39400] md:block",
+          classNameLabel,
+        )}
+      >
         {label}
       </span>
     </div>

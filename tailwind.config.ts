@@ -44,6 +44,25 @@ export default {
         greenBase: "#1DC167",
         redBase: "#FF5B42",
         blueBase: "#4ccaf4",
+
+        red500: "#BF0D0D",
+        red700: "#6B0E01",
+
+        neutral200: "#BEC7C8",
+        neutral100: "#D9DFE0",
+        neutral500: "#6B7F82",
+        neutral700: "#404C4E",
+
+        primary: "#6B0E01",
+        "primary-100": "#E16857",
+        "primary-300": "#A63B2C",
+
+        warning50: "#FFFBE8",
+        warning100: "#F6DFA9",
+        warning500: "#D39400",
+        warning600: "#A97600",
+
+        danger300: "#DB6C73",
       },
       keyframes: {
         "accordion-down": {
