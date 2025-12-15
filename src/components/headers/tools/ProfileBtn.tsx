@@ -77,7 +77,9 @@ const ProfileBtn = () => {
           "border-danger300 border border-solid",
           "bg-primary backdrop-blur-[8px]",
           "shadow-[inset_0_0_10px_0_var(--danger-300,_#DB6C73),_0_0_10px_0_rgba(107,_14,_1,_0.40)]",
+          "cursor-pointer",
         )}
+        onClick={() => router.push("/deposit")}
       >
         <p className="text-base font-bold text-white [text-shadow:0_0_5px_rgba(253,_203,_90,_0.70)] lg:text-xl">
           Nạp
@@ -85,6 +87,7 @@ const ProfileBtn = () => {
       </div>
 
       <HeaderDropdown
+        email={email}
         title={email.length > 10 ? formatEmail(email, 3) : email}
         menuItems={MENU_ITEMS}
         onSelect={handleClick}
