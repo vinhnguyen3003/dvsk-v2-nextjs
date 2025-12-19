@@ -114,34 +114,23 @@ const StoreInitData = () => {
   useEffect(() => {
     if (!loaded || !isWalletConnected) {
       setStoreProps({
-        buyPackageHistory: DEFAULT_INIT_TABLE_RESPONSE,
-      });
-      return;
-    }
-
-    if (packageName !== PackageName.Chest) {
-      fetchBuyPackageHistory();
-    }
-  }, [
-    loaded,
-    isWalletConnected,
-    packageName,
-    status,
-    offset,
-    fromDate,
-    toDate,
-  ]);
-
-  useEffect(() => {
-    if (!loaded || !isWalletConnected) {
-      setStoreProps({
         chestPurchaseHistory: DEFAULT_INIT_TABLE_RESPONSE,
+        buyPackageHistory: DEFAULT_INIT_TABLE_RESPONSE,
       });
       return;
     }
 
     if (packageName === PackageName.Chest) {
       fetchBuyChestHistory();
+      return;
+    }
+
+    if (
+      [PackageName.MilitaryCard, PackageName.MerchantCard].includes(
+        packageName as PackageName,
+      )
+    ) {
+      fetchBuyPackageHistory();
     }
   }, [
     loaded,

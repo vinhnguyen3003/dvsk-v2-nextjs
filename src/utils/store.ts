@@ -20,6 +20,7 @@ interface TableBodyItem {
 
 interface TableHeaderItem {
   label: string;
+  className?: string;
   isImage?: boolean;
   imageUrl?: string;
   imageAlt?: string;
@@ -99,6 +100,34 @@ export const genTableBodyData = <
         },
       ];
 
+    case PackageName.LuckyChest:
+      return [
+        {
+          key: "createdAt",
+          content: format(new Date(data.createdAt), DD_MM_YYYY_HH_MM),
+          className: "p-4 text-lg",
+        },
+
+        {
+          key: "amount",
+          content: 200,
+        },
+        {
+          key: "status",
+          content: STATUS_MESSAGES[data.status],
+          className: cn("p-8 text-lg", getStatusClass(data.status)),
+        },
+        {
+          key: "openStatus",
+          content: (data as IChestPurchaseHistoryResponse).openStatus
+            ? STATUS_MESSAGES[
+                (data as IChestPurchaseHistoryResponse).openStatus
+              ]
+            : EMPTY_DISPLAY_PATTERN,
+          className: "p-4 text-lg",
+        },
+      ];
+
     default:
       return [];
   }
@@ -134,6 +163,17 @@ export const genTableHeaderData = (
           isImage: false,
         },
         { label: "Tình trạng rương", isImage: false },
+      ];
+    case PackageName.LuckyChest:
+      return [
+        { label: "Thời gian mua", className: "text-left" },
+        { label: "Mua bằng", className: "text-center" },
+        {
+          label: "Trạng thái",
+
+          className: "text-center",
+        },
+        { label: "Tình trạng rương", className: "text-right" },
       ];
     default:
       return [];

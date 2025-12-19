@@ -49,14 +49,14 @@ const DropdownStoreHistory = () => {
 
   return (
     <div className="flex flex-col gap-2 md:!flex-row">
-      <DatePickerWithRange buttonClassName="h-10" />
+      <DatePickerWithRange buttonClassName="h-10 bg-[#F4F4ED]" />
       <div className="flex flex-row justify-start gap-2">
         <SelectFilter
           label="Trạng thái"
           items={statusOptions}
           paramKey="status"
           value={statusValue}
-          className="h-10 lg:w-[190px] lg:text-lg"
+          className="h-10 rounded-[4px] lg:w-[190px] lg:text-lg"
           itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
         />
         <SelectFilter
@@ -64,18 +64,20 @@ const DropdownStoreHistory = () => {
           items={packageOptions}
           paramKey="package"
           value={packageValue}
-          className="h-10 lg:w-[190px] lg:text-lg"
+          className="h-10 rounded-[4px] lg:w-[190px] lg:text-lg"
           itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
           isDeleteAllOldParams
         />
       </div>
-      {packageValue === PackageName.Chest && (
+      {[PackageName.Chest, PackageName.LuckyChest].includes(
+        packageValue as PackageName,
+      ) && (
         <SelectFilter
           label="Trạng thái rương"
           items={openStatusOptions}
           paramKey="openStatus"
           value={openStatusValue}
-          className="h-10 w-full lg:max-w-[190px] lg:text-lg"
+          className="h-10 w-full rounded-[4px] lg:max-w-[190px] lg:text-lg"
           itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
         />
       )}

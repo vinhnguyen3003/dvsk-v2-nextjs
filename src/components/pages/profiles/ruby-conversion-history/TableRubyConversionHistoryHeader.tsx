@@ -9,7 +9,7 @@ const TableRubyConversionHistoryHeader = () => {
       <TableRow>
         <TableHead className="table-header">Mã giao dịch</TableHead>
         <TableHead className="table-header">Mạng BSC</TableHead>
-        <TableHead className="table-header">Số lượng WVPC</TableHead>
+        <TableHead className="table-header">Số lượng</TableHead>
         <TableHead className="table-header">
           <span className="inline-flex items-center gap-1">
             Số lượng&ensp;

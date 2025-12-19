@@ -124,5 +124,6 @@ export const STATUS_MESSAGES = {
 export const PACKAGE_NAME_LABELS: Record<PackageName, string> = {
   [PackageName.MilitaryCard]: "Thẻ Quân Hưởng",
   [PackageName.MerchantCard]: "Thẻ Thương Nhân",
-  [PackageName.Chest]: "Rương",
+  [PackageName.Chest]: "Rương Vật Phẩm",
+  [PackageName.LuckyChest]: "Rương May Mắn",
 };

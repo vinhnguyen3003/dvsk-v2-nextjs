@@ -16,6 +16,7 @@ import StoreItemMobileMerchant from "./table-business-card/StoreItemMobileMercha
 import StoreItemMobileChest from "./table-chest/StoreItemMobileChest";
 import StoreItemMilitary from "./table-military-card/StoreItemMobileMilitary";
 import LoadingTable from "@/components/commons/LoadingTable";
+import MobileLuckyChestHistoryItem from "./lucky-chest/MobileLuckyChestHistoryItem";
 
 const MobileTableStoreHistory = () => {
   const router = useRouter();
@@ -67,6 +68,13 @@ const MobileTableStoreHistory = () => {
         case PackageName.Chest:
           return (
             <StoreItemMobileChest
+              key={item.id}
+              item={item as IChestPurchaseHistoryResponse}
+            />
+          );
+        case PackageName.LuckyChest:
+          return (
+            <MobileLuckyChestHistoryItem
               key={item.id}
               item={item as IChestPurchaseHistoryResponse}
             />
