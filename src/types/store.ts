@@ -15,6 +15,7 @@ export enum PackageName {
   MilitaryCard = "military_card",
   MerchantCard = "merchant_card",
   Chest = "chest",
+  LuckyChest = "lucky_chest",
 }
 export enum PACKAGE_PURCHASE_STATUS {
   SUCCESS = "purchased",
@@ -63,14 +64,16 @@ export interface IPackage {
 }
 
 export interface IStoreCardItem extends Partial<IPackage> {
-  isChestCard?: boolean;
-  isTraderCard?: boolean;
+  itemName: PackageName;
   currentRuby?: number;
   image?: string;
   imageBg?: string;
   description?: string;
-  label?: string;
+  label?: string | React.ReactNode;
   imageGradientClassName?: string;
+  renderTools?: React.ReactNode;
+  renderPrice?: React.ReactNode;
+  currencyDisplay?: React.ReactNode;
 }
 
 export interface IChestPurchaseHistoryResponse {
