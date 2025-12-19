@@ -12,6 +12,7 @@ export enum ACCEPTED_CURRENCY {
   VPL = "VPL",
   WVPC = "WVPC",
   RUBY = "RUBY",
+  USDV = "usdv",
 }
 export enum BLOCKCHAIN_NETWORK {
   WEB2 = "web2",
@@ -69,6 +70,7 @@ export interface IProfileState {
   invitationHistoryLoading: boolean;
   scrolledElement: string;
   wvpcToRubyRate: number;
+  swapSelectedCurrency: ACCEPTED_CURRENCY;
 }
 
 export interface IProfileStateForData {
@@ -102,6 +104,7 @@ export interface IProfileStateForData {
   invitationHistoryLoading?: boolean;
   scrolledElement?: string;
   wvpcToRubyRate?: number;
+  swapSelectedCurrency?: ACCEPTED_CURRENCY;
 }
 
 export interface IProfileNftCard {

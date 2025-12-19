@@ -3,12 +3,16 @@
 import { Input } from "@/components/ui/Input";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { generateCurrencyDisplayName } from "@/utils";
 
 const VpcInputSwapPanel = () => {
   const { updateSwapToRuby } = useBoundActions();
   const vpcValue = useAppSelector((state) => state.profile.swapToRuby.vpc);
   const depositRubyExchangeRate = useAppSelector(
     (state) => state.profile.wvpcToRubyRate,
+  );
+  const selectedCurrency = useAppSelector(
+    (state) => state.profile.swapSelectedCurrency,
   );
 
   const handleChangeVpcValue = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -19,7 +23,9 @@ const VpcInputSwapPanel = () => {
 
   return (
     <div className="flex w-full flex-col justify-center gap-4 rounded-lg bg-[#E7EBEB] px-3 py-4">
-      <h3 className="text-xl font-bold text-[#A63B2C] lg:text-2xl">WVPC</h3>
+      <h3 className="text-xl font-bold text-[#A63B2C] lg:text-2xl">
+        {generateCurrencyDisplayName(selectedCurrency)}
+      </h3>
       <Input
         type="text"
         placeholder="0.0"

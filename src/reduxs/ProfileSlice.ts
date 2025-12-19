@@ -7,6 +7,7 @@ import {
   IProfileStateForData,
 } from "@/types/profile";
 import { DEFAULT_INIT_TABLE_RESPONSE } from "@/constants/commons";
+import { ACCEPTED_CURRENCY } from "@/types/profile";
 
 const initialState: IProfileState = {
   listNftOwn: [],
@@ -53,6 +54,7 @@ const initialState: IProfileState = {
   invitationHistoryLoading: false,
   scrolledElement: "",
   wvpcToRubyRate: 0,
+  swapSelectedCurrency: ACCEPTED_CURRENCY.WVPC,
 };
 
 const slice = createSlice({

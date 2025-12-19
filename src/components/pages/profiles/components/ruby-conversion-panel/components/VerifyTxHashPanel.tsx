@@ -129,11 +129,11 @@ const VerifyTxHashPanel = () => {
         <AccordionItem value="item-1" className="inline">
           <AccordionTrigger
             disableIcon={true}
-            className="mx-auto w-full flex-grow-0 cursor-pointer flex-col items-center justify-center whitespace-nowrap text-sm font-semibold text-[#6B0E01] lg:!text-lg"
+            className="mx-auto w-full flex-grow-0 cursor-pointer flex-col items-center justify-center whitespace-nowrap py-0 text-sm font-semibold text-[#6B0E01] lg:!text-lg"
           >
             Xác minh mã giao dịch?
           </AccordionTrigger>
-          <AccordionContent className="flex flex-col items-center justify-center gap-3">
+          <AccordionContent className="mt-6 flex flex-col items-center justify-center gap-3">
             <label htmlFor="txHash" className="text-base lg:!text-xl">
               Mã giao dịch:
             </label>
