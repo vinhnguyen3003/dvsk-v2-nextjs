@@ -64,3 +64,4 @@ export const FUNCTION_NAME = {
 };
 
 export const MINIMUM_TX_CONFIRMATION = 6;
+export const VNC_MINIMUM_TX_CONFIRMATION = 3;

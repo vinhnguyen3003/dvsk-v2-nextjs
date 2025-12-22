@@ -107,3 +107,4 @@ export const EMPTY_DISPLAY_PATTERN = "---";
 export const DEFAULT_PARTNER = "vnc";
 export const HIGHLIGHTED_PATHS = ["/home", "/plotline"];
 export const IS_CONNECTING_WALLET = "isConnecting";
+export const USDV_TO_RUBY_EXCHANGE_RATE = 1;

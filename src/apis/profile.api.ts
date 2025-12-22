@@ -2,20 +2,24 @@ import restConnector from "@/connectors/AxiosRestConnector";
 import { DEFAULT_PAGE_SIZE, DEFAULT_SORT } from "@/constants/commons";
 import { ACCEPTED_CURRENCY } from "@/types/profile";
 import { genCaptchaHeader } from "@/utils/captcha";
+import { APP_WALLET } from "@/types/common";
 
 export const getUserRubyBalance = async ({
   walletAddress,
   currency = ACCEPTED_CURRENCY.RUBY,
+  walletName = APP_WALLET.GENERAL,
   captchaToken,
 }: {
   walletAddress: string;
   currency?: ACCEPTED_CURRENCY;
+  walletName: APP_WALLET;
   captchaToken: string;
 }) => {
   const data = await restConnector().get("/balances/self", {
     params: {
       walletAddress,
       currency,
+      walletName,
     },
     ...genCaptchaHeader(captchaToken),
   });

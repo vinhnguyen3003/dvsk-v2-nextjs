@@ -9,3 +9,8 @@ export interface ErrorType {
   message: string;
   errorCode: string;
 }
+
+export enum APP_WALLET {
+  GENERAL = "general",
+  LEGACY = "legacy",
+}

@@ -6,12 +6,12 @@ const ReceiveWalletContent = () => {
       <p className="text-xl font-semibold text-black lg:text-[32px]">
         Địa Chỉ Ví Nạp Mới
       </p>
-      <p className="text-neutral700 my-5 text-xs !leading-relaxed lg:text-base">
+      <p className="my-5 text-xs !leading-relaxed text-neutral700 lg:text-base">
         Để tiếp tục sử dụng dịch vụ một cách thuận tiện, chúng tôi sẽ cung cấp
         cho mỗi tài khoản một địa chỉ ví nạp mới. Điều này giúp đảm bảo các giao
         dịch của bạn được an toàn và cập nhật chính xác.
       </p>
-      <p className="text-neutral700 text-xs lg:text-base">
+      <p className="text-xs text-neutral700 lg:text-base">
         Vui lòng đọc và xác nhận trước khi nhận địa chỉ ví của bạn
       </p>
       <div className="mt-6 lg:mt-10">

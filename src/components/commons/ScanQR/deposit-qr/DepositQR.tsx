@@ -10,7 +10,7 @@ export const DepositQR = () => {
         <h2 className="text-[32px] font-semibold">Nạp tiền</h2>
         <div
           className={cn(
-            "border-primary border border-solid",
+            "border border-solid border-primary",
             "p-4 lg:p-6",
             "flex flex-col gap-6",
             "rounded-lg",
@@ -40,12 +40,12 @@ export const DepositQR = () => {
 
         <div
           className={cn(
-            "bg-warning50 border-warning500 border border-solid",
+            "border border-solid border-warning500 bg-warning50",
             "p-4",
             "rounded-lg",
           )}
         >
-          <p className="text-warning600 text-xs font-normal lg:text-sm">
+          <p className="text-xs font-normal text-warning600 lg:text-sm">
             Sau khi hoàn tất nạp tiền, bạn có thể xem lịch sử nạp{" "}
             <span
               className="cursor-pointer font-bold underline"

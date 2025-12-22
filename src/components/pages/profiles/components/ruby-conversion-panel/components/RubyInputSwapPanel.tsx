@@ -9,7 +9,7 @@ const RubyInputSwapPanel = () => {
     (state) => state.profile.wvpcToRubyRate,
   );
   const rubyValue = useAppSelector((state) =>
-    formatCommaAndDotForBalance(state.profile.swapToRuby.ruby),
+    formatCommaAndDotForBalance(state.profile.swapToRuby.output),
   );
 
   return (

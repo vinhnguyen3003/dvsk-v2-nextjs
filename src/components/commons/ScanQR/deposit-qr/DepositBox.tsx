@@ -13,13 +13,13 @@ const DepositQRBox = () => {
         value={address}
         className={cn(
           "!bg-white",
-          "border-primary border border-solid",
+          "border border-solid border-primary",
           "rounded-sm",
         )}
       />
 
       <div>
-        <p className="text-neutral500 text-sm font-semibold lg:text-base">
+        <p className="text-sm font-semibold text-neutral500 lg:text-base">
           Địa chỉ ví
         </p>
         <div className="mb-3 mt-2 flex gap-1">
@@ -29,7 +29,7 @@ const DepositQRBox = () => {
 
           <CopyButton
             value={address}
-            className="text-primary-300 text-base lg:text-xl"
+            className="text-base text-primary-300 lg:text-xl"
           />
         </div>
         <p className="text-xs font-medium leading-normal text-black lg:text-base">

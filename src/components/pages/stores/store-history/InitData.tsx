@@ -11,6 +11,7 @@ import { toast } from "@/hooks/useToast";
 import {
   getBuyPackagesHistory,
   getChestPurchaseHistory,
+  getLuckyChestPurchaseHistory,
 } from "@/apis/store.api";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { DEFAULT_INIT_TABLE_RESPONSE, isProduction } from "@/constants/commons";
@@ -111,37 +112,67 @@ const StoreInitData = () => {
     setStoreProps({ fetchPurchaseHistoryLoading: false });
   };
 
-  useEffect(() => {
-    if (!loaded || !isWalletConnected) {
-      setStoreProps({
-        buyPackageHistory: DEFAULT_INIT_TABLE_RESPONSE,
-      });
-      return;
-    }
+  const fetchLuckyChestHistory = async () => {
+    try {
+      setStoreProps({ fetchPurchaseHistoryLoading: true });
 
-    if (packageName !== PackageName.Chest) {
-      fetchBuyPackageHistory();
+      const captchaToken = await executeRecaptcha(
+        "get_lucky_chest_purchase_history",
+      );
+
+      const luckyChestPurchaseData =
+        await getLuckyChestPurchaseHistory(captchaToken);
+
+      if (luckyChestPurchaseData?.success) {
+        setStoreProps({
+          luckyChestPurchaseHistory: luckyChestPurchaseData.data,
+        });
+      } else {
+        toast({
+          status: "error",
+          description:
+            ERROR_MESSAGE[luckyChestPurchaseData?.code] ||
+            ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
+        });
+      }
+    } catch (error) {
+      toast({
+        description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
+        status: "error",
+      });
+      if (!isProduction) {
+        console.error("Chi tiết lỗi trong môi trường dev:", error);
+      }
+    } finally {
+      setStoreProps({ fetchPurchaseHistoryLoading: false });
     }
-  }, [
-    loaded,
-    isWalletConnected,
-    packageName,
-    status,
-    offset,
-    fromDate,
-    toDate,
-  ]);
+  };
 
   useEffect(() => {
     if (!loaded || !isWalletConnected) {
       setStoreProps({
         chestPurchaseHistory: DEFAULT_INIT_TABLE_RESPONSE,
+        buyPackageHistory: DEFAULT_INIT_TABLE_RESPONSE,
       });
       return;
     }
 
     if (packageName === PackageName.Chest) {
       fetchBuyChestHistory();
+      return;
+    }
+
+    if (packageName === PackageName.LuckyChest) {
+      fetchLuckyChestHistory();
+      return;
+    }
+
+    if (
+      [PackageName.MilitaryCard, PackageName.MerchantCard].includes(
+        packageName as PackageName,
+      )
+    ) {
+      fetchBuyPackageHistory();
     }
   }, [
     loaded,

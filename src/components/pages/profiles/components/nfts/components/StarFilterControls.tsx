@@ -32,9 +32,9 @@ const StarFilterControls = () => {
             variant={starFilterValue === item.value ? "primary" : "outline"}
             size="auto"
             className={cn(
-              "flex-1 rounded-lg !px-5 sm:flex-none",
+              "flex-1 gap-0 rounded-lg !px-5 sm:flex-none",
               starFilterValue !== item.value &&
-                "gap-0 border-[#BEC7C8] bg-[#E7EBEB] text-[#879799]",
+                "border-[#BEC7C8] bg-[#E7EBEB] text-[#879799]",
             )}
             onClick={() => handleChangeStarFilter(item.value)}
           >

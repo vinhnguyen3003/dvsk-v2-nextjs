@@ -9,6 +9,7 @@ import { useAppSelector } from "@/hooks/store";
 import {
   IBuyPackagesHistoryResponse,
   IChestPurchaseHistoryResponse,
+  ILuckyChestPurchaseHistoryResponse,
   PackageName,
 } from "@/types/store";
 import NoResultsDisplay from "../../commons/NoResultsDisplay";
@@ -16,6 +17,7 @@ import StoreItemMobileMerchant from "./table-business-card/StoreItemMobileMercha
 import StoreItemMobileChest from "./table-chest/StoreItemMobileChest";
 import StoreItemMilitary from "./table-military-card/StoreItemMobileMilitary";
 import LoadingTable from "@/components/commons/LoadingTable";
+import MobileLuckyChestHistoryItem from "./lucky-chest/MobileLuckyChestHistoryItem";
 
 const MobileTableStoreHistory = () => {
   const router = useRouter();
@@ -29,11 +31,17 @@ const MobileTableStoreHistory = () => {
     if (packageName === PackageName.Chest) {
       return state.store.chestPurchaseHistory.rows;
     }
+    if (packageName === PackageName.LuckyChest) {
+      return state.store.luckyChestPurchaseHistory.rows;
+    }
     return state.store.buyPackageHistory.rows;
   });
   const total = useAppSelector((state) => {
     if (packageName === PackageName.Chest) {
       return state.store.chestPurchaseHistory.total;
+    }
+    if (packageName === PackageName.LuckyChest) {
+      return state.store.luckyChestPurchaseHistory.total;
     }
     return state.store.buyPackageHistory.total;
   });
@@ -48,7 +56,12 @@ const MobileTableStoreHistory = () => {
   };
 
   const getItemComponent = useCallback(
-    (item: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse) => {
+    (
+      item:
+        | IBuyPackagesHistoryResponse
+        | IChestPurchaseHistoryResponse
+        | ILuckyChestPurchaseHistoryResponse,
+    ) => {
       switch (packageName) {
         case PackageName.MilitaryCard:
           return (
@@ -69,6 +82,13 @@ const MobileTableStoreHistory = () => {
             <StoreItemMobileChest
               key={item.id}
               item={item as IChestPurchaseHistoryResponse}
+            />
+          );
+        case PackageName.LuckyChest:
+          return (
+            <MobileLuckyChestHistoryItem
+              key={item.id}
+              item={item as ILuckyChestPurchaseHistoryResponse}
             />
           );
         default:

@@ -8,10 +8,11 @@ import {
 import { IDefaultTableResponse } from "./common";
 
 export enum ACCEPTED_CURRENCY {
-  USDT = "USDT",
-  VPL = "VPL",
-  WVPC = "WVPC",
-  RUBY = "RUBY",
+  USDT = "usdt",
+  VPL = "vpl",
+  WVPC = "wvpc",
+  RUBY = "ruby",
+  USDV = "usdv",
 }
 export enum BLOCKCHAIN_NETWORK {
   WEB2 = "web2",
@@ -45,8 +46,8 @@ export interface IProfileState {
   phaseFilterValue: CharacterPhaseType;
   searchKeyword: string;
   swapToRuby: {
-    vpc: number;
-    ruby: number;
+    input: number;
+    output: number;
   };
   currentLevel: number;
   commissionData: ICommissionData;
@@ -72,6 +73,7 @@ export interface IProfileState {
   branchManagementSearchKeyword: string;
   scrolledElement: string;
   wvpcToRubyRate: number;
+  swapSelectedCurrency: ACCEPTED_CURRENCY;
 }
 
 export interface IProfileStateForData {
@@ -81,8 +83,8 @@ export interface IProfileStateForData {
   phaseFilterValue?: CharacterPhaseType;
   searchKeyword?: string;
   swapToRuby?: {
-    vpc: number;
-    ruby: number;
+    input: number;
+    output: number;
   };
   currentLevel?: number;
   commissionData?: ICommissionData;
@@ -108,6 +110,7 @@ export interface IProfileStateForData {
   branchManagementSearchKeyword?: string;
   scrolledElement?: string;
   wvpcToRubyRate?: number;
+  swapSelectedCurrency?: ACCEPTED_CURRENCY;
 }
 
 export interface IProfileNftCard {

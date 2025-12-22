@@ -2,6 +2,7 @@ import { VIE_CHAR_MAP } from "@/constants/commons";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { onlyNumberAndDot } from "./regex";
+import { ACCEPTED_CURRENCY } from "@/types/profile";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -56,3 +57,15 @@ export const isNumberAndDot = (value: string): boolean => {
   return onlyNumberAndDot.test(value);
 };
 export const isProduction = process.env.NEXT_PUBLIC_DEV === "production";
+
+export const generateCurrencyDisplayName = (currency: string) => {
+  if (!currency) return "";
+
+  switch (currency) {
+    case ACCEPTED_CURRENCY.USDV:
+      return "USDv";
+
+    default:
+      return currency.toUpperCase();
+  }
+};

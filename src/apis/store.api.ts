@@ -100,14 +100,6 @@ export const buyChest = async ({
   return data;
 };
 
-export const getAllowBuyMilitaryPackages = async (token: string) => {
-  const { data } = await restConnector().get("/packages/eligibility-card", {
-    ...genCaptchaHeader(token),
-  });
-
-  return data;
-};
-
 export const claimTraderCard = async ({
   captchaToken,
   userAddress,
@@ -180,6 +172,60 @@ export const getChestPurchaseHistory = async ({
     },
     ...genCaptchaHeader(captchaToken),
   });
+
+  return data;
+};
+
+export const getAllowBuyMilitaryPackages = async (token: string) => {
+  const { data } = await restConnector().get("/packages/eligibility-card", {
+    ...genCaptchaHeader(token),
+  });
+
+  return data;
+};
+
+export const getLuckyChestList = async (token: string) => {
+  const { data } = await restConnector().get("/reward-chest", {
+    ...genCaptchaHeader(token),
+  });
+
+  return data;
+};
+
+export const getLuckyChestPurchaseHistory = async (captchaToken: string) => {
+  const { data } = await restConnector().get(
+    "/reward-chest/purchase-histories",
+    {
+      params: {},
+      ...genCaptchaHeader(captchaToken),
+    },
+  );
+
+  return data;
+};
+
+export const buyLuckyChest = async ({
+  captchaToken,
+  currency,
+  amount,
+  signature,
+  chestId,
+}: {
+  captchaToken: string;
+  currency: AcceptCurrency;
+  amount: number;
+  signature: string;
+  chestId: string;
+}) => {
+  const { data } = await restConnector().post(
+    `reward-chest/${chestId}/purchase`,
+    {
+      currency,
+      amount,
+      signature,
+    },
+    genCaptchaHeader(captchaToken),
+  );
 
   return data;
 };
