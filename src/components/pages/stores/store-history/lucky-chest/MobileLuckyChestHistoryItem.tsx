@@ -6,16 +6,18 @@ import { Label } from "@/components/ui/Label";
 import { EMPTY_DISPLAY_PATTERN } from "@/constants/commons";
 import { STATUS_MESSAGES } from "@/constants/message";
 import { getStatusClass } from "@/constants/profile";
-import { IChestPurchaseHistoryResponse } from "@/types/store";
+import { ILuckyChestPurchaseHistoryResponse } from "@/types/store";
 import { cn } from "@/utils";
+import { formatCommaAndDotForBalance } from "@/utils/format";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
 
-interface ChestPurchaseItemProps {
-  item: IChestPurchaseHistoryResponse;
+interface LuckyChestPurchaseItemProps {
+  item: ILuckyChestPurchaseHistoryResponse;
 }
 
-const MobileLuckyChestHistoryItem = ({ item }: ChestPurchaseItemProps) => {
+const MobileLuckyChestHistoryItem = ({ item }: LuckyChestPurchaseItemProps) => {
   const timeFormatted = format(new Date(item.createdAt), DD_MM_YYYY_HH_MM);
+  const amountFormatted = formatCommaAndDotForBalance(item.amount);
 
   return (
     <div className="font-semibold">
@@ -25,7 +27,7 @@ const MobileLuckyChestHistoryItem = ({ item }: ChestPurchaseItemProps) => {
       </div>
       <div className="mt-2 flex items-center justify-between">
         <p className="text-sm">{timeFormatted}</p>
-        <p className="text-sm">200 WVPC</p>
+        <p className="text-sm">{amountFormatted} Ruby</p>
       </div>
       <div className="mt-4 flex items-center justify-between text-[#0D49AA]">
         <Label>Trạng thái</Label>

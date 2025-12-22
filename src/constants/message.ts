@@ -87,6 +87,8 @@ export const WEB3_ERROR_PATTERN = {
   USER_REJECTED_THE_REQUEST: "User rejected the request",
   PROVIDER_NOT_FOUND: "Provider not found",
   NOT_INSTALL: "not installed",
+  INSUFFICIENT_FUNDS:
+    "The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account",
 };
 
 export const STATUS_CODE = {

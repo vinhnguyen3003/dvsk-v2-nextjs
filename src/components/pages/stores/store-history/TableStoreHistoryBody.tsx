@@ -7,6 +7,7 @@ import { TableCell, TableRow } from "@/components/ui/Table";
 import {
   IBuyPackagesHistoryResponse,
   IChestPurchaseHistoryResponse,
+  ILuckyChestPurchaseHistoryResponse,
   PackageName,
 } from "@/types/store";
 import NoResultsDisplay from "../../commons/NoResultsDisplay";
@@ -14,7 +15,10 @@ import { genTableBodyData } from "@/utils/store";
 
 interface TableStoreHistoryBodyProps {
   packageName: PackageName;
-  data: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse;
+  data:
+    | IBuyPackagesHistoryResponse
+    | IChestPurchaseHistoryResponse
+    | ILuckyChestPurchaseHistoryResponse;
 }
 
 const TableStoreHistoryBody = ({

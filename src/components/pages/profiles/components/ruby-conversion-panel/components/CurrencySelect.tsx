@@ -6,7 +6,7 @@ import { useBoundActions } from "@/hooks/useBoundActions";
 import { useAppSelector } from "@/hooks/store";
 
 const CurrencySelect = () => {
-  const { setProfileProps } = useBoundActions();
+  const { setProfileProps, resetSwapToRuby } = useBoundActions();
   const selectedCurrency = useAppSelector(
     (state) => state.profile.swapSelectedCurrency,
   );
@@ -26,6 +26,7 @@ const CurrencySelect = () => {
     setProfileProps({
       swapSelectedCurrency: value,
     });
+    resetSwapToRuby();
   };
 
   return (

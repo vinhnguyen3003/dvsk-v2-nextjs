@@ -2,12 +2,12 @@ import React, { useState } from "react";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useAccount } from "wagmi";
 import StoreItem from "./StoreItem";
-import { IStoreCardItem } from "@/types/store";
+import { AcceptCurrency, IStoreCardItem } from "@/types/store";
 import StorePurchaseButton from "../features/StorePurchaseButton";
 import { config } from "@/wagmi/config";
 import { signMessage } from "@wagmi/core";
-import { genBuyChestSign } from "@/utils/signature";
-import { buyChest } from "@/apis/store.api";
+import { genBuyLuckyChestSign } from "@/utils/signature";
+import { buyLuckyChest } from "@/apis/store.api";
 import { toast } from "@/hooks/useToast";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { generateUUID } from "@/utils";
@@ -16,8 +16,9 @@ import {
   ERROR_MESSAGE,
   WEB3_ERROR_PATTERN,
 } from "@/constants/message";
-import { isProduction } from "@/constants/commons";
+import { EMPTY_DISPLAY_PATTERN, isProduction } from "@/constants/commons";
 import { LUCKY_CHEST_TOTAL_AMOUNT } from "@/constants/store";
+import { useAppSelector } from "@/hooks/store";
 
 const LuckyChest = ({
   label,
@@ -27,40 +28,55 @@ const LuckyChest = ({
   image,
   imageBg,
   imageGradientClassName,
+  amount,
+  id,
 }: IStoreCardItem) => {
   const { setProfileProps, setStoreProps } = useBoundActions();
   const { address } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
   const [loading, setLoading] = useState(false);
+  const { rubyAmount } = useAppSelector((state) => state.profile.userData);
 
   const handleBuyChest = async () => {
+    if (!id || price === undefined) return;
+
+    if (rubyAmount < price) {
+      toast({
+        description: "Số dư không đủ",
+        status: "error",
+      });
+      return;
+    }
+
     setLoading(true);
     try {
       const signature = await signMessage(config, {
         account: address,
-        message: genBuyChestSign({
+        message: genBuyLuckyChestSign({
           userAddress: address as string,
+          chestId: id,
         }),
       });
 
-      const token = await executeRecaptcha("buy_chest");
+      const token = await executeRecaptcha("buy_lucky_chest");
 
-      const data = await buyChest({
+      const data = await buyLuckyChest({
         captchaToken: token,
+        currency: AcceptCurrency.Ruby,
+        amount: price,
         signature,
-        userAddress: address || "",
+        chestId: id,
       });
       if (data?.success) {
         toast({
-          description: "Mua rương vật phẩm thành công",
+          description: "Mua rương may mắn thành công",
           status: "success",
         });
         setProfileProps({
           triggerFetchUserBalance: generateUUID(),
-          triggerFetchPurchaseSummary: generateUUID(),
         });
         setStoreProps({
-          triggerFetchPurchaseAllowInfo: generateUUID(),
+          triggerFetchLuckyChestList: generateUUID(),
         });
       } else {
         toast({
@@ -96,7 +112,7 @@ const LuckyChest = ({
       <StorePurchaseButton
         loading={loading}
         onClick={handleBuyChest}
-        disabled={loading}
+        disabled={loading || amount === 0}
         label="Mua"
       />
     );
@@ -107,11 +123,16 @@ const LuckyChest = ({
   };
 
   const renderLabel = () => {
+    const boughtAmount =
+      amount !== undefined
+        ? LUCKY_CHEST_TOTAL_AMOUNT - amount
+        : EMPTY_DISPLAY_PATTERN;
+
     return (
       <div className="flex flex-wrap items-center justify-between gap-0.5">
         {label}
         <span className="text-xs font-medium text-[#6B0E01] md:text-base">
-          1/{LUCKY_CHEST_TOTAL_AMOUNT} Rương
+          {boughtAmount}/{LUCKY_CHEST_TOTAL_AMOUNT} Rương
         </span>
       </div>
     );

@@ -16,8 +16,8 @@ const initialState: IProfileState = {
   phaseFilterValue: CharacterPhaseType.Phase1,
   searchKeyword: "",
   swapToRuby: {
-    vpc: 0,
-    ruby: 0,
+    input: 0,
+    output: 0,
   },
   currentLevel: 1,
   commissionData: {
@@ -75,7 +75,7 @@ const slice = createSlice({
 
     updateSwapToRuby(
       state,
-      action: PayloadAction<{ vpc?: number; ruby?: number }>,
+      action: PayloadAction<{ input?: number; output?: number }>,
     ) {
       state.swapToRuby = {
         ...state.swapToRuby,
@@ -84,8 +84,8 @@ const slice = createSlice({
     },
     resetSwapToRuby(state) {
       state.swapToRuby = {
-        vpc: 0,
-        ruby: 0,
+        input: 0,
+        output: 0,
       };
     },
     toggleComingSoonModal(

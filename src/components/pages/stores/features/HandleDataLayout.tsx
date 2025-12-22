@@ -3,13 +3,19 @@
 import { useEffect } from "react";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { useAccount } from "wagmi";
-import { getPackageList, getUserPurchaseSummary } from "@/apis/store.api";
+import {
+  getLuckyChestList,
+  getPackageList,
+  getUserPurchaseSummary,
+} from "@/apis/store.api";
 import { getAllowBuyMilitaryPackages } from "@/apis/store.api";
 import { isProduction } from "@/constants/commons";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { getUserRubyBalance } from "@/apis/profile.api";
 import { useAppSelector } from "@/hooks/store";
+import { APP_WALLET } from "@/types/common";
+import { ACCEPTED_CURRENCY } from "@/types/profile";
 
 const HandleDataLayout = () => {
   const { executeRecaptcha, loaded } = useReCaptcha();
@@ -27,6 +33,9 @@ const HandleDataLayout = () => {
   );
   const triggerFetchPurchaseAllowInfo = useAppSelector(
     (state) => state.store.triggerFetchPurchaseAllowInfo,
+  );
+  const triggerFetchLuckyChestList = useAppSelector(
+    (state) => state.store.triggerFetchLuckyChestList,
   );
 
   const isPreventFetchData = !loaded || !address || !isConnectedWallet;
@@ -80,10 +89,28 @@ const HandleDataLayout = () => {
       if (!isProduction) {
         console.error(error);
       }
+    } finally {
+      setStoreProps({
+        fetchPackageListLoading: false,
+      });
     }
-    setStoreProps({
-      fetchPackageListLoading: false,
-    });
+  };
+
+  const handleFetchLuckyChestList = async () => {
+    try {
+      const captchaToken = await executeRecaptcha("get_lucky_chest_list");
+      const data = await getLuckyChestList(captchaToken);
+
+      if (data?.success) {
+        setStoreProps({
+          luckyChestList: data?.data?.rows || [],
+        });
+      }
+    } catch (error) {
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
   };
 
   const handleGetUserBalance = async () => {
@@ -92,6 +119,8 @@ const HandleDataLayout = () => {
       const { data } = await getUserRubyBalance({
         walletAddress: address || "",
         captchaToken: captchaToken,
+        walletName: APP_WALLET.GENERAL,
+        currency: ACCEPTED_CURRENCY.RUBY,
       });
       if (data?.success) {
         updateUserData({
@@ -129,6 +158,12 @@ const HandleDataLayout = () => {
 
     handleFetchPackageList();
   }, [loaded, address, isConnectedWallet]);
+
+  useEffect(() => {
+    if (isPreventFetchData) return;
+
+    handleFetchLuckyChestList();
+  }, [loaded, address, isConnectedWallet, triggerFetchLuckyChestList]);
 
   useEffect(() => {
     if (isPreventFetchData) return;

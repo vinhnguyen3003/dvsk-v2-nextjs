@@ -6,6 +6,7 @@ import {
   IBuyPackagesHistoryResponse,
   IChestPurchaseHistoryResponse,
   PackageName,
+  ILuckyChestPurchaseHistoryResponse,
 } from "@/types/store";
 import { cn } from "@/utils";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
@@ -29,7 +30,10 @@ interface TableHeaderItem {
 }
 
 export const genTableBodyData = <
-  T extends IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse,
+  T extends
+    | IBuyPackagesHistoryResponse
+    | IChestPurchaseHistoryResponse
+    | ILuckyChestPurchaseHistoryResponse,
 >(
   tableType: PackageName,
   data: T,
@@ -105,12 +109,14 @@ export const genTableBodyData = <
         {
           key: "createdAt",
           content: format(new Date(data.createdAt), DD_MM_YYYY_HH_MM),
-          className: "p-4 text-lg",
+          className: "p-4 text-lg text-left",
         },
 
         {
           key: "amount",
-          content: 200,
+          content: formatCommaAndDotForBalance(
+            (data as ILuckyChestPurchaseHistoryResponse).amount,
+          ),
         },
         {
           key: "status",
@@ -119,12 +125,16 @@ export const genTableBodyData = <
         },
         {
           key: "openStatus",
-          content: (data as IChestPurchaseHistoryResponse).openStatus
-            ? STATUS_MESSAGES[
-                (data as IChestPurchaseHistoryResponse).openStatus
-              ]
-            : EMPTY_DISPLAY_PATTERN,
-          className: "p-4 text-lg",
+          content:
+            STATUS_MESSAGES[
+              (data as ILuckyChestPurchaseHistoryResponse).openStatus
+            ],
+          className: cn(
+            "p-4 text-lg text-right",
+            getStatusClass(
+              (data as ILuckyChestPurchaseHistoryResponse).openStatus,
+            ),
+          ),
         },
       ];
 
@@ -167,10 +177,9 @@ export const genTableHeaderData = (
     case PackageName.LuckyChest:
       return [
         { label: "Thời gian mua", className: "text-left" },
-        { label: "Mua bằng", className: "text-center" },
+        { label: "Giá (Ruby)", className: "text-center" },
         {
           label: "Trạng thái",
-
           className: "text-center",
         },
         { label: "Tình trạng rương", className: "text-right" },

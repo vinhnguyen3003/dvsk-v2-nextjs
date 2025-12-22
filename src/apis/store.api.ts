@@ -162,3 +162,49 @@ export const getAllowBuyMilitaryPackages = async (token: string) => {
 
   return data;
 };
+
+export const getLuckyChestList = async (token: string) => {
+  const { data } = await restConnector().get("/reward-chest", {
+    ...genCaptchaHeader(token),
+  });
+
+  return data;
+};
+
+export const getLuckyChestPurchaseHistory = async (captchaToken: string) => {
+  const { data } = await restConnector().get(
+    "/reward-chest/purchase-histories",
+    {
+      params: {},
+      ...genCaptchaHeader(captchaToken),
+    },
+  );
+
+  return data;
+};
+
+export const buyLuckyChest = async ({
+  captchaToken,
+  currency,
+  amount,
+  signature,
+  chestId,
+}: {
+  captchaToken: string;
+  currency: AcceptCurrency;
+  amount: number;
+  signature: string;
+  chestId: string;
+}) => {
+  const { data } = await restConnector().post(
+    `reward-chest/${chestId}/purchase`,
+    {
+      currency,
+      amount,
+      signature,
+    },
+    genCaptchaHeader(captchaToken),
+  );
+
+  return data;
+};

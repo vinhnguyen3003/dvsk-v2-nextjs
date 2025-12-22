@@ -1,13 +1,15 @@
 "use client";
 
 import { Input } from "@/components/ui/Input";
+import { USDV_TO_RUBY_EXCHANGE_RATE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
+import { ACCEPTED_CURRENCY } from "@/types/profile";
 import { generateCurrencyDisplayName } from "@/utils";
 
 const VpcInputSwapPanel = () => {
   const { updateSwapToRuby } = useBoundActions();
-  const vpcValue = useAppSelector((state) => state.profile.swapToRuby.vpc);
+  const inputValue = useAppSelector((state) => state.profile.swapToRuby.input);
   const depositRubyExchangeRate = useAppSelector(
     (state) => state.profile.wvpcToRubyRate,
   );
@@ -15,10 +17,17 @@ const VpcInputSwapPanel = () => {
     (state) => state.profile.swapSelectedCurrency,
   );
 
-  const handleChangeVpcValue = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const value = Number(event.target.value) ? Number(event.target.value) : 0;
-    const rubyExchange = value * depositRubyExchangeRate;
-    updateSwapToRuby({ vpc: value, ruby: rubyExchange });
+  const handleChangeInputValue = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const value = Number(event.target.value || 0);
+    const exchangeRateByCurrency =
+      selectedCurrency === ACCEPTED_CURRENCY.WVPC
+        ? depositRubyExchangeRate
+        : USDV_TO_RUBY_EXCHANGE_RATE;
+    const rubyExchange = value * exchangeRateByCurrency;
+
+    updateSwapToRuby({ input: value, output: rubyExchange });
   };
 
   return (
@@ -29,8 +38,8 @@ const VpcInputSwapPanel = () => {
       <Input
         type="text"
         placeholder="0.0"
-        value={vpcValue}
-        onChange={handleChangeVpcValue}
+        value={inputValue}
+        onChange={handleChangeInputValue}
         className="mt-2 rounded border-none p-2 text-lg shadow-none outline-none ring-0 lg:text-2xl"
         min={0}
       />
