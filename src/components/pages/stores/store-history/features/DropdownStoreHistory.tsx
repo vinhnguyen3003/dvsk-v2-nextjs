@@ -49,7 +49,7 @@ const DropdownStoreHistory = () => {
 
   return (
     <div className="flex flex-col gap-2 md:!flex-row">
-      <DatePickerWithRange buttonClassName="h-10 bg-[#F4F4ED]" />
+      <DatePickerWithRange buttonClassName="h-10" />
       <div className="flex flex-row justify-start gap-2">
         <SelectFilter
           label="Trạng thái"

@@ -7,9 +7,9 @@ const TableRubyConversionHistoryHeader = () => {
   return (
     <TableHeader className="bg-[#E7EBEB]">
       <TableRow>
-        <TableHead className="table-header">Mã giao dịch</TableHead>
-        <TableHead className="table-header">Mạng BSC</TableHead>
-        <TableHead className="table-header">Số lượng</TableHead>
+        <TableHead className="table-header !text-left">Mã giao dịch</TableHead>
+        <TableHead className="table-header">Mạng</TableHead>
+        <TableHead className="table-header">Số lượng cần đổi</TableHead>
         <TableHead className="table-header">
           <span className="inline-flex items-center gap-1">
             Số lượng&ensp;
@@ -21,15 +21,9 @@ const TableRubyConversionHistoryHeader = () => {
             />
           </span>
         </TableHead>
-        <TableHead className="table-header text-[20px] text-[#0D49AA]">
-          Trạng thái
-        </TableHead>
-        <TableHead className="table-header text-[20px] text-[#0D49AA]">
-          Thời gian
-        </TableHead>
-        <TableHead className="table-header text-[20px] text-[#0D49AA]">
-          Xem chi tiết
-        </TableHead>
+        <TableHead className="table-header">Trạng thái</TableHead>
+        <TableHead className="table-header">Thời gian</TableHead>
+        <TableHead className="table-header !text-right">Xem chi tiết</TableHead>
       </TableRow>
     </TableHeader>
   );

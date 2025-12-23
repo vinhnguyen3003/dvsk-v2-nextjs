@@ -39,6 +39,8 @@ export const ERROR_CODE = {
   UNABLE_TO_GET_MERCHANT_CARD: "unable_to_get_merchant_card",
   UNABLE_TO_BUY_MILITARY_CARD: "unable_to_buy_military_card",
   BAD_REQUEST: "bad_request",
+  REWARD_CHEST_OUT_OF_STOCK: "reward_chest_out_of_stock",
+  MAX_PURCHASE_LIMIT_EXCEEDED: "max_purchase_limit_exceeded",
 };
 
 export const ERROR_MESSAGE = {
@@ -81,6 +83,8 @@ export const ERROR_MESSAGE = {
   [ERROR_CODE.UNABLE_TO_GET_MERCHANT_CARD]: "Không thể nhận thẻ thương nhân",
   [ERROR_CODE.UNABLE_TO_BUY_MILITARY_CARD]: "Không thể mua thẻ quân hưởng",
   [ERROR_CODE.BAD_REQUEST]: "Không thể thực hiện thao tác",
+  [ERROR_CODE.REWARD_CHEST_OUT_OF_STOCK]: "Rương may mắn đã hết hàng",
+  [ERROR_CODE.MAX_PURCHASE_LIMIT_EXCEEDED]: "Đã đạt giới hạn mua rương may mắn",
 };
 
 export const WEB3_ERROR_PATTERN = {
