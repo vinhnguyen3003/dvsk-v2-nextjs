@@ -1,44 +1,40 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { DatePickerWithRange } from "@/components/ui/DatePickerRange";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/Select";
 import { STATUS_CODE, STATUS_MESSAGES } from "@/constants/message";
+import { SelectFilter } from "../../commons/SelectFilter";
 
 const DropdownRubyConversionHistory = () => {
+  const searchParams = useSearchParams();
+  const statusValue = searchParams.get("status") || STATUS_CODE.SUCCESS;
+
   const swapRubyHistoryFilterOptions = [
-    STATUS_CODE.SUCCESS,
-    STATUS_CODE.PENDING,
-    STATUS_CODE.FAILED,
+    {
+      value: STATUS_CODE.SUCCESS,
+      label: STATUS_MESSAGES[STATUS_CODE.SUCCESS],
+    },
+    {
+      value: STATUS_CODE.PENDING,
+      label: STATUS_MESSAGES[STATUS_CODE.PENDING],
+    },
+    {
+      value: STATUS_CODE.FAILED,
+      label: STATUS_MESSAGES[STATUS_CODE.FAILED],
+    },
   ];
 
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-1 sm:flex-row sm:justify-start">
-      <DatePickerWithRange
-        className="w-full text-lg sm:w-fit"
-        buttonClassName="sm:h-[48px] w-full"
+    <div className="flex w-full flex-col items-center justify-center gap-2 sm:flex-row sm:justify-start">
+      <DatePickerWithRange buttonClassName="h-10" />
+      <SelectFilter
+        label="Trạng thái"
+        items={swapRubyHistoryFilterOptions}
+        paramKey="status"
+        value={statusValue}
+        className="h-10 flex-grow-0 rounded-[4px] lg:w-[190px] lg:text-lg"
+        itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
       />
-      <Select>
-        <SelectTrigger className="justify-between border-2 border-[#6B0E01] bg-[#F4F4ED] text-base text-[#082C66] sm:h-[48px] sm:w-fit md:w-[199px] lg:text-xl">
-          <SelectValue placeholder="Trạng thái" />
-        </SelectTrigger>
-        <SelectContent className="bg-[#F4F4ED] text-[#082C66]">
-          {swapRubyHistoryFilterOptions.map((item) => (
-            <SelectItem
-              key={item}
-              value={item}
-              className="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
-            >
-              {STATUS_MESSAGES[item]}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
     </div>
   );
 };

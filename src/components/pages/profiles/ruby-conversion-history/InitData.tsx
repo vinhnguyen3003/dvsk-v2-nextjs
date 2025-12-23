@@ -8,7 +8,7 @@ import { useAccount } from "wagmi";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { DEFAULT_INIT_TABLE_RESPONSE, isProduction } from "@/constants/commons";
 import { toast } from "@/hooks/useToast";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import { ERROR_CODE, ERROR_MESSAGE, STATUS_CODE } from "@/constants/message";
 import { getDepositRubyHistory } from "@/apis/swapRuby.api";
 import { useAppSelector } from "@/hooks/store";
 
@@ -17,6 +17,7 @@ const RubyConversionHistoryInitData = () => {
   const searchParams = useSearchParams();
   const fromDate = searchParams.get("from");
   const toDate = searchParams.get("to");
+  const status = searchParams.get("status") || STATUS_CODE.SUCCESS;
   const { address, isConnecting } = useAccount();
   // Redux
   const { setProfileProps } = useBoundActions();
@@ -47,6 +48,7 @@ const RubyConversionHistoryInitData = () => {
         captchaToken,
         fromDate: fromDate || undefined,
         toDate: toDate || undefined,
+        status,
       });
       if (data?.success) {
         setProfileProps({
@@ -72,7 +74,15 @@ const RubyConversionHistoryInitData = () => {
     if (isConnecting || !isConnectedWallet) return;
 
     handleFetchDepositRubyHistory();
-  }, [loaded, address, fromDate, toDate, isConnecting, isConnectedWallet]);
+  }, [
+    loaded,
+    address,
+    fromDate,
+    toDate,
+    status,
+    isConnecting,
+    isConnectedWallet,
+  ]);
 
   return null;
 };
