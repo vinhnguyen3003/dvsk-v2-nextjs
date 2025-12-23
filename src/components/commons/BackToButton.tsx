@@ -21,7 +21,7 @@ const BackToButton = ({
     <div
       onClick={handleBackPage}
       className={cn(
-        "absolute left-0 top-0 z-20 -translate-y-1/2 cursor-pointer items-center gap-1 hover:opacity-80 sm:inline-flex",
+        "absolute left-4 top-1/2 z-20 -translate-y-1/2 cursor-pointer items-center gap-1 hover:opacity-80 sm:inline-flex",
         className,
       )}
     >
