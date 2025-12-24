@@ -20,7 +20,7 @@ const MarketPlaceBackground = () => {
       alt="background"
       width={800}
       height={72}
-      className="absolute inset-0 z-[-1] h-full w-full object-cover object-center"
+      className="absolute inset-0 z-[-1] h-full w-full object-cover object-top lg:object-none"
     />
   );
 };
