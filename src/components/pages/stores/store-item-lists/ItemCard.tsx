@@ -49,16 +49,25 @@ const ItemCard = ({
   const spentAmount = useAppSelector(
     (state) => state.profile.userData.spentAmount,
   );
+  const { rubyAmount } = useAppSelector((state) => state.profile.userData);
 
-  const isTraderCard = useMemo(() => {
-    return itemName === PackageName.MerchantCard;
-  }, [itemName]);
+  const isTraderCard = false;
 
   const formattedSpentAmount = useMemo(() => {
     return spentAmount ? formatCommaAndDotForBalance(spentAmount) : "0";
   }, [spentAmount]);
 
   const handleBuyPackage = async () => {
+    if (!price) return;
+
+    if (rubyAmount < price) {
+      toast({
+        description: "Số dư không đủ",
+        status: "error",
+      });
+      return;
+    }
+
     if (!address) {
       setWalletConnectProps({ isOpenModalConnectWallet: true });
       return;
@@ -143,9 +152,9 @@ const ItemCard = ({
         loading={loading}
         onClick={handleBuyPackage}
         disabled={
-          (name === PackageName.MerchantCard && !allowMerchantPackages) ||
           loading ||
-          (name === PackageName.MilitaryCard && !allowBuyMilitaryPackages)
+          (name === PackageName.MilitaryCard && !allowBuyMilitaryPackages) ||
+          (name === PackageName.MerchantCard && !allowMerchantPackages)
         }
         label={isTraderCard ? "Nhận" : "Mua"}
       />

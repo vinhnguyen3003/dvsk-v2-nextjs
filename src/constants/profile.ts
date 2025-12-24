@@ -73,7 +73,7 @@ export const getStatusClass = (status: string) => {
 
 export const rewardTypeOptions = [
   { value: COMMISSION_REWARD_TYPE.ROOKIE, label: "Thưởng tân binh" },
-  { value: COMMISSION_REWARD_TYPE.LEADER, label: "Thưởng lãnh dạo" },
+  { value: COMMISSION_REWARD_TYPE.LEADER, label: "Thưởng chiêu binh" },
 ];
 
 export const RUBY_CONVERSION_SECTION_ID = "ruby-conversion";

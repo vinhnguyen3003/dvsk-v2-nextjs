@@ -1,7 +1,6 @@
 import React, { Fragment, useMemo } from "react";
 import { IStoreCardItem, PackageName } from "@/types/store";
 import ItemCard from "./ItemCard";
-import ItemChest from "./ItemChest";
 import { useAppSelector } from "@/hooks/store";
 import LoadingTable from "@/components/commons/LoadingTable";
 import { LUCKY_CHEST_MAX_AMOUNT, LUCKY_CHEST_PRICE } from "@/constants/store";
@@ -91,11 +90,7 @@ const StoreItemList = () => {
   const renderStoreItem = (item: IStoreCardItem) => {
     switch (item.itemName) {
       case PackageName.MerchantCard:
-      case PackageName.MilitaryCard:
         return <ItemCard {...item} />;
-
-      case PackageName.Chest:
-        return <ItemChest {...item} />;
 
       case PackageName.LuckyChest:
         return <LuckyChest {...item} />;
