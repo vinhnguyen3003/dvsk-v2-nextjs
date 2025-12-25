@@ -12,7 +12,7 @@ import {
 } from "@/constants/message";
 import { PackageName } from "@/types/store";
 
-const SelectStatusChest = [STATUS_CODE.OPENED, STATUS_CODE.NOT_OPENED];
+const SelectStatusChest = [STATUS_CODE.NOT_OPENED, STATUS_CODE.OPENED];
 
 const DropdownStoreHistory = () => {
   const searchParams = useSearchParams();
@@ -23,7 +23,7 @@ const DropdownStoreHistory = () => {
 
   const SelectStatus = useMemo(() => {
     if (packageValue === PackageName.Chest) {
-      return [STATUS_CODE.PENDING, STATUS_CODE.PURCHASED, STATUS_CODE.FAILED];
+      return [STATUS_CODE.PURCHASED, STATUS_CODE.PENDING, STATUS_CODE.FAILED];
     }
     return [
       STATUS_CODE.OPENED,
