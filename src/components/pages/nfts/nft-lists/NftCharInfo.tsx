@@ -10,7 +10,7 @@ const NftCharInfo = () => {
   const currentIndex = useAppSelector((state) => state.nft.currentIndexChar);
 
   const biographyFormatted = formatContentWithEllipsis(
-    listNftOwn[currentIndex]?.biography,
+    listNftOwn[currentIndex]?.biography[0],
     400,
   );
 
