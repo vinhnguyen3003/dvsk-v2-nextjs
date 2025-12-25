@@ -15,7 +15,7 @@ const HistoryOfBlessingMainContent = () => {
   );
 
   return (
-    <div className="main-content-min-height relative z-10 px-4 py-10 md:px-6 md:py-24 xl:px-6">
+    <div className="main-content-min-height relative z-10 px-4 py-10 pt-16 md:px-6 md:py-24 xl:px-6">
       <div className="relative mb-10 flex items-center justify-center lg:mb-16">
         <BackToButton />
         <TitleTag>LỊCH SỬ CHÚC PHÚC</TitleTag>

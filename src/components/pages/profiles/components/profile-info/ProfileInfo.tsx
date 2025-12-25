@@ -38,7 +38,7 @@ const ProfileInfo = () => {
           className="object-cover"
         />
       </div>
-      <div className="relative flex w-full items-center overflow-hidden rounded-lg">
+      <div className="relative flex w-full items-center overflow-hidden rounded-lg py-2">
         <div className="flex w-1/2 justify-center">
           <div className="flex items-center">
             <ProfileInfoItem

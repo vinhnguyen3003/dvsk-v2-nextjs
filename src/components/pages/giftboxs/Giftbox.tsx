@@ -10,7 +10,7 @@ import BackToButton from "@/components/commons/BackToButton";
 
 const Giftbox = () => {
   return (
-    <div className="relative z-10 px-4 py-10 md:px-6 md:py-24">
+    <div className="relative z-10 px-4 py-10 pt-16 md:px-6 md:py-24">
       <div className="relative mb-10 flex items-center justify-center lg:mb-16">
         <BackToButton />
         <TitleTag>

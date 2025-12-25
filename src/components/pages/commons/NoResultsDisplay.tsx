@@ -9,7 +9,7 @@ const NoResultsDisplay = ({
   return (
     <div
       className={cn(
-        "relative h-[400px] w-full overflow-hidden md:h-[600px]",
+        "relative h-[400px] w-full overflow-hidden rounded-[inherit] md:h-[600px]",
         className,
       )}
     >

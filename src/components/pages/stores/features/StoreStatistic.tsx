@@ -22,7 +22,7 @@ const StoreStatistic = () => {
   };
 
   return (
-    <section className="relative flex w-full items-center justify-around overflow-hidden rounded-lg bg-[#560B01] p-6 md:px-12 md:py-8">
+    <section className="relative flex w-full items-center justify-around overflow-hidden rounded-lg bg-[#560B01] p-4 md:px-12 md:py-8">
       <div className="absolute z-[1] h-full w-full">
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/profiles/info-bg-section.png`}

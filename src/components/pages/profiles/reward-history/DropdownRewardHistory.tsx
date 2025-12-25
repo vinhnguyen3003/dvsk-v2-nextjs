@@ -32,7 +32,7 @@ const DropdownRewardHistory = () => {
     });
 
   return (
-    <div className="flex w-full flex-wrap gap-1 lg:items-center lg:justify-start">
+    <div className="flex w-full flex-wrap gap-2 lg:items-center lg:justify-start">
       <SelectFilter
         label="Tầng"
         items={floorOptions}

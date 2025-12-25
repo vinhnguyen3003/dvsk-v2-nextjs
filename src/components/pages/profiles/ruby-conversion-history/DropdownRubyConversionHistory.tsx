@@ -25,7 +25,7 @@ const DropdownRubyConversionHistory = () => {
   ];
 
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-2 sm:flex-row sm:justify-start">
+    <div className="flex w-full flex-col justify-center gap-2 sm:flex-row sm:justify-start lg:items-center">
       <DatePickerWithRange buttonClassName="h-10" />
       <SelectFilter
         label="Trạng thái"
