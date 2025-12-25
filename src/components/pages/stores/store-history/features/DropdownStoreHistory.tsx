@@ -52,14 +52,6 @@ const DropdownStoreHistory = () => {
       <DatePickerWithRange buttonClassName="h-10" />
       <div className="flex flex-row justify-start gap-2">
         <SelectFilter
-          label="Trạng thái"
-          items={statusOptions}
-          paramKey="status"
-          value={statusValue}
-          className="h-10 rounded-[4px] lg:w-[190px] lg:text-lg"
-          itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
-        />
-        <SelectFilter
           label="Chọn gói"
           items={packageOptions}
           paramKey="package"
@@ -67,6 +59,14 @@ const DropdownStoreHistory = () => {
           className="h-10 rounded-[4px] lg:w-[190px] lg:text-lg"
           itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
           isDeleteAllOldParams
+        />
+        <SelectFilter
+          label="Trạng thái"
+          items={statusOptions}
+          paramKey="status"
+          value={statusValue}
+          className="h-10 rounded-[4px] lg:w-[190px] lg:text-lg"
+          itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
         />
       </div>
       {[PackageName.Chest, PackageName.LuckyChest].includes(
