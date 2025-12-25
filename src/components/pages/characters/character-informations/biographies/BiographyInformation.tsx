@@ -19,7 +19,12 @@ const BiographyInformation = () => {
         </TitleTag>
       </div>
       <div className="mt-10 text-justify text-base leading-7 lg:mt-12 lg:text-2xl lg:leading-9">
-        {characterData.biography}
+        {characterData.biography.map((paragraph, index) => (
+          <div key={index}>
+            <p>{paragraph}</p>
+            <br />
+          </div>
+        ))}
       </div>
       <LegionInformation data={characterData.legion} />
       <FactionInformation data={characterData.castle} />
