@@ -118,7 +118,7 @@ export interface IProfileNftCard {
   phase: CharacterPhaseType;
   name: string;
   level: number;
-  biography: string;
+  biography: string[];
   model: string;
   skills: Array<Partial<ISkillItem>>;
   legion: Array<Partial<ILegionItem>>;
