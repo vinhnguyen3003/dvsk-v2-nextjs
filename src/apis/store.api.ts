@@ -171,11 +171,37 @@ export const getLuckyChestList = async (token: string) => {
   return data;
 };
 
-export const getLuckyChestPurchaseHistory = async (captchaToken: string) => {
+export const getLuckyChestPurchaseHistory = async ({
+  captchaToken,
+  fromDate,
+  toDate,
+  limit = DEFAULT_PAGE_SIZE,
+  offset,
+  sort = DEFAULT_SORT,
+  status,
+  openStatus,
+}: {
+  captchaToken: string;
+  fromDate?: string;
+  toDate?: string;
+  limit?: number;
+  offset?: number;
+  sort?: string;
+  status?: string;
+  openStatus?: string;
+}) => {
   const { data } = await restConnector().get(
     "/reward-chest/purchase-histories",
     {
-      params: {},
+      params: {
+        fromDate,
+        toDate,
+        limit,
+        offset,
+        sort,
+        status,
+        openStatus,
+      },
       ...genCaptchaHeader(captchaToken),
     },
   );

@@ -120,8 +120,14 @@ const StoreInitData = () => {
         "get_lucky_chest_purchase_history",
       );
 
-      const luckyChestPurchaseData =
-        await getLuckyChestPurchaseHistory(captchaToken);
+      const luckyChestPurchaseData = await getLuckyChestPurchaseHistory({
+        captchaToken,
+        fromDate,
+        toDate,
+        offset,
+        status,
+        openStatus,
+      });
 
       if (luckyChestPurchaseData?.success) {
         setStoreProps({
