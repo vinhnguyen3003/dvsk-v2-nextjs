@@ -65,7 +65,7 @@ export interface IPackage {
   price: number;
   currency: AcceptCurrency;
   type: PackageType;
-  amount?: number;
+  quantity?: number;
   metadata: Record<string, string | number>;
 }
 
