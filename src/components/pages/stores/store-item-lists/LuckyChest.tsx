@@ -28,7 +28,7 @@ const LuckyChest = ({
   image,
   imageBg,
   imageGradientClassName,
-  amount,
+  quantity,
   id,
 }: IStoreCardItem) => {
   const { setProfileProps, setStoreProps } = useBoundActions();
@@ -112,7 +112,7 @@ const LuckyChest = ({
       <StorePurchaseButton
         loading={loading}
         onClick={handleBuyChest}
-        disabled={loading || amount === 0}
+        disabled={loading || quantity === 0}
         label="Mua"
       />
     );
@@ -124,8 +124,8 @@ const LuckyChest = ({
 
   const renderLabel = () => {
     const boughtAmount =
-      amount !== undefined
-        ? LUCKY_CHEST_TOTAL_AMOUNT - amount
+      quantity !== undefined
+        ? LUCKY_CHEST_TOTAL_AMOUNT - quantity
         : EMPTY_DISPLAY_PATTERN;
 
     return (

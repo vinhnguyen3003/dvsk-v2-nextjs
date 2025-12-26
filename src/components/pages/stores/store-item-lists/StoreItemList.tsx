@@ -70,7 +70,7 @@ const StoreItemList = () => {
         return {
           itemName: PackageName.LuckyChest,
           name: item.name,
-          amount: item.amount,
+          quantity: item.quantity,
           price: item.price,
           image: "lucky-chest.png",
           imageBg: "lucky-chest-bg.png",

@@ -22,7 +22,10 @@ const DropdownStoreHistory = () => {
     searchParams.get("openStatus") || STATUS_CODE.NOT_OPENED;
 
   const SelectStatus = useMemo(() => {
-    if (packageValue === PackageName.Chest) {
+    if (
+      packageValue === PackageName.Chest ||
+      packageValue === PackageName.LuckyChest
+    ) {
       return [STATUS_CODE.PURCHASED, STATUS_CODE.PENDING, STATUS_CODE.FAILED];
     }
     return [
@@ -38,10 +41,12 @@ const DropdownStoreHistory = () => {
     label: STATUS_MESSAGES[status],
     value: status,
   }));
-  const packageOptions = Object.values(PackageName).map((option) => ({
-    label: PACKAGE_NAME_LABELS[option],
-    value: option,
-  }));
+  const packageOptions = [PackageName.MilitaryCard, PackageName.LuckyChest].map(
+    (option) => ({
+      label: PACKAGE_NAME_LABELS[option],
+      value: option,
+    }),
+  );
   const openStatusOptions = SelectStatusChest.map((status) => ({
     label: STATUS_MESSAGES[status],
     value: status,
