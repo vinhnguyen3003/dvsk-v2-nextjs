@@ -7,16 +7,16 @@ import { SelectFilter } from "../../commons/SelectFilter";
 
 const DropdownRubyConversionHistory = () => {
   const searchParams = useSearchParams();
-  const statusValue = searchParams.get("status") || STATUS_CODE.SUCCESS;
+  const statusValue = searchParams.get("status") || STATUS_CODE.EXECUTED;
 
   const swapRubyHistoryFilterOptions = [
     {
-      value: STATUS_CODE.SUCCESS,
-      label: STATUS_MESSAGES[STATUS_CODE.SUCCESS],
+      value: STATUS_CODE.EXECUTED,
+      label: STATUS_MESSAGES[STATUS_CODE.EXECUTED],
     },
     {
-      value: STATUS_CODE.PENDING,
-      label: STATUS_MESSAGES[STATUS_CODE.PENDING],
+      value: STATUS_CODE.SCHEDULED,
+      label: STATUS_MESSAGES[STATUS_CODE.SCHEDULED],
     },
     {
       value: STATUS_CODE.FAILED,
