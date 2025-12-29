@@ -2,35 +2,34 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 
+import { PLOT_LINE_LIST } from "@/constants/plotline";
 import { PlotlineDetailTabType } from "@/types/plotline";
-import BorderGuard from "../plotline-descriptions/BorderGuard";
-import Role from "../plotline-descriptions/Role";
-import Society from "../plotline-descriptions/Society";
-import Terrain from "../plotline-descriptions/Terrain";
+import { useParams } from "next/navigation";
+import PlotSectionRenderer from "../plotline-descriptions/PlotSectionRenderer";
 
 const PlotlineDetailTab = () => {
   const tabData = [
     {
       name: PlotlineDetailTabType.Terrain,
       triggerLabel: "Địa Thế",
-      childContent: <Terrain />,
     },
     {
       name: PlotlineDetailTabType.Society,
       triggerLabel: "Xã Hội",
-      childContent: <Society />,
     },
     {
       name: PlotlineDetailTabType.BorderGuard,
       triggerLabel: "Biên Phòng",
-      childContent: <BorderGuard />,
     },
     {
       name: PlotlineDetailTabType.Role,
       triggerLabel: "Tinh nhuệ",
-      childContent: <Role />,
     },
   ];
+
+  const params = useParams();
+
+  const plotLineItem = PLOT_LINE_LIST.find((item) => item.id === params.id);
 
   return (
     <Tabs defaultValue={PlotlineDetailTabType.Terrain}>
@@ -48,7 +47,10 @@ const PlotlineDetailTab = () => {
 
       {tabData.map((tab) => (
         <TabsContent key={tab.name} value={tab.name} className="max-w-[800px]">
-          {tab.childContent}
+          <PlotSectionRenderer
+            sections={plotLineItem?.sections ?? []}
+            tab={tab.name}
+          />
         </TabsContent>
       ))}
     </Tabs>
