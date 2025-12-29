@@ -7,7 +7,7 @@ export const PLOT_LINE_LIST = [
     logo: `${GET_STATIC_IMAGE_URL}/assets/images/castles/tay-quang-thanh.svg`,
     name: "Tây Quang",
     background: `${GET_STATIC_IMAGE_URL}/assets/images/stories/tay-quang-bg-sm.png`,
-    backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/tay-quang-bg-lg.png`,
+    backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/tay-quang-bg-sm.png`,
     titleContent: "Tây Quang Thành: Biểu Tượng Vùng Biên Cương",
     content_1:
       "Tây Quang Thành nằm ở vùng biên giới phía tây của vương quốc, được bao quanh bởi những dãy núi hiểm trở và các con sông lớn tạo thành phòng tuyến tự nhiên. Thành được xây dựng như một pháo đài trọng yếu để bảo vệ vùng biên cương khỏi các cuộc xâm lược từ phương Tây.",
@@ -23,7 +23,7 @@ export const PLOT_LINE_LIST = [
     logo: `${GET_STATIC_IMAGE_URL}/assets/images/castles/than-long-thanh.svg`,
     name: "Thần Long",
     background: `${GET_STATIC_IMAGE_URL}/assets/images/stories/than-long-bg-sm.png`,
-    backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/than-long-bg-lg.png`,
+    backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/than-long-bg-sm.png`,
     titleContent: "Thần Long Thành: Biểu tượng sức mạnh và sự bảo hộ",
     content_1:
       "Thần Long Thành, được xây dựng trên đỉnh một ngọn núi linh thiêng, là biểu tượng của sức mạnh và sự bảo hộ trong vương quốc. Thành được đặt tên theo truyền thuyết về Long Thần, một vị thần rồng được cho là đã bảo vệ vùng đất khỏi tai họa hàng ngàn năm trước.",
@@ -37,7 +37,7 @@ export const PLOT_LINE_LIST = [
     logo: `${GET_STATIC_IMAGE_URL}/assets/images/castles/le-hoa-thanh.svg`,
     name: "Lê Hoa",
     background: `${GET_STATIC_IMAGE_URL}/assets/images/stories/le-hoa-bg-sm.png`,
-    backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/le-hoa-bg-lg.png`,
+    backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/le-hoa-bg-sm.png`,
     titleContent: "Lê Hoa Thành: Huyền thoại vùng đất linh thiêng",
     content_1:
       "Lê Hoa Thành nằm ở trung tâm một thung lũng trù phú, được bao quanh bởi những cánh đồng lúa và những ngọn núi đầy hoa lê trắng muốt.",
@@ -55,7 +55,7 @@ export const PLOT_LINE_LIST = [
     logo: `${GET_STATIC_IMAGE_URL}/assets/images/castles/hoa-phuong-thanh.svg`,
     name: "Hỏa Phượng",
     background: `${GET_STATIC_IMAGE_URL}/assets/images/stories/hoa-phuong-bg-sm.png`,
-    backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/hoa-phuong-bg-lg.png`,
+    backgroundDetail: `${GET_STATIC_IMAGE_URL}/assets/images/stories/hoa-phuong-bg-sm.png`,
     titleContent: "Hỏa Phượng Thành: Biểu tượng của lửa và sự tái sinh",
     content_1:
       "Hỏa Phượng Thành nằm ở trung tâm một vùng đồng bằng lửa, được bao quanh bởi các mạch núi lửa ngầm hoạt động âm ỉ. Nơi đây nổi tiếng với khí hậu khô cằn, mặt đất đỏ rực và những dải dung nham chảy qua các khe núi, tạo thành cảnh sắc huyền ảo nhưng cũng đầy nguy hiểm.",
