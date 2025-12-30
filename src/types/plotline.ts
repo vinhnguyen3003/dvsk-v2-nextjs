@@ -1,7 +1,7 @@
 export enum PlotlineDetailTabType {
   Terrain = "terrain",
   Society = "society",
-  Role = "role",
+  Elite = "elite",
   BorderGuard = "borderGuard",
 }
 
@@ -19,6 +19,7 @@ export type PlotSection = {
   tab: string;
   title: string;
   content: string[];
-  variant?: PlotVariantEnum;
-  columns?: PlotColumnEnum;
+  variant: PlotVariantEnum;
+  columns: PlotColumnEnum;
+  image?: string;
 };
