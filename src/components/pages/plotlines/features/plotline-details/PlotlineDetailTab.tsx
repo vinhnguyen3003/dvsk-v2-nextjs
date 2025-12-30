@@ -22,7 +22,7 @@ const PlotlineDetailTab = () => {
       triggerLabel: "Biên Phòng",
     },
     {
-      name: PlotlineDetailTabType.Role,
+      name: PlotlineDetailTabType.Elite,
       triggerLabel: "Tinh nhuệ",
     },
   ];
@@ -33,12 +33,12 @@ const PlotlineDetailTab = () => {
 
   return (
     <Tabs defaultValue={PlotlineDetailTabType.Terrain}>
-      <TabsList className="flex w-full justify-center gap-6 border-none bg-transparent p-0">
+      <TabsList className="flex w-full justify-center bg-transparent p-0">
         {tabData.map((tab) => (
           <TabsTrigger
             key={tab.name}
             value={tab.name}
-            className="relative border-none bg-transparent font-garamond text-2xl tracking-wide text-neutral-300 hover:text-[#FBE190] data-[state=active]:text-[#FBE190]"
+            className="relative border-none bg-transparent font-garamond text-base tracking-wide text-neutral-300 hover:text-[#FBE190] data-[state=active]:text-[#FBE190] lg:text-2xl"
           >
             {tab.triggerLabel}
           </TabsTrigger>
@@ -46,7 +46,11 @@ const PlotlineDetailTab = () => {
       </TabsList>
 
       {tabData.map((tab) => (
-        <TabsContent key={tab.name} value={tab.name} className="max-w-[800px]">
+        <TabsContent
+          key={tab.name}
+          value={tab.name}
+          className="w-full max-w-[350px] lg:max-w-[800px]"
+        >
           <PlotSectionRenderer
             sections={plotLineItem?.sections ?? []}
             tab={tab.name}
