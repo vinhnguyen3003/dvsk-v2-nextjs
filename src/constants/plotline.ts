@@ -1,7 +1,11 @@
 /* eslint-disable max-lines */
 import { CastleName } from "@/types/character";
 import { GET_STATIC_IMAGE_URL } from "./commons";
-import { PlotSection, PlotVariantEnum } from "@/types/plotline";
+import {
+  PlotlineDetailTabType,
+  PlotSection,
+  PlotVariantEnum,
+} from "@/types/plotline";
 
 export interface PlotLineItem {
   id: CastleName;
@@ -24,7 +28,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
     sections: [
       /* ================= ĐỊA THẾ ================= */
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Vị trí địa lý và địa thế",
         variant: PlotVariantEnum.Primary,
         columns: 2,
@@ -34,7 +38,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Thời kỳ Thái Tổ",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -44,7 +48,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         ],
       },
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Giai đoạn phát triển",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -56,7 +60,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
 
       /* ================= XÃ HỘI ================= */
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Hệ thống Viện Đồng Tộc",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -67,7 +71,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Kinh tế và thương mại",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -78,7 +82,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Lễ hội Quang Minh",
         columns: 2,
         variant: PlotVariantEnum.Secondary,
@@ -91,7 +95,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
 
       /* ================= BIÊN PHÒNG ================= */
       {
-        tab: "borderGuard",
+        tab: PlotlineDetailTabType.BorderGuard,
         title: "Bối cảnh xung đột",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -101,7 +105,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "borderGuard",
+        tab: PlotlineDetailTabType.BorderGuard,
         title: "Chiến thuật phòng thủ",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -115,7 +119,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "borderGuard",
+        tab: PlotlineDetailTabType.BorderGuard,
         title: "Kết quả",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -125,7 +129,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "borderGuard",
+        tab: PlotlineDetailTabType.BorderGuard,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title:
@@ -136,37 +140,39 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         ],
       },
 
+      /* ================= TINH NHUỆ ================= */
+
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Kình Ngư Quân - Cấp 3",
         content: [
           "Thủy quân tinh nhuệ trấn giữ sông Mê Xuyên, phòng tuyến thủy lộ phía Bắc Tây Quang. Mặc giáp vảy cá khảm ngọc xanh, dùng khiên da cá sấu. Trước khi tuần tra, làm lễ Tế Thủy Thần cầu sông yên nước lặng.",
         ],
-        image: "artwork-2.png",
+        image: "kinh-ngu-quan.png",
       },
 
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Thiết Sơn Quân - Cấp 4",
         content: [
           "Sơn binh canh giữ đèo núi dãy Ngưu Vĩ, bảo vệ cửa ải phía Nam. Trang bị giáp kim loại ghép da thú, mũ trụ đầu trâu rừng, khiên gỗ bọc sắt. Hoàng hôn mỗi ngày đều làm lễ Bái Sơn Thần cầu giữ vững biên cương.",
         ],
-        image: "artwork-2.png",
+        image: "thiet-son-quan.png",
       },
 
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Thần Lâm Quân - Cấp 5",
         content: [
           "Đặc nhiệm rừng Tùng Bạch, chuyên trinh sát, cảnh báo sớm và tiêu hao địch từ xa. Mặc giáp ngụy trang bằng dây leo, vỏ cây; dùng khiên tre nhỏ. Trước khi hành quân, cử hành lễ Giao Ước Lâm Tộc xin rừng núi che chở.",
         ],
-        image: "artwork-3.png",
+        image: "than-lam-quan.png",
       },
     ],
   },
@@ -180,7 +186,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
     sections: [
       /* ================= ĐỊA THẾ ================= */
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Vị trí địa lý và địa thế",
         columns: 2,
         variant: PlotVariantEnum.Primary,
@@ -190,7 +196,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Khởi nguồn",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -201,7 +207,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         ],
       },
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Ngọc Thiên Thanh",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -213,7 +219,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
 
       /* ================= XÃ HỘI ================= */
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Địa lý ",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -224,7 +230,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Kiến Trúc",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -235,7 +241,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Lễ Đón Long Vân",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -246,7 +252,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Lễ Tạ Ơn Mùa Màng",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -258,7 +264,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
 
       /* ================= BIÊN PHÒNG ================= */
       {
-        tab: "borderGuard",
+        tab: PlotlineDetailTabType.BorderGuard,
         title: "ĐẠI NẠN - TRẬN THỦ THIÊN ĐỈNH",
         variant: PlotVariantEnum.Secondary,
         columns: 2,
@@ -267,37 +273,39 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         ],
       },
 
+      /* ================= TINH NHUỆ ================= */
+
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Long Giáp Tử - Cấp 3",
         content: [
           "Bộ binh chủ lực đời đầu, trấn giữ chân tháp phía Bắc – nơi lưu dấu Long Thần. Mặc giáp thép đen vảy rồng, mũ hai sừng cong, khiên bát giác chạm rồng cuộn Long Châu. Mỗi đêm trăng, làm lễ Mãn Long Trì cầu Thần Long phù hộ cho thành.",
         ],
-        image: "artwork-2.png",
+        image: "long-giap-tu.png",
       },
 
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Tinh Binh Thần Long - Cấp 4",
         content: [
           "Tuyển từ Long Giáp Tử xuất sắc, huấn luyện tại Lầu Ngọc. Trang bị giáp bạc chạm rồng–mây, giáo dài khảm bạc và khiên rồng trắng. Trước khi xuất trận, làm lễ Ngọc Long Tập, uống nước suối thiêng để tăng sức bền và tinh thần.",
         ],
-        image: "artwork-3.png",
+        image: "tinh-binh-than-long.png",
       },
 
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Thần Long Vệ - Cấp 5",
         content: [
           "Đội cận vệ đặc nhiệm tinh nhuệ, trực tiếp hộ giá Hoàng đế tại Đỉnh Thiên Long và viên Ngọc Rồng. Mặc giáp vàng khắc rồng–phụng, dùng hoàng kim thương và khiên nạm Long Châu. Khi Ngọc Rồng phát sáng, giáp họ tỏa quang như Long Thần hiện thân, tiếp thêm sĩ khí cho toàn quân.",
         ],
-        image: "artwork-3.png",
+        image: "than-long-ve.png",
       },
     ],
   },
@@ -311,7 +319,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
     sections: [
       /* ================= ĐỊA THẾ ================= */
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Vị trí địa lý và địa thế",
         variant: PlotVariantEnum.Primary,
         columns: 2,
@@ -321,7 +329,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Truyền thuyết Nữ thần Lê Hoa",
         variant: PlotVariantEnum.Secondary,
         columns: 2,
@@ -339,7 +347,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       /* ================= XÃ HỘI ================= */
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Tịnh Tâm Điện - Trung tâm tâm linh",
         variant: PlotVariantEnum.Secondary,
         columns: 2,
@@ -353,7 +361,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Lễ Khai Hoa (3/2 âm lịch):",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -363,7 +371,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Lễ Tạ Thu (15/8 âm lịch):",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -374,7 +382,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
 
       /* ================= BIÊN PHÒNG ================= */
       {
-        tab: "borderGuard",
+        tab: PlotlineDetailTabType.BorderGuard,
         title: "Kinh tế – thủ công",
         variant: PlotVariantEnum.Secondary,
         columns: 2,
@@ -386,37 +394,39 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         ],
       },
 
+      /* ================= TINH NHUỆ ================= */
+
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Lê Hoa Thiết Kỵ - Cấp 3",
         content: [
           "Tuyển từ dân binh quanh thung lũng, huấn luyện tại Trang Viên Lê Ngọc, chuyên trinh sát và tuần tra các cửa ải, bảo vệ làng mạc. Trang bị khinh giáp bạc, mũ nhọn hình nụ lê, giáo dài linh hoạt và kiếm ngắn",
         ],
-        image: "artwork-2.png",
+        image: "le-hoa-thiet-ky.png",
       },
 
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Lê Hoa Tinh Kỵ  - Cấp 4",
         content: [
           "Được chọn từ Thiết Kỵ tinh nhuệ, đào tạo tại Bạch Lê Các. Trước khi ra trận có nghi lễ dâng hoa lê thề trung nghĩa. Trang bị giáp xanh ngọc viền hoa lê, giáo cánh hoa và kiếm bạc.",
         ],
-        image: "artwork-3.png",
+        image: "le-hoa-tinh-ky.png",
       },
 
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Lê Hoa Chiến Kỵ  - Cấp 5",
         content: [
           "Đội cận vệ hoàng cung, tuyến phòng thủ cuối cùng và cũng là mũi tiên phong. Tuyển từ Tinh Kỵ ưu tú nhất, mang trọng giáp bạc mạ vàng, hoa kiếm, thương Liễu Hương và phiêu thương dùng khi trinh sát.",
         ],
-        image: "artwork-3.png",
+        image: "le-hoa-chien-ky.png",
       },
     ],
   },
@@ -430,7 +440,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
     sections: [
       /* ================= ĐỊA THẾ ================= */
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Vị trí địa lý và địa thế",
         variant: PlotVariantEnum.Primary,
         columns: 1,
@@ -440,7 +450,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Thời kỳ Cư dân Hỏa Tộc",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -450,7 +460,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         ],
       },
       {
-        tab: "terrain",
+        tab: PlotlineDetailTabType.Terrain,
         title: "Cuộc đại di dân thời Thái Tổ",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -463,7 +473,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
 
       /* ================= XÃ HỘI ================= */
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Hội Đồng Hỏa Tộc",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -473,7 +483,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Quan hệ với triều đình Đại An",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -483,7 +493,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Kinh tế và thương mại",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -493,7 +503,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Kinh tế – thủ công",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -503,7 +513,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "society",
+        tab: PlotlineDetailTabType.Society,
         title: "Văn hóa – tín ngưỡng",
         variant: PlotVariantEnum.Secondary,
         columns: 2,
@@ -514,7 +524,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
 
       /* ================= BIÊN PHÒNG ================= */
       {
-        tab: "borderGuard",
+        tab: PlotlineDetailTabType.BorderGuard,
         title: "Chiến thuật “Hỏa Địa”",
         variant: PlotVariantEnum.Secondary,
         columns: 2,
@@ -527,7 +537,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "borderGuard",
+        tab: PlotlineDetailTabType.BorderGuard,
         title: "Dân quân Hỏa Vệ",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -537,7 +547,7 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
       },
 
       {
-        tab: "borderGuard",
+        tab: PlotlineDetailTabType.BorderGuard,
         title: "Vũ khí đặc trưng của dân quân Hỏa Phượng",
         variant: PlotVariantEnum.Secondary,
         columns: 1,
@@ -548,37 +558,39 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         ],
       },
 
+      /* ================= TINH NHUỆ ================= */
+
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Hỏa Phượng Binh - Cấp 3",
         content: [
           "Được tuyển chọn qua khảo nghiệm Thần Hỏa, Hỏa Phượng Binh là lực lượng hỏa lực tầm xa chủ lực, dùng hỏa mai áp chế đội hình địch. Họ mặc khinh giáp pha lê lửa sơn đỏ, đội mũ khảm đầu Phượng Hoàng, dùng hỏa mai thân gỗ nhuộm tro núi lửa. Trong lễ Phượng Hoàng Tái Sinh, họ trình diễn “Bão Lửa Phượng Hoàng” – loạt bắn tượng trưng cho sự hồi sinh.",
         ],
-        image: "artwork-2.png",
+        image: "hoa-phuong-binh.png",
       },
 
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Tinh Binh Hỏa Phượng - Cấp 4",
         content: [
           "Tinh nhuệ nhất trong Hỏa Phượng Binh, được tôi luyện tại Huyết Phượng Lô để làm chủ hỏa lực trong điều kiện khắc nghiệt. Trang bị giáp thép lửa mạ bạc khảm pha lê, mũ Phượng gắn lông trắng và hỏa mai nòng dài cải tiến. Nhiệm vụ chính là áp chế chiến trường, hỗ trợ kỵ binh và ám sát tướng địch.",
         ],
-        image: "artwork-3.png",
+        image: "tinh-binh-hoa-phuong.png",
       },
 
       {
-        tab: "elite",
+        tab: PlotlineDetailTabType.Elite,
         columns: 1,
         variant: PlotVariantEnum.Secondary,
         title: "Vệ Thần Hỏa Phượng - Cấp 5",
         content: [
           "Vệ Thần Hỏa Phượng là cận vệ hoàng gia của Hỏa Phượng Thành, tuyển từ Tinh Binh Hỏa Phượng tinh nhuệ nhất, được truyền bí pháp Phượng Vũ Hỏa Thần để tăng độ chính xác và sức xuyên. Nhiệm vụ chính là bảo vệ Hoàng Thất và ám sát trọng yếu. Họ mặc giáp vàng khắc Phượng Hoàng Lửa, đội mũ lông đỏ thẫm, sử dụng Súng Thần Hỏa Phượng và kiếm rèn từ thép dung nham.",
         ],
-        image: "artwork-3.png",
+        image: "ve-than-hoa-phuong.png",
       },
     ],
   },

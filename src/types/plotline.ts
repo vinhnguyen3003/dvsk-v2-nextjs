@@ -16,7 +16,7 @@ export enum PlotColumnEnum {
 }
 
 export type PlotSection = {
-  tab: string;
+  tab: PlotlineDetailTabType;
   title: string;
   content: string[];
   variant: PlotVariantEnum;

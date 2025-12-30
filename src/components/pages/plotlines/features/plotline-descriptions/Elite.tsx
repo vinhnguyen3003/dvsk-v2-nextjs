@@ -50,10 +50,10 @@ const Elite = (props: Props) => {
               <div className="relative h-full w-full bg-gradient-to-t from-black via-transparent to-transparent">
                 <Image
                   alt={section.title}
-                  src={`${GET_STATIC_IMAGE_URL}/assets/images/stories/${section.image}`}
+                  src={`${GET_STATIC_IMAGE_URL}/assets/images/elite/${section.image}`}
                   width={800}
-                  height={460}
-                  className="h-full w-full rounded-lg object-cover"
+                  height={800}
+                  className="h-[756px] w-full object-cover lg:max-h-[460px]"
                 />
 
                 <div className="z-1 absolute inset-full h-full w-full -translate-x-full -translate-y-full bg-gradient-to-t from-black via-transparent to-transparent"></div>
@@ -79,27 +79,27 @@ const Elite = (props: Props) => {
 
       <div
         onClick={handleTriggerPrevButton}
-        className="absolute left-0 top-1/2 z-10 translate-y-[-50%] cursor-pointer lg:-left-20"
+        className="absolute left-0 top-1/2 z-10 translate-y-[-50%] cursor-pointer lg:-left-10"
       >
         <Image
           alt="action-carousel"
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/home/home-carousel-right-arrow.png`}
-          width={74}
-          height={147}
-          className="h-[76px] w-[38px] lg:h-[147px] lg:w-[74px]"
+          src={`${GET_STATIC_IMAGE_URL}/assets/images/elite/left-arrow.png`}
+          width={24}
+          height={45}
+          className="h-[45px] w-[21px] lg:w-[24px]"
         />
       </div>
 
       <div
         onClick={handleTriggerNextButton}
-        className="absolute right-0 top-1/2 z-10 translate-y-[-50%] cursor-pointer lg:-right-20"
+        className="absolute right-0 top-1/2 z-10 translate-y-[-50%] cursor-pointer lg:-right-10"
       >
         <Image
           alt="action-carousel"
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/home/home-carousel-left-arrow.png`}
-          width={74}
-          height={147}
-          className="h-[76px] w-[38px] lg:h-[147px] lg:w-[74px]"
+          src={`${GET_STATIC_IMAGE_URL}/assets/images/elite/right-arrow.png`}
+          width={24}
+          height={45}
+          className="h-[45px] w-[21px] lg:w-[24px]"
         />
       </div>
     </div>
