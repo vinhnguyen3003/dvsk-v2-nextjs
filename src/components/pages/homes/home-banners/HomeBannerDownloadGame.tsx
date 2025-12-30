@@ -6,12 +6,17 @@ import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 const HomeBannerDownloadGame = ({
   imageUrl,
   app,
+  onClick,
 }: {
   imageUrl: string;
   app: string;
+  onClick?: () => void;
 }) => {
   return (
-    <div className="relative flex items-center justify-center">
+    <div
+      className="relative flex items-center justify-center"
+      onClick={onClick}
+    >
       <Image
         alt="banner-social"
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/bg-banner-social.png`}
