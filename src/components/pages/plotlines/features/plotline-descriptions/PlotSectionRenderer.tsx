@@ -3,9 +3,8 @@ import {
   PlotSection,
   PlotVariantEnum,
 } from "@/types/plotline";
-import PrimaryCard from "./PrimaryCard";
-import SectionCard from "./SectionCard";
 import Elite from "./Elite";
+import PlotlineSectionCard from "./PlotlineSectionCard";
 
 interface Props {
   sections: PlotSection[];
@@ -38,19 +37,19 @@ const PlotSectionRenderer = (props: Props) => {
   return (
     <div className="mt-10 space-y-6">
       {primary.map((section, index) => (
-        <PrimaryCard key={index} section={section} />
+        <PlotlineSectionCard key={index} section={section} />
       ))}
 
       {halfWidth.length > 0 && (
         <div className="grid gap-4 lg:grid-cols-2">
           {halfWidth.map((section, index) => (
-            <SectionCard key={index} section={section} />
+            <PlotlineSectionCard key={index} section={section} />
           ))}
         </div>
       )}
 
       {fullWidth.map((section, index) => (
-        <SectionCard key={index} section={section} />
+        <PlotlineSectionCard key={index} section={section} />
       ))}
     </div>
   );
