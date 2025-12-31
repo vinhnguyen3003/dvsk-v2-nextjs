@@ -31,10 +31,10 @@ const HomeBannerInfo = () => {
   };
 
   return (
-    <div className="absolute bottom-60 left-1/2 z-10 flex w-full -translate-x-1/2 flex-col items-center justify-center px-4 lg:bottom-32 lg:w-auto lg:px-0">
+    <div className="absolute bottom-60 left-1/2 z-10 flex w-full -translate-x-1/2 flex-col items-center justify-center px-4 md:w-[530px] lg:bottom-32 lg:px-0">
       <HomeBannerEmail />
 
-      <div className="relative flex items-center lg:w-full">
+      <div className="relative flex items-center md:w-full">
         <Image
           alt="flag"
           src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${isTablet ? "flag-connect-wallet.svg" : "flag-connect-wallet-mobile.png"}`}
