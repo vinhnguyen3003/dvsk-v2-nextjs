@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { GET_STATIC_IMAGE_URL, MEDIA_QUERY } from "@/constants/commons";
 import useCheckHydrationMismatch from "@/hooks/useCheckHydrationMismatch";
 import HomeBannerDownloadGame from "./HomeBannerDownloadGame";
+import { HomeBannerEmail } from "./HomeBannerEmail";
 
 const HomeBannerInfo = () => {
   const { push } = useRouter();
@@ -22,13 +23,18 @@ const HomeBannerInfo = () => {
     push(url);
   };
 
-  return (
-    <div className="absolute bottom-32 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center justify-center">
-      <p className="mb-8 inline-block w-full bg-gradient-to-r from-white to-[#EAC33A] bg-clip-text text-center text-xl italic text-transparent md:mb-6 md:max-w-[531px] md:text-2xl">
-        Nền tảng NFT khơi dậy niềm tự hào lịch sử hào hùng dân tộc
-      </p>
+  const handleOpenGooglePlay = () => {
+    window.open(
+      "https://play.google.com/store/apps/details?id=com.vpc.dvsk",
+      "_blank",
+    );
+  };
 
-      <div className="relative flex items-center justify-center md:w-full">
+  return (
+    <div className="absolute bottom-60 left-1/2 z-10 flex w-full -translate-x-1/2 flex-col items-center justify-center px-4 md:w-[530px] lg:bottom-32 lg:px-0">
+      <HomeBannerEmail />
+
+      <div className="relative flex items-center md:w-full">
         <Image
           alt="flag"
           src={`${GET_STATIC_IMAGE_URL}/assets/images/home/${isTablet ? "flag-connect-wallet.svg" : "flag-connect-wallet-mobile.png"}`}
@@ -55,7 +61,11 @@ const HomeBannerInfo = () => {
 
           <div className="hidden h-full cursor-pointer flex-col justify-between gap-1 md:flex">
             <HomeBannerDownloadGame app="Appstore" imageUrl="apple" />
-            <HomeBannerDownloadGame app="CHPlay" imageUrl="chplay" />
+            <HomeBannerDownloadGame
+              app="CHPlay"
+              imageUrl="chplay"
+              onClick={handleOpenGooglePlay}
+            />
           </div>
 
           <div className="hidden h-full cursor-pointer flex-col justify-between gap-1 md:flex">
