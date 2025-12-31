@@ -15,37 +15,37 @@ const HomeBanner = () => {
         height={1080}
         className="h-full max-h-[845px] w-full object-cover lg:max-h-[1080px]"
       />
-      <div className="absolute left-1/2 top-[200px] z-10 flex w-full -translate-x-1/2 flex-col items-center justify-center gap-2 lg:top-[100px]">
+      <div className="absolute left-1/2 top-[200px] z-10 flex w-full -translate-x-1/2 flex-col items-center justify-center lg:top-[100px]">
         <Image
           alt="banner-title"
           src={`${GET_STATIC_IMAGE_URL}/assets/images/home/banner_title.png`}
-          width={790}
-          height={100}
-          className="w-full max-w-[326px] object-contain lg:max-w-[790px]"
+          width={792}
+          height={213}
+          className="w-full max-w-[390px] object-contain lg:max-w-[792px]"
         />
 
         <Image
           alt="banner-nft"
           src={`${GET_STATIC_IMAGE_URL}/assets/images/home/banner_nft.png`}
-          width={790}
-          height={100}
-          className="w-full max-w-[326px] object-contain lg:max-w-[790px]"
+          width={807}
+          height={127}
+          className="w-full max-w-[358px] object-contain lg:max-w-[807px]"
         />
       </div>
 
       <Image
         alt="general_1"
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/general_1.png`}
-        width={568}
-        height={765}
-        className="absolute bottom-60 left-0 h-[415px] w-[268px] lg:bottom-0 lg:h-auto lg:w-[568px]"
+        width={540}
+        height={746}
+        className="absolute bottom-60 left-0 h-[415px] w-[268px] lg:bottom-0 lg:h-auto lg:w-[540px]"
       />
 
       <Image
         alt="general_2"
         src={`${GET_STATIC_IMAGE_URL}/assets/images/home/general_2.png`}
-        width={581}
-        height={588}
+        width={700}
+        height={620}
         className="absolute bottom-0 left-20 hidden xl:block"
       />
 
