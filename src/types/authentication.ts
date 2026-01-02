@@ -4,6 +4,9 @@ export type SignUpFields = {
   confirmPassword: string;
   loading: boolean;
   isSubmitted: boolean;
+  username: string;
+  fullName: string;
+  refferalCode: string;
 };
 
 export type SignInFields = {

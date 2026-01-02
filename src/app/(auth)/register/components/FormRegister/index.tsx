@@ -10,6 +10,8 @@ import { usePasswordValidation } from "@/hooks/usePasswordValidation";
 import { InputPassword } from "@/components/commons/form/input/InputPassword";
 import { PasswordValidation } from "@/app/(auth)/components/PasswordValidation";
 import { FormMessage } from "./FormMessage";
+import { Checkbox } from "@/components/ui/Checkbox";
+import { Label } from "@/components/ui/Label";
 
 export const FormRegister = () => {
   const {
@@ -17,12 +19,20 @@ export const FormRegister = () => {
     password,
     confirmPassword,
     isSubmitted,
+    username,
+    fullName,
+    refferalCode,
     handleChangeEmail,
     handleChangePassword,
+    handleChangeUsername,
+    handleChangeFullName,
+    handleChangeRefferalCode,
     handleSignUp,
     signUpLoading,
     isEmailValid,
     errorEmailMessage,
+    handleChangeReadMe,
+    readMe,
   } = useSignUpForm();
 
   const { isPasswordValid, passwordValidation } =
@@ -34,7 +44,10 @@ export const FormRegister = () => {
     !password ||
     !confirmPassword ||
     !isPasswordValid ||
-    password !== confirmPassword;
+    password !== confirmPassword ||
+    !readMe ||
+    !username ||
+    !refferalCode;
 
   if (isSubmitted) {
     return <FormMessage email={email} />;
@@ -42,21 +55,41 @@ export const FormRegister = () => {
 
   return (
     <section>
-      <p className="mb-4 text-lg font-medium">
+      <p className="mb-2 text-lg font-medium">
         Đăng ký lập danh — thời cơ dựng nghiệp bá vương
       </p>
 
       <div className="mb-10 flex w-full flex-col gap-4">
         <div>
           <Input
+            name="username"
+            value={username}
+            onChange={handleChangeUsername}
+            placeholder="Nhập tên người dùng của bạn"
+            className="h-[46px] border-none bg-[#E7EBEB]"
+          />
+        </div>
+
+        <div>
+          <Input
+            name="fullName"
+            value={fullName}
+            onChange={handleChangeFullName}
+            placeholder="Nhập tên đầy đủ của bạn"
+            className="h-[46px] border-none bg-[#E7EBEB]"
+          />
+        </div>
+
+        <div>
+          <Input
             name="email"
             value={email}
             onChange={handleChangeEmail}
             placeholder="Nhập email của bạn"
-            className="border-none bg-neutral-100 py-8"
+            className="h-[46px] border-none bg-[#E7EBEB]"
           />
           {errorEmailMessage && (
-            <p className="text-red-700">{errorEmailMessage}</p>
+            <p className="text-xs text-red-700">{errorEmailMessage}</p>
           )}
         </div>
 
@@ -66,40 +99,50 @@ export const FormRegister = () => {
             value={password}
             onChange={handleChangePassword}
             placeholder="Nhập mật khẩu"
-            className="border-none bg-neutral-100 py-8"
+            className="h-[46px] border-none bg-[#E7EBEB]"
           />
         </div>
+
+        <PasswordValidation rules={passwordValidation} />
 
         <InputPassword
           name="confirmPassword"
           value={confirmPassword}
           onChange={handleChangePassword}
           placeholder="Nhập lại mật khẩu"
-          className="border-none bg-neutral-100 py-8"
+          className="h-[46px] border-none bg-[#E7EBEB]"
         />
 
         {confirmPassword && confirmPassword !== password && (
-          <p className="text-red-700">
+          <p className="-mt-2 text-xs text-red-700">
             Mật khẩu không khớp. Vui lòng kiểm tra lại!
           </p>
         )}
 
-        <PasswordValidation rules={passwordValidation} />
-
-        {/* <Input
+        <Input
           name="refferalCode"
           placeholder="Nhập mã giới thiệu"
-          className="border-none bg-neutral-100 py-8"
+          className="h-[46px] border-none bg-[#E7EBEB]"
+          value={refferalCode}
+          onChange={handleChangeRefferalCode}
         />
 
         <div className="flex items-center gap-2">
-          <Checkbox id="readMe" />
-          <Label htmlFor="readMe">
+          <Checkbox
+            id="readMe"
+            onCheckedChange={handleChangeReadMe}
+            checked={readMe}
+          />
+          <Label
+            htmlFor="readMe"
+            className="cursor-pointer"
+            onClick={() => handleChangeReadMe(!readMe)}
+          >
             Tôi đã đọc và chấp nhận các điều khoản và chính sách bảo mật
           </Label>
-        </div> */}
+        </div>
       </div>
-      <div className="mt-40 flex flex-col gap-10 lg:mt-0">
+      <div className="mt-40 flex flex-col gap-2 lg:mt-0">
         <Button
           className={cn(
             "h-full rounded-lg px-6 py-4 text-base font-semibold",
