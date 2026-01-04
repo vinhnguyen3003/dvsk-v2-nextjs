@@ -11,6 +11,9 @@ interface ISignInRequest {
 interface ISignUpRequest {
   email: string;
   password: string;
+  username: string;
+  fullName: string;
+  refferalCode: string;
 }
 
 interface IChangePassword {
@@ -42,7 +45,7 @@ export const getProfile = async (token: string) => {
   const accessToken = Cookie.get(ACCESS_TOKEN);
   if (!accessToken) return null;
 
-  const { data } = await restConnector().get("/user-referrals/whoami", {
+  const { data } = await restConnector().get("/partner/auth/whoami", {
     ...genCaptchaHeader(token),
   });
 

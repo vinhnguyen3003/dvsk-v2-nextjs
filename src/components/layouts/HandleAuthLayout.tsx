@@ -2,6 +2,7 @@
 import Cookie from "js-cookie";
 import { useEffect } from "react";
 import { useAccount } from "wagmi";
+import { useReCaptcha } from "next-recaptcha-v3";
 
 import { USER_SIGNATURE_KEY, USER_WALLET_KEY } from "@/constants/auth";
 import { useAppSelector } from "@/hooks/store";
@@ -12,6 +13,7 @@ import { useFetchProfile } from "@/hooks/useFetchProfile";
 
 const HandleAuthLayout = () => {
   const { address } = useAccount();
+  const { loaded } = useReCaptcha();
   const handleDisconnect = useDisconnectWallet();
   const { handleFetchProfile } = useFetchProfile();
   const { setWalletConnectProps } = useBoundActions();
@@ -37,8 +39,10 @@ const HandleAuthLayout = () => {
   }, [address]);
 
   useEffect(() => {
-    handleFetchProfile();
-  }, []);
+    if (loaded) {
+      handleFetchProfile();
+    }
+  }, [loaded]);
 
   useEffect(() => {
     if (!checkIsValidAuth()) {

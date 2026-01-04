@@ -37,10 +37,10 @@ export const FormForgotPassword = () => {
             value={email}
             onChange={handleChangeEmail}
             placeholder="Nhập email của bạn"
-            className="mb-2 border-none bg-neutral-100 py-8"
+            className="h-[46px] border-none bg-[#E7EBEB]"
           />
           {errorEmailMessage && (
-            <p className="text-red-700">{errorEmailMessage}</p>
+            <p className="text-xs text-red-700">{errorEmailMessage}</p>
           )}
         </div>
 

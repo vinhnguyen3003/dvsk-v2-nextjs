@@ -54,7 +54,7 @@ export const FormRegister = () => {
   }
 
   return (
-    <section>
+    <section className="overflow-y-auto">
       <p className="mb-2 text-lg font-medium">
         Đăng ký lập danh — thời cơ dựng nghiệp bá vương
       </p>
@@ -133,11 +133,7 @@ export const FormRegister = () => {
             onCheckedChange={handleChangeReadMe}
             checked={readMe}
           />
-          <Label
-            htmlFor="readMe"
-            className="cursor-pointer"
-            onClick={() => handleChangeReadMe(!readMe)}
-          >
+          <Label htmlFor="readMe" className="cursor-pointer">
             Tôi đã đọc và chấp nhận các điều khoản và chính sách bảo mật
           </Label>
         </div>
@@ -147,8 +143,8 @@ export const FormRegister = () => {
           className={cn(
             "h-full rounded-lg px-6 py-4 text-base font-semibold",
             isDisabled
-              ? "cursor-not-allowed bg-neutral-200 text-neutral-400"
-              : "bg-red-700 text-neutral-100 hover:bg-red-800",
+              ? "cursor-not-allowed bg-[#E0E3E8] text-[#6B7F82] !opacity-100"
+              : "bg-[#BF0D0D] text-neutral-100 hover:bg-red-800",
           )}
           onClick={handleSignUp}
           loading={signUpLoading}

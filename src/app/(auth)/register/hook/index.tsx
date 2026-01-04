@@ -50,7 +50,7 @@ export const useSignUpForm = () => {
   };
 
   const handleChangeFullName = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const fullName = e.target.value.trim();
+    const fullName = e.target.value;
     setSignUpFields({ fullName });
   };
 
@@ -90,6 +90,9 @@ export const useSignUpForm = () => {
       {
         email,
         password,
+        username,
+        fullName,
+        refferalCode,
       },
       token,
     );
