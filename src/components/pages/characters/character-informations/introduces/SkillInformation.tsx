@@ -21,17 +21,17 @@ const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
   if (!mounted) return;
 
   return (
-    <div className="rounded-2xl from-[#FEFEFCE5] to-[#F4F4EDE5] md:h-auto md:w-[680px] lg:bg-gradient-to-b">
-      <div className="ml-auto mt-10 grid w-full max-w-[680px] grid-cols-1 justify-between gap-4 px-4 md:grid-cols-5">
+    <div className="md:h-auto md:w-[680px]">
+      <div className="ml-auto mt-10 grid w-full max-w-[680px] grid-cols-1 justify-between gap-10 px-4 md:grid-cols-5 lg:gap-4">
         {data.map((skill, index) => (
           <div
             key={index}
-            className="flex cursor-default flex-col-reverse items-start gap-4 md:cursor-pointer md:flex-col md:items-center md:gap-2"
+            className="flex cursor-default flex-col-reverse items-start gap-10 md:cursor-pointer md:flex-col md:items-center md:gap-2"
             onClick={() => handleSelectSkill(index)}
           >
             <div
               className={cn(
-                "flex gap-4 rounded-md border-[5px] border-none border-transparent md:gap-0 md:border-solid",
+                "flex gap-3 rounded-md border-[5px] border-none border-transparent md:gap-0 md:border-solid",
                 selectedSkill === index && "border-[#D39400]",
               )}
             >
@@ -42,16 +42,21 @@ const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
                 height={100}
                 className="h-[56px] w-[56px] flex-shrink-0 object-cover object-center md:h-[80px] md:w-[80px]"
               />
-              <span className="inline-block text-base font-bold md:hidden">
-                {skill.description}
-              </span>
+
+              <div className="flex flex-col md:hidden">
+                <span className="font-bold text-[#6B0E01]">{skill.label}</span>
+                <span className="text-xs font-semibold">
+                  {skill.description}
+                </span>
+              </div>
             </div>
+
             <span
               className={cn(
-                "text-center text-2xl font-bold md:text-lg md:font-medium",
+                "hidden text-center text-base font-bold md:block",
                 selectedSkill === index
-                  ? "text-[#6B0E01]"
-                  : "text-[#6B0E01] md:text-[#404C4E]",
+                  ? "text-[#E16857]"
+                  : "text-[#E16857] md:text-[#A2AFB1]",
               )}
             >
               {skill.label}
@@ -59,7 +64,8 @@ const SkillInformation = ({ data }: { data: Array<Partial<ISkillItem>> }) => {
           </div>
         ))}
       </div>
-      <span className="mt-2 hidden whitespace-pre-line px-10 text-center text-2xl font-bold text-[#6B0E01] md:inline-block md:min-h-40">
+
+      <span className="mt-2 hidden w-full px-10 text-center text-xl font-semibold text-[#F4F4ED] md:inline-block md:min-h-40 md:text-black lg:text-[#F4F4ED]">
         {data[selectedSkill]?.description}
       </span>
     </div>
