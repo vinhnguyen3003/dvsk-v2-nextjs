@@ -2,10 +2,10 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useMemo } from "react";
 import { useAccount } from "wagmi";
 
-import { EMPTY_DISPLAY_PATTERN } from "@/constants/commons";
+import { USDV_TO_RUBY_EXCHANGE_RATE } from "@/constants/commons";
 import {
   RUBY_CONVERSION_SECTION_ID,
   WVPC_EXCHANGE_RATE,
@@ -16,19 +16,30 @@ import RubyInputSwapPanel from "./components/RubyInputSwapPanel";
 import TokenExchangeButton from "./components/TokenExchangeButton";
 import VerifyTxHashPanel from "./components/VerifyTxHashPanel";
 import VpcInputSwapPanel from "./components/VpcInputSwapPanel";
+import CurrencySelect from "./components/CurrencySelect";
+import { generateCurrencyDisplayName } from "@/utils";
+import { ACCEPTED_CURRENCY } from "@/types/profile";
 import { formatCommaAndDotForBalance } from "@/utils/format";
 
 const RubyConversionPanel = () => {
   const { address } = useAccount();
   const { setProfileProps } = useBoundActions();
-  const depositRubyExchangeRate = useAppSelector((state) =>
-    state.profile.wvpcToRubyRate === 0
-      ? EMPTY_DISPLAY_PATTERN
-      : formatCommaAndDotForBalance(state.profile.wvpcToRubyRate),
+  const depositRubyExchangeRate = useAppSelector(
+    (state) => state.profile.wvpcToRubyRate,
   );
   const scrolledElement = useAppSelector(
     (state) => state.profile.scrolledElement,
   );
+  const selectedCurrency = useAppSelector(
+    (state) => state.profile.swapSelectedCurrency,
+  );
+
+  const exchangeRateByCurrency = useMemo(() => {
+    if (selectedCurrency === ACCEPTED_CURRENCY.WVPC) {
+      return depositRubyExchangeRate;
+    }
+    return USDV_TO_RUBY_EXCHANGE_RATE;
+  }, [selectedCurrency, depositRubyExchangeRate]);
 
   useLayoutEffect(() => {
     const foundElement = document.getElementById(scrolledElement);
@@ -50,13 +61,17 @@ const RubyConversionPanel = () => {
       id={RUBY_CONVERSION_SECTION_ID}
       className="relative mt-6 flex h-full w-full flex-col justify-center gap-4 rounded-lg border-2 border-solid border-[#A2AFB1] bg-[#F4F4ED] px-4 py-4 lg:gap-6 lg:py-5"
     >
-      <div className="space-y-1">
+      <div>
         <h3 className="text-xl font-bold lg:text-center lg:text-[32px]">
-          Quy đổi WVPC sang RUBY
+          Quy đổi sang RUBY
         </h3>
-        <div className="flex w-full items-center justify-between">
+        <div className="mb-6 mt-8 flex justify-center">
+          <CurrencySelect />
+        </div>
+        <div className="-mb-4 flex w-full items-center justify-between">
           <p className="m-0 p-0 text-sm font-semibold lg:!text-2xl">
-            {WVPC_EXCHANGE_RATE} WVPC ≈ {depositRubyExchangeRate} RUBY
+            {WVPC_EXCHANGE_RATE} {generateCurrencyDisplayName(selectedCurrency)}{" "}
+            ≈ {formatCommaAndDotForBalance(exchangeRateByCurrency, 4)} RUBY
           </p>
           <Link
             href="/profile/history-swap"

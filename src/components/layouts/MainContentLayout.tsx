@@ -3,7 +3,7 @@ import MainHeader from "../headers/MainHeader";
 
 const MainContentLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="mt-16 md:mt-20">
+    <div>
       <MainHeader />
       {children}
       <MainFooter />

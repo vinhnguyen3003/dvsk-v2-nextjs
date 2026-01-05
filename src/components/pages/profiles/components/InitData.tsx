@@ -18,6 +18,8 @@ import { toast } from "@/hooks/useToast";
 import { URL_GET_WVPC_PRICE_RATE_UPDATE } from "@/utils/url";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { convertVipLevelResToCurrLevel } from "@/utils/profile";
+import { APP_WALLET } from "@/types/common";
+import { ACCEPTED_CURRENCY } from "@/types/profile";
 
 const ProfileInitData = () => {
   const { address } = useAccount();
@@ -88,6 +90,8 @@ const ProfileInitData = () => {
       const { data } = await getUserRubyBalance({
         walletAddress: address || "",
         captchaToken: captchaToken,
+        walletName: APP_WALLET.GENERAL,
+        currency: ACCEPTED_CURRENCY.RUBY,
       });
       if (data?.success) {
         updateUserData({

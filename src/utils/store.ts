@@ -6,6 +6,7 @@ import {
   IBuyPackagesHistoryResponse,
   IChestPurchaseHistoryResponse,
   PackageName,
+  ILuckyChestPurchaseHistoryResponse,
 } from "@/types/store";
 import { cn } from "@/utils";
 import { DD_MM_YYYY_HH_MM } from "@/utils/datetime";
@@ -20,6 +21,7 @@ interface TableBodyItem {
 
 interface TableHeaderItem {
   label: string;
+  className?: string;
   isImage?: boolean;
   imageUrl?: string;
   imageAlt?: string;
@@ -28,7 +30,10 @@ interface TableHeaderItem {
 }
 
 export const genTableBodyData = <
-  T extends IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse,
+  T extends
+    | IBuyPackagesHistoryResponse
+    | IChestPurchaseHistoryResponse
+    | ILuckyChestPurchaseHistoryResponse,
 >(
   tableType: PackageName,
   data: T,
@@ -99,6 +104,40 @@ export const genTableBodyData = <
         },
       ];
 
+    case PackageName.LuckyChest:
+      return [
+        {
+          key: "createdAt",
+          content: format(new Date(data.createdAt), DD_MM_YYYY_HH_MM),
+          className: "p-4 text-lg text-left",
+        },
+
+        {
+          key: "amount",
+          content: formatCommaAndDotForBalance(
+            (data as ILuckyChestPurchaseHistoryResponse).amount,
+          ),
+        },
+        {
+          key: "status",
+          content: STATUS_MESSAGES[data.status],
+          className: cn("p-8 text-lg", getStatusClass(data.status)),
+        },
+        {
+          key: "openStatus",
+          content:
+            STATUS_MESSAGES[
+              (data as ILuckyChestPurchaseHistoryResponse).openStatus
+            ],
+          className: cn(
+            "p-4 text-lg text-right",
+            getStatusClass(
+              (data as ILuckyChestPurchaseHistoryResponse).openStatus,
+            ),
+          ),
+        },
+      ];
+
     default:
       return [];
   }
@@ -134,6 +173,16 @@ export const genTableHeaderData = (
           isImage: false,
         },
         { label: "Tình trạng rương", isImage: false },
+      ];
+    case PackageName.LuckyChest:
+      return [
+        { label: "Thời gian mua", className: "text-left" },
+        { label: "Giá (Ruby)", className: "text-center" },
+        {
+          label: "Trạng thái",
+          className: "text-center",
+        },
+        { label: "Tình trạng rương", className: "text-right" },
       ];
     default:
       return [];

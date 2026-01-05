@@ -21,9 +21,9 @@ const StoreBackground = () => {
         alt="background"
         width={1900}
         height={1000}
-        className="absolute inset-0 z-[-2] h-full w-full object-cover object-center"
+        className="absolute inset-0 z-[-2] h-full w-full object-cover object-top"
       />
-      <div className="absolute inset-0 z-[-2] h-full w-full bg-gradient-to-t from-[#FEFEFB4D] to-whiteBase sm:bg-gradient-to-b" />
+      <div className="absolute inset-0 z-[-2] h-full w-full bg-gradient-to-b from-[#FEFEFB4D] to-[#F4F4ED]" />
     </>
   );
 };

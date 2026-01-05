@@ -7,6 +7,7 @@ import { TableHeader, TableRow, TableHead } from "@/components/ui/Table";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { PackageName } from "@/types/store";
 import { genTableHeaderData } from "@/utils/store";
+import { cn } from "@/utils";
 
 const TableStoreHistoryHeader = ({ packageName }: { packageName: string }) => {
   const headerItems = useMemo(() => {
@@ -17,6 +18,8 @@ const TableStoreHistoryHeader = ({ packageName }: { packageName: string }) => {
         return genTableHeaderData(PackageName.MerchantCard);
       case PackageName.Chest:
         return genTableHeaderData(PackageName.Chest);
+      case PackageName.LuckyChest:
+        return genTableHeaderData(PackageName.LuckyChest);
       default:
         return [];
     }
@@ -28,7 +31,10 @@ const TableStoreHistoryHeader = ({ packageName }: { packageName: string }) => {
         {headerItems.map((header, index) => (
           <TableHead
             key={index}
-            className="p-2 text-center text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg"
+            className={cn(
+              "p-2 text-center text-sm font-bold text-[#0D49AA] md:p-4 md:text-lg",
+              header.className,
+            )}
           >
             {header.isImage ? (
               <span className="inline-flex items-center gap-1">

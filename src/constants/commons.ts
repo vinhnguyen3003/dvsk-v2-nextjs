@@ -106,3 +106,4 @@ export const DEFAULT_NETWORK = "vnc";
 export const EMPTY_DISPLAY_PATTERN = "---";
 export const DEFAULT_PARTNER = "vnc";
 export const IS_CONNECTING_WALLET = "isConnecting";
+export const USDV_TO_RUBY_EXCHANGE_RATE = 1;

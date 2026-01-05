@@ -6,13 +6,16 @@ import { IStoreState, IStoreStateForData } from "@/types/store";
 const initialState: IStoreState = {
   isOpenComingSoonModal: false,
   packageList: [],
+  luckyChestList: [],
   fetchPackageListLoading: false,
   buyPackageHistory: DEFAULT_INIT_TABLE_RESPONSE,
   chestPurchaseHistory: DEFAULT_INIT_TABLE_RESPONSE,
+  luckyChestPurchaseHistory: DEFAULT_INIT_TABLE_RESPONSE,
   fetchPurchaseHistoryLoading: false,
   allowBuyMilitaryPackages: false,
   allowMerchantPackages: false,
   triggerFetchPurchaseAllowInfo: "",
+  triggerFetchLuckyChestList: "",
 };
 
 const slice = createSlice({

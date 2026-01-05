@@ -26,11 +26,17 @@ const TableStoreHistory = () => {
     if (packageName === PackageName.Chest) {
       return state.store.chestPurchaseHistory.rows;
     }
+    if (packageName === PackageName.LuckyChest) {
+      return state.store.luckyChestPurchaseHistory.rows;
+    }
     return state.store.buyPackageHistory.rows;
   });
   const total = useAppSelector((state) => {
     if (packageName === PackageName.Chest) {
       return state.store.chestPurchaseHistory.total;
+    }
+    if (packageName === PackageName.LuckyChest) {
+      return state.store.luckyChestPurchaseHistory.total;
     }
     return state.store.buyPackageHistory.total;
   });

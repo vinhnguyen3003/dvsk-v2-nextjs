@@ -96,7 +96,7 @@ const VerifyTxHashPanel = () => {
           triggerFetchUserBalance: generateUUID(),
           verifyTxHash: "",
         });
-        updateSwapToRuby({ vpc: 0, ruby: 0 });
+        updateSwapToRuby({ input: 0, output: 0 });
       } else {
         toast({
           status: "error",
@@ -129,11 +129,11 @@ const VerifyTxHashPanel = () => {
         <AccordionItem value="item-1" className="inline">
           <AccordionTrigger
             disableIcon={true}
-            className="mx-auto w-full flex-grow-0 cursor-pointer flex-col items-center justify-center whitespace-nowrap text-sm font-semibold text-[#6B0E01] lg:!text-lg"
+            className="mx-auto w-full flex-grow-0 cursor-pointer flex-col items-center justify-center whitespace-nowrap py-0 text-sm font-semibold text-[#6B0E01] lg:!text-lg"
           >
             Xác minh mã giao dịch?
           </AccordionTrigger>
-          <AccordionContent className="flex flex-col items-center justify-center gap-3">
+          <AccordionContent className="mt-6 flex flex-col items-center justify-center gap-3">
             <label htmlFor="txHash" className="text-base lg:!text-xl">
               Mã giao dịch:
             </label>
@@ -141,7 +141,7 @@ const VerifyTxHashPanel = () => {
               id="txHash"
               placeholder="Vui lòng nhập mã giao dịch"
               value={verifyTxHash}
-              className="h-10 w-full rounded-[4px] border border-solid px-2 outline-none focus-visible:ring-0 md:text-lg lg:w-1/3"
+              className="h-10 w-full rounded-[4px] border border-solid border-[#A2AFB1] px-4 outline-none focus-visible:ring-0 md:text-lg lg:w-1/3"
               onChange={handleChangeVerifyHash}
             />
             <Button
