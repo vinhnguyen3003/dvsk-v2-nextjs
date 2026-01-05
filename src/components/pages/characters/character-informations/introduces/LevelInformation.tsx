@@ -2,7 +2,7 @@ import React from "react";
 
 const LevelInformation = ({ level }: { level: number }) => {
   return (
-    <div className="my-3 flex gap-2">
+    <div className="z-[3] my-3 flex gap-2">
       {new Array(level).fill(null).map((_, index) => (
         <i
           key={index}

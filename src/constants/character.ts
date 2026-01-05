@@ -214,35 +214,36 @@ export const PHASE_2_CHARACTER_LIST = [
       {
         label: "Vua sấm sét",
         description:
-          "Kỹ năng chủ động, Cần có nộ khí: 1000, Chữa lành các đơn vị bị thương nhẹ trong đội của Ngô Lực (hiệu lực đồi máu 600), đồng thời trong khu vực hình quạt đi 10% và 5% trong 2 giây.",
+          "Chữa lành các đơn vị bị thương nhẹ trong Đội của Ngô Lực, đồng thời giảm sát thương và tốc độ hành quân của tối đa 5 mục tiêu trong khu vực hình quạt trong 2 giây",
         image: "ngo-luc/1.png",
       },
       {
         label: "Thiêu đối sinh mệnh",
         description:
-          "Kỹ năng bị động. Tăng mức giảm sát thương nhận vào thêm 5% và sát thương phản công thêm 4%.",
+          "Tăng mức giảm sát thương nhận vào và sát thương phản công",
         image: "ngo-luc/2.png",
       },
       {
         label: "Khiên dung nham",
-        description: "Kỹ năng bị động. Tăng ATK và DEF của bộ binh thêm 5%.",
+        description: "Tăng tấn công và phòng thủ của Bộ Binh",
         image: "ngo-luc/3.png",
       },
       {
         label: "Khéo tay hay làm",
-        description: "Tăng khả năng hồi máu của đội lên 10%.",
+        description: "Tăng khả năng hồi phục của đội",
         image: "ngo-luc/4.png",
       },
       {
         label: "Kẻ báo thù",
         description:
-          "Giảm 5% thiệt hại nhận được và tăng 2% thiệt hại bộ binh đối với các đơn vị kỵ binh, đồng thời giảm 50% SPD di chuyển mục tiêu trong 5 giây sau mỗi 10 giây.",
+          "Giảm thiệt hại nhận được và tăng thiệt hại Bộ Binh đối với các đơn vị Kỵ Binh, đồng thời giảm tốc độ di chuyển mục tiêu trong 5 giây sau mỗi 10 giây",
         image: "ngo-luc/5.png",
       },
     ],
     legion: [LEGION_DATA.boBinh, LEGION_DATA.thanhTri, LEGION_DATA.phongThu],
     castle: CASTLE_DATA.hoaPhuongThanh,
     quantity: 0,
+    background: "background-4.png",
   },
   {
     id: "7",
@@ -261,36 +262,37 @@ export const PHASE_2_CHARACTER_LIST = [
       {
         label: "Bài sơn đảo hải",
         description:
-          "Kỹ năng chủ động. Cần có nộ khí: 1000, Mỗi đòn tấn công trong 3 giây tiếp theo có 80% cơ hội gây thêm DMG (Hiệu lực DMG 400) cho mục tiêu.",
+          "Mỗi đòn tấn công trong 3 giây tiếp theo có cơ hội gây thêm sát thương cho mục tiêu",
         image: "tran-nghia-lo/1.png",
       },
       {
         label: "Hung thần chi hồn",
         description:
-          "Kỹ năng bị động. Các đòn tấn công cơ bản có 10% cơ hội chữa lành một phần đơn vị bị thương nhẹ (Hiệu lực hồi máu 500). Chỉ có thể kích hoạt 5 giây một lần.",
+          "Các đòn tấn công cơ bản có cơ hội chữa lành một phần đơn vị bị thương nhẹ. Chỉ có thể kích hoạt 5 giây một lần",
         image: "tran-nghia-lo/2.png",
       },
       {
         label: "Thần Lực trời sinh",
         description:
-          "Kỹ năng bị động. Khi tấn công một thành trì, tăng tất cả thiệt hại gây ra thêm 2%.",
+          "Khi tấn công một Thành Trì của người khác, tăng tất cả thiệt hại gây ra",
         image: "tran-nghia-lo/3.png",
       },
       {
         label: "Vua Núi",
-        description: "Kỹ năng bị động. Tăng quy mô đội hình thêm 3%.",
+        description: "Tăng quy mô đội hình",
         image: "tran-nghia-lo/4.png",
       },
       {
         label: "Hổ Gầm",
         description:
-          "Nâng cần kỹ năng: tàn bạo. Cần có nộ khí: 1000. Chưa thức tỉnh: Mỗi đòn tấn công trong 3 giây tiếp theo có 80% cơ hội gây thêm DMG (Hiệu lực DMG 800) cho mục tiêu. Đã thức tỉnh: Mỗi đòn tấn công trong 3 giây tiếp theo có 100% cơ hội gây thêm DMG cho mục tiêu.",
+          "Mỗi đòn tấn công trong 3 giây tiếp theo có cơ hội gây thêm sát thương cho mục tiêu",
         image: "tran-nghia-lo/5.png",
       },
     ],
     legion: [LEGION_DATA.yeuCau, LEGION_DATA.congThanh, LEGION_DATA.kyNang],
     castle: CASTLE_DATA.thanLongThanh,
     quantity: 0,
+    background: "background-1.png",
   },
   {
     id: "8",
@@ -312,35 +314,36 @@ export const PHASE_2_CHARACTER_LIST = [
       {
         label: "Mũi Tên Bạc",
         description:
-          "Kỹ năng chủ động. Cần có nội khí: 1000. Gây DMG cho tối đa 5 mục tiêu trong khu vực hình quạt (Hiệu lực DMG 400) và giảm ATK, DEF và HP cỉa chúng xuống 10% trong 2 giây.",
+          "Gây sát thương cho tối đa 5 mục tiêu trong khu vực hình quạt và giảm tấn công, phòng thủ và sinh lực của chúng xuống trong 2 giây",
         image: "tran-ngoc-lan/1.png",
       },
       {
         label: "Chăm Chú",
         description:
-          "Kỹ năng bị động. Giảm DMG phản công nhận được thêm 5% và các đòn tấn công có 10% cơ hội giảm SPD di chuyển của kỵ binh xuống 20% và SPD di chuyển của các đơn vị khác xuống 10% trong 3 giây.",
+          "Giảm sát thương phản công nhận được và các đòn tấn công có cơ hội giảm tốc độ di chuyển của Kỵ Binh và tốc độ di chuyển của các đơn vị khác trong 3 giây",
         image: "tran-ngoc-lan/2.png",
       },
       {
         label: "Tinh Anh",
         description:
-          "Kỹ năng bị động. Đội gây thêm 5% thiệt hại cho phe nổi dậy và các đơn vị trung lập. Đồng thời tăng mức tăng EXP cho tất cả tướng lĩnh trong đội quân thêm 5%.",
+          "Đội gây thiệt hại cho Tàn Quân Nổi Loạn và Thủ Vệ. Đồng thời tăng mức EXP cho tất cả Tướng Lĩnh trong đội quân",
         image: "tran-ngoc-lan/3.png",
       },
       {
         label: "Xạ Thần",
         description:
-          "Kỹ năng bị động. Khi tướng lĩnh này dẫn đầu một cuộc tấn công tập hợp, hãy tăng quy mô đội tập hợp lên 2%. Đồng thời tăng tất cả DMG gây thêm 5% nếu đội quân bao gồm 3 loại đơn vị trở lên.",
+          "Khi tướng lĩnh này dẫn đầu một Cuộc Tấn Công Tập Kết, tăng quy mô Đội Quân Tập Kết. Đồng thời tăng tất cả sát thương gây ra nếu đội quân bao gồm 3 loại đơn vị trở lên",
         image: "tran-ngoc-lan/4.png",
       },
       {
         label: "Nữ Trung Hào Kiệt",
-        description: "Kỹ năng bị động. Tăng 200 nộ sau khi sử dụng kỹ năng.",
+        description: "Tăng Nộ sau khi sử dụng kỹ năng",
         image: "tran-ngoc-lan/5.png",
       },
     ],
     legion: [LEGION_DATA.yeuCau, LEGION_DATA.canQuet, LEGION_DATA.hoTro],
     castle: CASTLE_DATA.thanLongThanh,
+    background: "background-2.png",
   },
   {
     id: "9",
@@ -360,36 +363,35 @@ export const PHASE_2_CHARACTER_LIST = [
       {
         label: "Kiếm Vũ",
         description:
-          "Kỹ năng chủ động. Cần có nộ khí: 1000. Chữa lành một phần đơn vị bị thương nhẹ ( Hiệu lực chữa lành 150) cho bản thân và các Đội đồng minh gần đó (tối đa 5 đơn vị), đồng thời tăng DEF của mục tiêu bị ảnh hưởng lên 5% trong 2 giây.",
+          "Chữa lành một phần đơn vị bị thương nhẹ cho bản thân và các Đội đồng minh gần đó, đồng thời tăng phòng thủ của mục tiêu bị ảnh hưởng trong 2 giây",
         image: "le-hoang-dung/1.png",
       },
       {
         label: "Thiểm Kích",
-        description:
-          "Kỹ năng bị động. Tăng SPD thu thập quặng sắt thêm 5% và SPD thu thập lúa, gỗ và vàng thêm 3%.",
+        description: "Tăng tốc độ thu thập gỗ , đá , lúa và vàng",
         image: "le-hoang-dung/2.png",
       },
       {
         label: "Can Đảm",
-        description: "Kỹ năng bị động. Tăng tải đội hình thêm 10%",
+        description: "Tăng sức chứa đội quân",
         image: "le-hoang-dung/3.png",
       },
       {
         label: "Uyển Chuyển",
         description:
-          "Kỹ năng bị động. Khi thu thập tài nguyên trên bản đồ, tăng ATK của vũ khí công thành thêm 10% và DEF thêm 10%.",
+          "Khi thu thập tài nguyên trên bản đồ, tăng tấn công của Vũ khí công thành và phòng thủ",
         image: "le-hoang-dung/4.png",
       },
       {
         label: "Chuyển Bại Thành Thắng",
-        description:
-          "Kỹ năng bị động. Tăng tài nguyên thu được thêm 10% sau khi thu thập.",
+        description: "Tăng tài nguyên thu được sau khi thu thập",
         image: "le-hoang-dung/5.png",
       },
     ],
     legion: [LEGION_DATA.daTai, LEGION_DATA.thuThap, LEGION_DATA.hoTro],
     castle: CASTLE_DATA.leHoaThanh,
     quantity: 0,
+    background: "background-2.png",
   },
   {
     id: "10",
@@ -441,6 +443,7 @@ export const PHASE_2_CHARACTER_LIST = [
     legion: [LEGION_DATA.daTai, LEGION_DATA.hoaLuc, LEGION_DATA.thuThap],
     castle: CASTLE_DATA.tayQuangThanh,
     quantity: 0,
+    background: "background-3.png",
   },
   {
     id: "11",
@@ -473,35 +476,36 @@ export const PHASE_2_CHARACTER_LIST = [
       {
         label: "Chấm Dứt Đàm Phán",
         description:
-          "Kỹ năng chủ động. Cần có nộ khí: 1000. Loại bỏ tất cả các trạng thái tiêu cực và hiệu ứng điều khiển. Đồng thời gây thiệt hại lớn cho tối đa 3 mục tiêu trong khi vực hình quạt (Hiệu lực DMG 150) và ở lượt tiếp theo, gây thêm DMG mỗi  giây cho cùng mục tiêu (Hiệu lực DMG 100) trong 2 giây.",
+          "Loại bỏ tất cả các trạng thái tiêu cực và hiệu ứng điều khiển, Đồng thời gây thiệt hại lớn cho tối đa 3 mục tiêu trong khu vực hình quạt và ở lượt tiếp theo, gây thêm sát thương mỗi giây cho cùng mục tiêu trong 2 giây",
         image: "tran-linh-chi/1.png",
       },
       {
         label: "Phản Công Hiệu Quả",
         description:
-          "Kỹ năng bị động. Khi được triển khai với tư cách tướng lĩnh phòng thủ, DMG đội phản công của đội phòng thủ sẽ tăng thêm 1%.",
+          "Khi là thống soái quân đồn trú, tăng sát thương phản kích cho quân đồn trú",
         image: "tran-linh-chi/2.png",
       },
       {
         label: "Huyết Tiễn Thuật",
-        description: "Kỹ năng bị động. Tăng ATK thêm 4% và DEF thêm 4%.",
+        description: "Tăng tấn công và phòng thủ của Cung Binh",
         image: "tran-linh-chi/3.png",
       },
       {
         label: "Tiến Công Dồn Dập",
         description:
-          "Các đòn tấn công cơ bản có 10% cơ hội gây thêm DMG mỗi giây cho mục tiêu (Hiệu lực DMG 150) trong 2 giây. ",
+          "Các đòn tấn công cơ bản có cơ hội gây thêm sát thương mỗi giây cho mục tiêu trong 2 giây",
         image: "tran-linh-chi/4.png",
       },
       {
         label: "Hỏa Phụng Thần Cung Giám",
-        description: "Tăng ATK và DEF thêm 15%.",
+        description: "Tăng tấn công và phòng thủ của Cung Binh",
         image: "tran-linh-chi/5.png",
       },
     ],
     legion: [LEGION_DATA.cungThu, LEGION_DATA.thanhTri, LEGION_DATA.kyNang],
     castle: CASTLE_DATA.hoaPhuongThanh,
     quantity: 0,
+    background: "background-4.png",
   },
   {
     id: "12",
@@ -521,36 +525,36 @@ export const PHASE_2_CHARACTER_LIST = [
       {
         label: "Hành Quyết Công Khai",
         description:
-          "Kỹ năng chủ động. Cần có nội khí: 1000. Gây thiệt hại lớn cho một mục tiêu( Hiệu lực DMG 300) và giảm DEF của mục tiêu đó xuống 10% trong 2 giây.",
+          "Gây thiệt hại lớn cho một mục tiêu và giảm phòng thủ của mục tiêu đó xuống trong 2 giây",
         image: "ho-quy-nhan/1.png",
       },
       {
         label: "Vệ Long Thuẫn",
         description:
-          "Kỹ năng bị động. Khi được triển khai với tư cách Tướng lĩnh phòng thủ, DEF của đội phòng thủ sẽ tăng thêm 1%.",
+          "Khi là thống soái quân đồn trú, tăng phòng thủ cho quân đồn trú",
         image: "ho-quy-nhan/2.png",
       },
       {
         label: "Hành Quân Vạn Dặm",
-        description:
-          "Kỹ năng bị động. Tăng ATK của bộ binh thêm 4% và DEF thêm 4%.",
+        description: "Tăng tấn công và phòng thủ của Bộ binh",
         image: "ho-quy-nhan/3.png",
       },
       {
         label: "Trả Đòn",
         description:
-          "Kỹ năng bị động. Khi bị tấn công, có 10% cơ hội tăng thiệt hại gây ra thêm 20% ở lượt sau.",
+          "Khi bị tấn công, có cơ hội tăng thiệt hại gây ra thêm ở lượt sau",
         image: "ho-quy-nhan/4.png",
       },
       {
         label: "Bản Lĩnh Thiên Tài",
-        description: "Kỹ năng bị động. Tăng ATK và DEF của bộ binh thêm 15%.",
+        description: "Tăng tấn công và phòng thủ của Bộ binh",
         image: "ho-quy-nhan/5.png",
       },
     ],
     legion: [LEGION_DATA.boBinh, LEGION_DATA.thanhTri, LEGION_DATA.hoaLuc],
     castle: CASTLE_DATA.thanLongThanh,
     quantity: 0,
+    background: "background-1.png",
   },
   {
     id: "13",
@@ -578,37 +582,36 @@ export const PHASE_2_CHARACTER_LIST = [
     skills: [
       {
         label: "Hỏa Long Trảm",
-        description:
-          "Kỹ năng chủ động. Cần có nộ khí: 1000. Gây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 400)",
+        description: "Gây thiệt hại lớn cho một mục tiêu",
         image: "le-quang-khai/1.png",
       },
       {
         label: "Phượng Hoàng Bạo Phát",
         description:
-          "Kỹ năng bị động. Khi tấn công một thành trì trong hơn 30 giây, tăng ATK của đội thêm 5% trong 120 giây.",
+          "Khi tấn công một Thành Trì trong hơn 30 giây, tăng tấn công của Đội trong 120 giây",
         image: "le-quang-khai/2.png",
       },
       {
         label: "Hỏa Phụng Lưu Nghi",
         description:
-          "Kỹ năng bị động. Khi tướng lĩnh này sử dụng kỹ năng chủ động, sẽ gây thêm DMG có mục tiêu ở lượt sau (Hiệu lực DMG 150).",
+          "Khi Tướng Lĩnh này sử dụng Kỹ năng chủ động, sẽ gây thêm sát thương cho mục tiêu ở lượt sau",
         image: "le-quang-khai/3.png",
       },
       {
         label: "Bất Diệt Phượng Hoàng",
-        description: "Kỹ năng bị động. Tăng quy mô đội hình thêm 2%.",
+        description: "Tăng quy mô đội hình",
         image: "le-quang-khai/4.png",
       },
       {
         label: "Thần Phụng Quy Nhất",
-        description:
-          "Nâng cấp kỹ năng: Thánh kiếm. Cần có nộ khí 1000. Chưa thức tỉnh: Gây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 850). Đã thức tỉnh: Gây thiệt hại lớn cho một mục tiêu (Hiệu lực DMG 1.100).",
+        description: "Gây thiệt hại lớn cho một mục tiêu",
         image: "le-quang-khai/5.png",
       },
     ],
     legion: [LEGION_DATA.yeuCau, LEGION_DATA.congThanh, LEGION_DATA.kyNang],
     castle: CASTLE_DATA.hoaPhuongThanh,
     quantity: 0,
+    background: "background-4.png",
   },
   {
     id: "14",
@@ -629,37 +632,35 @@ export const PHASE_2_CHARACTER_LIST = [
       {
         label: "Kiếm Hoa Đảo Hải",
         description:
-          "Kỹ năng chủ động. Cần có nội khí: 1000. Gây thiệt hại lớn cho mục tiêu (Hiệu lực DMG 150) và chữa lành một phần quân bị thương nhẹ (Hiệu lực chữa lành 600).",
+          "Gây thiệt hại lớn cho mục tiêu và chữa lành một phần đơn vị bị thương nhẹ",
         image: "ly-minh-uy/1.png",
       },
       {
         label: "Nhất Kiếm Nhất Hoa",
-        description:
-          "Kỹ năng bị động. Đội gây thêm 5% thiệt hại cho phe nổi dậy và các quân trung lập.",
+        description: "Đội gây thêm thiệt hại cho Tàn Quân Nổi Loạn và Thủ Vệ",
         image: "ly-minh-uy/2.png",
       },
       {
         label: "Chia Sẻ Chiến Công",
-        description:
-          "Kỹ năng bị động. Tăng mức tăng EXP cho tất cả tướng lĩnh trong đội quân thêm 10%.",
+        description: "Tăng sức chứa đội quân",
         image: "ly-minh-uy/3.png",
       },
       {
         label: "Hoa Khai",
-        description:
-          "Kỹ năng bị động. Khi ra khỏi trận chiến, chữa lành một phần quân bị thương nhẹ (Hiệu lực chữa lành 500).",
+        description: "Sau khi rời khỏi, hồi phục một phần đơn vị bị thương nhẹ",
         image: "ly-minh-uy/4.png",
       },
       {
         label: "Kiếm Hoa Chấn Vũ",
         description:
-          "Nâng cấp kỹ năng: Sức sống. Chưa thức tỉnh: Khi ra khỏi trận chiến, chữa lành một phần đơn vị bị thương nhẹ (Hiệu lực chữa lành 1000). Đã thức tỉnh: Khi ra khỏi trận chiến, chữa lành một phần quân bị thương nhẹ (Hiệu lực chữa lành 2.000).",
+          "Sau khi rời khỏi giao tranh, hồi phục một phần đơn vị bị thương nhẹ",
         image: "ly-minh-uy/5.png",
       },
     ],
     legion: [LEGION_DATA.daTai, LEGION_DATA.canQuet, LEGION_DATA.hoTro],
     castle: CASTLE_DATA.leHoaThanh,
     quantity: 0,
+    background: "background-2.png",
   },
   {
     id: "15",
@@ -681,37 +682,36 @@ export const PHASE_2_CHARACTER_LIST = [
       {
         label: "Tây Quang Nữ Thục",
         description:
-          "Kỹ năng chủ động. Cần có nội khí: 1000. Tăng HP bộ binh của bản thân và đồng minh thêm 10%, Thủ kỵ binh thêm 10%. ATK của cung thủ thêm 10% và cung cấp thêm 15 nội khí mỗi giây trong 2 giây.",
+          "Nhận hiệu ứng tăng cường mạnh mẽ: trong 2 giây tiếp theo, tăng máu cho Bộ binh, phòng thủ cho Kỵ Binh, tấn công cho Cung Binh, đồng thời mỗi giây hồi thêm điểm nộ khí",
         image: "ly-an-tu/1.png",
       },
       {
         label: "Mỹ Nhân Quốc",
-        description:
-          "Kỹ năng bị động. Tăng SPD thu thập đội thêm 5% và tải đội thêm 5%.",
+        description: "Tăng tốc độ thu thập và sức chứa tài nguyên cho đội quân",
         image: "ly-an-tu/2.png",
       },
       {
         label: "Quang Ảnh Vệ Nữ",
         description:
-          "Kỹ năng bị động. Các đòn tấn công cơ bản có 10% cơ hội chữa lành một phần đơn vị bị thương nhẹ (Hiệu lực hồi máu 150). Chỉ có thể kích hoạt 5 giây một lần.",
+          "Mỗi đòn đánh thường có xác suất hồi một phần đơn vị bị thương nhẹ, tối đa 1 lần 5 giây",
         image: "ly-an-tu/3.png",
       },
       {
         label: "Thần Nữ",
-        description:
-          "Kỹ năng bị động. Các đòn tấn công cơ bản gây thêm 10% thiệt hại.",
+        description: "Tăng sát thương gây ra từ đòn đánh thường của đội quân",
         image: "ly-an-tu/4.png",
       },
       {
         label: "Vì đại nghĩa",
         description:
-          "Nâng cấp kỹ năng: Vẻ đẹp hoàn hỏa. Chưa thức tình: Tăng HP bộ binh của bản thân và đồng minh thêm 30%, thủ kỵ binh thêm 30%, ATK của cung thủ thêm 30% và cấp thêm 40 nội khí mỗi giây trong 2 giây. Đã thức tỉnh: Tăng HP cho bộ binh của bản thân và đồng minh thêm 30%, DEF của kỵ binh thêm 30% và ATK của cung thủ thêm 30%, đồng thời cấp thêm 50 Rage mỗi giây trong 4 giây.",
+          "Nhận hiệu ứng tăng cường mạnh mẽ: trong 4 giây tiếp theo, tăng máu cho Bộ binh, phòng thủ cho Kỵ Binh, tấn công cho Cung Binh, đồng thời mỗi giây hồi thêm điểm nộ khí",
         image: "ly-an-tu/5.png",
       },
     ],
     legion: [LEGION_DATA.daTai, LEGION_DATA.thuThap, LEGION_DATA.hoTro],
     castle: CASTLE_DATA.tayQuangThanh,
     quantity: 0,
+    background: "background-3.png",
   },
   {
     id: "16",
@@ -733,29 +733,29 @@ export const PHASE_2_CHARACTER_LIST = [
       {
         label: "Hỏa Phượng Liệt Sát",
         description:
-          "Kỹ năng chủ động. Yêu cầu thịnh nộ: 1000. Gây DMG cho một mục tiêu (Hiệu lực DMG 50) và ở lượt tiếp theo, gây thêm DMG mỗi giây cho cùng một mục tiêu (Hiệu lực DMG 50) trong 3 giây.",
+          "Gây sát thương cho một mục tiêu và ở lượt tiếp theo, gây thêm sát thương mỗi giây cho cùng một mục tiêu trong 3 giây",
         image: "ly-phuong/1.png",
       },
       {
         label: "Thạch Điền Cơ",
-        description:
-          "Kỹ năng bị động. Tăng SPD thu thập gỗ thêm 3% và SPD thu thập Quặng sắt và Lúa thêm 2%",
+        description: "Tăng tốc độ thu thập gỗ , đá và lúa",
         image: "ly-phuong/2.png",
       },
       {
         label: "Phượng Lôi Trấn Định",
-        description: "Kỹ năng bị động. Tăng sức chứa quân đội thêm 5%",
+        description: "Tăng sức chứa tài nguyên cho đội quân",
         image: "ly-phuong/3.png",
       },
       {
         label: "Phượng Hoàng Quân Sách",
-        description: "Kỹ năng bị động. Nhận thêm tài nguyên 2% khi thu thập.",
+        description: "Khi hoàn tất thu thập, đội quân sẽ nhận thêm tài nguyên",
         image: "ly-phuong/4.png",
       },
     ],
     legion: [LEGION_DATA.daTai, LEGION_DATA.kyNang, LEGION_DATA.thuThap],
     castle: CASTLE_DATA.leHoaThanh,
     quantity: 0,
+    background: "background-2.png",
   },
 ];
 

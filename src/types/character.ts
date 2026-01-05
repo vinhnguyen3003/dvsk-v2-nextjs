@@ -22,6 +22,7 @@ export interface ICharacterItem {
   skills: Array<Partial<ISkillItem>>;
   legion: Array<Partial<ILegionItem>>;
   castle: Partial<ICastleItem>;
+  background?: string;
 }
 
 export interface ICastleItem {
