@@ -31,14 +31,14 @@ export const LandingPageHeaderDropdown = (props: Props) => {
       <DropdownMenuTrigger asChild>
         <Button
           size="default"
-          className="bg-[#082C66] px-2 text-[#F4F4ED] xl:w-[270px]"
+          className="h-11 bg-[#082C66] px-2 text-[#F4F4ED] xl:w-[270px]"
         >
           <p>{title}</p>
           <ChevronDown />
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent className="w-full border-[2px] border-solid border-[#082C66] !bg-[#082C66] xl:w-[270px]">
+      <DropdownMenuContent className="mt-2 w-full rounded-md border-[2px] border-solid border-[#082C66] !bg-[#082C66] xl:w-[270px]">
         {menuItems.map((item) => (
           <DropdownMenuItem
             key={item.alias}

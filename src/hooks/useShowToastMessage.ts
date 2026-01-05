@@ -1,5 +1,6 @@
 "use client";
 
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { toast } from "./useToast";
 
 import type { ToastActionElement } from "@/components/ui/Toast";
@@ -17,7 +18,8 @@ const useShowToastMessage = () => {
     status: "error" | "success" | "info" | "message" | "warning" = "error",
   ) => {
     return toast({
-      description: errorCode ? errorCode : "something_went_wrong",
+      description:
+        ERROR_MESSAGE[errorCode ? errorCode : ERROR_CODE.SOMETHING_WENT_WRONG],
       ...toastProps,
       status,
     });

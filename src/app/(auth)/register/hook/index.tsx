@@ -33,7 +33,7 @@ export const useSignUpForm = () => {
     isSubmitted,
     username,
     fullName,
-    refferalCode,
+    referrerCode,
   } = useAppSelector((state) => state.authentication.signUpFields);
 
   useEffect(() => {
@@ -54,9 +54,9 @@ export const useSignUpForm = () => {
     setSignUpFields({ fullName });
   };
 
-  const handleChangeRefferalCode = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const refferalCode = e.target.value.trim();
-    setSignUpFields({ refferalCode });
+  const handleChangeReferrerCode = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const referrerCode = e.target.value.trim();
+    setSignUpFields({ referrerCode });
   };
   const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
     const email = e.target.value.trim();
@@ -91,8 +91,8 @@ export const useSignUpForm = () => {
         email,
         password,
         username,
-        fullName,
-        refferalCode,
+        fullName: fullName || undefined,
+        referrerCode,
       },
       token,
     );
@@ -124,10 +124,10 @@ export const useSignUpForm = () => {
     readMe,
     username,
     fullName,
-    refferalCode,
+    referrerCode,
     handleChangeUsername,
     handleChangeFullName,
-    handleChangeRefferalCode,
+    handleChangeReferrerCode,
     handleChangeReadMe,
     handleChangeEmail,
     handleChangePassword,

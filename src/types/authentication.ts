@@ -6,7 +6,7 @@ export type SignUpFields = {
   isSubmitted: boolean;
   username: string;
   fullName: string;
-  refferalCode: string;
+  referrerCode: string;
 };
 
 export type SignInFields = {

@@ -21,12 +21,12 @@ export const FormRegister = () => {
     isSubmitted,
     username,
     fullName,
-    refferalCode,
+    referrerCode,
     handleChangeEmail,
     handleChangePassword,
     handleChangeUsername,
     handleChangeFullName,
-    handleChangeRefferalCode,
+    handleChangeReferrerCode,
     handleSignUp,
     signUpLoading,
     isEmailValid,
@@ -47,7 +47,7 @@ export const FormRegister = () => {
     password !== confirmPassword ||
     !readMe ||
     !username ||
-    !refferalCode;
+    !referrerCode;
 
   if (isSubmitted) {
     return <FormMessage email={email} />;
@@ -123,8 +123,8 @@ export const FormRegister = () => {
           name="refferalCode"
           placeholder="Nhập mã giới thiệu"
           className="h-[46px] border-none bg-[#E7EBEB]"
-          value={refferalCode}
-          onChange={handleChangeRefferalCode}
+          value={referrerCode}
+          onChange={handleChangeReferrerCode}
         />
 
         <div className="flex items-center gap-2">
@@ -133,7 +133,7 @@ export const FormRegister = () => {
             onCheckedChange={handleChangeReadMe}
             checked={readMe}
           />
-          <Label htmlFor="readMe" className="cursor-pointer">
+          <Label htmlFor="readMe">
             Tôi đã đọc và chấp nhận các điều khoản và chính sách bảo mật
           </Label>
         </div>

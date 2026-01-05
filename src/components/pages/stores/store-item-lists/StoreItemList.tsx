@@ -1,3 +1,5 @@
+"use client";
+
 import React, { Fragment, useMemo } from "react";
 import { IStoreCardItem, PackageName } from "@/types/store";
 import ItemCard from "./ItemCard";

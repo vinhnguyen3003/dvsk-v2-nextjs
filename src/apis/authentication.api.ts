@@ -12,8 +12,8 @@ interface ISignUpRequest {
   email: string;
   password: string;
   username: string;
-  fullName: string;
-  refferalCode: string;
+  fullName?: string;
+  referrerCode: string;
 }
 
 interface IChangePassword {

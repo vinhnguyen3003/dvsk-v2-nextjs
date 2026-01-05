@@ -1,4 +1,5 @@
 "use client";
+
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/hooks/store";
 import useHandleLogOut from "@/hooks/useHandleLogout";
@@ -7,24 +8,6 @@ import { useState } from "react";
 import { formatTrxId } from "@/utils/format";
 import { useAccount } from "wagmi";
 import { LandingPageHeaderDropdown } from "./LandingPageHeaderDropdown";
-
-const getWalletMenuItems = (walletAddress?: string) => {
-  const items = [
-    {
-      title: walletAddress ? formatTrxId(walletAddress, 6) : "Liên kết ví",
-      alias: "linkWallet",
-    },
-  ];
-
-  if (walletAddress) {
-    items.push({
-      title: "Ngắt kết nối ví",
-      alias: "disconnectWallet",
-    });
-  }
-
-  return items;
-};
 
 const getBaseMenuItems = () => [
   {
@@ -41,10 +24,7 @@ const getBaseMenuItems = () => [
   },
 ];
 
-const buildMenuItems = (walletAddress?: string) => [
-  ...getWalletMenuItems(walletAddress),
-  ...getBaseMenuItems(),
-];
+const buildMenuItems = () => [...getBaseMenuItems()];
 
 const LandingPageProfileBtn = () => {
   const { address } = useAccount();
@@ -57,7 +37,7 @@ const LandingPageProfileBtn = () => {
   const email = useAppSelector((state) => state.authentication.profile.email);
   const handleLogout = useHandleLogOut();
 
-  const MENU_ITEMS = buildMenuItems(address);
+  const MENU_ITEMS = buildMenuItems();
 
   const handleClick = (alias: string) => {
     switch (alias) {
