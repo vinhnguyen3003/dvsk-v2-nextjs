@@ -41,13 +41,11 @@ export const signUp = async (formData: ISignUpRequest, token: string) => {
   return data;
 };
 
-export const getProfile = async (token: string) => {
+export const getProfile = async () => {
   const accessToken = Cookie.get(ACCESS_TOKEN);
   if (!accessToken) return null;
 
-  const { data } = await restConnector().get("/partner/auth/whoami", {
-    ...genCaptchaHeader(token),
-  });
+  const { data } = await restConnector().get("/auth/whoami");
 
   return data;
 };

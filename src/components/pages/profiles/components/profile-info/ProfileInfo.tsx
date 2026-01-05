@@ -3,10 +3,7 @@
 import Image from "next/image";
 import { useAccount } from "wagmi";
 
-import {
-  EMPTY_DISPLAY_PATTERN,
-  GET_STATIC_IMAGE_URL,
-} from "@/constants/commons";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
 import ProfileInfoItem from "./ProfileInfoItem";
@@ -17,16 +14,9 @@ const ProfileInfo = () => {
   const rubyAmount = useAppSelector(
     (state) => state.profile.userData.rubyAmount,
   );
-  const isConnectedWallet = useAppSelector(
-    (state) =>
-      state.walletConnect.userWallet && state.walletConnect.userSignature,
-  );
-  const rubyAmountFormatted = isConnectedWallet
-    ? formatCommaAndDotForBalance(rubyAmount)
-    : EMPTY_DISPLAY_PATTERN;
-  const walletAddressFormatted = isConnectedWallet
-    ? formatTrxId(address || "")
-    : EMPTY_DISPLAY_PATTERN;
+
+  const rubyAmountFormatted = formatCommaAndDotForBalance(rubyAmount);
+  const walletAddressFormatted = formatTrxId(address || "");
 
   return (
     <section className="relative flex w-full items-center overflow-hidden rounded-lg bg-[#400801] md:py-8">

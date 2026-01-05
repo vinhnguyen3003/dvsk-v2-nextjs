@@ -45,6 +45,7 @@ export interface IAuthenticationState {
   profile: UserProfile;
   isLoggedIn: boolean;
   externalAuthLoading: boolean;
+  isFetchingAuthInfo: boolean;
 }
 
 export interface IWalletState {

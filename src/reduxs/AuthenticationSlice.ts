@@ -45,6 +45,7 @@ const initialState: IAuthenticationState = {
   },
   isLoggedIn: false,
   externalAuthLoading: false,
+  isFetchingAuthInfo: true,
 };
 
 const slice = createSlice({

@@ -1,5 +1,5 @@
 "use client";
-import { CircleUser, Lock, LogOut, Wallet } from "lucide-react";
+import { CircleUser, Lock, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/hooks/store";
 import useHandleLogOut from "@/hooks/useHandleLogout";
@@ -8,26 +8,6 @@ import { HeaderDropdown } from "./HeaderDropdown";
 import { useState } from "react";
 import { formatTrxId } from "@/utils/format";
 import { useAccount } from "wagmi";
-
-const getWalletMenuItems = (walletAddress?: string) => {
-  const items = [
-    {
-      title: walletAddress ? formatTrxId(walletAddress, 6) : "Liên kết ví",
-      alias: "linkWallet",
-      prefixIcon: <Wallet size={30} />,
-    },
-  ];
-
-  if (walletAddress) {
-    items.push({
-      title: "Ngắt kết nối ví",
-      alias: "disconnectWallet",
-      prefixIcon: <Wallet size={30} />,
-    });
-  }
-
-  return items;
-};
 
 const getBaseMenuItems = () => [
   {
@@ -47,10 +27,7 @@ const getBaseMenuItems = () => [
   },
 ];
 
-const buildMenuItems = (walletAddress?: string) => [
-  ...getWalletMenuItems(walletAddress),
-  ...getBaseMenuItems(),
-];
+const buildMenuItems = () => [...getBaseMenuItems()];
 
 const ProfileBtn = () => {
   const { address } = useAccount();
@@ -63,7 +40,7 @@ const ProfileBtn = () => {
   const email = useAppSelector((state) => state.authentication.profile.email);
   const handleLogout = useHandleLogOut();
 
-  const MENU_ITEMS = buildMenuItems(address);
+  const MENU_ITEMS = buildMenuItems();
 
   const handleClick = (alias: string) => {
     switch (alias) {
