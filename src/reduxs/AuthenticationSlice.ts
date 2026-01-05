@@ -15,6 +15,9 @@ const initialState: IAuthenticationState = {
     confirmPassword: "",
     loading: false,
     isSubmitted: false,
+    username: "",
+    fullName: "",
+    refferalCode: "",
   },
   signInFields: {
     email: "",
@@ -42,6 +45,7 @@ const initialState: IAuthenticationState = {
   },
   isLoggedIn: false,
   externalAuthLoading: false,
+  isFetchingAuthInfo: true,
 };
 
 const slice = createSlice({

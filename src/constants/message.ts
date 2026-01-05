@@ -41,6 +41,8 @@ export const ERROR_CODE = {
   BAD_REQUEST: "bad_request",
   REWARD_CHEST_OUT_OF_STOCK: "reward_chest_out_of_stock",
   MAX_PURCHASE_LIMIT_EXCEEDED: "max_purchase_limit_exceeded",
+  INVALID_TOKEN: "invalid_token",
+  SOMETHING_WENT_WRONG: "something_went_wrong",
 };
 
 export const ERROR_MESSAGE = {
@@ -85,6 +87,7 @@ export const ERROR_MESSAGE = {
   [ERROR_CODE.BAD_REQUEST]: "Không thể thực hiện thao tác",
   [ERROR_CODE.REWARD_CHEST_OUT_OF_STOCK]: "Rương may mắn đã hết hàng",
   [ERROR_CODE.MAX_PURCHASE_LIMIT_EXCEEDED]: "Đã đạt giới hạn mua rương may mắn",
+  [ERROR_CODE.INVALID_TOKEN]: "Mã xác thực không hợp lệ",
 };
 
 export const WEB3_ERROR_PATTERN = {

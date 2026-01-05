@@ -84,7 +84,7 @@ const LandingPageConnectWalletBtn = () => {
       <Button
         onClick={handleLogin}
         size="auto"
-        className="bg-[#082C66] text-[#F4F4ED]"
+        className="border-none bg-[#082C66] text-[#F4F4ED] !shadow-none"
       >
         Đăng nhập
       </Button>

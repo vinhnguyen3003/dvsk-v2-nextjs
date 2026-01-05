@@ -6,7 +6,6 @@ import { GET_STATIC_IMAGE_URL, isProduction } from "@/constants/commons";
 import MainLogo from "../brands/MainLogo";
 import DesktopHeaderNavbar from "./desktops/navbars/DesktopHeaderNavbar";
 import MobileSidebarMenu from "./mobiles/sidebar-menus/MobileSidebarMenu";
-import ConnectWalletBtn from "./tools/ConnectWalletBtn";
 import { cn } from "@/utils";
 import { useAppSelector } from "@/hooks/store";
 import ProfileBtn from "./tools/ProfileBtn";
@@ -17,7 +16,7 @@ import { Address } from "viem";
 import { useReCaptcha } from "next-recaptcha-v3";
 import { IMyReferralInfoItem } from "@/types/marketPlace";
 import { useLinkWalletForLoggedInUser } from "@/hooks/useLinkWalletForLoggedInUser";
-// import ProfileBtn from "./tools/ProfileBtn";
+import LoginBtn from "./tools/LoginBtn";
 
 const MainHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -30,6 +29,9 @@ const MainHeader = () => {
   const { address } = useAccount();
 
   const isLoggedIn = useAppSelector((state) => state.authentication.isLoggedIn);
+  const isFetchingAuthInfo = useAppSelector(
+    (state) => state.authentication.isFetchingAuthInfo,
+  );
 
   const isConnectedWallet = useAppSelector(
     (state) =>
@@ -83,6 +85,14 @@ const MainHeader = () => {
     }
   };
 
+  const renderHeaderButton = () => {
+    if (isFetchingAuthInfo) return null;
+
+    if (isLoggedIn) return <ProfileBtn />;
+
+    return <LoginBtn />;
+  };
+
   useEffect(() => {
     window.addEventListener("scroll", handleScroll);
     return () => {
@@ -105,8 +115,8 @@ const MainHeader = () => {
           <MainLogo />
         </div>
         <DesktopHeaderNavbar />
-        <div className="flex items-center gap-4">
-          {isLoggedIn && profile.email ? <ProfileBtn /> : <ConnectWalletBtn />}
+        <div className="flex items-center justify-end gap-4 lg:min-w-[200px]">
+          {renderHeaderButton()}
           <MobileSidebarMenu />
         </div>
       </div>

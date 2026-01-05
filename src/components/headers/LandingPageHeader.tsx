@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import MainLogo from "../brands/MainLogo";
 import LandingPageHeaderNavbar from "./desktops/landing-page-navbars/LandingPageHeaderNavbar";
 import LandingPageSidebarMenu from "./mobiles/landing-page-sidebar-menus/LandingPageSidebarMenu";
-import LandingPageConnectWalletBtn from "./tools/LandingPageConnectWalletBtn";
+import LoginBtn from "./tools/LoginBtn";
 import { isProduction } from "@/constants/commons";
 import { getMyReferralInfo } from "@/apis/marketPlace.api";
 import { IMyReferralInfoItem } from "@/types/marketPlace";
@@ -77,10 +77,10 @@ const LandingPageHeader = () => {
         </div>
         <LandingPageHeaderNavbar />
         <div className="flex items-center gap-4">
-          {isLoggedIn && profile.email ? (
+          {isLoggedIn ? (
             <LandingPageProfileBtn />
           ) : (
-            <LandingPageConnectWalletBtn />
+            <LoginBtn className="bg-[#082C66] text-[#F4F4ED] !shadow-none" />
           )}
           <LandingPageSidebarMenu />
         </div>

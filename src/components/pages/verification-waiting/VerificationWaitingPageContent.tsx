@@ -1,7 +1,8 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
+import { useReCaptcha } from "next-recaptcha-v3";
 
 import { verifyEmail } from "@/apis/authentication.api";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
@@ -9,14 +10,12 @@ import { VERIFICATION_TOKEN_KEY } from "@/constants/auth";
 import DoubleCycleLoading from "@/components/commons/DoubleCycleLoading";
 import { cn } from "@/utils";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
-import useHandleLogOut from "@/hooks/useHandleLogout";
-import { useReCaptcha } from "next-recaptcha-v3";
 
 const VerificationWaitingPageContent = () => {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const { executeRecaptcha, loaded } = useReCaptcha();
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
-  const handleLogout = useHandleLogOut();
 
   const token = useMemo(
     () => searchParams.get(VERIFICATION_TOKEN_KEY),
@@ -33,19 +32,19 @@ const VerificationWaitingPageContent = () => {
         description:
           "Email của bạn đã được xác minh thành công. Vui lòng đăng nhập vào tài khoản của mình!",
       });
+      router.push("/login");
     } else {
       showErrorMessage({
         errorCode: res.code,
       });
     }
-    handleLogout();
   };
 
   useEffect(() => {
-    if (token && loaded) {
-      handleVerifyEmail(token);
-    }
-  }, [loaded, token]);
+    if (!token || !loaded) return;
+
+    handleVerifyEmail(token);
+  }, [token, loaded]);
 
   return (
     <div

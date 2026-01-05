@@ -35,10 +35,10 @@ export const FormLogin = () => {
             value={email}
             onChange={handleChangeEmail}
             placeholder="Nhập email"
-            className="border-none bg-neutral-100 py-8"
+            className="h-[46px] border-none bg-[#E7EBEB]"
           />
           {errorEmailMessage && (
-            <p className="text-red-700">{errorEmailMessage}</p>
+            <p className="text-xs text-red-700">{errorEmailMessage}</p>
           )}
         </div>
 
@@ -48,7 +48,7 @@ export const FormLogin = () => {
             value={password}
             onChange={handleChangePassword}
             placeholder="Nhập mật khẩu"
-            className="border-none bg-neutral-100 py-8"
+            className="h-[46px] border-none bg-[#E7EBEB]"
           />
         </div>
 
@@ -67,8 +67,8 @@ export const FormLogin = () => {
           className={cn(
             "h-full rounded-lg px-6 py-4 text-base font-semibold",
             isDisabled
-              ? "cursor-not-allowed bg-neutral-200 text-neutral-400"
-              : "bg-red-700 text-neutral-100 hover:bg-red-800",
+              ? "cursor-not-allowed bg-[#E0E3E8] text-[#6B7F82] !opacity-100"
+              : "bg-[#BF0D0D] text-neutral-100 hover:bg-red-800",
           )}
           onClick={handleSignIn}
           loading={signInLoading}
@@ -78,8 +78,8 @@ export const FormLogin = () => {
         </Button>
 
         <p className="text-sm text-neutral-700">
-          Nhanh tay , chiêu mộ sắp đủ{" "}
-          <Link href="/register" className="text-red-700">
+          Nhanh tay , chiêu mộ sắp đủ
+          <Link href="/register" className="ml-1 font-semibold text-[#6B0E01]">
             Tạo tài khoản ngay
           </Link>
         </p>
