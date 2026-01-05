@@ -14,12 +14,11 @@ interface ToastMessageProps {
 
 const useShowToastMessage = () => {
   const showErrorMessage = (
-    { errorCode, ...toastProps }: ToastMessageProps = {},
+    { errorCode = "", ...toastProps }: ToastMessageProps = {},
     status: "error" | "success" | "info" | "message" | "warning" = "error",
   ) => {
     return toast({
-      description:
-        ERROR_MESSAGE[errorCode ? errorCode : ERROR_CODE.SOMETHING_WENT_WRONG],
+      description: errorCode || ERROR_MESSAGE[ERROR_CODE.SOMETHING_WENT_WRONG],
       ...toastProps,
       status,
     });

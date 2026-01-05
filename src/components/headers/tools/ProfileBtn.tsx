@@ -6,7 +6,7 @@ import useHandleLogOut from "@/hooks/useHandleLogout";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { HeaderDropdown } from "./HeaderDropdown";
 import { useState } from "react";
-import { formatEmail, formatTrxId } from "@/utils/format";
+import { formatEmail } from "@/utils/format";
 import { useAccount } from "wagmi";
 import { cn } from "@/utils";
 
@@ -69,15 +69,15 @@ const ProfileBtn = () => {
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-4">
       <div
         className={cn(
           "px-4 py-2",
           "rounded-lg",
-          "border-danger300 border border-solid",
+          "border border-solid border-danger300",
           "bg-primary backdrop-blur-[8px]",
           "shadow-[inset_0_0_10px_0_var(--danger-300,_#DB6C73),_0_0_10px_0_rgba(107,_14,_1,_0.40)]",
-          "cursor-pointer",
+          "cursor-pointer hover:opacity-80",
         )}
         onClick={() => router.push("/deposit")}
       >

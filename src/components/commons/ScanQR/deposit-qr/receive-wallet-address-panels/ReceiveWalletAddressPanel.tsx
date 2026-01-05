@@ -5,11 +5,17 @@ import ReceiveWalletContent from "./ReceiveWalletContent";
 import ReceiveWalletTool from "./ReceiveWalletTool";
 import { cn } from "@/utils";
 
-const ReceiveWalletAddressPanel = () => {
+const ReceiveWalletAddressPanel = ({
+  onConfirm,
+  isLoading,
+}: {
+  onConfirm: () => void;
+  isLoading?: boolean;
+}) => {
   return (
     <div className={cn("flex flex-col gap-4", "bg-neutral900")}>
       <ReceiveWalletContent />
-      <ReceiveWalletTool />
+      <ReceiveWalletTool onConfirm={onConfirm} isLoading={isLoading} />
     </div>
   );
 };

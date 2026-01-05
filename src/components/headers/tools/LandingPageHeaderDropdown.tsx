@@ -31,7 +31,7 @@ export const LandingPageHeaderDropdown = (props: Props) => {
       <DropdownMenuTrigger asChild>
         <Button
           size="default"
-          className="h-11 bg-[#082C66] px-2 text-[#F4F4ED] xl:w-[270px]"
+          className="h-11 bg-[#082C66] px-2 text-[#F4F4ED] hover:bg-[#082C66]/80 xl:w-[270px]"
         >
           <p>{title}</p>
           <ChevronDown />

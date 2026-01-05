@@ -88,6 +88,8 @@ export const ERROR_MESSAGE = {
   [ERROR_CODE.REWARD_CHEST_OUT_OF_STOCK]: "Rương may mắn đã hết hàng",
   [ERROR_CODE.MAX_PURCHASE_LIMIT_EXCEEDED]: "Đã đạt giới hạn mua rương may mắn",
   [ERROR_CODE.INVALID_TOKEN]: "Mã xác thực không hợp lệ",
+  [ERROR_CODE.NOT_FOUND]: "Không tìm thấy",
+  [ERROR_CODE.SOMETHING_WENT_WRONG]: "Có lỗi xảy ra, vui lòng thử lại sau",
 };
 
 export const WEB3_ERROR_PATTERN = {

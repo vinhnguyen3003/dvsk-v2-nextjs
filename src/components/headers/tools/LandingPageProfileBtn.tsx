@@ -5,7 +5,7 @@ import { useAppSelector } from "@/hooks/store";
 import useHandleLogOut from "@/hooks/useHandleLogout";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useState } from "react";
-import { formatEmail, formatTrxId } from "@/utils/format";
+import { formatEmail } from "@/utils/format";
 import { useAccount } from "wagmi";
 import { LandingPageHeaderDropdown } from "./LandingPageHeaderDropdown";
 

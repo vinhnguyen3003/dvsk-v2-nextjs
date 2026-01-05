@@ -32,6 +32,10 @@ const LandingPageHeader = () => {
 
   const profile = useAppSelector((state) => state.authentication.profile);
 
+  const isFetchingAuthInfo = useAppSelector(
+    (state) => state.authentication.isFetchingAuthInfo,
+  );
+
   const { handleLinkWalletForLoggedInUser } = useLinkWalletForLoggedInUser();
 
   const handleUpdateProfileData = (data: IMyReferralInfoItem) => {
@@ -63,6 +67,14 @@ const LandingPageHeader = () => {
     }
   };
 
+  const renderHeaderButtons = () => {
+    if (isFetchingAuthInfo) return null;
+
+    if (isLoggedIn) return <LandingPageProfileBtn />;
+
+    return <LoginBtn className="bg-[#082C66] text-[#F4F4ED] !shadow-none" />;
+  };
+
   useEffect(() => {
     if (!address || !isConnectedWallet || !loaded) return;
 
@@ -77,11 +89,7 @@ const LandingPageHeader = () => {
         </div>
         <LandingPageHeaderNavbar />
         <div className="flex items-center gap-4">
-          {isLoggedIn ? (
-            <LandingPageProfileBtn />
-          ) : (
-            <LoginBtn className="bg-[#082C66] text-[#F4F4ED] !shadow-none" />
-          )}
+          {renderHeaderButtons()}
           <LandingPageSidebarMenu />
         </div>
       </div>
