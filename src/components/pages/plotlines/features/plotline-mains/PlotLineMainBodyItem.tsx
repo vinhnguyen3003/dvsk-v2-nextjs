@@ -41,7 +41,7 @@ const PlotLineMainBodyItem = ({
         />
         <div className="absolute inset-full z-20 h-full w-full -translate-x-full -translate-y-full bg-black/50 transition-all duration-700 group-hover:bg-transparent" />
       </div>
-      <div className="absolute bottom-0 left-0 z-10 h-[60px] w-full bg-[#030F22] lg:h-[55px]">
+      <div className="absolute bottom-0 left-0 z-10 h-[60px] w-full lg:h-[55px]">
         <p className="text-center font-utmSpring text-2xl capitalize leading-[60px] text-[#FFF2D3] lg:leading-[55px]">
           {name}
         </p>
