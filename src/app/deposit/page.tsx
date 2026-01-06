@@ -112,7 +112,7 @@ const DepositPage = () => {
           classNameIcon="h-6 w-6"
         />
 
-        <div className="flex max-w-[540px] items-center justify-center px-4 lg:px-0">
+        <div className="flex max-h-[90%] max-w-[540px] items-start justify-center overflow-y-auto px-4 lg:px-0">
           {renderDepositContent()}
         </div>
       </div>

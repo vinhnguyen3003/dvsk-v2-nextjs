@@ -1,7 +1,5 @@
 import React, { useMemo, useState } from "react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { useAccount } from "wagmi";
-import { signMessage } from "@wagmi/core";
 import {
   AcceptCurrency,
   IStoreCardItem,
@@ -12,15 +10,9 @@ import StoreItem from "./StoreItem";
 import { toast } from "@/hooks/useToast";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
-import { genBuyPackageSign } from "@/utils/signature";
-import { config } from "@/wagmi/config";
 import { buyPackage } from "@/apis/store.api";
 import { generateUUID } from "@/utils";
-import {
-  ERROR_CODE,
-  ERROR_MESSAGE,
-  WEB3_ERROR_PATTERN,
-} from "@/constants/message";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { isProduction } from "@/constants/commons";
 import StorePurchaseButton from "../features/StorePurchaseButton";
 import { formatCommaAndDotForBalance } from "@/utils/format";
@@ -35,11 +27,9 @@ const ItemCard = ({
   imageBg,
   imageGradientClassName,
 }: IStoreCardItem) => {
-  const { address } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
   const [loading, setLoading] = useState(false);
-  const { setWalletConnectProps, setProfileProps, setStoreProps } =
-    useBoundActions();
+  const { setProfileProps, setStoreProps } = useBoundActions();
   const allowBuyMilitaryPackages = useAppSelector(
     (state) => state.store.allowBuyMilitaryPackages,
   );
@@ -68,11 +58,6 @@ const ItemCard = ({
       return;
     }
 
-    if (!address) {
-      setWalletConnectProps({ isOpenModalConnectWallet: true });
-      return;
-    }
-
     if (name === PackageName.MilitaryCard && !allowBuyMilitaryPackages) {
       toast({
         description: "Bạn không thể mua thẻ quân hưởng",
@@ -83,20 +68,10 @@ const ItemCard = ({
 
     setLoading(true);
     try {
-      const signature = await signMessage(config, {
-        account: address,
-        message: genBuyPackageSign({
-          packageName: name as string,
-          userAddress: address as string,
-        }),
-      });
-
       const token = await executeRecaptcha("buy_package");
 
       const data = await buyPackage({
         captchaToken: token,
-        walletAddress: address as string,
-        signature,
         packageName: name as PackageName,
         type: PackageType.Card,
         currency: AcceptCurrency.Ruby,
@@ -124,26 +99,17 @@ const ItemCard = ({
             ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
-      /* eslint-disable */
-    } catch (error: any) {
-      if (
-        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
-      ) {
-        toast({
-          description: "Bạn đã từ chối yêu cầu.",
-          status: "error",
-        });
-      } else {
-        toast({
-          description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
-          status: "error",
-        });
-      }
+    } catch (error) {
+      toast({
+        description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
+        status: "error",
+      });
       if (!isProduction) {
         console.error(error);
       }
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   const renderActionButtons = () => {

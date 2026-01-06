@@ -20,7 +20,7 @@ export const FormLogin = () => {
     errorEmailMessage,
   } = useSignInForm();
 
-  const isDisabled = !email || !isEmailValid || !password;
+  const isDisabled = !email || !isEmailValid || password?.length < 8;
 
   return (
     <section>

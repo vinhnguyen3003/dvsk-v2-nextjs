@@ -1,11 +1,8 @@
 "use client";
 
-import { useReCaptcha } from "next-recaptcha-v3";
-import { useAccount } from "wagmi";
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
-import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import {
@@ -18,32 +15,24 @@ import { DEFAULT_INIT_TABLE_RESPONSE, isProduction } from "@/constants/commons";
 import { PackageName } from "@/types/store";
 
 const StoreInitData = () => {
-  const { address } = useAccount();
-  const { executeRecaptcha, loaded } = useReCaptcha();
   const searchParams = useSearchParams();
   const offset = Number(searchParams.get("offset") || 0);
   const fromDate = searchParams.get("from") || undefined;
   const toDate = searchParams.get("to") || undefined;
   const status = searchParams.get("status") || undefined;
-  const packageName = searchParams.get("package") || PackageName.MilitaryCard;
+  const packageName = searchParams.get("package") || PackageName.MerchantCard;
   const openStatus = searchParams.get("openStatus") || undefined;
-  // Redux
+
   const { setStoreProps } = useBoundActions();
-  const isWalletConnected = useAppSelector(
-    (state) =>
-      state.walletConnect.userWallet && state.walletConnect.userSignature,
-  );
 
   const fetchBuyPackageHistory = async () => {
     try {
       setStoreProps({ fetchPurchaseHistoryLoading: true });
-      const captchaToken = await executeRecaptcha("buy_packages_history");
+
       const params = {
-        captchaToken,
         offset,
         fromDate,
         toDate,
-        walletAddress: address || "",
         name: packageName,
         status,
       };
@@ -69,21 +58,19 @@ const StoreInitData = () => {
       if (!isProduction) {
         console.error("Chi tiết lỗi trong môi trường dev:", error);
       }
+    } finally {
+      setStoreProps({ fetchPurchaseHistoryLoading: false });
     }
-    setStoreProps({ fetchPurchaseHistoryLoading: false });
   };
 
   const fetchBuyChestHistory = async () => {
     try {
       setStoreProps({ fetchPurchaseHistoryLoading: true });
 
-      const captchaToken = await executeRecaptcha("buy_packages_history");
       const params = {
-        captchaToken,
         offset,
         fromDate,
         toDate,
-        userAddress: address || "",
         status,
         openStatus,
       };
@@ -116,12 +103,7 @@ const StoreInitData = () => {
     try {
       setStoreProps({ fetchPurchaseHistoryLoading: true });
 
-      const captchaToken = await executeRecaptcha(
-        "get_lucky_chest_purchase_history",
-      );
-
       const luckyChestPurchaseData = await getLuckyChestPurchaseHistory({
-        captchaToken,
         fromDate,
         toDate,
         offset,
@@ -155,14 +137,6 @@ const StoreInitData = () => {
   };
 
   useEffect(() => {
-    if (!loaded || !isWalletConnected) {
-      setStoreProps({
-        chestPurchaseHistory: DEFAULT_INIT_TABLE_RESPONSE,
-        buyPackageHistory: DEFAULT_INIT_TABLE_RESPONSE,
-      });
-      return;
-    }
-
     if (packageName === PackageName.Chest) {
       fetchBuyChestHistory();
       return;
@@ -180,16 +154,7 @@ const StoreInitData = () => {
     ) {
       fetchBuyPackageHistory();
     }
-  }, [
-    loaded,
-    isWalletConnected,
-    packageName,
-    status,
-    offset,
-    fromDate,
-    toDate,
-    openStatus,
-  ]);
+  }, [packageName, status, offset, fromDate, toDate, openStatus]);
 
   return null;
 };

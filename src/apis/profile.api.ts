@@ -126,7 +126,6 @@ export const getSystemConfig = async () => {
 };
 
 export const getRewardHistory = async ({
-  walletAddress,
   commissionLevel,
   type,
   status,
@@ -135,9 +134,7 @@ export const getRewardHistory = async ({
   offset,
   limit = DEFAULT_PAGE_SIZE,
   sort = DEFAULT_SORT,
-  captchaToken,
 }: {
-  walletAddress: string;
   commissionLevel?: number;
   type?: string;
   status?: string;
@@ -146,11 +143,9 @@ export const getRewardHistory = async ({
   limit?: number;
   sort?: string;
   offset?: number;
-  captchaToken: string;
 }) => {
   const data = await restConnector().get("/commission-payout-histories", {
     params: {
-      walletAddress,
       commissionLevel,
       type,
       status,
@@ -160,7 +155,6 @@ export const getRewardHistory = async ({
       limit,
       sort,
     },
-    ...genCaptchaHeader(captchaToken),
   });
 
   return data;
@@ -172,7 +166,6 @@ export const getInvitationHistory = async ({
   offset,
   limit = DEFAULT_PAGE_SIZE,
   sort = DEFAULT_SORT,
-  captchaToken,
 }: {
   status?: string;
   fromDate?: string;
@@ -180,9 +173,8 @@ export const getInvitationHistory = async ({
   limit?: number;
   sort?: string;
   offset?: number;
-  captchaToken: string;
 }) => {
-  const data = await restConnector().get("/user-referrals/direct", {
+  const data = await restConnector().get("/users/referrals/direct", {
     params: {
       status,
       limit,
@@ -191,7 +183,6 @@ export const getInvitationHistory = async ({
       fromDate,
       toDate,
     },
-    ...genCaptchaHeader(captchaToken),
   });
 
   return data;
