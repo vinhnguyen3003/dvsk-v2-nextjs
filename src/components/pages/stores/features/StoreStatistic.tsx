@@ -20,7 +20,7 @@ const StoreStatistic = () => {
     setProfileProps({
       scrolledElement: RUBY_CONVERSION_SECTION_ID,
     });
-    router.push("/profile");
+    router.push("/deposit");
   };
 
   return (

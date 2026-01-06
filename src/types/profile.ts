@@ -203,6 +203,7 @@ export interface ICommissionData {
 export interface IF1LeaderBoardItem {
   userId: string;
   totalSpent: number;
+  username: string;
 }
 
 export enum LeaderCommissionLevel {

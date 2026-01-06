@@ -9,6 +9,7 @@ const PROTECTED_ROUTES = [
   "/giftbox",
   "/market-place",
   "/update-account",
+  "/deposit",
 ];
 
 const PUBLIC_ROUTES = [
