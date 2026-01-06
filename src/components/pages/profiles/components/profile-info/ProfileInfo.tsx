@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useAccount } from "wagmi";
 
 import {
   EMPTY_DISPLAY_PATTERN,
@@ -11,21 +10,22 @@ import { useAppSelector } from "@/hooks/store";
 import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
 import ProfileInfoItem from "./ProfileInfoItem";
 import CopyButton from "@/components/commons/CopyButton";
+import { USER_GENERATED_WALLET_TYPE } from "@/types/common";
 
 const ProfileInfo = () => {
-  const { address } = useAccount();
+  const depositCryptoWalletAddress = useAppSelector(
+    (state) =>
+      state.authentication.profile.depositAddresses?.[
+        USER_GENERATED_WALLET_TYPE.EVM
+      ] || "",
+  );
   const rubyAmount = useAppSelector(
     (state) => state.profile.userData.rubyAmount,
   );
-  const isConnectedWallet = useAppSelector(
-    (state) =>
-      state.walletConnect.userWallet && state.walletConnect.userSignature,
-  );
-  const rubyAmountFormatted = isConnectedWallet
-    ? formatCommaAndDotForBalance(rubyAmount)
-    : EMPTY_DISPLAY_PATTERN;
-  const walletAddressFormatted = isConnectedWallet
-    ? formatTrxId(address || "")
+
+  const rubyAmountFormatted = formatCommaAndDotForBalance(rubyAmount);
+  const walletAddressFormatted = depositCryptoWalletAddress
+    ? formatTrxId(depositCryptoWalletAddress)
     : EMPTY_DISPLAY_PATTERN;
 
   return (
@@ -42,10 +42,13 @@ const ProfileInfo = () => {
         <div className="flex w-1/2 justify-center">
           <div className="flex items-center">
             <ProfileInfoItem
-              label="Địa chỉ ví"
+              label="Địa chỉ ví nạp"
               content={walletAddressFormatted}
             />
-            <CopyButton value={address} className="text-whiteBase" />
+            <CopyButton
+              value={depositCryptoWalletAddress}
+              className="text-whiteBase"
+            />
           </div>
         </div>
         <hr className="h-12 w-px bg-white" />

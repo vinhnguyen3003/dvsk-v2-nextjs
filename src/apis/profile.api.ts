@@ -5,41 +5,24 @@ import { genCaptchaHeader } from "@/utils/captcha";
 import { APP_WALLET } from "@/types/common";
 
 export const getUserRubyBalance = async ({
-  walletAddress,
   currency = ACCEPTED_CURRENCY.RUBY,
   walletName = APP_WALLET.GENERAL,
-  captchaToken,
 }: {
-  walletAddress: string;
   currency?: ACCEPTED_CURRENCY;
   walletName: APP_WALLET;
-  captchaToken: string;
 }) => {
   const data = await restConnector().get("/balances/self", {
     params: {
-      walletAddress,
       currency,
       walletName,
     },
-    ...genCaptchaHeader(captchaToken),
   });
 
   return data;
 };
 
-export const getUserCommissionData = async ({
-  walletAddress,
-  captchaToken,
-}: {
-  walletAddress: string;
-  captchaToken: string;
-}) => {
-  const data = await restConnector().get("/commissions/breakdown", {
-    params: {
-      walletAddress,
-    },
-    ...genCaptchaHeader(captchaToken),
-  });
+export const getUserCommissionData = async () => {
+  const data = await restConnector().get("/commissions/breakdown");
 
   return data;
 };
@@ -136,14 +119,8 @@ export const getDailyClaimStatus = async ({
   return data;
 };
 
-export const getSystemConfig = async ({
-  captchaToken,
-}: {
-  captchaToken: string;
-}) => {
-  const data = await restConnector().get("/system-configs", {
-    ...genCaptchaHeader(captchaToken),
-  });
+export const getSystemConfig = async () => {
+  const data = await restConnector().get("/system-configs");
 
   return data;
 };

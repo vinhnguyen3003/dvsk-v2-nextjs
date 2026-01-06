@@ -5,7 +5,13 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/utils";
 import { Checkbox } from "@/components/ui/Checkbox";
 
-const ReceiveWalletTool = () => {
+const ReceiveWalletTool = ({
+  onConfirm,
+  isLoading,
+}: {
+  onConfirm: () => void;
+  isLoading?: boolean;
+}) => {
   const [isChecked, setIsChecked] = useState(false);
 
   const handleCheck = (status: boolean) => {
@@ -14,7 +20,7 @@ const ReceiveWalletTool = () => {
 
   const handleConfirm = () => {
     if (isChecked) {
-      console.log("checked");
+      onConfirm();
     }
   };
 
@@ -35,15 +41,16 @@ const ReceiveWalletTool = () => {
       <div className="flex w-full items-center justify-center">
         <Button
           className={cn(
-            "w-full",
-            "transition-all duration-300 hover:scale-[1.02]",
-            "border border-solid border-neutral200",
+            "h-14 w-full",
+            "transition-all duration-300 hover:opacity-80",
+            "border border-solid border-[#BEC7C8]",
             isChecked
               ? "bg-gradient-to-b from-[#BF0D0D] to-[#6B0E01]"
-              : "bg-neutral100 hover:bg-neutral100",
+              : "bg-[#D9DFE0] hover:bg-neutral100",
           )}
           onClick={handleConfirm}
-          disabled={!isChecked}
+          disabled={!isChecked || isLoading}
+          loading={isLoading}
         >
           <p
             className={cn(

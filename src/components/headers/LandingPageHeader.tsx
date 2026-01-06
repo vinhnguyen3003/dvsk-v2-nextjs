@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import MainLogo from "../brands/MainLogo";
 import LandingPageHeaderNavbar from "./desktops/landing-page-navbars/LandingPageHeaderNavbar";
 import LandingPageSidebarMenu from "./mobiles/landing-page-sidebar-menus/LandingPageSidebarMenu";
-import LandingPageConnectWalletBtn from "./tools/LandingPageConnectWalletBtn";
+import LoginBtn from "./tools/LoginBtn";
 import { isProduction } from "@/constants/commons";
 import { getMyReferralInfo } from "@/apis/marketPlace.api";
 import { IMyReferralInfoItem } from "@/types/marketPlace";
@@ -31,6 +31,10 @@ const LandingPageHeader = () => {
   );
 
   const profile = useAppSelector((state) => state.authentication.profile);
+
+  const isFetchingAuthInfo = useAppSelector(
+    (state) => state.authentication.isFetchingAuthInfo,
+  );
 
   const { handleLinkWalletForLoggedInUser } = useLinkWalletForLoggedInUser();
 
@@ -63,6 +67,14 @@ const LandingPageHeader = () => {
     }
   };
 
+  const renderHeaderButtons = () => {
+    if (isFetchingAuthInfo) return null;
+
+    if (isLoggedIn) return <LandingPageProfileBtn />;
+
+    return <LoginBtn className="bg-[#082C66] text-[#F4F4ED] !shadow-none" />;
+  };
+
   useEffect(() => {
     if (!address || !isConnectedWallet || !loaded) return;
 
@@ -77,11 +89,7 @@ const LandingPageHeader = () => {
         </div>
         <LandingPageHeaderNavbar />
         <div className="flex items-center gap-4">
-          {isLoggedIn && profile.email ? (
-            <LandingPageProfileBtn />
-          ) : (
-            <LandingPageConnectWalletBtn />
-          )}
+          {renderHeaderButtons()}
           <LandingPageSidebarMenu />
         </div>
       </div>

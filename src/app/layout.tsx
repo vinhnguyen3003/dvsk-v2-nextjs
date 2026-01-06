@@ -6,9 +6,7 @@ import ReduxProvider from "@/providers/ReduxProvider";
 
 import "../styles/index.scss";
 
-import ChooseWalletModal from "@/components/commons/ConnectWallets/ChooseWalletModal";
 import WagmiProviders from "@/providers/WagmiProviders";
-import WalletToolsModal from "@/components/commons/ConnectWallets/WalletToolsModal";
 import { Toaster } from "@/components/ui/Toaster";
 import HandleAuthLayout from "@/components/layouts/HandleAuthLayout";
 
@@ -52,9 +50,7 @@ export default function RootLayout({
               <div className="mx-auto min-[1920px]:max-w-[1920px]">
                 {children}
               </div>
-              <ChooseWalletModal />
               <Toaster />
-              <WalletToolsModal />
               <HandleAuthLayout />
             </ReduxProvider>
           </WagmiProviders>

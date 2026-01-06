@@ -14,3 +14,8 @@ export enum APP_WALLET {
   GENERAL = "general",
   LEGACY = "legacy",
 }
+
+export enum USER_GENERATED_WALLET_TYPE {
+  ERC20 = "erc20",
+  EVM = "evm",
+}

@@ -3,10 +3,8 @@ import { DEFAULT_PAGE_SIZE, DEFAULT_SORT } from "@/constants/commons";
 import { AcceptCurrency, PackageName, PackageType } from "@/types/store";
 import { genCaptchaHeader } from "@/utils/captcha";
 
-export const getPackageList = async (token: string) => {
-  const { data } = await restConnector().get("/packages", {
-    ...genCaptchaHeader(token),
-  });
+export const getPackageList = async () => {
+  const { data } = await restConnector().get("/packages");
 
   return data;
 };
@@ -100,40 +98,8 @@ export const buyChest = async ({
   return data;
 };
 
-export const claimTraderCard = async ({
-  captchaToken,
-  userAddress,
-  signature,
-}: {
-  captchaToken: string;
-  userAddress: string;
-  signature: string;
-}) => {
-  const { data } = await restConnector().post(
-    "",
-    {
-      userAddress,
-      signature,
-    },
-    genCaptchaHeader(captchaToken),
-  );
-
-  return data;
-};
-
-export const getUserPurchaseSummary = async ({
-  walletAddress,
-  captchaToken,
-}: {
-  walletAddress: string;
-  captchaToken: string;
-}) => {
-  const data = await restConnector().get("item-boxes/purchase-summary", {
-    params: {
-      walletAddress,
-    },
-    ...genCaptchaHeader(captchaToken),
-  });
+export const getUserPurchaseSummary = async () => {
+  const data = await restConnector().get("item-boxes/purchase-summary");
 
   return data;
 };
@@ -176,18 +142,14 @@ export const getChestPurchaseHistory = async ({
   return data;
 };
 
-export const getAllowBuyMilitaryPackages = async (token: string) => {
-  const { data } = await restConnector().get("/packages/eligibility-card", {
-    ...genCaptchaHeader(token),
-  });
+export const getAllowBuyMilitaryPackages = async () => {
+  const { data } = await restConnector().get("/packages/eligibility-card");
 
   return data;
 };
 
-export const getLuckyChestList = async (token: string) => {
-  const { data } = await restConnector().get("/reward-chest", {
-    ...genCaptchaHeader(token),
-  });
+export const getLuckyChestList = async () => {
+  const { data } = await restConnector().get("/reward-chest");
 
   return data;
 };
