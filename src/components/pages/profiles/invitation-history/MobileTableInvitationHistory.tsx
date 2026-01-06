@@ -41,7 +41,7 @@ const MobileTableInvitationHistory = () => {
     return (
       <div>
         {rows.map((item, index) => (
-          <div key={item.userId}>
+          <div key={item.username}>
             {index !== 0 && (
               <div className="my-4 flex justify-center">
                 <hr className="m-0 h-px w-[90%] border-b border-solid border-[#D9DFE0]" />
