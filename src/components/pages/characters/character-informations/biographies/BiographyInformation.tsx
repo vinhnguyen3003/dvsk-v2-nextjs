@@ -1,9 +1,6 @@
 "use client";
 
-import React from "react";
 import TitleTag from "@/components/commons/TitleTag";
-import LegionInformation from "./LegionInformation";
-import FactionInformation from "./FactionInformation";
 import { useAppSelector } from "@/hooks/store";
 
 const BiographyInformation = () => {
@@ -26,8 +23,6 @@ const BiographyInformation = () => {
           </div>
         ))}
       </div>
-      <LegionInformation data={characterData.legion} />
-      <FactionInformation data={characterData.castle} />
     </div>
   );
 };
