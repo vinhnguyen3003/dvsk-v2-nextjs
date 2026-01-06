@@ -5,7 +5,7 @@ import { useAppSelector } from "@/hooks/store";
 import useHandleLogOut from "@/hooks/useHandleLogout";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useState } from "react";
-import { formatTrxId } from "@/utils/format";
+import { formatEmail } from "@/utils/format";
 import { useAccount } from "wagmi";
 import { LandingPageHeaderDropdown } from "./LandingPageHeaderDropdown";
 
@@ -66,7 +66,7 @@ const LandingPageProfileBtn = () => {
 
   return (
     <LandingPageHeaderDropdown
-      title={email.length > 20 ? formatTrxId(email, 10) : email}
+      title={email.length > 10 ? formatEmail(email, 3) : email}
       menuItems={MENU_ITEMS}
       onSelect={handleClick}
       open={openDropdownMenu}

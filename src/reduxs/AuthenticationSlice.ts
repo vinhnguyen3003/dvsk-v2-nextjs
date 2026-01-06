@@ -17,7 +17,7 @@ const initialState: IAuthenticationState = {
     isSubmitted: false,
     username: "",
     fullName: "",
-    refferalCode: "",
+    referrerCode: "",
   },
   signInFields: {
     email: "",

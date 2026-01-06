@@ -28,6 +28,12 @@ export type UserProfile = {
   email: string;
   referrerCode?: string | null;
   origin: string;
+  withdrawAddresses?: {
+    [key: string]: string;
+  };
+  depositAddresses?: {
+    [key: string]: string;
+  };
 };
 
 export type ChangePasswordFields = {

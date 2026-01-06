@@ -10,6 +10,7 @@ import { VERIFICATION_TOKEN_KEY } from "@/constants/auth";
 import DoubleCycleLoading from "@/components/commons/DoubleCycleLoading";
 import { cn } from "@/utils";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { ERROR_MESSAGE } from "@/constants/message";
 
 const VerificationWaitingPageContent = () => {
   const router = useRouter();
@@ -35,7 +36,7 @@ const VerificationWaitingPageContent = () => {
       router.push("/login");
     } else {
       showErrorMessage({
-        errorCode: res.code,
+        errorCode: ERROR_MESSAGE[res.code],
       });
     }
   };

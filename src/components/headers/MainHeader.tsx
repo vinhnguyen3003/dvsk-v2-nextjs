@@ -85,7 +85,7 @@ const MainHeader = () => {
     }
   };
 
-  const renderHeaderButton = () => {
+  const renderHeaderButtons = () => {
     if (isFetchingAuthInfo) return null;
 
     if (isLoggedIn) return <ProfileBtn />;
@@ -116,7 +116,7 @@ const MainHeader = () => {
         </div>
         <DesktopHeaderNavbar />
         <div className="flex items-center justify-end gap-4 lg:min-w-[200px]">
-          {renderHeaderButton()}
+          {renderHeaderButtons()}
           <MobileSidebarMenu />
         </div>
       </div>
