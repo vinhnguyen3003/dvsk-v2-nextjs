@@ -91,7 +91,7 @@ const ConnectWalletModalContent = () => {
     if (!loaded) return;
 
     const token = await executeRecaptcha("get_my_referral_info");
-    const data = await getMyReferralInfo(address, token, signature);
+    const data = await getMyReferralInfo(address, token);
 
     if (data.success) {
       handleLoginSuccess(data.data, address, signature);
