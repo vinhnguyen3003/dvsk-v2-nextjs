@@ -18,7 +18,7 @@ const TableStoreHistory = () => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const packageName = searchParams.get("package") || PackageName.MilitaryCard;
+  const packageName = searchParams.get("package") || PackageName.MerchantCard;
   // Local state
   const [currPage, setCurrPage] = useState<number>(1);
   // Redux

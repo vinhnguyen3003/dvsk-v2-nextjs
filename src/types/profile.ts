@@ -188,8 +188,11 @@ export interface IRewardHistoryResponse {
 }
 
 export interface IInvitationHistoryResponse {
-  userId: string;
+  username: string;
   createdAt: string;
+  code: string;
+  referrerCode: string;
+  email: string;
 }
 
 export interface ICommissionData {

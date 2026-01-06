@@ -27,7 +27,7 @@ const TableRewardHistoryBody = ({
 
   return (
     <TableRow key={id} className="border-b bg-[#F4F4ED] hover:bg-slate-100">
-      <TableCell className="inline-flex items-center justify-center gap-1 p-4 text-center">
+      <TableCell className="flex items-center justify-start gap-1 p-4">
         {formatTrxId(buyerId)}
         <CopyButton value={buyerId} />
       </TableCell>
@@ -46,7 +46,7 @@ const TableRewardHistoryBody = ({
       <TableCell className={cn("p-4 text-lg", getStatusClass(status))}>
         {STATUS_MESSAGES[status]}
       </TableCell>
-      <TableCell className="p-4 text-lg">{timeFormatted}</TableCell>
+      <TableCell className="p-4 text-end text-lg">{timeFormatted}</TableCell>
     </TableRow>
   );
 };

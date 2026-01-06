@@ -43,6 +43,7 @@ export const ERROR_CODE = {
   MAX_PURCHASE_LIMIT_EXCEEDED: "max_purchase_limit_exceeded",
   INVALID_TOKEN: "invalid_token",
   SOMETHING_WENT_WRONG: "something_went_wrong",
+  PACKAGE_ALREADY_PURCHASED: "package_already_purchased",
 };
 
 export const ERROR_MESSAGE = {
