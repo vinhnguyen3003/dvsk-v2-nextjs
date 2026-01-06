@@ -194,6 +194,11 @@ export interface IRewardHistoryResponse {
   amount: number;
   commissionLevel: number;
   commissionPercentage: number;
+  commissionBuyer: {
+    email: string;
+    id: string;
+    username: string;
+  };
   refCode: string;
   type: string;
   currency: ACCEPTED_CURRENCY;
