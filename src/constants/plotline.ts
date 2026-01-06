@@ -15,6 +15,7 @@ export interface PlotLineItem {
   backgroundDetail: string;
   titleContent: string;
   sections: PlotSection[];
+  castleImages: string[];
 }
 
 export const PLOT_LINE_LIST: PlotLineItem[] = [
@@ -175,6 +176,14 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         image: "than-lam-quan.png",
       },
     ],
+    castleImages: [
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/tay-quang-thanh-1.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/tay-quang-thanh-2.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/tay-quang-thanh-3.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/tay-quang-thanh-4.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/tay-quang-thanh-5.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/tay-quang-thanh-6.png`,
+    ],
   },
   {
     id: CastleName.ThanLongThanh,
@@ -308,6 +317,14 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         image: "than-long-ve.png",
       },
     ],
+    castleImages: [
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/than-long-thanh-1.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/than-long-thanh-2.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/than-long-thanh-3.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/than-long-thanh-4.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/than-long-thanh-5.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/than-long-thanh-6.png`,
+    ],
   },
   {
     id: CastleName.LeHoaThanh,
@@ -428,6 +445,14 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         ],
         image: "le-hoa-chien-ky.png",
       },
+    ],
+    castleImages: [
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/le-hoa-thanh-1.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/le-hoa-thanh-2.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/le-hoa-thanh-3.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/le-hoa-thanh-4.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/le-hoa-thanh-5.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/le-hoa-thanh-6.png`,
     ],
   },
   {
@@ -592,6 +617,14 @@ export const PLOT_LINE_LIST: PlotLineItem[] = [
         ],
         image: "ve-than-hoa-phuong.png",
       },
+    ],
+    castleImages: [
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/hoa-phuong-thanh-1.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/hoa-phuong-thanh-2.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/hoa-phuong-thanh-3.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/hoa-phuong-thanh-4.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/hoa-phuong-thanh-5.png`,
+      `${GET_STATIC_IMAGE_URL}/assets/images/castles/hoa-phuong-thanh-6.png`,
     ],
   },
 ];
