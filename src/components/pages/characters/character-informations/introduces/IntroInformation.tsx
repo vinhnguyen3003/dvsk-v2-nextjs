@@ -16,16 +16,16 @@ const IntroInformation = () => {
   );
 
   return (
-    <div className="relative">
+    <div className="relative mt-16 lg:mt-20">
       <div
         style={{
           backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/characters/background/${characterData.background})`,
         }}
         className="relative min-h-[60vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat px-6 lg:h-[calc(100vh-84px)] lg:max-h-[1080px]"
       >
-        <BackToButton className="absolute left-5 top-10 translate-y-0 lg:left-20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#000500] to-transparent lg:bg-gradient-to-r" />
-        <div className="absolute bottom-0 left-0 z-[3] h-1/2 w-full bg-gradient-to-b from-transparent to-[#000500] lg:h-1/4" />
+        <BackToButton className="relative !top-0 left-2 mt-6 inline-flex translate-y-0 lg:left-4 lg:mt-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FEFEFCE5] to-[#F4F4EDE5]" />
+        <div className="absolute bottom-0 left-0 z-[3] h-1/2 w-full bg-gradient-to-b from-transparent to-[#F4F4ED] lg:h-1/4" />
         <Image
           src={`${GET_STATIC_IMAGE_URL}/assets/images/characters/models/3D/${characterData.model}`}
           alt="divider"

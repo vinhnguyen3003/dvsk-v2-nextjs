@@ -53,7 +53,7 @@ const TableInvitationHistory = () => {
           ) : rows?.length ? (
             <>
               {rows.map((item) => (
-                <TableInvitationHistoryContent key={item.userId} {...item} />
+                <TableInvitationHistoryContent key={item.username} {...item} />
               ))}
             </>
           ) : (
