@@ -61,7 +61,7 @@ const LevelUpCondition: React.FC = () => {
             </h3>
 
             {nextLevel && (
-              <div className="flex w-full flex-col items-center justify-center gap-4 xl:flex-row">
+              <div className="flex w-full flex-col flex-wrap items-center justify-center gap-4 xl:flex-row">
                 <LevelUpConditionItem
                   condition="Có 5 thành viên F1"
                   currentValue={f1Count}
@@ -187,7 +187,7 @@ const LevelUpConditionItem = ({
       </div>
       <h4
         className={cn(
-          "z-10 text-center font-extrabold text-[#F4F4ED]",
+          "z-10 whitespace-nowrap text-center font-extrabold text-[#F4F4ED]",
           currentLevel > 1 ? "text-black" : "text-white",
         )}
       >
