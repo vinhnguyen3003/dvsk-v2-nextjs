@@ -113,6 +113,15 @@ const ItemCard = ({
   };
 
   const renderActionButtons = () => {
+    const renderLabel = () => {
+      if (isTraderCard) return "Nhận";
+
+      if (allowMerchantPackages.code === ERROR_CODE.PACKAGE_ALREADY_PURCHASED)
+        return "Đã mua";
+
+      return "Mua";
+    };
+
     return (
       <StorePurchaseButton
         loading={loading}
@@ -120,9 +129,9 @@ const ItemCard = ({
         disabled={
           loading ||
           (name === PackageName.MilitaryCard && !allowBuyMilitaryPackages) ||
-          (name === PackageName.MerchantCard && !allowMerchantPackages)
+          (name === PackageName.MerchantCard && !allowMerchantPackages.success)
         }
-        label={isTraderCard ? "Nhận" : "Mua"}
+        label={renderLabel()}
       />
     );
   };

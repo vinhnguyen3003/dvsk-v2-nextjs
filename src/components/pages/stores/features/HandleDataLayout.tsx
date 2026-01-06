@@ -30,7 +30,7 @@ const HandleDataLayout = () => {
       if (data?.success && data?.data) {
         setStoreProps({
           allowBuyMilitaryPackages: data.data.allowMilitaryCard?.success,
-          allowMerchantPackages: data.data.allowMerchantCard?.success,
+          allowMerchantPackages: data.data.allowMerchantCard,
         });
       } else {
         toast({
