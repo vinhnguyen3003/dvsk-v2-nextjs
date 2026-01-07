@@ -17,7 +17,7 @@ const SelectStatusChest = [STATUS_CODE.NOT_OPENED, STATUS_CODE.OPENED];
 const DropdownStoreHistory = () => {
   const searchParams = useSearchParams();
   const statusValue = searchParams.get("status") || STATUS_CODE.PURCHASED;
-  const packageValue = searchParams.get("package") || PackageName.MilitaryCard;
+  const packageValue = searchParams.get("package") || PackageName.MerchantCard;
   const openStatusValue =
     searchParams.get("openStatus") || STATUS_CODE.NOT_OPENED;
 
@@ -41,7 +41,7 @@ const DropdownStoreHistory = () => {
     label: STATUS_MESSAGES[status],
     value: status,
   }));
-  const packageOptions = [PackageName.MilitaryCard, PackageName.LuckyChest].map(
+  const packageOptions = [PackageName.MerchantCard, PackageName.LuckyChest].map(
     (option) => ({
       label: PACKAGE_NAME_LABELS[option],
       value: option,

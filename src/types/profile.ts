@@ -180,6 +180,11 @@ export interface IRewardHistoryResponse {
   amount: number;
   commissionLevel: number;
   commissionPercentage: number;
+  commissionBuyer: {
+    email: string;
+    id: string;
+    username: string;
+  };
   refCode: string;
   type: string;
   currency: ACCEPTED_CURRENCY;
@@ -188,8 +193,11 @@ export interface IRewardHistoryResponse {
 }
 
 export interface IInvitationHistoryResponse {
-  userId: string;
+  username: string;
   createdAt: string;
+  code: string;
+  referrerCode: string;
+  email: string;
 }
 
 export interface ICommissionData {
@@ -203,6 +211,7 @@ export interface ICommissionData {
 export interface IF1LeaderBoardItem {
   userId: string;
   totalSpent: number;
+  username: string;
 }
 
 export enum LeaderCommissionLevel {

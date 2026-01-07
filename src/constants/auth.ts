@@ -59,4 +59,9 @@ export const responseError: ErrorType[] = [
     errorCode: "USER_ALREADY_LINKED_WALLET_ADDRESS".toLowerCase(),
     message: "Tài khoản đã tồn tại địa chỉ ví",
   },
+
+  {
+    errorCode: "REFERRER_NOT_FOUND".toLowerCase(),
+    message: "Mã giới thiệu không tìm thấy",
+  },
 ];

@@ -2,10 +2,8 @@
 
 import { format } from "date-fns";
 import React, { memo } from "react";
-import CopyButton from "@/components/commons/CopyButton";
 import { DD_MM_YYYY_HH_MM } from "@/constants/datetime";
 import { IInvitationHistoryResponse } from "@/types/profile";
-import { formatTrxId } from "@/utils/format";
 
 interface MobileTableInvitationHistoryContentProps
   extends IInvitationHistoryResponse {
@@ -16,11 +14,10 @@ interface MobileTableInvitationHistoryContentProps
 const MobileTableInvitationHistoryContent = memo(
   ({
     createdAt,
-    userId,
-    labelAddress = "Địa chỉ ví cấp dưới",
+    username,
+    labelAddress = "Cấp dưới",
     labelTime = "Thời gian",
   }: MobileTableInvitationHistoryContentProps) => {
-    const userIdFormatted = formatTrxId(userId);
     const timeFormatted = format(new Date(createdAt), DD_MM_YYYY_HH_MM);
 
     return (
@@ -30,10 +27,7 @@ const MobileTableInvitationHistoryContent = memo(
           <span>{labelTime}</span>
         </div>
         <div className="flex items-center justify-between text-base">
-          <div className="flex items-center space-x-1">
-            <span>{userIdFormatted}</span>
-            <CopyButton value={userId} />
-          </div>
+          <span className="flex items-center space-x-1">{username}</span>
           <span>{timeFormatted}</span>
         </div>
       </div>

@@ -36,7 +36,10 @@ export interface IStoreState {
   luckyChestPurchaseHistory: IDefaultTableResponse<ILuckyChestPurchaseHistoryResponse>;
   fetchPurchaseHistoryLoading: boolean;
   allowBuyMilitaryPackages: boolean;
-  allowMerchantPackages: boolean;
+  allowMerchantPackages: {
+    code: string;
+    success: boolean;
+  };
   triggerFetchPurchaseAllowInfo: string;
   triggerFetchLuckyChestList: string;
 }
@@ -51,7 +54,10 @@ export interface IStoreStateForData {
   luckyChestPurchaseHistory?: IDefaultTableResponse<ILuckyChestPurchaseHistoryResponse>;
   fetchPurchaseHistoryLoading?: boolean;
   allowBuyMilitaryPackages?: boolean;
-  allowMerchantPackages?: boolean;
+  allowMerchantPackages?: {
+    code: string;
+    success: boolean;
+  };
   triggerFetchPurchaseAllowInfo?: string;
   triggerFetchLuckyChestList?: string;
 }

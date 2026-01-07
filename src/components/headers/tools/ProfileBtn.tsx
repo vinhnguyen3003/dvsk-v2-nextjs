@@ -69,10 +69,10 @@ const ProfileBtn = () => {
   };
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-2 md:gap-4">
       <div
         className={cn(
-          "px-4 py-2",
+          "flex h-9 items-center px-3 md:h-11 md:px-4",
           "rounded-lg",
           "border border-solid border-danger300",
           "bg-primary backdrop-blur-[8px]",
@@ -81,7 +81,7 @@ const ProfileBtn = () => {
         )}
         onClick={() => router.push("/deposit")}
       >
-        <p className="text-base font-bold text-white [text-shadow:0_0_5px_rgba(253,_203,_90,_0.70)] lg:text-xl">
+        <p className="text-sm font-bold text-white [text-shadow:0_0_5px_rgba(253,_203,_90,_0.70)] lg:text-xl">
           Nạp
         </p>
       </div>

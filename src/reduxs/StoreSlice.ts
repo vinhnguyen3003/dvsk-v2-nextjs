@@ -13,7 +13,10 @@ const initialState: IStoreState = {
   luckyChestPurchaseHistory: DEFAULT_INIT_TABLE_RESPONSE,
   fetchPurchaseHistoryLoading: false,
   allowBuyMilitaryPackages: false,
-  allowMerchantPackages: false,
+  allowMerchantPackages: {
+    code: "",
+    success: false,
+  },
   triggerFetchPurchaseAllowInfo: "",
   triggerFetchLuckyChestList: "",
 };

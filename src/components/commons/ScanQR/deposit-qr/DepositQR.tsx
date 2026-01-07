@@ -51,7 +51,7 @@ export const DepositQR = () => {
 
   return (
     <div className={cn("flex items-center justify-center")}>
-      <div className="flex max-w-[540px] flex-col gap-6">
+      <div className="flex max-w-[540px] flex-col gap-5">
         <h2 className="text-[32px] font-semibold">Nạp tiền</h2>
         <div
           className={cn(

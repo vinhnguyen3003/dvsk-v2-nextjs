@@ -11,15 +11,11 @@ export const getPackageList = async () => {
 
 export const buyPackage = async ({
   captchaToken,
-  walletAddress,
-  signature,
   packageName,
   type,
   currency,
 }: {
   captchaToken: string;
-  walletAddress: string;
-  signature: string;
   packageName: PackageName;
   type: PackageType;
   currency: AcceptCurrency;
@@ -27,8 +23,6 @@ export const buyPackage = async ({
   const { data } = await restConnector().post(
     "/packages/buy",
     {
-      walletAddress,
-      signature,
       packageName,
       type,
       currency,
@@ -40,8 +34,6 @@ export const buyPackage = async ({
 };
 
 export const getBuyPackagesHistory = async ({
-  captchaToken,
-  walletAddress,
   status,
   name,
   fromDate,
@@ -50,8 +42,6 @@ export const getBuyPackagesHistory = async ({
   sort = DEFAULT_SORT,
   offset,
 }: {
-  captchaToken: string;
-  walletAddress: string;
   status?: string;
   name?: string;
   fromDate?: string;
@@ -62,7 +52,6 @@ export const getBuyPackagesHistory = async ({
 }) => {
   const { data } = await restConnector().get("/packages/purchase-histories", {
     params: {
-      walletAddress,
       status,
       name,
       fromDate,
@@ -71,7 +60,6 @@ export const getBuyPackagesHistory = async ({
       sort,
       offset,
     },
-    ...genCaptchaHeader(captchaToken),
   });
 
   return data;
@@ -105,8 +93,6 @@ export const getUserPurchaseSummary = async () => {
 };
 
 export const getChestPurchaseHistory = async ({
-  captchaToken,
-  userAddress,
   openStatus,
   status,
   fromDate,
@@ -115,8 +101,6 @@ export const getChestPurchaseHistory = async ({
   offset,
   sort = DEFAULT_SORT,
 }: {
-  captchaToken: string;
-  userAddress: string;
   openStatus?: string;
   status?: string;
   fromDate?: string;
@@ -127,7 +111,6 @@ export const getChestPurchaseHistory = async ({
 }) => {
   const { data } = await restConnector().get("/item-boxes/purchase-histories", {
     params: {
-      userAddress,
       openStatus,
       status,
       fromDate,
@@ -136,7 +119,6 @@ export const getChestPurchaseHistory = async ({
       offset,
       sort,
     },
-    ...genCaptchaHeader(captchaToken),
   });
 
   return data;
@@ -155,7 +137,6 @@ export const getLuckyChestList = async () => {
 };
 
 export const getLuckyChestPurchaseHistory = async ({
-  captchaToken,
   fromDate,
   toDate,
   limit = DEFAULT_PAGE_SIZE,
@@ -164,7 +145,6 @@ export const getLuckyChestPurchaseHistory = async ({
   status,
   openStatus,
 }: {
-  captchaToken: string;
   fromDate?: string;
   toDate?: string;
   limit?: number;
@@ -185,7 +165,6 @@ export const getLuckyChestPurchaseHistory = async ({
         status,
         openStatus,
       },
-      ...genCaptchaHeader(captchaToken),
     },
   );
 
@@ -196,13 +175,11 @@ export const buyLuckyChest = async ({
   captchaToken,
   currency,
   amount,
-  signature,
   chestId,
 }: {
   captchaToken: string;
   currency: AcceptCurrency;
   amount: number;
-  signature: string;
   chestId: string;
 }) => {
   const { data } = await restConnector().post(
@@ -210,7 +187,6 @@ export const buyLuckyChest = async ({
     {
       currency,
       amount,
-      signature,
     },
     genCaptchaHeader(captchaToken),
   );

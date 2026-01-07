@@ -1,21 +1,13 @@
 import React, { useState } from "react";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { useAccount } from "wagmi";
 import StoreItem from "./StoreItem";
 import { AcceptCurrency, IStoreCardItem } from "@/types/store";
 import StorePurchaseButton from "../features/StorePurchaseButton";
-import { config } from "@/wagmi/config";
-import { signMessage } from "@wagmi/core";
-import { genBuyLuckyChestSign } from "@/utils/signature";
 import { buyLuckyChest } from "@/apis/store.api";
 import { toast } from "@/hooks/useToast";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { generateUUID } from "@/utils";
-import {
-  ERROR_CODE,
-  ERROR_MESSAGE,
-  WEB3_ERROR_PATTERN,
-} from "@/constants/message";
+import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { EMPTY_DISPLAY_PATTERN, isProduction } from "@/constants/commons";
 import { LUCKY_CHEST_TOTAL_AMOUNT } from "@/constants/store";
 import { useAppSelector } from "@/hooks/store";
@@ -32,7 +24,6 @@ const LuckyChest = ({
   id,
 }: IStoreCardItem) => {
   const { setProfileProps, setStoreProps } = useBoundActions();
-  const { address } = useAccount();
   const { executeRecaptcha } = useReCaptcha();
   const [loading, setLoading] = useState(false);
   const { rubyAmount } = useAppSelector((state) => state.profile.userData);
@@ -50,21 +41,12 @@ const LuckyChest = ({
 
     setLoading(true);
     try {
-      const signature = await signMessage(config, {
-        account: address,
-        message: genBuyLuckyChestSign({
-          userAddress: address as string,
-          chestId: id,
-        }),
-      });
-
       const token = await executeRecaptcha("buy_lucky_chest");
 
       const data = await buyLuckyChest({
         captchaToken: token,
         currency: AcceptCurrency.Ruby,
         amount: price,
-        signature,
         chestId: id,
       });
       if (data?.success) {
@@ -85,26 +67,18 @@ const LuckyChest = ({
             ERROR_MESSAGE[data.code] || ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
         });
       }
-      /* eslint-disable */
-    } catch (error: any) {
-      if (
-        error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
-      ) {
-        toast({
-          description: "Bạn đã từ chối yêu cầu.",
-          status: "error",
-        });
-      } else {
-        toast({
-          description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
-          status: "error",
-        });
-      }
+    } catch (error) {
+      toast({
+        description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
+        status: "error",
+      });
+
       if (!isProduction) {
         console.error(error);
       }
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   const renderActionButtons = () => {

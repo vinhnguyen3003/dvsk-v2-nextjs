@@ -44,7 +44,7 @@ const HomeBannerInfo = () => {
         />
         <div className="absolute grid h-full w-full grid-cols-2 p-2 md:grid-cols-4 md:gap-2 md:p-6">
           <div
-            onClick={() => handleRedirectPage("/giftbox")}
+            onClick={() => handleRedirectPage("/store")}
             className="relative flex cursor-pointer items-center justify-center drop-shadow-[0_0_5px_#FFFFFF66]"
           >
             <Image
@@ -55,7 +55,7 @@ const HomeBannerInfo = () => {
               className="h-[56px] w-20 md:h-full md:w-full"
             />
             <p className="absolute bg-gradient-to-b from-[#FFF2D3] to-[#D39400] bg-clip-text text-center text-xs font-bold text-transparent md:text-2xl">
-              Đổi hộp quà
+              Mua vật phẩm
             </p>
           </div>
 

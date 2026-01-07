@@ -7,8 +7,8 @@ const TableRewardHistoryHeader = () => {
   return (
     <TableHeader className="bg-[#E7EBEB] text-[#0D49AA]">
       <TableRow>
-        <TableHead className="table-header">Người trả</TableHead>
-        <TableHead className="table-header">Tầng</TableHead>
+        <TableHead className="table-header !text-left">Người trả</TableHead>
+        <TableHead className="table-header">Cấp độ</TableHead>
         <TableHead className="table-header">Hoa hồng</TableHead>
         <TableHead className="table-header">
           <span className="inline-flex items-center gap-1">
@@ -23,7 +23,7 @@ const TableRewardHistoryHeader = () => {
         </TableHead>
         <TableHead className="table-header">Loại</TableHead>
         <TableHead className="table-header">Trạng thái</TableHead>
-        <TableHead className="table-header">Thời gian</TableHead>
+        <TableHead className="table-header !text-right">Thời gian</TableHead>
       </TableRow>
     </TableHeader>
   );

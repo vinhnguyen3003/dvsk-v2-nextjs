@@ -42,6 +42,8 @@ const initialState: IAuthenticationState = {
     email: "",
     referrerCode: null,
     origin: "",
+    depositAddresses: {},
+    withdrawAddresses: {},
   },
   isLoggedIn: false,
   externalAuthLoading: false,

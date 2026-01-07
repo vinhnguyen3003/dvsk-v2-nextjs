@@ -2,7 +2,7 @@ import React from "react";
 import { TableHeader, TableRow, TableHead } from "@/components/ui/Table";
 
 const headers = [
-  { label: "ID Cấp dưới", className: "table-header" },
+  { label: "Cấp dưới", className: "table-header" },
   { label: "Thời gian", className: "table-header" },
 ];
 
