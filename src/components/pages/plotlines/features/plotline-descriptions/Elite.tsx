@@ -1,3 +1,8 @@
+import Autoplay from "embla-carousel-autoplay";
+import Image from "next/image";
+import { useRef } from "react";
+import NextButton from "@/components/pages/commons/slider-button/NextButton";
+import PrevButton from "@/components/pages/commons/slider-button/PrevButton";
 import {
   Carousel,
   CarouselContent,
@@ -7,9 +12,6 @@ import {
 } from "@/components/ui/Carousel";
 import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { PlotSection } from "@/types/plotline";
-import Autoplay from "embla-carousel-autoplay";
-import Image from "next/image";
-import { useRef } from "react";
 
 interface Props {
   sections: PlotSection[];
@@ -36,7 +38,7 @@ const Elite = (props: Props) => {
       <Carousel
         plugins={[
           Autoplay({
-            delay: 4000,
+            delay: 10000,
           }),
         ]}
         opts={{
@@ -77,31 +79,8 @@ const Elite = (props: Props) => {
         <CarouselNext className="hidden" ref={nextButtonRef} />
       </Carousel>
 
-      <div
-        onClick={handleTriggerPrevButton}
-        className="absolute left-0 top-1/2 z-10 translate-y-[-50%] cursor-pointer lg:-left-10"
-      >
-        <Image
-          alt="action-carousel"
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/elite/left-arrow.png`}
-          width={24}
-          height={45}
-          className="h-[45px] w-[21px] lg:w-[24px]"
-        />
-      </div>
-
-      <div
-        onClick={handleTriggerNextButton}
-        className="absolute right-0 top-1/2 z-10 translate-y-[-50%] cursor-pointer lg:-right-10"
-      >
-        <Image
-          alt="action-carousel"
-          src={`${GET_STATIC_IMAGE_URL}/assets/images/elite/right-arrow.png`}
-          width={24}
-          height={45}
-          className="h-[45px] w-[21px] lg:w-[24px]"
-        />
-      </div>
+      <PrevButton onClick={handleTriggerPrevButton} />
+      <NextButton onClick={handleTriggerNextButton} />
     </div>
   );
 };
