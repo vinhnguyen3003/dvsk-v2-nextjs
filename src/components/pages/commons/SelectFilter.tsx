@@ -31,7 +31,7 @@ export const SelectFilter = ({
   value,
   className,
   itemsClassName,
-  isDeleteAllOldParams,
+  isDeleteAllOldParams = true,
 }: SelectFilterProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
