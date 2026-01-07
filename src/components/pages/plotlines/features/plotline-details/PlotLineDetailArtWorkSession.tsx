@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
+import { useParams } from "next/navigation";
 
 import TitleTag from "@/components/commons/TitleTag";
 import { PLOT_LINE_LIST } from "@/constants/plotline";
-import { useParams } from "next/navigation";
 
 const PlotLineDetailArtWorkSession = () => {
   const params = useParams();
