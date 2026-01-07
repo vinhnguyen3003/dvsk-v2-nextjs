@@ -44,6 +44,26 @@ export const responseError: ErrorType[] = [
     message: "Người dùng đã tồn tại!",
   },
 
+  {
+    errorCode: "DUPLICATED_EMAIL".toLowerCase(),
+    message: "Email đã tồn tại!",
+  },
+
+  {
+    errorCode: "DUPLICATED_USERNAME".toLowerCase(),
+    message: "Username đã tồn tại!",
+  },
+
+  {
+    errorCode: "MAX_CONCURRENCY_EXCEEDED".toLowerCase(),
+    message: "Bạn đã thao tác quá nhiều. Vui lòng thử lại sau",
+  },
+
+  {
+    errorCode: "TOO_MANY_REQUESTS".toLowerCase(),
+    message: "Bạn đã thao tác quá nhiều. Vui lòng thử lại sau",
+  },
+
   // account status
   {
     errorCode: "ACCOUNT_DEACTIVATED".toLowerCase(),

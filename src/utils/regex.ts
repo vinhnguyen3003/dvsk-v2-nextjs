@@ -9,3 +9,5 @@ export const passwordLowercaseRegex = /(?=.*[a-z])/; // At least one lowercase l
 export const passwordNumberRegex = /(?=.*\d)/; // At least one number
 export const passwordSpecialCharRegex =
   /(?=.*[!@#$%^&*(),.?":{}|<>[\]\\\/`~_\-+=;'’])/; //At least 1 special character
+
+export const usernameRegex = /^[a-zA-Z0-9]+$/;

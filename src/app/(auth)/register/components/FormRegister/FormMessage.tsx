@@ -41,7 +41,7 @@ export const FormMessage = (props: Props) => {
   };
 
   return (
-    <section className="flex flex-col gap-20">
+    <section className="flex h-full flex-col justify-between">
       <div className="flex flex-col gap-2">
         <h2 className="text-xl font-semibold">
           Chào mừng tới Đại Việt Sử Ký - Tài khoản của bạn đã sẵn sàng
@@ -69,7 +69,7 @@ export const FormMessage = (props: Props) => {
         <Button
           onClick={() => router.push("/login")}
           className={cn(
-            "h-full rounded-lg px-6 py-4 text-base font-semibold",
+            "h-fit rounded-lg px-6 py-4 text-base font-semibold",
             "bg-red-700 text-neutral-100 hover:bg-red-800",
           )}
         >
