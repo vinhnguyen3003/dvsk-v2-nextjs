@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import MainPagination from "@/components/commons/Pagination";
@@ -9,14 +8,13 @@ import TableRowSkeleton from "@/components/commons/TableRowSkeleton";
 import { Table, TableBody } from "@/components/ui/Table";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
+import useQueryParams from "@/hooks/useQueryParams";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 import TableRewardHistoryContent from "./TableRewardHistoryContent";
 import TableRewardHistoryHeader from "./TableRewardHistoryHeader";
-import NoResultsDisplay from "../../commons/NoResultsDisplay";
 
 const TableRewardHistory = () => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
+  const { queryParams, setQuery } = useQueryParams();
   // Local state
   const [currPage, setCurrPage] = useState<number>(1);
   // Redux
@@ -28,16 +26,16 @@ const TableRewardHistory = () => {
 
   const handleChangePage = (value: number) => {
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
-    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    setQuery("offset", String(newOffset));
     setCurrPage(value);
   };
 
   useEffect(() => {
-    const offset = searchParams.get("offset");
+    const offset = queryParams.get("offset");
     if (offset) {
       setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
     }
-  }, [searchParams]);
+  }, [queryParams]);
 
   return (
     <div>

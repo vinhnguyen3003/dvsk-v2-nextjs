@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 
 import { SelectFilter } from "@/components/pages/commons/SelectFilter";
@@ -10,16 +9,17 @@ import {
   STATUS_CODE,
   STATUS_MESSAGES,
 } from "@/constants/message";
+import useQueryParams from "@/hooks/useQueryParams";
 import { PackageName } from "@/types/store";
 
 const SelectStatusChest = [STATUS_CODE.NOT_OPENED, STATUS_CODE.OPENED];
 
 const DropdownStoreHistory = () => {
-  const searchParams = useSearchParams();
-  const statusValue = searchParams.get("status") || STATUS_CODE.PURCHASED;
-  const packageValue = searchParams.get("package") || PackageName.MerchantCard;
+  const { queryParams, setQuery } = useQueryParams();
+  const statusValue = queryParams.get("status") || STATUS_CODE.PURCHASED;
+  const packageValue = queryParams.get("package") || PackageName.MerchantCard;
   const openStatusValue =
-    searchParams.get("openStatus") || STATUS_CODE.NOT_OPENED;
+    queryParams.get("openStatus") || STATUS_CODE.NOT_OPENED;
 
   const SelectStatus = useMemo(() => {
     if (
@@ -52,6 +52,10 @@ const DropdownStoreHistory = () => {
     value: status,
   }));
 
+  const handleSelectChange = (key: string, value: string) => {
+    setQuery(key, value, "offset");
+  };
+
   return (
     <div className="flex flex-col gap-2 md:!flex-row">
       <DatePickerWithRange buttonClassName="h-10" />
@@ -59,19 +63,18 @@ const DropdownStoreHistory = () => {
         <SelectFilter
           label="Chọn gói"
           items={packageOptions}
-          paramKey="package"
           value={packageValue}
           className="h-10 rounded-[4px] lg:w-[190px] lg:text-lg"
           itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
-          isDeleteAllOldParams
+          onChange={(value) => handleSelectChange("package", value)}
         />
         <SelectFilter
           label="Trạng thái"
           items={statusOptions}
-          paramKey="status"
           value={statusValue}
           className="h-10 rounded-[4px] lg:w-[190px] lg:text-lg"
           itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
+          onChange={(value) => handleSelectChange("status", value)}
         />
       </div>
       {[PackageName.Chest, PackageName.LuckyChest].includes(
@@ -80,10 +83,10 @@ const DropdownStoreHistory = () => {
         <SelectFilter
           label="Trạng thái rương"
           items={openStatusOptions}
-          paramKey="openStatus"
           value={openStatusValue}
           className="h-10 w-full rounded-[4px] lg:max-w-[190px] lg:text-lg"
           itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
+          onChange={(value) => handleSelectChange("openStatus", value)}
         />
       )}
     </div>
