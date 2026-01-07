@@ -2,31 +2,21 @@
 
 import Image from "next/image";
 
-import {
-  EMPTY_DISPLAY_PATTERN,
-  GET_STATIC_IMAGE_URL,
-} from "@/constants/commons";
+import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
 import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
 import ProfileInfoItem from "./ProfileInfoItem";
 import CopyButton from "@/components/commons/CopyButton";
-import { USER_GENERATED_WALLET_TYPE } from "@/types/common";
 
 const ProfileInfo = () => {
-  const depositCryptoWalletAddress = useAppSelector(
-    (state) =>
-      state.authentication.profile.depositAddresses?.[
-        USER_GENERATED_WALLET_TYPE.EVM
-      ] || "",
-  );
   const rubyAmount = useAppSelector(
     (state) => state.profile.userData.rubyAmount,
   );
+  const refCode = useAppSelector((state) => state.authentication.profile?.code);
+
+  const formattedRefCode = formatTrxId(refCode, 4);
 
   const rubyAmountFormatted = formatCommaAndDotForBalance(rubyAmount);
-  const walletAddressFormatted = depositCryptoWalletAddress
-    ? formatTrxId(depositCryptoWalletAddress)
-    : EMPTY_DISPLAY_PATTERN;
 
   return (
     <section className="relative flex w-full items-center overflow-hidden rounded-lg bg-[#400801] md:py-8">
@@ -41,14 +31,8 @@ const ProfileInfo = () => {
       <div className="relative flex w-full items-center overflow-hidden rounded-lg py-2">
         <div className="flex w-1/2 justify-center">
           <div className="flex items-center">
-            <ProfileInfoItem
-              label="Địa chỉ ví nạp"
-              content={walletAddressFormatted}
-            />
-            <CopyButton
-              value={depositCryptoWalletAddress}
-              className="text-whiteBase"
-            />
+            <ProfileInfoItem label="Mã giới thiệu" content={formattedRefCode} />
+            <CopyButton value={refCode} className="text-whiteBase" />
           </div>
         </div>
         <hr className="h-12 w-px bg-white" />
