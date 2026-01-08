@@ -36,7 +36,10 @@ const MobileTableRubyConversionHistory = () => {
     const offset = queryParams.get("offset");
     if (offset) {
       setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE_MOBILE + 1);
+      return;
     }
+
+    setCurrPage(1);
   }, [queryParams]);
 
   // Render history items
