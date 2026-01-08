@@ -4,7 +4,7 @@ import { SelectFilter } from "@/components/pages/commons/SelectFilter";
 import { STATUS_CODE, STATUS_MESSAGES } from "@/constants/message";
 import { rewardTypeOptions } from "@/constants/profile";
 import useQueryParams from "@/hooks/useQueryParams";
-import { COMMISSION_LEVEL } from "@/types/profile";
+import { COMMISSION_LEVEL, COMMISSION_REWARD_TYPE } from "@/types/profile";
 
 const DropdownRewardHistory = () => {
   const { queryParams, setQuery } = useQueryParams();
@@ -31,19 +31,15 @@ const DropdownRewardHistory = () => {
     });
 
   const handleSelectChange = (key: string, value: string) => {
+    if (key === "type") {
+      setQuery(key, value, ["offset", "floor"]);
+      return;
+    }
     setQuery(key, value, "offset");
   };
 
   return (
     <div className="flex w-full flex-wrap gap-2 lg:items-center lg:justify-start">
-      <SelectFilter
-        label="Tầng"
-        items={floorOptions}
-        value={floorValue}
-        className="lg:max-w-[120px]"
-        itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
-        onChange={(value) => handleSelectChange("floor", value)}
-      />
       <SelectFilter
         label="Loại"
         items={rewardTypeOptions}
@@ -52,6 +48,16 @@ const DropdownRewardHistory = () => {
         itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
         onChange={(value) => handleSelectChange("type", value)}
       />
+      {typeValue === COMMISSION_REWARD_TYPE.ROOKIE && (
+        <SelectFilter
+          label="Tầng"
+          items={floorOptions}
+          value={floorValue}
+          className="lg:max-w-[120px]"
+          itemsClassName="justify-between text-lg hover:bg-[#400801] hover:text-[#F4F4ED]"
+          onChange={(value) => handleSelectChange("floor", value)}
+        />
+      )}
       <SelectFilter
         label="Trạng thái"
         items={rewardStatusOptions}
