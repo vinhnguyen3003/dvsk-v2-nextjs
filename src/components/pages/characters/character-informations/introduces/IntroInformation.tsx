@@ -16,7 +16,7 @@ const IntroInformation = () => {
   );
 
   return (
-    <div className="scrollbar-hide relative overflow-y-auto mt-16 lg:mt-20">
+    <div className="scrollbar-hide relative mt-16 overflow-y-auto lg:mt-20">
       <div
         style={{
           backgroundImage: `url(${GET_STATIC_IMAGE_URL}/assets/images/characters/background/${characterData.background})`,

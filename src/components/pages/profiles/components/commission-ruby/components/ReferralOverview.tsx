@@ -43,8 +43,8 @@ const ReferralOverview = () => {
         />
       </div>
       <h4 className="text-center text-xl font-extrabold lg:w-[40%] lg:text-2xl">
-        Bạn sẽ nhận được <span className="text-[#BF0D0D]">1% hoa hồng</span>{" "}
-        ruby từ những người tham gia game với link giới thiệu của bạn
+        Bạn sẽ nhận được <span className="text-[#BF0D0D]">hoa hồng</span> ruby
+        từ những người tham gia game với link giới thiệu của bạn
       </h4>
       <div className="z-10 flex w-full flex-col items-center justify-center gap-6 lg:flex-row">
         <UserReferralPanel />
