@@ -5,16 +5,16 @@ export enum PackageType {
 }
 
 export enum AcceptCurrency {
-  Usdt = "USDT",
-  Wvpc = "WVPC",
-  Vpl = "VPL",
-  Ruby = "RUBY",
+  Usdt = "usdt",
+  Wvpc = "wvpc",
+  Ruby = "ruby",
 }
 
 export enum PackageName {
   MilitaryCard = "military_card",
   MerchantCard = "merchant_card",
   Chest = "chest",
+  LuckyChest = "lucky_chest",
 }
 export enum PACKAGE_PURCHASE_STATUS {
   SUCCESS = "purchased",
@@ -30,24 +30,36 @@ export interface IStoreState {
   isOpenComingSoonModal: boolean;
   packageList: IPackage[];
   fetchPackageListLoading: boolean;
+  luckyChestList: IPackage[];
   buyPackageHistory: IDefaultTableResponse<IBuyPackagesHistoryResponse>;
-  chestPurchaseHistory: IDefaultTableResponse<IChestPurchaseHistoryResponse>; // Add this line
+  chestPurchaseHistory: IDefaultTableResponse<IChestPurchaseHistoryResponse>;
+  luckyChestPurchaseHistory: IDefaultTableResponse<ILuckyChestPurchaseHistoryResponse>;
   fetchPurchaseHistoryLoading: boolean;
   allowBuyMilitaryPackages: boolean;
-  allowMerchantPackages: boolean;
+  allowMerchantPackages: {
+    code: string;
+    success: boolean;
+  };
   triggerFetchPurchaseAllowInfo: string;
+  triggerFetchLuckyChestList: string;
 }
 
 export interface IStoreStateForData {
   isOpenComingSoonModal?: boolean;
   packageList?: IPackage[];
+  luckyChestList?: IPackage[];
   fetchPackageListLoading?: boolean;
   buyPackageHistory?: IDefaultTableResponse<IBuyPackagesHistoryResponse>;
   chestPurchaseHistory?: IDefaultTableResponse<IChestPurchaseHistoryResponse>;
+  luckyChestPurchaseHistory?: IDefaultTableResponse<ILuckyChestPurchaseHistoryResponse>;
   fetchPurchaseHistoryLoading?: boolean;
   allowBuyMilitaryPackages?: boolean;
-  allowMerchantPackages?: boolean;
+  allowMerchantPackages?: {
+    code: string;
+    success: boolean;
+  };
   triggerFetchPurchaseAllowInfo?: string;
+  triggerFetchLuckyChestList?: string;
 }
 
 export interface IPackage {
@@ -59,18 +71,21 @@ export interface IPackage {
   price: number;
   currency: AcceptCurrency;
   type: PackageType;
+  quantity?: number;
   metadata: Record<string, string | number>;
 }
 
 export interface IStoreCardItem extends Partial<IPackage> {
-  isChestCard?: boolean;
-  isTraderCard?: boolean;
+  itemName: PackageName;
   currentRuby?: number;
   image?: string;
   imageBg?: string;
   description?: string;
-  label?: string;
+  label?: string | React.ReactNode;
   imageGradientClassName?: string;
+  renderTools?: React.ReactNode;
+  renderPrice?: React.ReactNode;
+  currencyDisplay?: React.ReactNode;
 }
 
 export interface IChestPurchaseHistoryResponse {
@@ -114,4 +129,16 @@ export interface IBuyPackagesHistoryResponse {
   status: string;
   metadata: IBuyPackageMetadata;
   amount: number;
+}
+
+export interface ILuckyChestPurchaseHistoryResponse {
+  amount: number;
+  createdAt: string;
+  currency: string;
+  id: string;
+  openStatus: string;
+  refCode: string;
+  rewardId: string;
+  status: string;
+  userId: string;
 }

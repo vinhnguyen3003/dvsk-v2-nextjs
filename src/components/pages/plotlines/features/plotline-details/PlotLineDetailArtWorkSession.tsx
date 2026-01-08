@@ -4,11 +4,15 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
+import { useParams } from "next/navigation";
 
 import TitleTag from "@/components/commons/TitleTag";
-import { GET_STATIC_IMAGE_URL } from "@/constants/commons";
+import { PLOT_LINE_LIST } from "@/constants/plotline";
 
 const PlotLineDetailArtWorkSession = () => {
+  const params = useParams();
+
+  const plotLineItem = PLOT_LINE_LIST.find((item) => item.id === params.id);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const autoplay = useRef(
     Autoplay({ delay: 3000, stopOnInteraction: false }), // Customize autoplay behavior
@@ -31,11 +35,12 @@ const PlotLineDetailArtWorkSession = () => {
         <span className="uppercase">Hình ảnh</span>
       </TitleTag>
       <div className="relative hidden h-full w-full flex-wrap items-center justify-center gap-6 md:flex">
-        {Array.from({ length: 5 }).map((_, index) => (
+        {plotLineItem?.castleImages.map((image, index) => (
           <div key={index}>
             <Image
-              src={`${GET_STATIC_IMAGE_URL}/assets/images/stories/artwork-${index + 1}.png`}
-              alt="character"
+              key={index}
+              src={image}
+              alt="plotline artwork"
               width={350}
               height={350}
               className="h-full w-full"
@@ -48,14 +53,14 @@ const PlotLineDetailArtWorkSession = () => {
       <div className="relative md:hidden">
         <div className="embla overflow-hidden" ref={emblaRef}>
           <div className="embla__container flex w-screen">
-            {Array.from({ length: 5 }).map((_, index) => (
+            {plotLineItem?.castleImages.map((image, index) => (
               <div
-                className="embla__slide flex min-w-full items-center justify-center bg-transparent text-xl font-bold"
                 key={index}
+                className="embla__slide flex min-w-full items-center justify-center bg-transparent text-xl font-bold"
               >
                 <Image
-                  src={`${GET_STATIC_IMAGE_URL}/assets/images/stories/artwork-${index + 1}.png`}
-                  alt="character"
+                  src={image}
+                  alt="plotline artwork"
                   width={350}
                   height={350}
                   className="h-full w-full object-contain"
@@ -65,20 +70,17 @@ const PlotLineDetailArtWorkSession = () => {
           </div>
         </div>
         <div className="absolute -bottom-10 left-1/2 flex -translate-x-1/2 gap-6">
-          {Array.from({ length: 5 }).map((_, index) => (
+          {plotLineItem?.castleImages.map((_, index) => (
             <button
               key={index}
               onClick={() => scrollTo(index)}
-              className={`h-2 w-2 rounded-full ${
+              className={`h-2 w-2 rounded-full transition-colors ${
                 index === selectedIndex ? "bg-[#d39400]" : "bg-whiteBase"
-              } transition-colors`}
-            ></button>
+              }`}
+            />
           ))}
         </div>
       </div>
-      <p className="mt-6 text-base font-bold text-whiteBase md:-mt-6 md:text-xl">
-        *Hình ảnh được tạo ra với sự hỗ trợ của AI
-      </p>
     </div>
   );
 };

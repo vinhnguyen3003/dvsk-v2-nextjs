@@ -1,52 +1,29 @@
 "use client";
 
 import { useEffect } from "react";
-import { useReCaptcha } from "next-recaptcha-v3";
 import { useSearchParams } from "next/navigation";
-import { useAccount } from "wagmi";
 
 import { useBoundActions } from "@/hooks/useBoundActions";
-import { DEFAULT_INIT_TABLE_RESPONSE, isProduction } from "@/constants/commons";
+import { isProduction } from "@/constants/commons";
 import { toast } from "@/hooks/useToast";
-import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
+import { ERROR_CODE, ERROR_MESSAGE, STATUS_CODE } from "@/constants/message";
 import { getDepositRubyHistory } from "@/apis/swapRuby.api";
-import { useAppSelector } from "@/hooks/store";
 
 const RubyConversionHistoryInitData = () => {
-  const { executeRecaptcha, loaded } = useReCaptcha();
   const searchParams = useSearchParams();
   const fromDate = searchParams.get("from");
   const toDate = searchParams.get("to");
-  const { address, isConnecting } = useAccount();
-  // Redux
+  const status = searchParams.get("status") || STATUS_CODE.EXECUTED;
   const { setProfileProps } = useBoundActions();
-  const isConnectedWallet = useAppSelector(
-    (state) =>
-      state.walletConnect.userWallet && state.walletConnect.userSignature,
-  );
 
   const handleFetchDepositRubyHistory = async () => {
-    if (!loaded) return;
-
-    if (!address && !isConnecting) {
-      toast({
-        status: "error",
-        description: ERROR_MESSAGE[ERROR_CODE.WALLET_NOT_FOUND],
-      });
-      setProfileProps({
-        depositRubyHistory: DEFAULT_INIT_TABLE_RESPONSE,
-      });
-      return;
-    }
-
     try {
       setProfileProps({ depositRubyHistoryLoading: true });
-      const captchaToken = await executeRecaptcha("get_deposit_ruby_history");
+
       const data = await getDepositRubyHistory({
-        userAddress: address || "",
-        captchaToken,
         fromDate: fromDate || undefined,
         toDate: toDate || undefined,
+        status,
       });
       if (data?.success) {
         setProfileProps({
@@ -64,15 +41,14 @@ const RubyConversionHistoryInitData = () => {
         status: "error",
         description: ERROR_MESSAGE[ERROR_CODE.TRY_AGAIN],
       });
+    } finally {
+      setProfileProps({ depositRubyHistoryLoading: false });
     }
-    setProfileProps({ depositRubyHistoryLoading: false });
   };
 
   useEffect(() => {
-    if (isConnecting || !isConnectedWallet) return;
-
     handleFetchDepositRubyHistory();
-  }, [loaded, address, fromDate, toDate, isConnecting, isConnectedWallet]);
+  }, [fromDate, toDate, status]);
 
   return null;
 };

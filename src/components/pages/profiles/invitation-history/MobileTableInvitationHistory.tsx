@@ -1,18 +1,16 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import LoadingTable from "@/components/commons/LoadingTable";
 import MainPagination from "@/components/commons/Pagination";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
-import MobileTableInvitationHistoryContent from "./MobileTableInvitationHistoryContent";
+import useQueryParams from "@/hooks/useQueryParams";
+import { useEffect, useMemo, useState } from "react";
 import NoResultsDisplay from "../../commons/NoResultsDisplay";
-import LoadingTable from "@/components/commons/LoadingTable";
+import MobileTableInvitationHistoryContent from "./MobileTableInvitationHistoryContent";
 
 const MobileTableInvitationHistory = () => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
+  const { queryParams, setQuery } = useQueryParams();
   const [currPage, setCurrPage] = useState<number>(1);
 
   const rows = useAppSelector((state) => state.profile.invitationHistory.rows);
@@ -25,7 +23,7 @@ const MobileTableInvitationHistory = () => {
 
   const handleChangePage = (value: number) => {
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
-    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    setQuery("offset", String(newOffset));
     setCurrPage(value);
   };
 
@@ -41,7 +39,7 @@ const MobileTableInvitationHistory = () => {
     return (
       <div>
         {rows.map((item, index) => (
-          <div key={item.userId}>
+          <div key={item.username}>
             {index !== 0 && (
               <div className="my-4 flex justify-center">
                 <hr className="m-0 h-px w-[90%] border-b border-solid border-[#D9DFE0]" />
@@ -55,10 +53,10 @@ const MobileTableInvitationHistory = () => {
   }, [rows, invitationHistoryLoading]);
 
   useEffect(() => {
-    const offset = Number(searchParams.get("offset")) || 0;
+    const offset = Number(queryParams.get("offset")) || 0;
     const newPage = Math.max(1, Math.floor(offset / DEFAULT_PAGE_SIZE) + 1);
     setCurrPage(newPage);
-  }, [searchParams]);
+  }, [queryParams]);
 
   return (
     <div>

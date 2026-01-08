@@ -76,6 +76,9 @@ export const useUpdateAccountForm = () => {
       {
         email,
         password,
+        referrerCode: "",
+        username: "",
+        fullName: "",
       },
       walletAddress,
       token,

@@ -54,13 +54,13 @@ export function DatePickerWithRange({
     const params = new URLSearchParams(searchParams.toString());
 
     if (date?.from) {
-      params.set("from", date.from.toISOString().split("T")[0]);
+      params.set("from", format(date.from, "yyyy-MM-dd"));
     } else {
       params.delete("from");
     }
 
     if (date?.to) {
-      params.set("to", date.to.toISOString().split("T")[0]);
+      params.set("to", format(date.to, "yyyy-MM-dd"));
     } else {
       params.delete("to");
     }

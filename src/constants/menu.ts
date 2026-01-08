@@ -9,11 +9,11 @@ export const NAV_MENU = [
     label: "Cốt truyện",
     link: "/plotline",
   },
-  {
-    name: "marketPlace",
-    label: "Thương trường",
-    link: "/market-place",
-  },
+  // {
+  //   name: "marketPlace",
+  //   label: "Thương trường",
+  //   link: "/market-place",
+  // },
   {
     name: "store",
     label: "Cửa hàng",

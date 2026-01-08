@@ -1,12 +1,9 @@
 "use client";
 
 import axios from "axios";
-import { useReCaptcha } from "next-recaptcha-v3";
 import { useEffect } from "react";
-import { useAccount } from "wagmi";
 
 import {
-  getClaimSummary,
   getSystemConfig,
   getUserCommissionData,
   getUserRubyBalance,
@@ -18,23 +15,17 @@ import { toast } from "@/hooks/useToast";
 import { URL_GET_WVPC_PRICE_RATE_UPDATE } from "@/utils/url";
 import { ERROR_CODE, ERROR_MESSAGE } from "@/constants/message";
 import { convertVipLevelResToCurrLevel } from "@/utils/profile";
+import { APP_WALLET } from "@/types/common";
+import { ACCEPTED_CURRENCY } from "@/types/profile";
 
 const ProfileInitData = () => {
-  const { address } = useAccount();
-  const { loaded, executeRecaptcha } = useReCaptcha();
   // Redux
   const { updateUserData, setProfileProps, updateUserCommissionData } =
     useBoundActions();
   const triggerFetchUserBalance = useAppSelector(
     (state) => state.profile.triggerFetchUserBalance,
   );
-  const triggerFetchClaimSummary = useAppSelector(
-    (state) => state.profile.triggerFetchClaimSummary,
-  );
-  const isConnectedWallet = useAppSelector(
-    (state) =>
-      state.walletConnect.userWallet && state.walletConnect.userSignature,
-  );
+  const isLoggedIn = useAppSelector((state) => state.authentication.isLoggedIn);
 
   const handleGetWvpcPriceRate = async () => {
     try {
@@ -57,12 +48,9 @@ const ProfileInitData = () => {
   };
 
   const handleFetchSystemConfig = async () => {
-    if (!loaded) return;
     try {
-      const captchaToken = await executeRecaptcha("get_system_config");
-      const { data } = await getSystemConfig({
-        captchaToken: captchaToken,
-      });
+      const { data } = await getSystemConfig();
+
       if (data?.success) {
         setProfileProps({
           systemConfig: data?.data,
@@ -81,13 +69,10 @@ const ProfileInitData = () => {
   };
 
   const handleGetUserBalance = async () => {
-    if (!loaded) return;
-
     try {
-      const captchaToken = await executeRecaptcha("get_user_balance");
       const { data } = await getUserRubyBalance({
-        walletAddress: address || "",
-        captchaToken: captchaToken,
+        walletName: APP_WALLET.GENERAL,
+        currency: ACCEPTED_CURRENCY.RUBY,
       });
       if (data?.success) {
         updateUserData({
@@ -107,17 +92,12 @@ const ProfileInitData = () => {
   };
 
   const handleGetUserCommissionData = async () => {
-    if (!loaded) return;
     setProfileProps({
       commissionDataLoading: true,
     });
 
     try {
-      const captchaToken = await executeRecaptcha("get_user_commission_data");
-      const { data } = await getUserCommissionData({
-        walletAddress: address || "",
-        captchaToken: captchaToken,
-      });
+      const { data } = await getUserCommissionData();
       if (data?.success && data?.data) {
         updateUserCommissionData(data.data);
         setProfileProps({
@@ -133,37 +113,10 @@ const ProfileInitData = () => {
       if (!isProduction) {
         console.error(error);
       }
-    }
-    setProfileProps({
-      commissionDataLoading: false,
-    });
-  };
-
-  const handleGetClaimSummary = async () => {
-    if (!loaded) return;
-
-    try {
-      const captchaToken = await executeRecaptcha("get_claim_summary");
-      const { data } = await getClaimSummary({
-        walletAddress: address || "",
-        captchaToken: captchaToken,
+    } finally {
+      setProfileProps({
+        commissionDataLoading: false,
       });
-      if (data?.success) {
-        const res = data?.data;
-        updateUserData({
-          maxClaimableAmount: res?.maxClaimableAmount,
-          claimedAmount: res?.claimedAmount,
-        });
-      } else {
-        toast({
-          description: "Không thể lấy số dư người dùng",
-          status: "error",
-        });
-      }
-    } catch (error) {
-      if (!isProduction) {
-        console.error(error);
-      }
     }
   };
 
@@ -172,23 +125,17 @@ const ProfileInitData = () => {
   }, []);
 
   useEffect(() => {
-    if (!isConnectedWallet || !address) return;
+    if (!isLoggedIn) return;
 
     handleGetUserCommissionData();
     handleFetchSystemConfig();
-  }, [loaded, isConnectedWallet, address]);
+  }, [isLoggedIn]);
 
   useEffect(() => {
-    if (!isConnectedWallet || !address) return;
+    if (!isLoggedIn) return;
 
     handleGetUserBalance();
-  }, [loaded, triggerFetchUserBalance, isConnectedWallet, address]);
-
-  useEffect(() => {
-    if (!isConnectedWallet || !address) return;
-
-    handleGetClaimSummary();
-  }, [loaded, triggerFetchClaimSummary, isConnectedWallet, address]);
+  }, [triggerFetchUserBalance, isLoggedIn]);
 
   return null;
 };

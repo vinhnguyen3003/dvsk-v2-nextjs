@@ -25,7 +25,7 @@ const DesktopHeaderNavbarItem = ({
       <Link
         href={data.link}
         className={cn(
-          "whitespace-nowrap py-2 text-base font-medium text-grayBase lg:text-xl",
+          "whitespace-nowrap py-2 text-base font-medium text-grayBase",
           isActive
             ? "inline-block bg-gradient-to-r from-[#E5BA54] to-[#F6DFA9] bg-clip-text font-bold text-transparent"
             : "transition-all hover:text-[#D39400]",

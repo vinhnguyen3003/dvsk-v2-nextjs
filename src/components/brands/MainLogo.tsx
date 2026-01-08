@@ -15,6 +15,7 @@ const MainLogo = ({ className }: { className?: string }) => {
         alt="logo"
         width={100}
         height={24}
+        priority
         className={cn("relative z-20 h-full w-auto", className)}
       />
     </Link>

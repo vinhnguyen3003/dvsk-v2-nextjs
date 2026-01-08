@@ -1,45 +1,36 @@
 "use client";
 
 import { useEffect } from "react";
-import { useReCaptcha } from "next-recaptcha-v3";
-import { useAccount } from "wagmi";
-import { getPackageList, getUserPurchaseSummary } from "@/apis/store.api";
+import { getLuckyChestList, getPackageList } from "@/apis/store.api";
 import { getAllowBuyMilitaryPackages } from "@/apis/store.api";
 import { isProduction } from "@/constants/commons";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
 import { getUserRubyBalance } from "@/apis/profile.api";
 import { useAppSelector } from "@/hooks/store";
+import { APP_WALLET } from "@/types/common";
+import { ACCEPTED_CURRENCY } from "@/types/profile";
 
 const HandleDataLayout = () => {
-  const { executeRecaptcha, loaded } = useReCaptcha();
-  const isConnectedWallet = useAppSelector(
-    (state) =>
-      state.walletConnect.userWallet && state.walletConnect.userSignature,
-  );
-  const { address } = useAccount();
   const { setStoreProps, updateUserData } = useBoundActions();
   const triggerFetchUserBalance = useAppSelector(
     (state) => state.profile.triggerFetchUserBalance,
   );
-  const triggerFetchPurchaseSummary = useAppSelector(
-    (state) => state.profile.triggerFetchPurchaseSummary,
-  );
   const triggerFetchPurchaseAllowInfo = useAppSelector(
     (state) => state.store.triggerFetchPurchaseAllowInfo,
   );
-
-  const isPreventFetchData = !loaded || !address || !isConnectedWallet;
+  const triggerFetchLuckyChestList = useAppSelector(
+    (state) => state.store.triggerFetchLuckyChestList,
+  );
 
   const handleGetAllowBuyMilitaryPackages = async () => {
     try {
-      const captchaToken = await executeRecaptcha("get_allow_buy_packages");
-      const data = await getAllowBuyMilitaryPackages(captchaToken);
+      const data = await getAllowBuyMilitaryPackages();
 
       if (data?.success && data?.data) {
         setStoreProps({
           allowBuyMilitaryPackages: data.data.allowMilitaryCard?.success,
-          allowMerchantPackages: data.data.allowMerchantCard?.success,
+          allowMerchantPackages: data.data.allowMerchantCard,
         });
       } else {
         toast({
@@ -60,8 +51,7 @@ const HandleDataLayout = () => {
       fetchPackageListLoading: true,
     });
     try {
-      const captchaToken = await executeRecaptcha("get_package_list");
-      const data = await getPackageList(captchaToken);
+      const data = await getPackageList();
       if (data?.success) {
         setStoreProps({
           packageList: data?.data,
@@ -80,18 +70,34 @@ const HandleDataLayout = () => {
       if (!isProduction) {
         console.error(error);
       }
+    } finally {
+      setStoreProps({
+        fetchPackageListLoading: false,
+      });
     }
-    setStoreProps({
-      fetchPackageListLoading: false,
-    });
+  };
+
+  const handleFetchLuckyChestList = async () => {
+    try {
+      const data = await getLuckyChestList();
+
+      if (data?.success) {
+        setStoreProps({
+          luckyChestList: data?.data?.rows || [],
+        });
+      }
+    } catch (error) {
+      if (!isProduction) {
+        console.error(error);
+      }
+    }
   };
 
   const handleGetUserBalance = async () => {
     try {
-      const captchaToken = await executeRecaptcha("get_user_balance");
       const { data } = await getUserRubyBalance({
-        walletAddress: address || "",
-        captchaToken: captchaToken,
+        walletName: APP_WALLET.GENERAL,
+        currency: ACCEPTED_CURRENCY.RUBY,
       });
       if (data?.success) {
         updateUserData({
@@ -105,48 +111,21 @@ const HandleDataLayout = () => {
     }
   };
 
-  const handleGetUserPurchaseSummary = async () => {
-    try {
-      const captchaToken = await executeRecaptcha("get_user_purchase_summary");
-      const { data } = await getUserPurchaseSummary({
-        walletAddress: address || "",
-        captchaToken: captchaToken,
-      });
-      if (data?.success) {
-        updateUserData({
-          spentAmount: data?.data?.totalSpent,
-        });
-      }
-    } catch (error) {
-      if (!isProduction) {
-        console.error(error);
-      }
-    }
-  };
-
   useEffect(() => {
-    if (isPreventFetchData) return;
-
     handleFetchPackageList();
-  }, [loaded, address, isConnectedWallet]);
+  }, []);
 
   useEffect(() => {
-    if (isPreventFetchData) return;
+    handleFetchLuckyChestList();
+  }, [triggerFetchLuckyChestList]);
 
+  useEffect(() => {
     handleGetAllowBuyMilitaryPackages();
-  }, [loaded, address, isConnectedWallet, triggerFetchPurchaseAllowInfo]);
+  }, [triggerFetchPurchaseAllowInfo]);
 
   useEffect(() => {
-    if (isPreventFetchData) return;
-
-    handleGetUserPurchaseSummary();
-  }, [loaded, address, isConnectedWallet, triggerFetchPurchaseSummary]);
-
-  useEffect(() => {
-    if (isPreventFetchData) return;
-
     handleGetUserBalance();
-  }, [loaded, address, triggerFetchUserBalance, isConnectedWallet]);
+  }, [triggerFetchUserBalance]);
 
   return null;
 };

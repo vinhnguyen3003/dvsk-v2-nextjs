@@ -22,6 +22,7 @@ import LandingPageSlice from "./LandingPageSlice";
 import StoreSlice from "./StoreSlice";
 import HomeSlice from "./HomeSlice";
 import AuthenticationSlice from "./AuthenticationSlice";
+import WalletSlice from "./WalletSlice";
 
 const persistConfig = {
   key: "root",
@@ -41,6 +42,7 @@ const rootReducer = combineReducers({
   store: StoreSlice,
   home: HomeSlice,
   authentication: AuthenticationSlice,
+  wallet: WalletSlice,
 });
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 

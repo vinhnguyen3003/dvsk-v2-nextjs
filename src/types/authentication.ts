@@ -4,6 +4,9 @@ export type SignUpFields = {
   confirmPassword: string;
   loading: boolean;
   isSubmitted: boolean;
+  username: string;
+  fullName: string;
+  referrerCode: string;
 };
 
 export type SignInFields = {
@@ -25,6 +28,12 @@ export type UserProfile = {
   email: string;
   referrerCode?: string | null;
   origin: string;
+  withdrawAddresses?: {
+    [key: string]: string;
+  };
+  depositAddresses?: {
+    [key: string]: string;
+  };
 };
 
 export type ChangePasswordFields = {
@@ -42,6 +51,7 @@ export interface IAuthenticationState {
   profile: UserProfile;
   isLoggedIn: boolean;
   externalAuthLoading: boolean;
+  isFetchingAuthInfo: boolean;
 }
 
 export interface IWalletState {

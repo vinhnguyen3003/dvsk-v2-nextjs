@@ -31,47 +31,34 @@ export const FormChangePassword = () => {
       </p>
 
       <div className="mb-10 flex w-full flex-col gap-4">
-        <div>
-          <InputPassword
-            name="oldPassword"
-            value={oldPassword}
-            onChange={handleChangePassword}
-            placeholder="Nhập mật khẩu hiện tại"
-            className="border-none bg-neutral-100 py-8"
-          />
-        </div>
+        <InputPassword
+          name="oldPassword"
+          value={oldPassword}
+          onChange={handleChangePassword}
+          placeholder="Nhập mật khẩu hiện tại"
+          className="h-[46px] border-none bg-[#E7EBEB]"
+        />
 
-        <div>
-          <InputPassword
-            name="newPassword"
-            value={newPassword}
-            onChange={handleChangePassword}
-            placeholder="Nhập mật khẩu mới"
-            className="border-none bg-neutral-100 py-8"
-          />
-        </div>
+        <InputPassword
+          name="newPassword"
+          value={newPassword}
+          onChange={handleChangePassword}
+          placeholder="Nhập mật khẩu mới"
+          className="h-[46px] border-none bg-[#E7EBEB]"
+        />
+
+        <PasswordValidation rules={passwordValidation} />
 
         <InputPassword
           name="confirmPassword"
           value={confirmPassword}
           onChange={handleChangePassword}
           placeholder="Nhập lại mật khẩu mới"
-          className="border-none bg-neutral-100 py-8"
+          className="h-[46px] border-none bg-[#E7EBEB]"
         />
-
-        <PasswordValidation rules={passwordValidation} />
       </div>
 
       <div className="mt-10 flex flex-row gap-2">
-        <Button
-          className={cn(
-            "h-full w-full rounded-lg px-6 py-4 text-base font-semibold",
-            "border border-red-700",
-          )}
-        >
-          Chỉnh sửa
-        </Button>
-
         <Button
           className={cn(
             "h-full w-full rounded-lg px-6 py-4 text-base font-semibold",

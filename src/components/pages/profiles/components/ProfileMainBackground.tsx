@@ -22,7 +22,7 @@ const ProfileMainBackground = () => {
         alt="btn"
         width={800}
         height={72}
-        className="absolute inset-0 z-[-2] h-full w-full object-cover object-center"
+        className="absolute inset-0 z-[-2] h-full w-full object-cover object-top"
       />
       <div className="absolute inset-0 z-[-2] h-full w-full bg-gradient-to-t from-[#FEFEFB4D] to-whiteBase sm:bg-gradient-to-b" />
     </>

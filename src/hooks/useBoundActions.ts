@@ -48,6 +48,7 @@ import {
   resetChangePasswordFields,
   resetSignInForm,
 } from "@/reduxs/AuthenticationSlice";
+import { clearWalletProps, setWalletProps } from "@/reduxs/WalletSlice";
 
 export const useBoundActions = () => {
   const dispatch = useAppDispatch();
@@ -105,6 +106,10 @@ export const useBoundActions = () => {
       clearAuthenticationProps,
       resetSignUpForm,
       resetChangePasswordFields,
+
+      //Wallet
+      setWalletProps,
+      clearWalletProps,
     },
     dispatch,
   );

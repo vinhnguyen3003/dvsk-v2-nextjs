@@ -92,6 +92,7 @@ const NftCharacterSlider = () => {
     return "";
   }, [listNftOwn]);
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const fetchUserNFT = async () => {
     const nftAddress = CONTRACT_ADDRESS[EToken.NFT][CHAIN_ID] as `0x${string}`;
 
@@ -147,11 +148,11 @@ const NftCharacterSlider = () => {
   }, [api, listNftOwn]);
 
   // FETCH BALANCE
-  useEffect(() => {
-    if (address) {
-      fetchUserNFT();
-    }
-  }, [address]);
+  // useEffect(() => {
+  //   if (address) {
+  //     fetchUserNFT();
+  //   }
+  // }, [address]);
 
   // FILTER
   useEffect(() => {

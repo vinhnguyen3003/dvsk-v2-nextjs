@@ -1,27 +1,27 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
+import LoadingTable from "@/components/commons/LoadingTable";
 import MainPagination from "@/components/commons/Pagination";
 import { DEFAULT_PAGE_SIZE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
+import useQueryParams from "@/hooks/useQueryParams";
 import {
   IBuyPackagesHistoryResponse,
   IChestPurchaseHistoryResponse,
+  ILuckyChestPurchaseHistoryResponse,
   PackageName,
 } from "@/types/store";
 import NoResultsDisplay from "../../commons/NoResultsDisplay";
+import MobileLuckyChestHistoryItem from "./lucky-chest/MobileLuckyChestHistoryItem";
 import StoreItemMobileMerchant from "./table-business-card/StoreItemMobileMerchant";
 import StoreItemMobileChest from "./table-chest/StoreItemMobileChest";
 import StoreItemMilitary from "./table-military-card/StoreItemMobileMilitary";
-import LoadingTable from "@/components/commons/LoadingTable";
 
 const MobileTableStoreHistory = () => {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const packageName = searchParams.get("package") || PackageName.MilitaryCard;
+  const { queryParams, setQuery } = useQueryParams();
+  const packageName = queryParams.get("package") || PackageName.MerchantCard;
   // Local state
   const [currPage, setCurrPage] = useState<number>(1);
   // Redux
@@ -29,11 +29,17 @@ const MobileTableStoreHistory = () => {
     if (packageName === PackageName.Chest) {
       return state.store.chestPurchaseHistory.rows;
     }
+    if (packageName === PackageName.LuckyChest) {
+      return state.store.luckyChestPurchaseHistory.rows;
+    }
     return state.store.buyPackageHistory.rows;
   });
   const total = useAppSelector((state) => {
     if (packageName === PackageName.Chest) {
       return state.store.chestPurchaseHistory.total;
+    }
+    if (packageName === PackageName.LuckyChest) {
+      return state.store.luckyChestPurchaseHistory.total;
     }
     return state.store.buyPackageHistory.total;
   });
@@ -43,12 +49,17 @@ const MobileTableStoreHistory = () => {
 
   const handleChangePage = (value: number) => {
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE;
-    router.push(`${pathname}?offset=${newOffset}`, { scroll: false });
+    setQuery("offset", String(newOffset));
     setCurrPage(value);
   };
 
   const getItemComponent = useCallback(
-    (item: IBuyPackagesHistoryResponse | IChestPurchaseHistoryResponse) => {
+    (
+      item:
+        | IBuyPackagesHistoryResponse
+        | IChestPurchaseHistoryResponse
+        | ILuckyChestPurchaseHistoryResponse,
+    ) => {
       switch (packageName) {
         case PackageName.MilitaryCard:
           return (
@@ -69,6 +80,13 @@ const MobileTableStoreHistory = () => {
             <StoreItemMobileChest
               key={item.id}
               item={item as IChestPurchaseHistoryResponse}
+            />
+          );
+        case PackageName.LuckyChest:
+          return (
+            <MobileLuckyChestHistoryItem
+              key={item.id}
+              item={item as ILuckyChestPurchaseHistoryResponse}
             />
           );
         default:
@@ -104,11 +122,14 @@ const MobileTableStoreHistory = () => {
   };
 
   useEffect(() => {
-    const offset = searchParams.get("offset");
+    const offset = queryParams.get("offset");
     if (offset) {
       setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+      return;
     }
-  }, [searchParams]);
+
+    setCurrPage(1);
+  }, [queryParams]);
 
   return (
     <div>

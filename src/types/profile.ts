@@ -8,10 +8,11 @@ import {
 import { IDefaultTableResponse } from "./common";
 
 export enum ACCEPTED_CURRENCY {
-  USDT = "USDT",
-  VPL = "VPL",
-  WVPC = "WVPC",
-  RUBY = "RUBY",
+  USDT = "usdt",
+  VPL = "vpl",
+  WVPC = "wvpc",
+  RUBY = "ruby",
+  USDV = "usdv",
 }
 export enum BLOCKCHAIN_NETWORK {
   WEB2 = "web2",
@@ -45,8 +46,8 @@ export interface IProfileState {
   phaseFilterValue: CharacterPhaseType;
   searchKeyword: string;
   swapToRuby: {
-    vpc: number;
-    ruby: number;
+    input: number;
+    output: number;
   };
   currentLevel: number;
   commissionData: ICommissionData;
@@ -69,6 +70,7 @@ export interface IProfileState {
   invitationHistoryLoading: boolean;
   scrolledElement: string;
   wvpcToRubyRate: number;
+  swapSelectedCurrency: ACCEPTED_CURRENCY;
 }
 
 export interface IProfileStateForData {
@@ -78,8 +80,8 @@ export interface IProfileStateForData {
   phaseFilterValue?: CharacterPhaseType;
   searchKeyword?: string;
   swapToRuby?: {
-    vpc: number;
-    ruby: number;
+    input: number;
+    output: number;
   };
   currentLevel?: number;
   commissionData?: ICommissionData;
@@ -102,6 +104,7 @@ export interface IProfileStateForData {
   invitationHistoryLoading?: boolean;
   scrolledElement?: string;
   wvpcToRubyRate?: number;
+  swapSelectedCurrency?: ACCEPTED_CURRENCY;
 }
 
 export interface IProfileNftCard {
@@ -109,7 +112,7 @@ export interface IProfileNftCard {
   phase: CharacterPhaseType;
   name: string;
   level: number;
-  biography: string;
+  biography: string[];
   model: string;
   skills: Array<Partial<ISkillItem>>;
   legion: Array<Partial<ILegionItem>>;
@@ -177,6 +180,11 @@ export interface IRewardHistoryResponse {
   amount: number;
   commissionLevel: number;
   commissionPercentage: number;
+  commissionBuyer: {
+    email: string;
+    id: string;
+    username: string;
+  };
   refCode: string;
   type: string;
   currency: ACCEPTED_CURRENCY;
@@ -185,8 +193,11 @@ export interface IRewardHistoryResponse {
 }
 
 export interface IInvitationHistoryResponse {
-  userId: string;
+  username: string;
   createdAt: string;
+  code: string;
+  referrerCode: string;
+  email: string;
 }
 
 export interface ICommissionData {
@@ -200,6 +211,7 @@ export interface ICommissionData {
 export interface IF1LeaderBoardItem {
   userId: string;
   totalSpent: number;
+  username: string;
 }
 
 export enum LeaderCommissionLevel {

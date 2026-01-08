@@ -21,17 +21,17 @@ import {
 import {
   CONTRACT_ADDRESS,
   FUNCTION_NAME,
-  MINIMUM_TX_CONFIRMATION,
+  VNC_MINIMUM_TX_CONFIRMATION,
 } from "@/constants/web3";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { toast } from "@/hooks/useToast";
-import { EToken } from "@/types/web3";
-import { generateUUID } from "@/utils";
+import { generateCurrencyDisplayName, generateUUID } from "@/utils";
 import { genDepositCryptoSign } from "@/utils/signature";
 import abiUsdtToken from "@/wagmi/abis/token.json";
 import { config } from "@/wagmi/config";
 import { SYSTEM_CONFIG } from "@/types/profile";
+import { parseCurrencyToEToken } from "@/utils/marketPlace";
 
 const TokenExchangeButton = () => {
   const { address } = useAccount();
@@ -40,7 +40,7 @@ const TokenExchangeButton = () => {
   // Redux
   const { setProfileProps, updateSwapToRuby, setWalletConnectProps } =
     useBoundActions();
-  const wvpcValue = useAppSelector((state) => state.profile.swapToRuby.vpc);
+  const inputValue = useAppSelector((state) => state.profile.swapToRuby.input);
   const currentChainId = useAppSelector(
     (state) => state.walletConnect.selectedChainId,
   );
@@ -56,6 +56,9 @@ const TokenExchangeButton = () => {
         (config) => config.name === SYSTEM_CONFIG.DEPOSIT,
       )?.metadata?.depositEnabled === false,
   );
+  const selectedCurrency = useAppSelector(
+    (state) => state.profile.swapSelectedCurrency,
+  );
 
   const handleDepositRuby = async () => {
     if (!loaded) return;
@@ -63,10 +66,10 @@ const TokenExchangeButton = () => {
       setWalletConnectProps({ isOpenModalConnectWallet: true });
       return;
     }
-    if (wvpcValue <= 0) {
+    if (inputValue <= 0) {
       toast({
         status: "error",
-        description: "Vui lòng nhập số lượng WVPC",
+        description: `Vui lòng nhập số lượng ${generateCurrencyDisplayName(selectedCurrency)}`,
       });
       return;
     }
@@ -82,20 +85,23 @@ const TokenExchangeButton = () => {
         duration: 100000,
       });
       await switchChainAsync({ chainId: currentChainId });
+
+      const parseToken = parseCurrencyToEToken(selectedCurrency);
+
       const hash = await writeContract(config, {
         abi: abiUsdtToken,
-        address: CONTRACT_ADDRESS[EToken.WVPC][currentChainId] as Address,
+        address: CONTRACT_ADDRESS[parseToken][currentChainId] as Address,
         functionName: FUNCTION_NAME.TRANSFER,
         chainId: currentChainId,
         args: [
           CONTRACT_ADDRESS.DVSK[currentChainId],
-          parseUnits(String(wvpcValue), 18),
+          parseUnits(String(inputValue), 18),
         ],
       });
 
       const transactionReceipt = await waitForTransactionReceipt(config, {
         hash,
-        confirmations: MINIMUM_TX_CONFIRMATION,
+        confirmations: VNC_MINIMUM_TX_CONFIRMATION,
       });
 
       if (transactionReceipt) {
@@ -120,7 +126,7 @@ const TokenExchangeButton = () => {
             description: "Bạn đã quy đổi thành công",
           });
           setProfileProps({ triggerFetchUserBalance: generateUUID() });
-          updateSwapToRuby({ vpc: 0, ruby: 0 });
+          updateSwapToRuby({ input: 0, output: 0 });
         } else {
           toast({
             status: "error",
@@ -130,12 +136,19 @@ const TokenExchangeButton = () => {
       }
       /* eslint-disable */
     } catch (error: any) {
-      if (!isProduction) console.error(error);
+      if (!isProduction) console.error(error.message);
       if (
         error.message.includes(WEB3_ERROR_PATTERN.USER_REJECTED_THE_REQUEST)
       ) {
         toast({
           description: "Bạn đã từ chối yêu cầu.",
+          status: "error",
+        });
+      } else if (
+        error.message.includes(WEB3_ERROR_PATTERN.INSUFFICIENT_FUNDS)
+      ) {
+        toast({
+          description: "Số dư không đủ để thực hiện giao dịch",
           status: "error",
         });
       } else {

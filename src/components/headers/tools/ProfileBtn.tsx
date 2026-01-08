@@ -1,33 +1,14 @@
 "use client";
-import { CircleUser, Lock, LogOut, Wallet } from "lucide-react";
+import { CircleUser, Lock, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/hooks/store";
 import useHandleLogOut from "@/hooks/useHandleLogout";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { HeaderDropdown } from "./HeaderDropdown";
 import { useState } from "react";
-import { formatTrxId } from "@/utils/format";
+import { formatEmail } from "@/utils/format";
 import { useAccount } from "wagmi";
-
-const getWalletMenuItems = (walletAddress?: string) => {
-  const items = [
-    {
-      title: walletAddress ? formatTrxId(walletAddress, 6) : "Liên kết ví",
-      alias: "linkWallet",
-      prefixIcon: <Wallet size={30} />,
-    },
-  ];
-
-  if (walletAddress) {
-    items.push({
-      title: "Ngắt kết nối ví",
-      alias: "disconnectWallet",
-      prefixIcon: <Wallet size={30} />,
-    });
-  }
-
-  return items;
-};
+import { cn } from "@/utils";
 
 const getBaseMenuItems = () => [
   {
@@ -47,10 +28,7 @@ const getBaseMenuItems = () => [
   },
 ];
 
-const buildMenuItems = (walletAddress?: string) => [
-  ...getWalletMenuItems(walletAddress),
-  ...getBaseMenuItems(),
-];
+const buildMenuItems = () => [...getBaseMenuItems()];
 
 const ProfileBtn = () => {
   const { address } = useAccount();
@@ -63,7 +41,7 @@ const ProfileBtn = () => {
   const email = useAppSelector((state) => state.authentication.profile.email);
   const handleLogout = useHandleLogOut();
 
-  const MENU_ITEMS = buildMenuItems(address);
+  const MENU_ITEMS = buildMenuItems();
 
   const handleClick = (alias: string) => {
     switch (alias) {
@@ -91,13 +69,32 @@ const ProfileBtn = () => {
   };
 
   return (
-    <HeaderDropdown
-      title={email.length > 20 ? formatTrxId(email, 10) : email}
-      menuItems={MENU_ITEMS}
-      onSelect={handleClick}
-      open={openDropdownMenu}
-      onOpenChange={setOpenDropdownMenu}
-    />
+    <div className="flex items-center gap-2 md:gap-4">
+      <div
+        className={cn(
+          "flex h-9 items-center px-3 md:h-11 md:px-4",
+          "rounded-lg",
+          "border border-solid border-danger300",
+          "bg-primary backdrop-blur-[8px]",
+          "shadow-[inset_0_0_10px_0_var(--danger-300,_#DB6C73),_0_0_10px_0_rgba(107,_14,_1,_0.40)]",
+          "cursor-pointer hover:opacity-80",
+        )}
+        onClick={() => router.push("/deposit")}
+      >
+        <p className="text-sm font-bold text-white [text-shadow:0_0_5px_rgba(253,_203,_90,_0.70)] lg:text-xl">
+          Nạp
+        </p>
+      </div>
+
+      <HeaderDropdown
+        email={email}
+        title={email.length > 10 ? formatEmail(email, 3) : email}
+        menuItems={MENU_ITEMS}
+        onSelect={handleClick}
+        open={openDropdownMenu}
+        onOpenChange={setOpenDropdownMenu}
+      />
+    </div>
   );
 };
 

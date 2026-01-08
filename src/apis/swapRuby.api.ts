@@ -36,32 +36,29 @@ export const depositRuby = async ({
 };
 
 export const getDepositRubyHistory = async ({
-  userAddress,
+  status,
   fromDate,
   toDate,
   offset,
   limit = DEFAULT_PAGE_SIZE,
   sort = DEFAULT_SORT,
-  captchaToken,
 }: {
-  userAddress: string;
+  status?: string;
   fromDate?: string;
   toDate?: string;
   limit?: number;
   sort?: string;
   offset?: number;
-  captchaToken: string;
 }) => {
   const { data } = await restConnector().get("/user-deposits/histories", {
     params: {
-      userAddress,
+      status,
       fromDate,
       toDate,
       limit,
       offset,
       sort,
     },
-    ...genCaptchaHeader(captchaToken),
   });
 
   return data;

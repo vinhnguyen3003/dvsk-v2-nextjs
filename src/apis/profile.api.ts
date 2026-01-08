@@ -2,40 +2,27 @@ import restConnector from "@/connectors/AxiosRestConnector";
 import { DEFAULT_PAGE_SIZE, DEFAULT_SORT } from "@/constants/commons";
 import { ACCEPTED_CURRENCY } from "@/types/profile";
 import { genCaptchaHeader } from "@/utils/captcha";
+import { APP_WALLET } from "@/types/common";
 
 export const getUserRubyBalance = async ({
-  walletAddress,
   currency = ACCEPTED_CURRENCY.RUBY,
-  captchaToken,
+  walletName = APP_WALLET.GENERAL,
 }: {
-  walletAddress: string;
   currency?: ACCEPTED_CURRENCY;
-  captchaToken: string;
+  walletName: APP_WALLET;
 }) => {
   const data = await restConnector().get("/balances/self", {
     params: {
-      walletAddress,
       currency,
+      walletName,
     },
-    ...genCaptchaHeader(captchaToken),
   });
 
   return data;
 };
 
-export const getUserCommissionData = async ({
-  walletAddress,
-  captchaToken,
-}: {
-  walletAddress: string;
-  captchaToken: string;
-}) => {
-  const data = await restConnector().get("/commissions/breakdown", {
-    params: {
-      walletAddress,
-    },
-    ...genCaptchaHeader(captchaToken),
-  });
+export const getUserCommissionData = async () => {
+  const data = await restConnector().get("/commissions/breakdown");
 
   return data;
 };
@@ -132,20 +119,13 @@ export const getDailyClaimStatus = async ({
   return data;
 };
 
-export const getSystemConfig = async ({
-  captchaToken,
-}: {
-  captchaToken: string;
-}) => {
-  const data = await restConnector().get("/system-configs", {
-    ...genCaptchaHeader(captchaToken),
-  });
+export const getSystemConfig = async () => {
+  const data = await restConnector().get("/system-configs");
 
   return data;
 };
 
 export const getRewardHistory = async ({
-  walletAddress,
   commissionLevel,
   type,
   status,
@@ -154,9 +134,7 @@ export const getRewardHistory = async ({
   offset,
   limit = DEFAULT_PAGE_SIZE,
   sort = DEFAULT_SORT,
-  captchaToken,
 }: {
-  walletAddress: string;
   commissionLevel?: number;
   type?: string;
   status?: string;
@@ -165,11 +143,9 @@ export const getRewardHistory = async ({
   limit?: number;
   sort?: string;
   offset?: number;
-  captchaToken: string;
 }) => {
   const data = await restConnector().get("/commission-payout-histories", {
     params: {
-      walletAddress,
       commissionLevel,
       type,
       status,
@@ -179,7 +155,6 @@ export const getRewardHistory = async ({
       limit,
       sort,
     },
-    ...genCaptchaHeader(captchaToken),
   });
 
   return data;
@@ -191,7 +166,6 @@ export const getInvitationHistory = async ({
   offset,
   limit = DEFAULT_PAGE_SIZE,
   sort = DEFAULT_SORT,
-  captchaToken,
 }: {
   status?: string;
   fromDate?: string;
@@ -199,9 +173,8 @@ export const getInvitationHistory = async ({
   limit?: number;
   sort?: string;
   offset?: number;
-  captchaToken: string;
 }) => {
-  const data = await restConnector().get("/user-referrals/direct", {
+  const data = await restConnector().get("/users/referrals/direct", {
     params: {
       status,
       limit,
@@ -210,7 +183,6 @@ export const getInvitationHistory = async ({
       fromDate,
       toDate,
     },
-    ...genCaptchaHeader(captchaToken),
   });
 
   return data;

@@ -8,7 +8,7 @@ const ProfilesPage = () => {
     <div className="main-content-min-height relative h-full w-full">
       <ProfileInitData />
       <div className="absolute inset-0 bg-gradient-to-b from-[#FEFEFB4D] to-[#F4F4ED]" />
-      <div className="flex h-full w-full flex-col items-center justify-around gap-12 px-4 py-10 md:py-24 lg:gap-32">
+      <div className="flex h-full w-full flex-col items-center justify-around gap-12 px-4 py-10 pt-16 md:py-24 lg:gap-32">
         <div className="relative flex w-full items-center justify-center">
           <TitleTag>HỒ SƠ CÁ NHÂN</TitleTag>
           <BackToButton />

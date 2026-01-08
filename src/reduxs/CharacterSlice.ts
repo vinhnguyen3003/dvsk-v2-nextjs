@@ -10,7 +10,7 @@ export const initCharacterInfo = {
   phase: undefined,
   name: "",
   level: 0,
-  biography: "",
+  biography: [],
   model: "",
   skills: [],
   legion: [],

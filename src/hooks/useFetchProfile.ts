@@ -4,21 +4,18 @@ import { useState } from "react";
 import { useBoundActions } from "./useBoundActions";
 import { getProfile } from "@/apis/authentication.api";
 import { isProduction } from "@/constants/commons";
-import { useReCaptcha } from "next-recaptcha-v3";
 
 export const useFetchProfile = () => {
   const { setAuthenticationProps, setProfile } = useBoundActions();
   const [isLoading, setIsLoading] = useState(false);
 
-  const { executeRecaptcha } = useReCaptcha();
-
   const handleFetchProfile = async () => {
     setIsLoading(true);
 
     try {
-      const token = await executeRecaptcha("profile");
+      setAuthenticationProps({ isFetchingAuthInfo: true });
 
-      const res = await getProfile(token);
+      const res = await getProfile();
 
       if (res?.success) {
         setAuthenticationProps({ isLoggedIn: true });
@@ -34,6 +31,7 @@ export const useFetchProfile = () => {
       setAuthenticationProps({ isLoggedIn: false });
     } finally {
       setIsLoading(false);
+      setAuthenticationProps({ isFetchingAuthInfo: false });
     }
   };
 

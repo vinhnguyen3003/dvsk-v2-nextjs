@@ -1,15 +1,18 @@
 "use client";
 
+import { useReCaptcha } from "next-recaptcha-v3";
+import { useEffect, useState } from "react";
 import { signUp } from "@/apis/authentication.api";
 import { handleShowMessage } from "@/helpers/error-code";
 import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
-import { useReCaptcha } from "next-recaptcha-v3";
-import { useEffect } from "react";
+import { useUsernameValidation } from "@/hooks/useUsernameValidation";
+import { useFullNameValidation } from "@/hooks/useFullNameValidation";
 
 export const useSignUpForm = () => {
+  const [readMe, setReadMe] = useState(false);
   const { showErrorMessage, showSuccessMessage } = useShowToastMessage();
 
   const { executeRecaptcha } = useReCaptcha();
@@ -20,19 +23,57 @@ export const useSignUpForm = () => {
     validate,
   } = useEmailValidation();
 
+  const {
+    isValid: isUsernameValid,
+    error: errorUsernameMessage,
+    validate: validateUsername,
+  } = useUsernameValidation();
+
+  const {
+    isValid: isFullNameValid,
+    error: errorFullNameMessage,
+    validate: validateFullName,
+  } = useFullNameValidation();
+
   const { setSignUpFields, resetSignUpForm } = useBoundActions();
 
   const signUpLoading = useAppSelector(
     (state) => state.authentication.signUpFields.loading,
   );
-  const { email, password, confirmPassword, isSubmitted } = useAppSelector(
-    (state) => state.authentication.signUpFields,
-  );
+  const {
+    email,
+    password,
+    confirmPassword,
+    isSubmitted,
+    username,
+    fullName,
+    referrerCode,
+  } = useAppSelector((state) => state.authentication.signUpFields);
 
   useEffect(() => {
     resetSignUpForm();
   }, []);
 
+  const handleChangeReadMe = (checked: boolean) => {
+    setReadMe(checked);
+  };
+
+  const handleChangeUsername = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const username = e.target.value.trim();
+    setSignUpFields({ username });
+    validateUsername(username);
+  };
+
+  const handleChangeFullName = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const fullName = e.target.value;
+    setSignUpFields({ fullName });
+    validateFullName(fullName);
+  };
+
+  const handleChangeReferrerCode = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const referrerCode = e.target.value.trim();
+    setSignUpFields({ referrerCode });
+  };
   const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
     const email = e.target.value.trim();
     setSignUpFields({ email });
@@ -65,6 +106,9 @@ export const useSignUpForm = () => {
       {
         email,
         password,
+        username,
+        fullName: fullName || undefined,
+        referrerCode,
       },
       token,
     );
@@ -93,10 +137,22 @@ export const useSignUpForm = () => {
     confirmPassword,
     signUpLoading,
     isSubmitted,
+    readMe,
+    username,
+    fullName,
+    referrerCode,
+    handleChangeUsername,
+    handleChangeFullName,
+    handleChangeReferrerCode,
+    handleChangeReadMe,
     handleChangeEmail,
     handleChangePassword,
     handleSignUp,
     isEmailValid,
     errorEmailMessage,
+    isUsernameValid,
+    errorUsernameMessage,
+    isFullNameValid,
+    errorFullNameMessage,
   };
 };
