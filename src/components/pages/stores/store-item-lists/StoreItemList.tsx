@@ -25,7 +25,7 @@ import LuckyChest from "./LuckyChest";
 const packageDescriptions = {
   [PackageName.MerchantCard as string]: {
     label: "Thẻ thương nhân",
-    description: "Nhận 200 Ruby một lần duy nhất, ngẫu nhiên trong nhiều ngày.",
+    description: "Mua thẻ để được hưởng chính sách hoa hồng",
   },
   [PackageName.MilitaryCard as string]: {
     label: "Thẻ quân hưởng",
