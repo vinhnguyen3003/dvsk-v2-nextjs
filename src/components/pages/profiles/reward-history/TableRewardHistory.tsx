@@ -34,7 +34,10 @@ const TableRewardHistory = () => {
     const offset = queryParams.get("offset");
     if (offset) {
       setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE + 1);
+      return;
     }
+
+    setCurrPage(1);
   }, [queryParams]);
 
   return (
