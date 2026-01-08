@@ -12,7 +12,7 @@ const TableRewardHistoryHeader = () => {
         <TableHead className="table-header">Hoa hồng</TableHead>
         <TableHead className="table-header">
           <span className="inline-flex items-center gap-1">
-            Số lượng
+            Giá
             <Image
               src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
               alt="icon"
