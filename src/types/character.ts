@@ -17,11 +17,12 @@ export interface ICharacterItem {
   phase?: CharacterPhaseType;
   name: string;
   level: number;
-  biography: string;
+  biography: string[];
   model: string;
   skills: Array<Partial<ISkillItem>>;
   legion: Array<Partial<ILegionItem>>;
   castle: Partial<ICastleItem>;
+  background?: string;
 }
 
 export interface ICastleItem {

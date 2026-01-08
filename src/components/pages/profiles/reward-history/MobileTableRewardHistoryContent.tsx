@@ -48,7 +48,7 @@ const MobileTableRewardHistoryContent = ({
       <div className="mt-4 flex items-center justify-between font-semibold text-[#0D49AA]">
         <span>Trạng thái</span>
         <span className="inline-flex items-center gap-1">
-          Số lượng
+          Giá
           <Image
             src={`${GET_STATIC_IMAGE_URL}/assets/images/ruby.png`}
             alt="icon"
