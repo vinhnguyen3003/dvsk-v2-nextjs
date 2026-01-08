@@ -10,7 +10,6 @@ import { useFetchProfile } from "@/hooks/useFetchProfile";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
 import Cookie from "js-cookie";
 import { useReCaptcha } from "next-recaptcha-v3";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export const useSignInForm = () => {
@@ -19,8 +18,6 @@ export const useSignInForm = () => {
   const { handleFetchProfile } = useFetchProfile();
 
   const { executeRecaptcha } = useReCaptcha();
-
-  const router = useRouter();
 
   const {
     isValid: isEmailValid,
@@ -79,7 +76,8 @@ export const useSignInForm = () => {
 
       Cookie.set(ACCESS_TOKEN, accessToken);
 
-      router.push("/home");
+      window.location.href = "/home";
+
       handleFetchProfile();
     } else {
       showErrorMessage({
