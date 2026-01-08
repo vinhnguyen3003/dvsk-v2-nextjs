@@ -33,23 +33,7 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith(route),
   );
   const isRedirectToLogin = isProtectedRoute && (!token?.id || isTokenExpired);
-  console.log(
-    "============================================> pathname ",
-    pathname,
-  );
-  console.log(
-    "============================================> isProtectedRoute ",
-    isProtectedRoute,
-  );
-  console.log(
-    "============================================> tokenInfo ",
-    token?.id,
-    isTokenExpired,
-  );
-  console.log(
-    "============================================> isRedirect ",
-    isRedirectToLogin,
-  );
+
   const isRedirectToHome = isPublicRoute && token?.id;
 
   // No login
