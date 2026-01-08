@@ -62,19 +62,13 @@ export const DepositQR = () => {
           )}
         >
           <ul className="list-disc space-y-6 pl-5">
-            {/* Tính năng nạp tiền trên DreamMakers chỉ hỗ trợ mạng Vinachain và đồng tiền WVPC. */}
             <li className="text-xs font-normal text-black lg:text-base">
-              Tính năng nạp tiền trên DreamMakers chỉ hỗ trợ mạng{" "}
+              Tính năng nạp tiền chỉ hỗ trợ mạng{" "}
               <span className="text-primary">Vinachain</span> và đồng tiền{" "}
               <span className="text-primary">
                 {generateCurrencyDisplayName(ACCEPTED_CURRENCY.USDV)} &{" "}
                 {generateCurrencyDisplayName(ACCEPTED_CURRENCY.WVPC)}
               </span>
-            </li>
-
-            <li className="text-xs font-normal text-black lg:text-base">
-              Không sử dụng địa chỉ ví nạp của Đại Việt Sử Ký để nhận lợi nhuận
-              hoặc các khoản tiền từ bên ngoài.
             </li>
 
             <li className="text-xs font-normal text-black lg:text-base">

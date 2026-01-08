@@ -7,7 +7,7 @@ import { DD_MM_YYYY_HH_MM } from "@/constants/datetime";
 import { STATUS_MESSAGES } from "@/constants/message";
 import { getStatusClass } from "@/constants/profile";
 import { IDepositRubyHistoryResponse } from "@/types/profile";
-import { cn } from "@/utils";
+import { cn, generateCurrencyDisplayName } from "@/utils";
 import { formatCommaAndDotForBalance, formatTrxId } from "@/utils/format";
 import Link from "next/link";
 import { generateScanUrl } from "@/utils/web3";
@@ -19,6 +19,7 @@ const MobileTableRubyConversionHistoryContent = ({
   topupAmount,
   createdAt,
   status,
+  currency,
 }: IDepositRubyHistoryResponse) => {
   const txHashFormatted = formatTrxId(txHash);
   const amountWVPCFormatted = formatCommaAndDotForBalance(amount);
@@ -27,7 +28,7 @@ const MobileTableRubyConversionHistoryContent = ({
   const scanUrl = generateScanUrl(fromNetwork, txHash);
 
   return (
-    <div className="rounded-lg border bg-white p-2">
+    <div className="rounded-lg border p-2">
       <div className="flex items-center justify-between">
         <span className="font-semibold text-[#0D49AA]">Mã giao dịch</span>
         <span className="font-semibold text-[#0D49AA]">Thời gian</span>
@@ -40,7 +41,9 @@ const MobileTableRubyConversionHistoryContent = ({
         <span className="text-end text-gray-700">{timeFormatted}</span>
       </div>
       <div className="mt-4 flex items-center justify-between font-semibold">
-        <span className="text-[#0D49AA]">Số lượng WVPC</span>
+        <span className="text-[#0D49AA]">
+          Số lượng {generateCurrencyDisplayName(currency)}
+        </span>
         <span className="text-[#0D49AA]">
           Số lượng &nbsp;
           <Image

@@ -17,7 +17,7 @@ const useQueryParams = () => {
       } else {
         if (deletedQuery) params.delete(deletedQuery);
       }
-      router.push(`${pathname}?${params.toString()}`);
+      router.replace(`${pathname}?${params.toString()}`);
     },
     [pathname, router, searchParams],
   );
@@ -36,7 +36,7 @@ const useQueryParams = () => {
       } else {
         if (deletedQuery) params.delete(deletedQuery);
       }
-      router.push(`${pathname}?${params.toString()}`);
+      router.replace(`${pathname}?${params.toString()}`);
     },
     [pathname, router, searchParams],
   );
@@ -49,7 +49,7 @@ const useQueryParams = () => {
       } else {
         params.delete(key);
       }
-      router.push(`${pathname}?${params.toString()}`);
+      router.replace(`${pathname}?${params.toString()}`);
     },
     [pathname, router, searchParams],
   );
