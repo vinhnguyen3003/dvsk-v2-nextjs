@@ -8,6 +8,8 @@ import { useAppSelector } from "@/hooks/store";
 import { useBoundActions } from "@/hooks/useBoundActions";
 import { useEmailValidation } from "@/hooks/useEmailValidation";
 import useShowToastMessage from "@/hooks/useShowToastMessage";
+import { useUsernameValidation } from "@/hooks/useUsernameValidation";
+import { useFullNameValidation } from "@/hooks/useFullNameValidation";
 
 export const useSignUpForm = () => {
   const [readMe, setReadMe] = useState(false);
@@ -20,6 +22,18 @@ export const useSignUpForm = () => {
     error: errorEmailMessage,
     validate,
   } = useEmailValidation();
+
+  const {
+    isValid: isUsernameValid,
+    error: errorUsernameMessage,
+    validate: validateUsername,
+  } = useUsernameValidation();
+
+  const {
+    isValid: isFullNameValid,
+    error: errorFullNameMessage,
+    validate: validateFullName,
+  } = useFullNameValidation();
 
   const { setSignUpFields, resetSignUpForm } = useBoundActions();
 
@@ -47,11 +61,13 @@ export const useSignUpForm = () => {
   const handleChangeUsername = (e: React.ChangeEvent<HTMLInputElement>) => {
     const username = e.target.value.trim();
     setSignUpFields({ username });
+    validateUsername(username);
   };
 
   const handleChangeFullName = (e: React.ChangeEvent<HTMLInputElement>) => {
     const fullName = e.target.value;
     setSignUpFields({ fullName });
+    validateFullName(fullName);
   };
 
   const handleChangeReferrerCode = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -134,5 +150,9 @@ export const useSignUpForm = () => {
     handleSignUp,
     isEmailValid,
     errorEmailMessage,
+    isUsernameValid,
+    errorUsernameMessage,
+    isFullNameValid,
+    errorFullNameMessage,
   };
 };

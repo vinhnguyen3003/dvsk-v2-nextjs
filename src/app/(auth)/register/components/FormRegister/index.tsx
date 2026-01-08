@@ -31,6 +31,10 @@ export const FormRegister = () => {
     signUpLoading,
     isEmailValid,
     errorEmailMessage,
+    isUsernameValid,
+    errorUsernameMessage,
+    isFullNameValid,
+    errorFullNameMessage,
     handleChangeReadMe,
     readMe,
   } = useSignUpForm();
@@ -47,7 +51,9 @@ export const FormRegister = () => {
     password !== confirmPassword ||
     !readMe ||
     !username ||
-    !referrerCode;
+    !referrerCode ||
+    !isUsernameValid ||
+    !isFullNameValid;
 
   if (isSubmitted) {
     return <FormMessage email={email} />;
@@ -68,6 +74,9 @@ export const FormRegister = () => {
             placeholder="Nhập tên người dùng của bạn"
             className="h-[46px] border-none bg-[#E7EBEB]"
           />
+          {errorUsernameMessage && (
+            <p className="text-xs text-red-700">{errorUsernameMessage}</p>
+          )}
         </div>
 
         <div>
@@ -78,6 +87,9 @@ export const FormRegister = () => {
             placeholder="Nhập tên đầy đủ của bạn"
             className="h-[46px] border-none bg-[#E7EBEB]"
           />
+          {errorFullNameMessage && (
+            <p className="text-xs text-red-700">{errorFullNameMessage}</p>
+          )}
         </div>
 
         <div>

@@ -1,19 +1,17 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import LoadingTable from "@/components/commons/LoadingTable";
 import MainPagination from "@/components/commons/Pagination";
-import NoResultsDisplay from "../../commons/NoResultsDisplay";
 import { DEFAULT_PAGE_SIZE_MOBILE } from "@/constants/commons";
 import { useAppSelector } from "@/hooks/store";
+import useQueryParams from "@/hooks/useQueryParams";
+import NoResultsDisplay from "../../commons/NoResultsDisplay";
 import MobileTableRubyConversionHistoryContent from "./MobileTableRubyConversionHistoryContent";
-import LoadingTable from "@/components/commons/LoadingTable";
 
 const MobileTableRubyConversionHistory = () => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
+  const { queryParams, setQuery } = useQueryParams();
 
   // Local state
   const [currPage, setCurrPage] = useState<number>(1);
@@ -29,17 +27,20 @@ const MobileTableRubyConversionHistory = () => {
   // Handle pagination
   const handleChangePage = (value: number) => {
     const newOffset = (value - 1) * DEFAULT_PAGE_SIZE_MOBILE;
-    router.push(`${pathname}?offset=${newOffset}`, { scroll: true });
+    setQuery("offset", String(newOffset));
     setCurrPage(value);
   };
 
   // Sync page with URL params
   useEffect(() => {
-    const offset = searchParams.get("offset");
+    const offset = queryParams.get("offset");
     if (offset) {
       setCurrPage(Number(offset) / DEFAULT_PAGE_SIZE_MOBILE + 1);
+      return;
     }
-  }, [searchParams]);
+
+    setCurrPage(1);
+  }, [queryParams]);
 
   // Render history items
   const renderHistoryItems = () => {

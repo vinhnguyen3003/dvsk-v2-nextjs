@@ -25,13 +25,13 @@ export const FormForgotPassword = () => {
   }
 
   return (
-    <section>
-      <p className="mb-4 text-xl font-medium">
-        Để khôi phục mật khẩu — nhập email của bạn bên dưới
-      </p>
+    <section className="flex h-full flex-col justify-between">
+      <div className="flex flex-col gap-4">
+        <p className="text-xl font-medium">
+          Để khôi phục mật khẩu — nhập email của bạn bên dưới
+        </p>
 
-      <div className="flex w-full flex-col gap-80 lg:gap-40">
-        <div>
+        <div className="flex flex-col gap-2">
           <Input
             name="email"
             value={email}
@@ -43,21 +43,21 @@ export const FormForgotPassword = () => {
             <p className="text-xs text-red-700">{errorEmailMessage}</p>
           )}
         </div>
-
-        <Button
-          className={cn(
-            "h-full rounded-lg px-6 py-4 text-base font-semibold",
-            isDisabled
-              ? "cursor-not-allowed bg-neutral-200 text-neutral-400"
-              : "bg-red-700 text-neutral-100 hover:bg-red-800",
-          )}
-          onClick={handleForgotPassword}
-          loading={forgotPasswordLoading}
-          disabled={isDisabled}
-        >
-          Cài lại mật khẩu
-        </Button>
       </div>
+
+      <Button
+        className={cn(
+          "h-fit rounded-lg px-6 py-4 text-base font-semibold",
+          isDisabled
+            ? "cursor-not-allowed bg-neutral-200 text-neutral-400"
+            : "bg-red-700 text-neutral-100 hover:bg-red-800",
+        )}
+        onClick={handleForgotPassword}
+        loading={forgotPasswordLoading}
+        disabled={isDisabled}
+      >
+        Cài lại mật khẩu
+      </Button>
     </section>
   );
 };
